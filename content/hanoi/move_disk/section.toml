@@ -1,0 +1,3 @@
+title = "move_disk: change the towers"
+summary = "Carrying out a move."
+needs = ["can_move"]
