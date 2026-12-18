@@ -1,0 +1,3 @@
+title = "outcome_with_memory: do not calculate twice"
+summary = "The same boards appear again and again."
+needs = ["winner", "next_player", "next_boards"]

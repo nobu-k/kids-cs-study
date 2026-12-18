@@ -9,5 +9,6 @@ topic(
         "next_player",
         "next_boards",
         "outcome",
+        "outcome_with_memory",
     ],
 )
