@@ -1,0 +1,10 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sudoku",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "parse_sudoku",
+    ],
+)

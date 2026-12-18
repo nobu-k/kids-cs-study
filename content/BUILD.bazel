@@ -23,6 +23,7 @@ course(
         "//content/word_ladder",
         "//content/sliding_puzzle",
         "//content/hanoi",
+        "//content/sudoku",
     ],
     visibility = ["//visibility:public"],
 )
