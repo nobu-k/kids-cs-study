@@ -8,5 +8,6 @@ topic(
         "depth_first",
         "breadth_first",
         "distances",
+        "path",
     ],
 )
