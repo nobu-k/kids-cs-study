@@ -39,6 +39,9 @@ pub struct Segment {
     pub code: String,
 }
 
+/// The label of the segment with the tests, which is folded at first.
+const TESTS_LABEL: &str = "Tests that check your code when you press Run (click to read them)";
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SegmentKind {
@@ -245,7 +248,7 @@ impl Topic {
             ];
             segments.push(Segment {
                 kind: SegmentKind::Tests,
-                label: "Tests".to_owned(),
+                label: TESTS_LABEL.to_owned(),
                 collapsed: true,
                 code: pieces
                     .into_iter()
@@ -423,7 +426,7 @@ mod tests {
                 "From earlier sections: push",
                 "Provided for now, covered in a later section: grow",
                 "",
-                "Tests"
+                TESTS_LABEL
             ]
         );
         assert_eq!(
