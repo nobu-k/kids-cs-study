@@ -1,12 +1,12 @@
-load(":lesson.bzl", "lessons_bundle")
+load(":topic.bzl", "course")
 
-# The content bundle loaded by the web UI. The order of `lessons` is the order
-# of the lessons in the UI.
-lessons_bundle(
+# The content bundle loaded by the web UI. The order of `topics` is the order of
+# the topics in the UI; the order of a topic's sections is in its own package.
+course(
     name = "lessons",
     out = "lessons.json",
-    lessons = [
-        "//content/lessons/hello_world",
+    topics = [
+        "//content/getting_started",
     ],
     visibility = ["//visibility:public"],
 )

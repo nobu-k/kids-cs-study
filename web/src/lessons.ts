@@ -1,36 +1,63 @@
 /** The content bundle (lessons.json) built by //content:lessons. */
 
-export interface LessonBundle {
+export interface Bundle {
   version: number;
-  lessons: Lesson[];
+  topics: Topic[];
 }
 
-export interface Lesson {
+/** For example a data structure. */
+export interface Topic {
   id: string;
   title: string;
   summary: string;
-  /** The lesson description, rendered from Markdown at build time. */
+  sections: Section[];
+}
+
+/** Teaches one thing, for example one method of the topic's data structure. */
+export interface Section {
+  id: string;
+  title: string;
+  summary: string;
+  /** The description, rendered from Markdown at build time. */
   descriptionHtml: string;
-  /** Code keyed by language id ("python", "rust", ...). */
-  code: Record<string, string>;
-  /** Default standard input for the programs. */
-  stdin: string;
+  /** The program for each language id ("python", "rust", ...). */
+  code: Record<string, Segment[]>;
+}
+
+/** A piece of a program. The program is the concatenation of its segments. */
+export interface Segment {
+  /**
+   * Students edit the "exercise" segment, of which every program has exactly
+   * one. The others are read-only.
+   */
+  kind: "provided" | "exercise" | "tests";
+  /** Describes a segment that can be folded; empty for one that cannot. */
+  label: string;
+  /** Whether the segment is folded at first. */
+  collapsed: boolean;
+  /** Complete lines: ends with a line break. */
+  code: string;
 }
 
 /** The lessons.json format version this UI understands (see //tools/content_bundler). */
-const FORMAT_VERSION = 1;
+const FORMAT_VERSION = 2;
 
-export async function loadLessons(url: string): Promise<Lesson[]> {
+export async function loadTopics(url: string): Promise<Topic[]> {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error("Failed to load " + url + ": HTTP " + response.status);
   }
-  const bundle = (await response.json()) as LessonBundle;
+  const bundle = (await response.json()) as Bundle;
   if (bundle.version !== FORMAT_VERSION) {
     throw new Error("Unsupported lessons.json version " + bundle.version);
   }
-  if (bundle.lessons.length === 0) {
-    throw new Error("lessons.json contains no lessons");
+  if (bundle.topics.length === 0) {
+    throw new Error("lessons.json contains no topics");
   }
-  return bundle.lessons;
+  return bundle.topics;
+}
+
+/** The code students start with. */
+export function starterCode(program: Segment[]): string {
+  return program.find((segment) => segment.kind === "exercise")?.code ?? "";
 }

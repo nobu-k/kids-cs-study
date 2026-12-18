@@ -1,0 +1,531 @@
+//! Loading topics and assembling the program of each section.
+//!
+//! A topic is a directory with
+//!
+//! ```text
+//! topic.toml             title and summary
+//! base.py, base.rs       (optional) code shared by all sections, see `annotated`
+//! helpers.py, helpers.rs (optional) functions used by the tests
+//! <section>/
+//!     section.toml       title, summary, needs, show_baseline
+//!     README.md          the description
+//!     code.py, code.rs   the section's code, see `annotated`
+//!     tests.py, tests.rs the tests of an exercise
+//! ```
+//!
+//! A section's program consists of the base, the code of the other sections it
+//! builds on, the section's own code and its tests. Everything but the section's
+//! own code is folded in the UI, so students see only what they work on.
+
+use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::path::Path;
+
+use anyhow::{Context, Result, ensure};
+use serde::{Deserialize, Serialize};
+
+use crate::annotated::{Base, PartKind, SectionCode, parse_base, parse_section_code};
+use crate::language::{LANGUAGES, Language};
+use crate::{TopicSpec, is_valid_id, read, read_optional};
+
+/// A piece of a program, as presented in the UI. The program is the
+/// concatenation of its segments.
+#[derive(Debug, PartialEq, Eq, Serialize)]
+pub struct Segment {
+    pub kind: SegmentKind,
+    /// Describes a segment that can be folded; empty for one that cannot.
+    pub label: String,
+    /// Whether the segment is folded at first.
+    pub collapsed: bool,
+    pub code: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SegmentKind {
+    /// Read-only code.
+    Provided,
+    /// The code students edit. Every program has exactly one such segment.
+    Exercise,
+    /// Read-only tests of the exercise.
+    Tests,
+}
+
+/// Whether a program contains the code students start with or the solution.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Variant {
+    Starter,
+    Solution,
+}
+
+/// Contents of `topic.toml`.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TopicMeta {
+    pub title: String,
+    pub summary: String,
+}
+
+/// Contents of `section.toml`.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SectionMeta {
+    pub title: String,
+    pub summary: String,
+    /// Sections whose code this section's code or tests use. Only matters for
+    /// sections that come later in the topic: earlier ones are always included.
+    #[serde(default)]
+    pub needs: Vec<String>,
+    /// Whether to unfold the `baseline` parts of the base.
+    #[serde(default)]
+    pub show_baseline: bool,
+}
+
+#[derive(Debug)]
+pub struct Topic {
+    pub id: String,
+    pub meta: TopicMeta,
+    pub sections: Vec<Section>,
+    code: BTreeMap<&'static str, TopicCode>,
+}
+
+#[derive(Debug)]
+struct TopicCode {
+    base: Option<Base>,
+    helpers: Option<String>,
+}
+
+#[derive(Debug)]
+pub struct Section {
+    pub id: String,
+    pub meta: SectionMeta,
+    /// The description, in Markdown.
+    pub readme: String,
+    code: BTreeMap<&'static str, SectionFiles>,
+}
+
+#[derive(Debug)]
+struct SectionFiles {
+    code: SectionCode,
+    tests: Option<String>,
+}
+
+impl Topic {
+    pub fn load(spec: &TopicSpec) -> Result<Self> {
+        Self::load_impl(spec).with_context(|| format!("in topic `{}`", spec.id))
+    }
+
+    fn load_impl(spec: &TopicSpec) -> Result<Self> {
+        ensure!(
+            is_valid_id(&spec.id),
+            "invalid id: use lowercase ASCII letters, digits and underscores"
+        );
+        ensure!(!spec.sections.is_empty(), "a topic needs a section");
+        let meta: TopicMeta = read_toml(&spec.dir.join("topic.toml"))?;
+        ensure!(!meta.title.trim().is_empty(), "the title is empty");
+
+        let mut sections = Vec::with_capacity(spec.sections.len());
+        let mut ids = HashSet::new();
+        for id in &spec.sections {
+            ensure!(ids.insert(id.as_str()), "duplicate section `{id}`");
+            let section = Section::load(id, &spec.dir.join(id))
+                .with_context(|| format!("in section `{id}`"))?;
+            sections.push(section);
+        }
+
+        let languages: Vec<_> = sections[0].code.keys().copied().collect();
+        for section in &sections {
+            ensure!(
+                section.code.keys().eq(&languages),
+                "all sections must have code for the same languages, but `{}` and `{}` do not",
+                sections[0].id,
+                section.id
+            );
+            for need in &section.meta.needs {
+                ensure!(
+                    ids.contains(need.as_str()),
+                    "section `{}` needs the unknown section `{need}`",
+                    section.id
+                );
+            }
+        }
+
+        let mut code = BTreeMap::new();
+        for language in LANGUAGES {
+            if !languages.contains(&language.id) {
+                continue;
+            }
+            let base_path = spec.dir.join(format!("base.{}", language.extension));
+            let base = read_optional(&base_path)?
+                .map(|text| parse_base(language, &text))
+                .transpose()
+                .with_context(|| format!("invalid {}", base_path.display()))?;
+            let helpers = read_optional(&spec.dir.join(format!("helpers.{}", language.extension)))?;
+            code.insert(language.id, TopicCode { base, helpers });
+        }
+        Ok(Self {
+            id: spec.id.clone(),
+            meta,
+            sections,
+            code,
+        })
+    }
+
+    /// The program of the section at `index`. `harness` is added after the tests.
+    pub fn program(
+        &self,
+        index: usize,
+        language: &Language,
+        variant: Variant,
+        harness: &str,
+    ) -> Result<Vec<Segment>> {
+        let section = &self.sections[index];
+        let files = section
+            .code
+            .get(language.id)
+            .with_context(|| format!("section `{}` has no {} code", section.id, language.id))?;
+        let topic_code = &self.code[language.id];
+
+        let mut segments = Vec::new();
+        let mut indent = "";
+        if let Some(base) = &topic_code.base {
+            indent = &base.indent;
+            segments.extend(base.parts.iter().map(|part| Segment {
+                kind: SegmentKind::Provided,
+                label: part.label.clone(),
+                collapsed: match part.kind {
+                    PartKind::Provided => true,
+                    PartKind::Baseline => !section.meta.show_baseline,
+                    PartKind::Shown => false,
+                },
+                code: part.code.clone(),
+            }));
+        }
+        // Without a base there is nothing to build on: sections are independent.
+        if topic_code.base.is_some() {
+            let (earlier, later) = self.provided_sections(index);
+            for (label, ids) in [
+                ("From earlier sections", earlier),
+                ("Provided for now, covered in a later section", later),
+            ] {
+                if ids.is_empty() {
+                    continue;
+                }
+                let names: Vec<_> = ids.iter().map(|&i| self.sections[i].id.as_str()).collect();
+                let code: String = ids
+                    .iter()
+                    .map(|&i| &self.sections[i].code[language.id].code.solution)
+                    .map(|solution| indented(solution, indent) + "\n")
+                    .collect();
+                segments.push(Segment {
+                    kind: SegmentKind::Provided,
+                    label: format!("{label}: {}", names.join(", ")),
+                    collapsed: true,
+                    code,
+                });
+            }
+        }
+
+        let code = match variant {
+            Variant::Solution => &files.code.solution,
+            Variant::Starter => files.code.starter.as_ref().unwrap_or(&files.code.solution),
+        };
+        segments.push(Segment {
+            kind: SegmentKind::Exercise,
+            label: String::new(),
+            collapsed: false,
+            code: indented(code, indent),
+        });
+
+        if let Some(tests) = &files.tests {
+            let gap = "\n".repeat(language.blank_lines);
+            let pieces = [
+                Some(tests.as_str()),
+                topic_code.helpers.as_deref(),
+                Some(harness),
+            ];
+            segments.push(Segment {
+                kind: SegmentKind::Tests,
+                label: "Tests".to_owned(),
+                collapsed: true,
+                code: pieces
+                    .into_iter()
+                    .flatten()
+                    .map(|piece| format!("{gap}{}\n", piece.trim()))
+                    .collect(),
+            });
+        }
+        Ok(segments)
+    }
+
+    /// The other sections whose code the program of the section at `index`
+    /// includes: those before it, and those after it that are needed.
+    fn provided_sections(&self, index: usize) -> (BTreeSet<usize>, BTreeSet<usize>) {
+        let mut earlier: BTreeSet<usize> = (0..index).collect();
+        let mut pending: Vec<usize> = (0..=index).collect();
+        while let Some(current) = pending.pop() {
+            for need in &self.sections[current].meta.needs {
+                let needed = self.position(need).expect("checked when loading");
+                if needed != index && earlier.insert(needed) {
+                    pending.push(needed);
+                }
+            }
+        }
+        let later = earlier.split_off(&index);
+        (earlier, later)
+    }
+
+    /// Whether the sections have code for `language`.
+    pub fn has_language(&self, language: &Language) -> bool {
+        self.code.contains_key(language.id)
+    }
+
+    /// The index of the section with the given id.
+    pub fn position(&self, section: &str) -> Option<usize> {
+        self.sections
+            .iter()
+            .position(|candidate| candidate.id == section)
+    }
+}
+
+impl Section {
+    fn load(id: &str, dir: &Path) -> Result<Self> {
+        ensure!(
+            is_valid_id(id),
+            "invalid id: use lowercase ASCII letters, digits and underscores"
+        );
+        let meta: SectionMeta = read_toml(&dir.join("section.toml"))?;
+        ensure!(!meta.title.trim().is_empty(), "the title is empty");
+        let mut code = BTreeMap::new();
+        for language in LANGUAGES {
+            let path = dir.join(format!("code.{}", language.extension));
+            let Some(text) = read_optional(&path)? else {
+                continue;
+            };
+            let section_code = parse_section_code(language, &text)
+                .with_context(|| format!("invalid {}", path.display()))?;
+            let tests = read_optional(&dir.join(format!("tests.{}", language.extension)))?;
+            ensure!(
+                section_code.starter.is_some() == tests.is_some(),
+                "{}: an exercise needs both `begin`/`end` directives and tests",
+                path.display()
+            );
+            if let (Some(tests), "rust") = (&tests, language.id) {
+                check_rust_tests_are_listed(tests)?;
+            }
+            code.insert(
+                language.id,
+                SectionFiles {
+                    code: section_code,
+                    tests,
+                },
+            );
+        }
+        ensure!(!code.is_empty(), "there is no code");
+        Ok(Self {
+            id: id.to_owned(),
+            meta,
+            readme: read(&dir.join("README.md"))?,
+            code,
+        })
+    }
+}
+
+/// Rust tests run only if `main` lists them, and the compiler does not complain
+/// about a forgotten one because unused code is allowed.
+fn check_rust_tests_are_listed(tests: &str) -> Result<()> {
+    let is_name = |c: char| c.is_ascii_alphanumeric() || c == '_';
+    let words: Vec<&str> = tests.split(|c| !is_name(c)).collect();
+    for line in tests.lines() {
+        let Some(rest) = line.strip_prefix("fn test_") else {
+            continue;
+        };
+        let name = format!("test_{}", rest.split(|c| !is_name(c)).next().unwrap_or(""));
+        let uses = words.iter().filter(|&&word| word == name).count();
+        ensure!(uses > 1, "tests.rs: `{name}` is defined but never run");
+    }
+    Ok(())
+}
+
+fn indented(code: &str, indent: &str) -> String {
+    code.lines()
+        .map(|line| {
+            if line.is_empty() {
+                "\n".to_owned()
+            } else {
+                format!("{indent}{line}\n")
+            }
+        })
+        .collect()
+}
+
+fn read_toml<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T> {
+    toml::from_str(&read(path)?).with_context(|| format!("invalid {}", path.display()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::testing::Fixture;
+
+    const HARNESS: &str = "run()";
+
+    fn program(topic: &Topic, section: &str, variant: Variant) -> Vec<Segment> {
+        topic
+            .program(
+                topic.position(section).unwrap(),
+                Language::by_id("python").unwrap(),
+                variant,
+                HARNESS,
+            )
+            .unwrap()
+    }
+
+    fn source(segments: &[Segment]) -> String {
+        segments
+            .iter()
+            .map(|segment| segment.code.as_str())
+            .collect()
+    }
+
+    fn labels(segments: &[Segment]) -> Vec<&str> {
+        segments
+            .iter()
+            .map(|segment| segment.label.as_str())
+            .collect()
+    }
+
+    #[test]
+    fn assembles_the_program_of_a_section() {
+        let fixture = Fixture::vector();
+        let topic = Topic::load(&fixture.topic(&["push", "pop", "grow"])).unwrap();
+        let segments = program(&topic, "pop", Variant::Starter);
+        assert_eq!(
+            labels(&segments),
+            [
+                "",
+                "Constructor",
+                "From earlier sections: push",
+                "Provided for now, covered in a later section: grow",
+                "",
+                "Tests"
+            ]
+        );
+        assert_eq!(
+            source(&segments),
+            "class V:
+    def __init__(self): ...
+
+    def push(self):
+        do_push()
+
+    def grow(self):
+        do_grow()
+
+    def pop(self):
+        # TODO: write your code here
+        pass
+
+
+test pop
+
+
+helpers
+
+
+run()
+"
+        );
+        assert_eq!(segments[4].kind, SegmentKind::Exercise);
+        assert_eq!(segments[5].kind, SegmentKind::Tests);
+        let collapsed: Vec<_> = segments.iter().map(|segment| segment.collapsed).collect();
+        assert_eq!(collapsed, [false, true, true, true, false, true]);
+    }
+
+    #[test]
+    fn the_solution_variant_contains_the_solution() {
+        let fixture = Fixture::vector();
+        let topic = Topic::load(&fixture.topic(&["push", "pop", "grow"])).unwrap();
+        let solution = source(&program(&topic, "pop", Variant::Solution));
+        assert!(solution.contains("        do_pop()\n"), "{solution}");
+        assert!(!solution.contains("TODO"), "{solution}");
+    }
+
+    #[test]
+    fn sections_can_be_reordered() {
+        let fixture = Fixture::vector();
+        // push needs grow and pop needs push, wherever they are.
+        let topic = Topic::load(&fixture.topic(&["pop", "grow", "push"])).unwrap();
+        assert_eq!(
+            labels(&program(&topic, "pop", Variant::Starter))[2],
+            "Provided for now, covered in a later section: grow, push"
+        );
+        let grow = program(&topic, "grow", Variant::Starter);
+        assert_eq!(labels(&grow)[2], "From earlier sections: pop");
+        assert_eq!(
+            labels(&grow)[3],
+            "Provided for now, covered in a later section: push"
+        );
+        assert!(!source(&grow).contains("do_grow"));
+        assert_eq!(
+            labels(&program(&topic, "push", Variant::Starter))[2],
+            "From earlier sections: pop, grow"
+        );
+    }
+
+    #[test]
+    fn show_baseline_unfolds_the_baseline() {
+        let fixture = Fixture::vector();
+        fixture.file(
+            "vector/push/section.toml",
+            "title = \"Push\"\nsummary = \"\"\nneeds = [\"grow\"]\nshow_baseline = true",
+        );
+        let topic = Topic::load(&fixture.topic(&["push", "grow"])).unwrap();
+        let segments = program(&topic, "push", Variant::Starter);
+        assert_eq!(segments[1].label, "Constructor");
+        assert!(!segments[1].collapsed);
+    }
+
+    #[test]
+    fn rejects_inconsistent_topics() {
+        let check = |sections: &[&str], change: (&str, &str), message: &str| {
+            let fixture = Fixture::vector();
+            fixture.file(change.0, change.1);
+            let error = Topic::load(&fixture.topic(sections)).unwrap_err();
+            assert!(format!("{error:#}").contains(message), "{error:#}");
+        };
+        let unchanged = ("unrelated", "");
+        check(&[], unchanged, "needs a section");
+        check(&["push"], unchanged, "unknown section `grow`");
+        check(&["grow", "grow"], unchanged, "duplicate section");
+        check(&["grow", "missing"], unchanged, "section.toml");
+        check(
+            &["grow"],
+            ("vector/grow/code.py", "print(1)"),
+            "needs both `begin`/`end`",
+        );
+        check(
+            &["push", "grow"],
+            ("vector/grow/code.rs", "fn main() {}"),
+            "the same languages",
+        );
+        check(
+            &["grow"],
+            ("vector/grow/section.toml", "title = \" \"\nsummary = \"\""),
+            "title is empty",
+        );
+        check(
+            &["grow"],
+            ("vector/topic.toml", "title = \"V\"\nsumary = \"\""),
+            "topic.toml",
+        );
+    }
+
+    #[test]
+    fn finds_rust_tests_that_never_run() {
+        let listed = "fn test_a() {}\nfn main() { run_tests![test_a]; }";
+        assert!(check_rust_tests_are_listed(listed).is_ok());
+        let forgotten = "fn test_a() {}\nfn test_ab() {}\nfn main() { run_tests![test_ab]; }";
+        let error = check_rust_tests_are_listed(forgotten).unwrap_err();
+        assert!(error.to_string().contains("`test_a`"), "{error}");
+    }
+}

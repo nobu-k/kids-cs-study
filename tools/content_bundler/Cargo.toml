@@ -1,6 +1,6 @@
 [package]
 name = "content_bundler"
-description = "Bundles lesson sources into the lessons.json consumed by the web UI."
+description = "Builds the course content (lessons.json and each section's program) from its sources."
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -15,6 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
+clap.workspace = true
 pulldown-cmark.workspace = true
 serde.workspace = true
 serde_json.workspace = true

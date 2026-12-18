@@ -121,14 +121,24 @@ js_test(
     entry_point = "testing/editor_test.mjs",
 )
 
-# Used by the lessons' *_python_test targets (see //content:lesson.bzl).
+# Tests of the line numbering.
+js_test(
+    name = "lines_test",
+    data = [
+        ":ts",
+        "//:package_json",
+    ],
+    entry_point = "testing/lines_test.mjs",
+)
+
+# Used by the *_python_test targets of the course content (see //content:topic.bzl).
 copy_to_bin(
-    name = "run_python_lesson",
-    srcs = ["testing/run_python_lesson.mjs"],
+    name = "run_python_section",
+    srcs = ["testing/run_python_section.mjs"],
 )
 
 js_library(
-    name = "python_lesson_runtime",
+    name = "python_section_runtime",
     data = ["//:package_json"],
     deps = [
         ":ts",

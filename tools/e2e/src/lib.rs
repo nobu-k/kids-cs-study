@@ -156,19 +156,18 @@ pub fn check_site(address: &str) -> Result<()> {
         "GET /lessons.json returned {}",
         lessons.status
     );
-    let lessons = lessons.json()?;
-    let hello = lessons["lessons"]
-        .as_array()
-        .and_then(|all| all.iter().find(|lesson| lesson["id"] == "hello_world"))
-        .context("lessons.json has no hello_world lesson")?;
+    let hello = &lessons.json()?["topics"][0]["sections"][0];
     ensure!(
-        hello["code"]["python"].is_string(),
-        "hello_world has no Python code"
+        hello["id"] == "hello_world",
+        "the first section is not hello_world: {hello}"
     );
-    ensure!(
-        hello["code"]["rust"].is_string(),
-        "hello_world has no Rust code"
-    );
+    for language in ["python", "rust"] {
+        let code = &hello["code"][language][0]["code"];
+        ensure!(
+            code.as_str().is_some_and(|code| code.contains("Hello")),
+            "hello_world has no {language} code: {code}"
+        );
+    }
 
     for (path, content_type) in [
         ("/style.css", "text/css"),

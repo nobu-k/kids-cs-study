@@ -15,9 +15,8 @@
     </header>
     <div id="notice" class="notice" role="alert" hidden></div>
     <div class="layout">
-      <nav aria-label="Lessons">
-        <h2>Lessons</h2>
-        <ol id="lesson-list"></ol>
+      <nav aria-label="Sections">
+        <div id="lesson-list"></div>
       </nav>
       <main>
         <article class="lesson">
@@ -29,18 +28,11 @@
             <label>Language <select id="language"></select></label>
             <button id="run" type="button" class="primary" title="Run (Ctrl+Enter)" disabled>Run</button>
             <button id="stop" type="button" disabled>Stop</button>
-            <button id="reset" type="button" title="Discard your changes">Reset code</button>
+            <button id="reset" type="button" title="Discard your changes to this section">Reset code</button>
             <span id="status" class="status" role="status"></span>
           </div>
           <p id="language-note" class="language-note" hidden></p>
-          <textarea
-            id="editor"
-            class="editor"
-            spellcheck="false"
-            autocapitalize="off"
-            autocomplete="off"
-            aria-label="Source code"
-          ></textarea>
+          <div id="program" class="program"></div>
           <details class="stdin">
             <summary>Standard input</summary>
             <textarea id="stdin" spellcheck="false" aria-label="Standard input"></textarea>

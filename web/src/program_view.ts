@@ -1,0 +1,139 @@
+/**
+ * Shows a section's program: the exercise in an editor, and the code around it
+ * read-only and mostly folded, so that students can focus on their part.
+ *
+ * Lines are numbered as in the complete program, because that is what error
+ * messages refer to.
+ */
+import { enhanceEditor } from "./editor.js";
+import type { Segment } from "./lessons.js";
+import { completeLines, lineCount, lineNumbers } from "./lines.js";
+
+/** The editor is at least this many lines high. */
+const MIN_EDITOR_LINES = 5;
+
+interface Row {
+  element: HTMLElement;
+  gutter: HTMLElement;
+  /** Shows which lines a folded segment has. */
+  range: HTMLElement | null;
+  /** The row's code: complete lines. */
+  code(): string;
+}
+
+export interface ProgramViewHandlers {
+  /** Called when the user changed the exercise. */
+  onEdit(): void;
+  /** Called when the user asks to run the program from within the editor. */
+  onRun(): void;
+}
+
+export class ProgramView {
+  private readonly root: HTMLElement;
+  private readonly handlers: ProgramViewHandlers;
+  private rows: Row[] = [];
+  private editor: HTMLTextAreaElement | null = null;
+
+  constructor(root: HTMLElement, handlers: ProgramViewHandlers) {
+    this.root = root;
+    this.handlers = handlers;
+  }
+
+  /** Shows `program` with `exercise` in the editor. `editorLabel` describes the editor. */
+  show(program: Segment[], exercise: string, editorLabel: string): void {
+    this.rows = program.map((segment) =>
+      segment.kind === "exercise" ? this.editorRow(exercise, editorLabel) : readOnlyRow(segment),
+    );
+    this.root.replaceChildren(...this.rows.map((row) => row.element));
+    this.renumber();
+  }
+
+  /** The complete program. */
+  get source(): string {
+    return this.rows.map((row) => row.code()).join("");
+  }
+
+  /** The code in the editor. */
+  get exercise(): string {
+    return completeLines(this.editor?.value ?? "");
+  }
+
+  set exercise(code: string) {
+    if (this.editor !== null) {
+      this.editor.value = code.replace(/\n$/, "");
+      this.renumber();
+    }
+  }
+
+  private editorRow(exercise: string, label: string): Row {
+    const editor = document.createElement("textarea");
+    editor.id = "editor";
+    editor.wrap = "off";
+    editor.spellcheck = false;
+    editor.autocapitalize = "off";
+    editor.autocomplete = "off";
+    editor.setAttribute("aria-label", label);
+    editor.value = exercise.replace(/\n$/, "");
+    editor.addEventListener("input", () => {
+      this.renumber();
+      this.handlers.onEdit();
+    });
+    enhanceEditor(editor, () => this.handlers.onRun());
+    this.editor = editor;
+
+    const gutter = createGutter();
+    const element = document.createElement("div");
+    element.className = "segment code exercise";
+    element.append(gutter, editor);
+    return { element, gutter, range: null, code: () => this.exercise };
+  }
+
+  /** Updates the line numbers and the editor's height. */
+  private renumber(): void {
+    let first = 1;
+    for (const row of this.rows) {
+      const count = lineCount(row.code());
+      row.gutter.textContent = lineNumbers(first, count);
+      if (row.range !== null) {
+        row.range.textContent = "lines " + first + "–" + (first + count - 1);
+      }
+      first += count;
+    }
+    if (this.editor !== null) {
+      this.editor.rows = Math.max(MIN_EDITOR_LINES, lineCount(this.exercise));
+    }
+  }
+}
+
+function readOnlyRow(segment: Segment): Row {
+  const gutter = createGutter();
+  const text = document.createElement("pre");
+  text.className = "source";
+  text.textContent = segment.code;
+  const code = document.createElement("div");
+  code.className = "code";
+  code.append(gutter, text);
+  if (segment.label === "") {
+    code.classList.add("segment");
+    return { element: code, gutter, range: null, code: () => segment.code };
+  }
+
+  const label = document.createElement("span");
+  label.textContent = segment.label;
+  const range = document.createElement("span");
+  range.className = "range";
+  const summary = document.createElement("summary");
+  summary.append(label, range);
+  const details = document.createElement("details");
+  details.className = "segment " + segment.kind;
+  details.open = !segment.collapsed;
+  details.append(summary, code);
+  return { element: details, gutter, range, code: () => segment.code };
+}
+
+function createGutter(): HTMLElement {
+  const gutter = document.createElement("pre");
+  gutter.className = "gutter";
+  gutter.setAttribute("aria-hidden", "true");
+  return gutter;
+}

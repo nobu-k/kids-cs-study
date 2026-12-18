@@ -2,7 +2,12 @@ load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test", "
 
 rust_library(
     name = "content_bundler_lib",
-    srcs = ["src/lib.rs"],
+    srcs = [
+        "src/annotated.rs",
+        "src/language.rs",
+        "src/lib.rs",
+        "src/topic.rs",
+    ],
     crate_name = "content_bundler",
     deps = [
         "@crates//:anyhow",
@@ -26,6 +31,7 @@ rust_binary(
     deps = [
         ":content_bundler_lib",
         "@crates//:anyhow",
+        "@crates//:clap",
         "@crates//:serde_json",
     ],
 )

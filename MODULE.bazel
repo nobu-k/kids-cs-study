@@ -38,7 +38,7 @@ crate.from_cargo(
         "//server:Cargo.toml",
         "//tools/content_bundler:Cargo.toml",
         "//tools/e2e:Cargo.toml",
-        "//tools/output_test:Cargo.toml",
+        "//tools/section_test:Cargo.toml",
     ],
 )
 use_repo(crate, "crates")

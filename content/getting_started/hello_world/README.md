@@ -1,4 +1,4 @@
-Every lesson has a short explanation like this one and a program that you can
+Every section has a short explanation like this one and a program that you can
 edit and run right here.
 
 This first program only prints a greeting. Use it to check that everything works:

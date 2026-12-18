@@ -4,7 +4,7 @@ members = [
     "server",
     "tools/content_bundler",
     "tools/e2e",
-    "tools/output_test",
+    "tools/section_test",
 ]
 
 [workspace.package]

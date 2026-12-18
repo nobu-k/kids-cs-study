@@ -1,7 +1,9 @@
 # cs-study
 
-Lessons on implementing data structures and algorithms. Each lesson is a short
-explanation plus a program that students edit and run in the page.
+A course on implementing data structures and algorithms. Students edit and run code
+right in the page. Each topic, e.g. a data structure, is split into sections that teach
+one thing each, e.g. one method. In a section, students write one small piece of a
+program; the code it builds on and the tests are provided, but folded.
 
 The course comes in two versions with the same web UI:
 
@@ -57,11 +59,11 @@ Pass server options as environment variables or as arguments after the image nam
 | Path | Contents |
 |---|---|
 | `web/` | The web UI (TypeScript, bundled with esbuild) and the static site `//web:site` |
-| `content/` | Lessons: `content/lessons/<id>/`, bundled into `lessons.json` |
+| `content/` | The course content: one package per topic, bundled into `lessons.json` |
 | `server/` | The local server (Rust, axum): serves the site and compiles/runs Rust code |
 | `docker/` | The container image (rules_oci) and its end-to-end test |
-| `tools/content_bundler/` | Turns lesson Markdown/TOML into `lessons.json` |
-| `tools/output_test/` | Test driver comparing a program's output with an expected file |
+| `tools/content_bundler/` | Builds `lessons.json` and assembles each section's program |
+| `tools/section_test/` | Test driver for the Rust programs of the sections |
 | `tools/e2e/` | End-to-end checks shared by the server and image tests |
 
 ### How it fits together
@@ -74,27 +76,60 @@ Pass server options as environment variables or as arguments after the image nam
 - Rust is sent to `POST api/run`. The server compiles it with `rustc` (no Cargo,
   no crates beyond `std`) and runs it with time, output, memory and file-size limits.
 - The image is based on the official `rust` image of the same release as the
-  Bazel Rust toolchain, so lessons are tested with the same compiler students use.
+  Bazel Rust toolchain, so the content is tested with the same compiler students use.
 
-## Adding a lesson
+## Writing content
 
-1. Create `content/lessons/<id>/` (the id is `snake_case`) with:
-   - `lesson.toml`: `title` and `summary`
-   - `README.md`: the explanation (Markdown)
-   - `main.py` and/or `main.rs`: the starting code
-   - `expected_output.txt`: what the code prints
-   - optionally a stdin file, given as `stdin = "input.txt"`
-   - `BUILD.bazel`:
+A topic is a package `content/<topic>/` with a `BUILD.bazel` that lists its sections in
+order. Ids and directory names are `snake_case`.
 
-     ```starlark
-     load("//content:lesson.bzl", "lesson")
+```starlark
+load("//content:topic.bzl", "topic")
 
-     lesson(name = "<id>")  # languages = ["python", "rust"] by default
-     ```
-2. Add `//content/lessons/<id>` to `lessons` in `content/BUILD.bazel` (the order
-   there is the order in the UI).
-3. `bazel test //content/...` runs the Rust code natively and the Python code
-   under Pyodide in Node.js, and checks both print `expected_output.txt`.
+topic(
+    name = "vector",
+    sections = ["push", "pop", "grow"],
+)
+```
+
+| File | Contents |
+|---|---|
+| `topic.toml` | `title` and `summary` of the topic |
+| `base.py`, `base.rs` | Code that all sections build on, e.g. the type and its constructor |
+| `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections |
+| `<section>/section.toml` | `title`, `summary`, and optionally `needs` and `show_baseline` |
+| `<section>/README.md` | The explanation shown above the code |
+| `<section>/code.py`, `code.rs` | The section's code, including the solution |
+| `<section>/tests.py`, `tests.rs` | Tests of that code |
+
+The program of a section is assembled from these files: the base, the solutions of all
+earlier sections, the section's own code, and its tests. Only the section's own code can be
+edited, and it lacks the solution, which is marked with `begin` and `end`:
+
+```python
+def push(self, value):
+    """Adds `value` after the last element."""
+    #: begin
+    if self._length == len(self._buffer):
+        self._grow()
+    self._buffer[self._length] = value
+    self._length += 1
+    #: end
+```
+
+Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
+visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all.
+
+- **Adding a section:** create its directory and add it to `sections`.
+- **Reordering sections:** change the order of `sections`. If a section's code or tests use
+  another section, list that one in `needs` in `section.toml`. Then its code is provided even
+  if it comes later.
+- **Adding a topic:** create its package and add it to `topics` in `content/BUILD.bazel`.
+- **Testing:** `bazel test //content/...` checks for every section and language that the
+  solution passes the tests, and that the code students start with runs but fails them.
+
+A section without `begin` and `end` has no tests. Its code is shown completely, and an
+optional `expected_output.txt` says what it must print.
 
 ## Development
 

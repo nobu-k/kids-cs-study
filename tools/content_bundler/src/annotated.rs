@@ -1,0 +1,227 @@
+//! Source files annotated with directives (see [`Language::directive`]).
+//!
+//! A topic's base file (`base.py`, `base.rs`) is split into parts. Each part
+//! starts with one of these directives and lasts until the next one:
+//!
+//! * `provided <label>`: code that is always folded;
+//! * `baseline <label>`: code that is folded except in sections that set
+//!   `show_baseline`;
+//! * `show`: code that is always visible;
+//! * `sections`: the place, and with its indentation the level, where the code of
+//!   the sections goes. Must be the last line.
+//!
+//! In a section's code file (`code.py`, `code.rs`) the lines between `begin` and
+//! `end` are the solution, which students have to write themselves.
+
+use anyhow::{Context, Result, bail, ensure};
+
+use crate::language::Language;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PartKind {
+    Provided,
+    Baseline,
+    Shown,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct BasePart {
+    pub kind: PartKind,
+    /// Empty for [`PartKind::Shown`].
+    pub label: String,
+    pub code: String,
+}
+
+/// A parsed base file.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Base {
+    pub parts: Vec<BasePart>,
+    /// Indentation of the sections' code.
+    pub indent: String,
+}
+
+pub fn parse_base(language: &Language, text: &str) -> Result<Base> {
+    let mut parts: Vec<BasePart> = Vec::new();
+    let mut indent: Option<String> = None;
+    for (index, line) in text.lines().enumerate() {
+        let number = index + 1;
+        ensure!(
+            indent.is_none() || line.trim().is_empty(),
+            "line {number}: `sections` must be the last line"
+        );
+        let Some(directive) = language.directive(line) else {
+            let part = parts
+                .last_mut()
+                .with_context(|| format!("line {number}: expected a directive first"))?;
+            part.code.push_str(line);
+            part.code.push('\n');
+            continue;
+        };
+        let (name, label) = directive.split_once(' ').unwrap_or((directive, ""));
+        let kind = match name {
+            "provided" => PartKind::Provided,
+            "baseline" => PartKind::Baseline,
+            "show" => PartKind::Shown,
+            "sections" => {
+                let width = line.len() - line.trim_start().len();
+                indent = Some(line[..width].to_owned());
+                continue;
+            }
+            _ => bail!("line {number}: unknown directive `{directive}`"),
+        };
+        ensure!(
+            label.is_empty() == (kind == PartKind::Shown),
+            "line {number}: `provided` and `baseline` need a label, `show` has none"
+        );
+        parts.push(BasePart {
+            kind,
+            label: label.trim().to_owned(),
+            code: String::new(),
+        });
+    }
+    Ok(Base {
+        parts,
+        indent: indent.context("there is no `sections` directive")?,
+    })
+}
+
+/// A parsed section code file.
+#[derive(Debug, PartialEq, Eq)]
+pub struct SectionCode {
+    /// The complete code.
+    pub solution: String,
+    /// The code with a placeholder instead of the part students write, or
+    /// `None` if the file has no `begin` and `end`.
+    pub starter: Option<String>,
+}
+
+pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode> {
+    enum State {
+        Before,
+        Inside,
+        After,
+    }
+    let mut state = State::Before;
+    let mut solution = String::new();
+    let mut starter = String::new();
+    for (index, line) in text.trim().lines().enumerate() {
+        let number = index + 1;
+        match (language.directive(line), &state) {
+            (None, State::Inside) => push_line(&mut solution, line),
+            (None, _) => {
+                push_line(&mut solution, line);
+                push_line(&mut starter, line);
+            }
+            (Some("begin"), State::Before) => {
+                let indent = &line[..line.len() - line.trim_start().len()];
+                for placeholder in language.placeholder {
+                    push_line(&mut starter, &format!("{indent}{placeholder}"));
+                }
+                state = State::Inside;
+            }
+            (Some("end"), State::Inside) => state = State::After,
+            (Some(directive), _) => bail!("line {number}: unexpected directive `{directive}`"),
+        }
+    }
+    Ok(SectionCode {
+        solution,
+        starter: match state {
+            State::Before => None,
+            State::Inside => bail!("`begin` without `end`"),
+            State::After => Some(starter),
+        },
+    })
+}
+
+fn push_line(text: &mut String, line: &str) {
+    text.push_str(line);
+    text.push('\n');
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn python() -> &'static Language {
+        Language::by_id("python").unwrap()
+    }
+
+    fn part(kind: PartKind, label: &str, code: &str) -> BasePart {
+        BasePart {
+            kind,
+            label: label.to_owned(),
+            code: code.to_owned(),
+        }
+    }
+
+    #[test]
+    fn splits_the_base_into_parts() {
+        let text = "#: provided Helpers\nimport sys\n\n#: show\nclass A:\n    #: baseline The constructor\n    def f(self): ...\n\n    #: sections\n";
+        let base = parse_base(python(), text).unwrap();
+        assert_eq!(base.indent, "    ");
+        assert_eq!(
+            base.parts,
+            [
+                part(PartKind::Provided, "Helpers", "import sys\n\n"),
+                part(PartKind::Shown, "", "class A:\n"),
+                part(
+                    PartKind::Baseline,
+                    "The constructor",
+                    "    def f(self): ...\n\n"
+                ),
+            ]
+        );
+    }
+
+    #[test]
+    fn rejects_malformed_bases() {
+        for (text, message) in [
+            ("x = 1\n#: sections\n", "expected a directive first"),
+            ("#: show\nx = 1\n", "no `sections` directive"),
+            ("#: sections\nx = 1\n", "must be the last line"),
+            ("#: hide\n#: sections\n", "unknown directive"),
+            ("#: provided\n#: sections\n", "need a label"),
+            ("#: show this\n#: sections\n", "`show` has none"),
+        ] {
+            let error = parse_base(python(), text).unwrap_err();
+            assert!(
+                format!("{error:#}").contains(message),
+                "{text:?}: {error:#}"
+            );
+        }
+    }
+
+    #[test]
+    fn replaces_the_solution_in_the_starter() {
+        let text = "\ndef f():\n    \"\"\"Docs.\"\"\"\n    #: begin\n    x = 1\n    return x\n    #: end\n";
+        let code = parse_section_code(python(), text).unwrap();
+        assert_eq!(
+            code.solution,
+            "def f():\n    \"\"\"Docs.\"\"\"\n    x = 1\n    return x\n"
+        );
+        assert_eq!(
+            code.starter.unwrap(),
+            "def f():\n    \"\"\"Docs.\"\"\"\n    # TODO: write your code here\n    pass\n"
+        );
+    }
+
+    #[test]
+    fn code_without_directives_has_no_starter() {
+        let code = parse_section_code(python(), "print(1)\n").unwrap();
+        assert_eq!(code.solution, "print(1)\n");
+        assert_eq!(code.starter, None);
+    }
+
+    #[test]
+    fn rejects_misplaced_directives() {
+        for text in [
+            "#: begin\nx = 1\n",
+            "#: end\n",
+            "#: begin\n#: begin\n#: end\n",
+            "#: begin\n#: end\n#: begin\n#: end\n",
+            "#: start\n",
+        ] {
+            assert!(parse_section_code(python(), text).is_err(), "{text:?}");
+        }
+    }
+}

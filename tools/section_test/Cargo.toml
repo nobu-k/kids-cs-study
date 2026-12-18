@@ -1,0 +1,8 @@
+[package]
+name = "section_test"
+description = "Test driver: checks the solution and the starter code of a section."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

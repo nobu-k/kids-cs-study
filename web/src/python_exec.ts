@@ -2,7 +2,7 @@
  * Runs Python source code in a loaded Pyodide instance and captures its output.
  *
  * Used both by the browser's Web Worker (python_worker.ts) and by the Node.js
- * tests (//web:python_exec_test and the lessons' *_python_test), so Bazel tests
+ * tests (//web:python_exec_test and the content's *_python_test), so Bazel tests
  * the exact code path the browser uses.
  */
 import type { PyodideInterface } from "pyodide";

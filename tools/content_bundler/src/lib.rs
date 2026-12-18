@@ -1,127 +1,131 @@
-//! Builds `lessons.json`, the content bundle loaded by the web UI.
+//! Builds the course content from its sources.
 //!
-//! Bazel's `lessons_bundle` rule (//content:lesson.bzl) writes a spec file
-//! that lists, for each lesson, the paths of its metadata (`lesson.toml`), its
-//! description (`README.md`), its code per language and an optional stdin
-//! file. This crate validates those inputs, renders the Markdown description to
-//! HTML and produces a single JSON document.
+//! * [`build_bundle`] creates `lessons.json`, which the web UI loads.
+//! * [`topic::Topic::program`] assembles the program of one section, which is what
+//!   the UI runs. Bazel uses it to test each section's starter code and solution.
+//!
+//! The Bazel rules in //content:topic.bzl list the topics, and the order of their
+//! sections, in a spec file. Module [`topic`] describes the files of a topic.
 
 use std::collections::{BTreeMap, HashSet};
 use std::fs;
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, ensure};
 use pulldown_cmark::{Options, Parser, html};
 use serde::{Deserialize, Serialize};
 
+use crate::language::{LANGUAGES, Language};
+use crate::topic::{Segment, Topic, Variant};
+
+pub mod annotated;
+pub mod language;
+pub mod topic;
+
 /// Version of the `lessons.json` format (checked by the web UI).
-pub const FORMAT_VERSION: u32 = 1;
+pub const FORMAT_VERSION: u32 = 2;
 
-/// Languages the web UI knows how to present.
-pub const KNOWN_LANGUAGES: &[&str] = &["python", "rust"];
-
-/// Input written by the `lessons_bundle` Bazel rule.
+/// Input written by the Bazel rules.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Spec {
-    pub lessons: Vec<LessonSpec>,
+    /// For each language id, the file with the code that runs a section's tests.
+    pub harness: BTreeMap<String, PathBuf>,
+    pub topics: Vec<TopicSpec>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct LessonSpec {
+pub struct TopicSpec {
     pub id: String,
-    pub meta: PathBuf,
-    pub readme: PathBuf,
-    pub code: BTreeMap<String, PathBuf>,
-    #[serde(default)]
-    pub stdin: Option<PathBuf>,
+    /// The topic's source directory.
+    pub dir: PathBuf,
+    /// The section ids, which are also their directory names, in order.
+    pub sections: Vec<String>,
 }
 
-/// Contents of `lesson.toml`.
-#[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-struct LessonMeta {
-    title: String,
-    #[serde(default)]
-    summary: String,
+impl Spec {
+    /// Reads the test harness for `language`.
+    pub fn read_harness(&self, language: &Language) -> Result<String> {
+        let path = self
+            .harness
+            .get(language.id)
+            .with_context(|| format!("the spec has no {} harness", language.id))?;
+        read(path)
+    }
 }
 
 /// The generated `lessons.json`.
-#[derive(Debug, PartialEq, Eq, Serialize)]
+#[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Bundle {
     pub version: u32,
-    pub lessons: Vec<Lesson>,
+    pub topics: Vec<BundledTopic>,
 }
 
-#[derive(Debug, PartialEq, Eq, Serialize)]
+#[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Lesson {
+pub struct BundledTopic {
+    pub id: String,
+    pub title: String,
+    pub summary: String,
+    pub sections: Vec<BundledSection>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BundledSection {
     pub id: String,
     pub title: String,
     pub summary: String,
     pub description_html: String,
-    /// Starter code keyed by language id.
-    pub code: BTreeMap<String, String>,
-    /// Default standard input for the programs.
-    pub stdin: String,
+    /// The starter program for each language id.
+    pub code: BTreeMap<&'static str, Vec<Segment>>,
 }
 
-/// Loads and validates all lessons of `spec`, keeping their order.
+/// Loads and validates all topics of `spec`, keeping their order.
 pub fn build_bundle(spec: &Spec) -> Result<Bundle> {
     let mut seen = HashSet::new();
-    let mut lessons = Vec::with_capacity(spec.lessons.len());
-    for lesson in &spec.lessons {
+    let mut topics = Vec::with_capacity(spec.topics.len());
+    for topic_spec in &spec.topics {
         ensure!(
-            seen.insert(lesson.id.as_str()),
-            "duplicate lesson id `{}`",
-            lesson.id
+            seen.insert(topic_spec.id.as_str()),
+            "duplicate topic `{}`",
+            topic_spec.id
         );
-        lessons.push(load_lesson(lesson).with_context(|| format!("in lesson `{}`", lesson.id))?);
+        topics.push(bundle_topic(spec, &Topic::load(topic_spec)?)?);
     }
     Ok(Bundle {
         version: FORMAT_VERSION,
-        lessons,
+        topics,
     })
 }
 
-fn load_lesson(spec: &LessonSpec) -> Result<Lesson> {
-    ensure!(
-        is_valid_id(&spec.id),
-        "invalid lesson id: use lowercase ASCII letters, digits and underscores"
-    );
-    let meta: LessonMeta = toml::from_str(&read(&spec.meta)?)
-        .with_context(|| format!("invalid {}", spec.meta.display()))?;
-    ensure!(
-        !meta.title.trim().is_empty(),
-        "{}: `title` must not be empty",
-        spec.meta.display()
-    );
-    ensure!(
-        !spec.code.is_empty(),
-        "a lesson needs code for at least one language"
-    );
-    let mut code = BTreeMap::new();
-    for (language, path) in &spec.code {
-        ensure!(
-            KNOWN_LANGUAGES.contains(&language.as_str()),
-            "unknown language `{language}` (known: {})",
-            KNOWN_LANGUAGES.join(", ")
-        );
-        code.insert(language.clone(), read(path)?);
+fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
+    let mut sections = Vec::with_capacity(topic.sections.len());
+    for (index, section) in topic.sections.iter().enumerate() {
+        let mut code = BTreeMap::new();
+        for language in LANGUAGES {
+            if topic.has_language(language) {
+                let harness = spec.read_harness(language)?;
+                let program = topic.program(index, language, Variant::Starter, &harness)?;
+                code.insert(language.id, program);
+            }
+        }
+        sections.push(BundledSection {
+            id: section.id.clone(),
+            title: section.meta.title.trim().to_owned(),
+            summary: section.meta.summary.trim().to_owned(),
+            description_html: render_markdown(&section.readme),
+            code,
+        });
     }
-    let stdin = match &spec.stdin {
-        Some(path) => read(path)?,
-        None => String::new(),
-    };
-    Ok(Lesson {
-        id: spec.id.clone(),
-        title: meta.title.trim().to_owned(),
-        summary: meta.summary.trim().to_owned(),
-        description_html: render_markdown(&read(&spec.readme)?),
-        code,
-        stdin,
+    Ok(BundledTopic {
+        id: topic.id.clone(),
+        title: topic.meta.title.trim().to_owned(),
+        summary: topic.meta.summary.trim().to_owned(),
+        sections,
     })
 }
 
@@ -136,148 +140,142 @@ pub fn render_markdown(markdown: &str) -> String {
     out
 }
 
-fn is_valid_id(id: &str) -> bool {
+pub(crate) fn is_valid_id(id: &str) -> bool {
     id.starts_with(|c: char| c.is_ascii_lowercase())
         && id
             .bytes()
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
 }
 
-fn read(path: &Path) -> Result<String> {
+pub(crate) fn read(path: &Path) -> Result<String> {
     fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))
 }
 
+/// Like [`read`], but returns `None` if the file does not exist.
+pub(crate) fn read_optional(path: &Path) -> Result<Option<String>> {
+    match fs::read_to_string(path) {
+        Ok(text) => Ok(Some(text)),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error).with_context(|| format!("failed to read {}", path.display())),
+    }
+}
+
 #[cfg(test)]
-mod tests {
+pub(crate) mod testing {
     use super::*;
 
-    struct Fixture {
+    /// A temporary directory with topic sources.
+    pub struct Fixture {
         dir: tempfile::TempDir,
     }
 
     impl Fixture {
-        fn new() -> Self {
-            Self {
+        /// A topic `vector` with the Python sections `push`, `pop` and `grow`.
+        pub fn vector() -> Self {
+            let fixture = Self {
                 dir: tempfile::tempdir().unwrap(),
-            }
-        }
-
-        fn file(&self, name: &str, contents: &str) -> PathBuf {
-            let path = self.dir.path().join(name);
-            fs::write(&path, contents).unwrap();
-            path
-        }
-
-        fn lesson(&self, id: &str, toml: &str, code: &[(&str, &str)]) -> LessonSpec {
-            LessonSpec {
-                id: id.to_owned(),
-                meta: self.file(&format!("{id}.toml"), toml),
-                readme: self.file(
-                    &format!("{id}.md"),
-                    "Some *text*.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n",
-                ),
-                code: code
-                    .iter()
-                    .map(|(language, source)| {
-                        let path = self.file(&format!("{id}.{language}"), source);
-                        ((*language).to_owned(), path)
-                    })
-                    .collect(),
-                stdin: None,
-            }
-        }
-    }
-
-    #[test]
-    fn bundles_lessons_in_order() {
-        let fixture = Fixture::new();
-        let mut second =
-            fixture.lesson("second", "title = \"Second\"", &[("rust", "fn main() {}")]);
-        second.stdin = Some(fixture.file("stdin.txt", "42\n"));
-        let spec = Spec {
-            lessons: vec![
-                fixture.lesson(
-                    "first",
-                    "title = \" First \"\nsummary = \"Hi\"",
-                    &[("python", "print(1)"), ("rust", "fn main() {}")],
-                ),
-                second,
-            ],
-        };
-        let bundle = build_bundle(&spec).unwrap();
-        assert_eq!(bundle.version, FORMAT_VERSION);
-        let ids: Vec<_> = bundle
-            .lessons
-            .iter()
-            .map(|lesson| lesson.id.as_str())
-            .collect();
-        assert_eq!(ids, ["first", "second"]);
-
-        let first = &bundle.lessons[0];
-        assert_eq!(first.title, "First");
-        assert_eq!(first.summary, "Hi");
-        assert_eq!(first.code["python"], "print(1)");
-        assert!(
-            first.description_html.contains("<em>text</em>"),
-            "{}",
-            first.description_html
-        );
-        assert!(
-            first.description_html.contains("<table>"),
-            "{}",
-            first.description_html
-        );
-        assert_eq!(bundle.lessons[1].stdin, "42\n");
-    }
-
-    #[test]
-    fn serializes_camel_case() {
-        let fixture = Fixture::new();
-        let spec = Spec {
-            lessons: vec![fixture.lesson("a", "title = \"A\"", &[("python", "")])],
-        };
-        let json = serde_json::to_value(build_bundle(&spec).unwrap()).unwrap();
-        assert!(json["lessons"][0]["descriptionHtml"].is_string(), "{json}");
-    }
-
-    #[test]
-    fn rejects_duplicate_ids() {
-        let fixture = Fixture::new();
-        let spec = Spec {
-            lessons: vec![
-                fixture.lesson("a", "title = \"A\"", &[("python", "")]),
-                fixture.lesson("a", "title = \"A\"", &[("python", "")]),
-            ],
-        };
-        let error = build_bundle(&spec).unwrap_err();
-        assert!(
-            format!("{error:#}").contains("duplicate lesson id"),
-            "{error:#}"
-        );
-    }
-
-    #[test]
-    fn rejects_unknown_languages() {
-        let fixture = Fixture::new();
-        let spec = Spec {
-            lessons: vec![fixture.lesson("a", "title = \"A\"", &[("cobol", "")])],
-        };
-        let error = build_bundle(&spec).unwrap_err();
-        assert!(
-            format!("{error:#}").contains("unknown language"),
-            "{error:#}"
-        );
-    }
-
-    #[test]
-    fn rejects_empty_titles_and_unknown_keys() {
-        let fixture = Fixture::new();
-        for toml in ["title = \" \"", "title = \"A\"\ntitel = \"typo\""] {
-            let spec = Spec {
-                lessons: vec![fixture.lesson("a", toml, &[("python", "")])],
             };
-            assert!(build_bundle(&spec).is_err(), "{toml}");
+            fixture.file("harness.py", "run()\n");
+            fixture.file(
+                "vector/topic.toml",
+                "title = \" Vector \"\nsummary = \"Arrays\"",
+            );
+            fixture.file(
+                "vector/base.py",
+                "#: show\nclass V:\n    #: baseline Constructor\n    def __init__(self): ...\n\n    #: sections\n",
+            );
+            fixture.file("vector/helpers.py", "helpers\n");
+            for (id, needs) in [("push", "grow"), ("pop", "push"), ("grow", "push")] {
+                fixture.file(
+                    &format!("vector/{id}/section.toml"),
+                    &format!("title = \"{id}\"\nsummary = \"\"\nneeds = [\"{needs}\"]"),
+                );
+                fixture.file(&format!("vector/{id}/README.md"), "Some *text*.\n");
+                fixture.file(
+                    &format!("vector/{id}/code.py"),
+                    &format!("def {id}(self):\n    #: begin\n    do_{id}()\n    #: end\n"),
+                );
+                fixture.file(&format!("vector/{id}/tests.py"), &format!("test {id}\n"));
+            }
+            // Without needs, `grow` can be used on its own.
+            fixture.file(
+                "vector/grow/section.toml",
+                "title = \"grow\"\nsummary = \"\"",
+            );
+            fixture
         }
+
+        pub fn file(&self, name: &str, contents: &str) {
+            let path = self.dir.path().join(name);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, contents).unwrap();
+        }
+
+        pub fn topic(&self, sections: &[&str]) -> TopicSpec {
+            TopicSpec {
+                id: "vector".to_owned(),
+                dir: self.dir.path().join("vector"),
+                sections: sections.iter().map(|&id| id.to_owned()).collect(),
+            }
+        }
+
+        pub fn spec(&self, topics: Vec<TopicSpec>) -> Spec {
+            let harness = self.dir.path().join("harness.py");
+            Spec {
+                harness: BTreeMap::from([("python".to_owned(), harness)]),
+                topics,
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::testing::Fixture;
+    use super::*;
+
+    #[test]
+    fn bundles_sections_in_order() {
+        let fixture = Fixture::vector();
+        let spec = fixture.spec(vec![fixture.topic(&["push", "pop", "grow"])]);
+        let json = serde_json::to_value(build_bundle(&spec).unwrap()).unwrap();
+        assert_eq!(json["version"], FORMAT_VERSION);
+        let topic = &json["topics"][0];
+        assert_eq!(topic["title"], "Vector");
+        let ids: Vec<_> = topic["sections"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|section| section["id"].as_str().unwrap())
+            .collect();
+        assert_eq!(ids, ["push", "pop", "grow"]);
+
+        let push = &topic["sections"][0];
+        assert_eq!(push["descriptionHtml"], "<p>Some <em>text</em>.</p>\n");
+        let segments = push["code"]["python"].as_array().unwrap();
+        let exercise = segments
+            .iter()
+            .find(|segment| segment["kind"] == "exercise")
+            .unwrap();
+        let code = exercise["code"].as_str().unwrap();
+        assert!(code.contains("TODO") && !code.contains("do_push"), "{code}");
+    }
+
+    #[test]
+    fn rejects_duplicate_topics() {
+        let fixture = Fixture::vector();
+        let topics = vec![fixture.topic(&["grow"]), fixture.topic(&["grow"])];
+        let error = build_bundle(&fixture.spec(topics)).unwrap_err();
+        assert!(
+            format!("{error:#}").contains("duplicate topic"),
+            "{error:#}"
+        );
+    }
+
+    #[test]
+    fn renders_tables() {
+        let html = render_markdown("| a | b |\n|---|---|\n| 1 | 2 |\n");
+        assert!(html.contains("<table>"), "{html}");
     }
 
     #[test]

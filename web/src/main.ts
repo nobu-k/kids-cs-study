@@ -1,18 +1,18 @@
 /**
- * Entry point of the web UI: lesson navigation, the code editor and running code.
+ * Entry point of the web UI: navigation, the current section and running code.
  *
  * The same UI is used by both versions of cs-study. Which languages can run
  * depends on the environment (see api.ts): Python always runs in the browser;
  * other languages (Rust) run only when the page is served by the local server.
  */
 import { detectEnvironment, saveToken, type Environment } from "./api.js";
-import { enhanceEditor } from "./editor.js";
-import { loadLessons, type Lesson } from "./lessons.js";
+import { loadTopics, starterCode, type Section, type Segment, type Topic } from "./lessons.js";
+import { ProgramView } from "./program_view.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
 import type { OutputSink, OutputStream, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
 
-/** Languages lessons may contain, in display order. */
+/** Languages sections may have code for, in display order. */
 const LANGUAGE_NAMES: ReadonlyArray<readonly [id: string, name: string]> = [
   ["python", "Python"],
   ["rust", "Rust"],
@@ -29,7 +29,7 @@ interface Elements {
   description: HTMLElement;
   language: HTMLSelectElement;
   languageNote: HTMLElement;
-  editor: HTMLTextAreaElement;
+  program: HTMLElement;
   stdin: HTMLTextAreaElement;
   run: HTMLButtonElement;
   stop: HTMLButtonElement;
@@ -55,7 +55,7 @@ function getElements(): Elements {
     description: byId("lesson-description"),
     language: byId<HTMLSelectElement>("language"),
     languageNote: byId("language-note"),
-    editor: byId<HTMLTextAreaElement>("editor"),
+    program: byId("program"),
     stdin: byId<HTMLTextAreaElement>("stdin"),
     run: byId<HTMLButtonElement>("run"),
     stop: byId<HTMLButtonElement>("stop"),
@@ -149,12 +149,22 @@ class OutputView implements OutputSink {
   }
 }
 
+/** A section together with the topic it belongs to. */
+interface Place {
+  topic: Topic;
+  section: Section;
+  /** Identifies the section in URLs and in localStorage. */
+  path: string;
+}
+
 class App {
   private readonly ui: Elements;
-  private readonly lessons: Lesson[];
+  private readonly topics: Topic[];
+  private readonly places: Place[];
   private readonly runners = new Map<string, Runner>();
   private readonly output: OutputView;
-  private lesson: Lesson;
+  private readonly program: ProgramView;
+  private place: Place;
   private language = "";
   private running: Runner | null = null;
   /** Status line text describing the Python runtime (loading / ready / failed). */
@@ -162,11 +172,18 @@ class App {
   /** Whether the status line shows the result of a run (kept until the next change). */
   private showingResult = false;
 
-  constructor(ui: Elements, lessons: Lesson[], environment: Environment) {
+  constructor(ui: Elements, topics: Topic[], environment: Environment) {
     this.ui = ui;
-    this.lessons = lessons;
+    this.topics = topics;
+    this.places = topics.flatMap((topic) =>
+      topic.sections.map((section) => ({ topic, section, path: topic.id + "/" + section.id })),
+    );
     this.output = new OutputView(ui.output);
-    this.lesson = lessons[0] as Lesson;
+    this.program = new ProgramView(ui.program, {
+      onEdit: () => storage.set(this.codeKey(), this.program.exercise),
+      onRun: () => void this.run(),
+    });
+    this.place = this.places[0] as Place;
 
     this.runners.set("python", new PythonRunner((state, detail) => this.onPythonState(state, detail)));
     if (environment.kind === "local") {
@@ -182,9 +199,9 @@ class App {
     }
 
     this.renderEnvironment(environment);
-    this.renderLessonList();
+    this.renderNavigation();
     this.bindEvents();
-    this.showLesson(this.lessonFromHash() ?? this.lesson);
+    this.showSection(this.placeFromHash() ?? this.place);
   }
 
   private renderEnvironment(environment: Environment): void {
@@ -235,25 +252,36 @@ class App {
     this.ui.notice.hidden = false;
   }
 
-  private renderLessonList(): void {
-    const items = this.lessons.map((lesson, index) => {
-      const link = document.createElement("a");
-      link.href = "#lesson=" + encodeURIComponent(lesson.id);
-      link.textContent = index + 1 + ". " + lesson.title;
-      link.title = lesson.summary;
-      link.dataset.lesson = lesson.id;
-      const item = document.createElement("li");
-      item.append(link);
-      return item;
+  private renderNavigation(): void {
+    const children = this.topics.flatMap((topic) => {
+      const heading = document.createElement("h2");
+      heading.textContent = topic.title;
+      heading.title = topic.summary;
+      const list = document.createElement("ol");
+      const places = this.places.filter((place) => place.topic === topic);
+      list.append(
+        ...places.map(({ section, path }, index) => {
+          const link = document.createElement("a");
+          link.href = "#section=" + path;
+          link.textContent = index + 1 + ". " + section.title;
+          link.title = section.summary;
+          link.dataset.path = path;
+          const item = document.createElement("li");
+          item.append(link);
+          return item;
+        }),
+      );
+      return [heading, list];
     });
-    this.ui.lessonList.replaceChildren(...items);
+    this.ui.lessonList.replaceChildren(...children);
   }
 
   private bindEvents(): void {
     window.addEventListener("hashchange", () => {
-      const lesson = this.lessonFromHash();
-      if (lesson !== undefined && lesson !== this.lesson) {
-        this.showLesson(lesson);
+      const place = this.placeFromHash();
+      if (place !== undefined && place !== this.place) {
+        this.showSection(place);
+        window.scrollTo(0, 0);
       }
     });
     this.ui.language.addEventListener("change", () => {
@@ -265,33 +293,30 @@ class App {
     });
     this.ui.stop.addEventListener("click", () => this.running?.stop());
     this.ui.reset.addEventListener("click", () => this.resetCode());
-    this.ui.editor.addEventListener("input", () => storage.set(this.codeKey(), this.ui.editor.value));
-    enhanceEditor(this.ui.editor, () => {
-      void this.run();
-    });
   }
 
-  private lessonFromHash(): Lesson | undefined {
-    const id = new URLSearchParams(location.hash.slice(1)).get("lesson");
-    return id === null ? undefined : this.lessons.find((lesson) => lesson.id === id);
+  private placeFromHash(): Place | undefined {
+    const path = new URLSearchParams(location.hash.slice(1)).get("section");
+    return this.places.find((place) => place.path === path);
   }
 
-  private showLesson(lesson: Lesson): void {
+  private showSection(place: Place): void {
     this.running?.stop();
-    this.lesson = lesson;
-    document.title = lesson.title + " - cs-study";
-    this.ui.title.textContent = lesson.title;
-    // Trusted HTML: rendered from the lesson's Markdown at build time.
-    this.ui.description.innerHTML = lesson.descriptionHtml;
+    this.place = place;
+    const section = place.section;
+    document.title = section.title + " - " + place.topic.title + " - cs-study";
+    this.ui.title.textContent = section.title;
+    // Trusted HTML: rendered from the section's Markdown at build time.
+    this.ui.description.innerHTML = section.descriptionHtml;
     for (const link of this.ui.lessonList.querySelectorAll<HTMLAnchorElement>("a")) {
-      if (link.dataset.lesson === lesson.id) {
+      if (link.dataset.path === place.path) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
       }
     }
 
-    const languages = this.languagesOf(lesson);
+    const languages = this.languagesOf(section);
     this.ui.language.replaceChildren(
       ...languages.map((id) => {
         const option = document.createElement("option");
@@ -304,13 +329,13 @@ class App {
     const runnable = languages.filter((id) => this.runners.has(id));
     const language =
       preferred !== null && languages.includes(preferred) ? preferred : (runnable[0] ?? languages[0] ?? "");
-    this.ui.stdin.value = lesson.stdin;
+    this.ui.stdin.value = "";
     this.selectLanguage(language);
   }
 
-  private languagesOf(lesson: Lesson): string[] {
-    const known = LANGUAGE_NAMES.map(([id]) => id).filter((id) => id in lesson.code);
-    const others = Object.keys(lesson.code)
+  private languagesOf(section: Section): string[] {
+    const known = LANGUAGE_NAMES.map(([id]) => id).filter((id) => id in section.code);
+    const others = Object.keys(section.code)
       .filter((id) => !known.includes(id))
       .sort();
     return known.concat(others);
@@ -328,8 +353,9 @@ class App {
     this.running?.stop();
     this.language = id;
     this.ui.language.value = id;
-    this.ui.editor.value = storage.get(this.codeKey()) ?? this.lesson.code[id] ?? "";
-    this.ui.editor.setAttribute("aria-label", languageName(id) + " source code");
+    const program = this.currentProgram();
+    const code = storage.get(this.codeKey()) ?? starterCode(program);
+    this.program.show(program, code, "Your " + languageName(id) + " code");
     this.output.clear();
     this.showingResult = false;
 
@@ -349,13 +375,17 @@ class App {
     this.updateButtons();
   }
 
+  private currentProgram(): Segment[] {
+    return this.place.section.code[this.language] ?? [];
+  }
+
   private codeKey(): string {
-    return "code." + this.lesson.id + "." + this.language;
+    return "code." + this.place.path + "." + this.language;
   }
 
   private resetCode(): void {
     storage.remove(this.codeKey());
-    this.ui.editor.value = this.lesson.code[this.language] ?? "";
+    this.program.exercise = starterCode(this.currentProgram());
     this.output.clear();
   }
 
@@ -370,7 +400,7 @@ class App {
     this.showingResult = true;
     this.setStatus("Running...", "");
     try {
-      const result = await runner.run({ code: this.ui.editor.value, stdin: this.ui.stdin.value }, this.output);
+      const result = await runner.run({ code: this.program.source, stdin: this.ui.stdin.value }, this.output);
       this.setStatus(result.summary + " (" + formatDuration(result.durationMs) + ")", result.ok ? "ok" : "error");
     } catch (error) {
       this.output.write("stderr", errorMessage(error) + "\n");
@@ -378,6 +408,7 @@ class App {
     } finally {
       this.running = null;
       this.updateButtons();
+      this.ui.output.scrollIntoView({ block: "nearest" });
       // After "Stop" the Python worker is restarted; get it ready again.
       runner.warmUp();
     }
@@ -414,8 +445,8 @@ class App {
 async function main(): Promise<void> {
   const ui = getElements();
   try {
-    const [lessons, environment] = await Promise.all([loadLessons("lessons.json"), detectEnvironment()]);
-    new App(ui, lessons, environment);
+    const [topics, environment] = await Promise.all([loadTopics("lessons.json"), detectEnvironment()]);
+    new App(ui, topics, environment);
   } catch (error) {
     ui.title.textContent = "cs-study failed to start";
     ui.description.textContent = errorMessage(error);

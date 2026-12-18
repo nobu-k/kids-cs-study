@@ -1,0 +1,12 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rustfmt_test")
+
+rust_binary(
+    name = "section_test",
+    srcs = ["src/main.rs"],
+    visibility = ["//visibility:public"],
+)
+
+rustfmt_test(
+    name = "rustfmt_test",
+    targets = [":section_test"],
+)
