@@ -6,5 +6,6 @@ topic(
     # a section builds on is provided even if its own section comes later.
     sections = [
         "push_front",
+        "pop_back",
     ],
 )
