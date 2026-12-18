@@ -1,0 +1,3 @@
+title = "solve_hanoi: watch the solution"
+summary = "The complete solution, step by step."
+needs = ["new_towers", "can_move", "move_disk", "find_moves"]

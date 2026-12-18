@@ -10,5 +10,6 @@ topic(
         "move_disk",
         "count_moves",
         "find_moves",
+        "solve_hanoi",
     ],
 )
