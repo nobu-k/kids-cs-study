@@ -9,5 +9,6 @@ topic(
         "insert",
         "in_order",
         "min",
+        "height",
     ],
 )
