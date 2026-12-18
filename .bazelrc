@@ -10,7 +10,9 @@ common --enable_platform_specific_config
 
 # The auto-configured C toolchain prefers the gold linker, which is deprecated
 # and has known bugs with Rust. Use the default GNU ld instead.
-build:linux --linkopt=-fuse-ld=bfd
+# The toolchain's supports_start_end_lib feature needs gold, so turn it off.
+build:linux --linkopt=-fuse-ld=bfd --host_linkopt=-fuse-ld=bfd
+build:linux --features=-supports_start_end_lib --host_features=-supports_start_end_lib
 
 # Show the log of failing tests.
 test --test_output=errors
