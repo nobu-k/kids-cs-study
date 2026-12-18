@@ -8,5 +8,6 @@ topic(
         "push_front",
         "pop_front",
         "len",
+        "get",
     ],
 )
