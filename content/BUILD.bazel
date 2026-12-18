@@ -13,6 +13,7 @@ course(
         "//content/deque",
         "//content/linked_list",
         "//content/hash_map",
+        "//content/binary_heap",
     ],
     visibility = ["//visibility:public"],
 )
