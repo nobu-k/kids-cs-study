@@ -1,0 +1,3 @@
+title = "insert: add an element at any position"
+summary = "Moving the shorter side."
+needs = ["push_front", "get"]

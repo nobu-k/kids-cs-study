@@ -9,5 +9,6 @@ topic(
         "pop_back",
         "get",
         "rotate_left",
+        "insert",
     ],
 )
