@@ -1,0 +1,3 @@
+title = "solve_puzzle: put it together"
+summary = "The complete solution, move by move."
+needs = ["swapped", "next_boards", "can_be_solved", "estimate", "explore"]

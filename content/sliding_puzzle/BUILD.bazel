@@ -10,5 +10,6 @@ topic(
         "can_be_solved",
         "estimate",
         "explore",
+        "solve_puzzle",
     ],
 )
