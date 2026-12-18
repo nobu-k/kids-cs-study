@@ -1,0 +1,3 @@
+title = "pop: remove the last element"
+summary = "The counterpart of push."
+needs = ["push"]
