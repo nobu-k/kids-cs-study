@@ -1,0 +1,24 @@
+[package]
+name = "content_bundler"
+description = "Bundles lesson sources into the lessons.json consumed by the web UI."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "content_bundler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "content_bundler"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+pulldown-cmark.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

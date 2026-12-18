@@ -1,0 +1,99 @@
+load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
+load("@rules_rust//rust:defs.bzl", "rust_test", "rustfmt_test")
+load("@tar.bzl", "mutate", "tar")
+
+# Container image of the local version: the official Rust image (so students'
+# Rust code is compiled with rustc of the same release as the Bazel toolchain)
+# plus the web site and the server.
+
+# /app/site: the web site, identical to the pure web version.
+tar(
+    name = "site_layer",
+    srcs = ["//web:site"],
+    include_runfiles = False,
+    mutate = mutate(
+        package_dir = "app",
+        strip_prefix = "web",
+    ),
+)
+
+# /app/bin/cs_study_server
+tar(
+    name = "server_layer",
+    srcs = ["//server:cs_study_server"],
+    include_runfiles = False,
+    mutate = mutate(
+        package_dir = "app/bin",
+        strip_prefix = "server",
+    ),
+)
+
+oci_image(
+    name = "image",
+    base = "@rust_slim",
+    entrypoint = ["/app/bin/cs_study_server"],
+    # The server reads its settings from these variables; override them with
+    # docker run --env, or pass flags after the image name.
+    env = {
+        "CS_STUDY_LISTEN": "0.0.0.0:8080",
+        "CS_STUDY_PUBLIC_URL": "http://localhost:8080",
+        "CS_STUDY_SITE": "/app/site",
+        "HOME": "/tmp",
+    },
+    exposed_ports = ["8080/tcp"],
+    labels = {
+        "org.opencontainers.image.description": "cs-study local version: lessons on data structures and algorithms with Python and Rust",
+        "org.opencontainers.image.title": "cs-study",
+    },
+    # Least frequently changing layer first.
+    tars = [
+        ":site_layer",
+        ":server_layer",
+    ],
+    # Run as "nobody": students' programs do not run as root.
+    user = "65534:65534",
+    workdir = "/tmp",
+)
+
+# Loads the image into the local Docker daemon as cs-study:latest:
+#   bazel run //docker:load        (or: bazel run //:image)
+#   docker run --rm -p 127.0.0.1:8080:8080 cs-study:latest
+oci_load(
+    name = "load",
+    image = ":image",
+    repo_tags = ["cs-study:latest"],
+    visibility = ["//:__pkg__"],
+)
+
+# The image as a tarball for "docker load -i" (e.g. to hand out without a registry):
+#   bazel build //docker:image_tarball
+filegroup(
+    name = "image_tarball",
+    srcs = [":load"],
+    output_group = "tarball",
+)
+
+# Loads and starts the image, then runs the end-to-end checks against the
+# container. Needs Docker, so it only runs when requested:
+#   bazel test //docker:image_e2e_test
+rust_test(
+    name = "image_e2e_test",
+    size = "large",
+    srcs = ["image_e2e_test.rs"],
+    data = [":load"],
+    env = {"CS_STUDY_IMAGE_LOADER": "$(rootpath :load)"},
+    tags = [
+        "manual",
+        "requires-docker",
+        "requires-network",
+    ],
+    deps = [
+        "//tools/e2e",
+        "@crates//:anyhow",
+    ],
+)
+
+rustfmt_test(
+    name = "rustfmt_test",
+    targets = [":image_e2e_test"],
+)

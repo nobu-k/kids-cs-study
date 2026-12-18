@@ -1,0 +1,12 @@
+load(":lesson.bzl", "lessons_bundle")
+
+# The content bundle loaded by the web UI. The order of `lessons` is the order
+# of the lessons in the UI.
+lessons_bundle(
+    name = "lessons",
+    out = "lessons.json",
+    lessons = [
+        "//content/lessons/hello_world",
+    ],
+    visibility = ["//visibility:public"],
+)

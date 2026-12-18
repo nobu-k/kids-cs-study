@@ -1,0 +1,4 @@
+# pnpm settings, also read by rules_js (npm_translate_lock in MODULE.bazel).
+
+# No dependency needs to run install scripts.
+allowBuilds: {}

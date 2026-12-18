@@ -1,0 +1,84 @@
+"""cs-study: an interactive web material for learning data structures and algorithms."""
+
+module(name = "cs_study")
+
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "bazel_lib", version = "3.9.0")
+bazel_dep(name = "tar.bzl", version = "0.10.10")
+bazel_dep(name = "rules_rust", version = "0.75.0")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
+bazel_dep(name = "aspect_rules_esbuild", version = "0.27.1")
+bazel_dep(name = "rules_oci", version = "2.3.5")
+
+###############################################################################
+# Rust
+#
+# The same Rust release is used for the internal tools, for testing the
+# lessons' reference solutions, and (via the base image below) for compiling
+# students' code inside the local container. Bump them together.
+###############################################################################
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.99.1"],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//:Cargo.lock",
+    manifests = [
+        "//:Cargo.toml",
+        "//server:Cargo.toml",
+        "//tools/content_bundler:Cargo.toml",
+        "//tools/e2e:Cargo.toml",
+        "//tools/output_test:Cargo.toml",
+    ],
+)
+use_repo(crate, "crates")
+
+###############################################################################
+# JavaScript / TypeScript (web front end, Pyodide)
+###############################################################################
+
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
+npm.npm_translate_lock(
+    name = "npm",
+    pnpm_lock = "//:pnpm-lock.yaml",
+    verify_node_modules_ignored = "//:.bazelignore",
+)
+use_repo(npm, "npm")
+
+# Lets developers run the matching pnpm version, e.g. to update the lockfile:
+#   bazel run -- @pnpm --dir $PWD install --lockfile-only
+pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm", dev_dependency = True)
+use_repo(pnpm, "pnpm")
+
+typescript = use_extension("@aspect_rules_ts//ts:extensions.bzl", "typescript", dev_dependency = True)
+typescript.deps(version_from = "//:package.json")
+use_repo(typescript, "npm_typescript")
+
+###############################################################################
+# Container image (local mode)
+###############################################################################
+
+oci = use_extension("@rules_oci//oci:extensions.bzl", "oci")
+
+# Official Rust image (Debian trixie). Students' Rust code is compiled with the
+# rustc in this image, so keep its version in sync with rust.toolchain above.
+oci.pull(
+    name = "rust_slim",
+    digest = "sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7",  # rust:1.99.1-slim-trixie
+    image = "index.docker.io/library/rust",
+    platforms = [
+        "linux/amd64",
+        "linux/arm64/v8",
+    ],
+)
+use_repo(oci, "rust_slim", "rust_slim_linux_amd64", "rust_slim_linux_arm64_v8")

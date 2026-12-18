@@ -1,0 +1,11 @@
+{
+  "name": "cs-study",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

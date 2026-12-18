@@ -1,0 +1,8 @@
+[package]
+name = "output_test"
+description = "Test driver: runs a program and compares its stdout with an expected file."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]

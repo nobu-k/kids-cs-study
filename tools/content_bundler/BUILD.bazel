@@ -1,0 +1,39 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test", "rustfmt_test")
+
+rust_library(
+    name = "content_bundler_lib",
+    srcs = ["src/lib.rs"],
+    crate_name = "content_bundler",
+    deps = [
+        "@crates//:anyhow",
+        "@crates//:pulldown-cmark",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:toml",
+    ],
+)
+
+rust_test(
+    name = "content_bundler_lib_test",
+    crate = ":content_bundler_lib",
+    deps = ["@crates//:tempfile"],
+)
+
+rust_binary(
+    name = "content_bundler",
+    srcs = ["src/main.rs"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":content_bundler_lib",
+        "@crates//:anyhow",
+        "@crates//:serde_json",
+    ],
+)
+
+rustfmt_test(
+    name = "rustfmt_test",
+    targets = [
+        ":content_bundler",
+        ":content_bundler_lib",
+    ],
+)

@@ -1,0 +1,127 @@
+load("@aspect_rules_esbuild//esbuild:defs.bzl", "esbuild")
+load("@aspect_rules_js//js:defs.bzl", "js_library", "js_test")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
+load("@tar.bzl", "mutate", "tar")
+
+package(default_visibility = ["//visibility:public"])
+
+SRCS = glob(["src/**/*.ts"])
+
+# Type-checks the front end and emits ES modules (used by the Node.js tests).
+ts_project(
+    name = "ts",
+    srcs = SRCS,
+    transpiler = "tsc",
+    tsconfig = "tsconfig.json",
+    deps = ["//:node_modules/pyodide"],
+)
+
+# Browser bundles. Pyodide itself is not bundled: the worker loads it at run time
+# from pyodide/ (see src/python_worker.ts).
+esbuild(
+    name = "main_js",
+    srcs = SRCS,
+    entry_point = "src/main.ts",
+    format = "esm",
+    output = "app/main.js",
+    platform = "browser",
+    target = "es2022",
+)
+
+esbuild(
+    name = "python_worker_js",
+    srcs = SRCS,
+    entry_point = "src/python_worker.ts",
+    format = "esm",
+    output = "app/python_worker.js",
+    platform = "browser",
+    target = "es2022",
+)
+
+# The Pyodide runtime (CPython compiled to WebAssembly) from the npm package.
+copy_to_directory(
+    name = "pyodide",
+    srcs = ["//:node_modules/pyodide/dir"],
+    exclude_srcs_patterns = [
+        "**/*.d.ts",
+        "**/*.html",
+        "**/*.map",
+        "**/README.md",
+        "**/package.json",
+        "**/pyodide.js",
+    ],
+    replace_prefixes = {"**/node_modules/pyodide/": ""},
+)
+
+# The complete static web site. It is deployed as is for the pure web version
+# and served by the local server (and its container image) for the local version.
+copy_to_directory(
+    name = "site",
+    srcs = [
+        "favicon.svg",
+        "index.html",
+        "style.css",
+        ":main_js",
+        ":pyodide",
+        ":python_worker_js",
+        "//content:lessons",
+    ],
+    root_paths = [
+        "content",
+        "web",
+    ],
+)
+
+# The site as a .tar.gz for static hosting (e.g. GitHub Pages).
+tar(
+    name = "site_tar",
+    srcs = [":site"],
+    compress = "gzip",
+    mutate = mutate(strip_prefix = package_name() + "/site"),
+)
+
+# Preview of the pure web version: serves the static site only (no /api),
+# exactly like static hosting.
+#   bazel run //web:serve        (or: bazel run //:web)
+native_binary(
+    name = "serve",
+    src = "//server:cs_study_server",
+    out = "serve_static",
+    args = [
+        "--static-only",
+        "--listen",
+        "127.0.0.1:8000",
+        "--site",
+        "$(rootpath :site)",
+    ],
+    data = [":site"],
+)
+
+# Tests of the in-browser Python runner, under Pyodide in Node.js.
+js_test(
+    name = "python_exec_test",
+    data = [
+        ":ts",
+        "//:node_modules/pyodide",
+        "//:package_json",
+    ],
+    entry_point = "testing/python_exec_test.mjs",
+)
+
+# Used by the lessons' *_python_test targets (see //content:lesson.bzl).
+copy_to_bin(
+    name = "run_python_lesson",
+    srcs = ["testing/run_python_lesson.mjs"],
+)
+
+js_library(
+    name = "python_lesson_runtime",
+    data = ["//:package_json"],
+    deps = [
+        ":ts",
+        "//:node_modules/pyodide",
+    ],
+)

@@ -1,0 +1,21 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test", "rustfmt_test")
+
+rust_library(
+    name = "e2e",
+    srcs = ["src/lib.rs"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:anyhow",
+        "@crates//:serde_json",
+    ],
+)
+
+rust_test(
+    name = "e2e_test",
+    crate = ":e2e",
+)
+
+rustfmt_test(
+    name = "rustfmt_test",
+    targets = [":e2e"],
+)

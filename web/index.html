@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>cs-study</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>cs-study <span class="subtitle">Data structures &amp; algorithms</span></h1>
+      <span id="mode" class="mode-badge">Detecting environment...</span>
+    </header>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <div class="layout">
+      <nav aria-label="Lessons">
+        <h2>Lessons</h2>
+        <ol id="lesson-list"></ol>
+      </nav>
+      <main>
+        <article class="lesson">
+          <h2 id="lesson-title">Loading...</h2>
+          <div id="lesson-description"></div>
+        </article>
+        <section class="workspace" aria-label="Code">
+          <div class="toolbar">
+            <label>Language <select id="language"></select></label>
+            <button id="run" type="button" class="primary" title="Run (Ctrl+Enter)" disabled>Run</button>
+            <button id="stop" type="button" disabled>Stop</button>
+            <button id="reset" type="button" title="Discard your changes">Reset code</button>
+            <span id="status" class="status" role="status"></span>
+          </div>
+          <p id="language-note" class="language-note" hidden></p>
+          <textarea
+            id="editor"
+            class="editor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Source code"
+          ></textarea>
+          <details class="stdin">
+            <summary>Standard input</summary>
+            <textarea id="stdin" spellcheck="false" aria-label="Standard input"></textarea>
+          </details>
+          <h3>Output</h3>
+          <pre id="output" class="output" aria-live="polite"></pre>
+        </section>
+      </main>
+    </div>
+    <noscript>cs-study needs JavaScript to run code.</noscript>
+  </body>
+</html>

@@ -1,0 +1,3 @@
+load("//content:lesson.bzl", "lesson")
+
+lesson(name = "hello_world")

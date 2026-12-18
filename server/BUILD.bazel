@@ -1,0 +1,115 @@
+load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test", "rustfmt_test")
+
+package(default_visibility = ["//visibility:public"])
+
+# rustc from the registered Rust toolchain: the same release as the container
+# image, used by tests and by the local development server.
+RUSTC = "@rules_rust//rust/toolchain:current_rustc_files"
+
+RUST_STDLIB = "@rules_rust//rust/toolchain:current_rust_stdlib_files"
+
+rust_library(
+    name = "server_lib",
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/main.rs"],
+    ),
+    crate_name = "cs_study_server",
+    crate_root = "src/lib.rs",
+    deps = [
+        "@crates//:anyhow",
+        "@crates//:axum",
+        "@crates//:libc",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:tempfile",
+        "@crates//:tokio",
+        "@crates//:tower-http",
+    ],
+)
+
+rust_test(
+    name = "server_lib_test",
+    crate = ":server_lib",
+    deps = [
+        "@crates//:http-body-util",
+        "@crates//:tower",
+    ],
+)
+
+rust_binary(
+    name = "cs_study_server",
+    srcs = ["src/main.rs"],
+    deps = [
+        ":server_lib",
+        "@crates//:anyhow",
+        "@crates//:axum",
+        "@crates//:clap",
+        "@crates//:tokio",
+    ],
+)
+
+rust_test(
+    name = "rust_runner_test",
+    srcs = ["tests/rust_runner_test.rs"],
+    data = [
+        RUSTC,
+        RUST_STDLIB,
+    ],
+    env = {"CS_STUDY_TEST_RUSTC": "$(rootpath %s)" % RUSTC},
+    deps = [
+        ":server_lib",
+        "@crates//:tokio",
+    ],
+)
+
+rust_test(
+    name = "local_e2e_test",
+    srcs = ["tests/local_e2e_test.rs"],
+    data = [
+        ":cs_study_server",
+        "//web:site",
+        RUSTC,
+        RUST_STDLIB,
+    ],
+    env = {
+        "CS_STUDY_SERVER": "$(rootpath :cs_study_server)",
+        "CS_STUDY_SITE": "$(rootpath //web:site)",
+        "CS_STUDY_TEST_RUSTC": "$(rootpath %s)" % RUSTC,
+    },
+    deps = [
+        "//tools/e2e",
+        "@crates//:anyhow",
+    ],
+)
+
+# Local version for development, without Docker:
+#   bazel run //server:dev            (or: bazel run //:local)
+# Rust code is compiled with the Bazel Rust toolchain.
+native_binary(
+    name = "dev",
+    src = ":cs_study_server",
+    out = "dev_server",
+    args = [
+        "--site",
+        "$(rootpath //web:site)",
+        "--rustc",
+        "$(rootpath %s)" % RUSTC,
+    ],
+    data = [
+        "//web:site",
+        RUSTC,
+        RUST_STDLIB,
+    ],
+)
+
+rustfmt_test(
+    name = "rustfmt_test",
+    targets = [
+        ":cs_study_server",
+        ":local_e2e_test",
+        ":rust_runner_test",
+        ":server_lib",
+    ],
+)

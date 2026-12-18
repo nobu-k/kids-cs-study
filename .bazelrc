@@ -1,0 +1,23 @@
+# Bazel configuration for cs-study.
+common --enable_bzlmod
+common --lockfile_mode=update
+
+# Keep actions hermetic: do not leak the user's PATH/LD_LIBRARY_PATH etc. into actions.
+build --incompatible_strict_action_env
+
+# Read build:linux / build:macos below on the matching host.
+common --enable_platform_specific_config
+
+# The auto-configured C toolchain prefers the gold linker, which is deprecated
+# and has known bugs with Rust. Use the default GNU ld instead.
+build:linux --linkopt=-fuse-ld=bfd
+
+# Show the log of failing tests.
+test --test_output=errors
+
+# Optional lint configuration: bazel build --config=lint //...
+build:lint --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect
+build:lint --output_groups=+clippy_checks
+
+# Per-user overrides (not checked in).
+try-import %workspace%/user.bazelrc
