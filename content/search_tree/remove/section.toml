@@ -1,0 +1,3 @@
+title = "remove: delete any element"
+summary = "Replacing an element by its successor."
+needs = ["insert", "in_order", "remove_min"]

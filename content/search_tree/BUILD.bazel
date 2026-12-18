@@ -12,5 +12,6 @@ topic(
         "height",
         "level_order",
         "remove_min",
+        "remove",
     ],
 )
