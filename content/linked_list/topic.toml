@@ -1,0 +1,2 @@
+title = "Linked list"
+summary = "Elements that are spread over the memory, each one pointing to the next."

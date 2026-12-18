@@ -11,6 +11,7 @@ course(
         "//content/stack",
         "//content/queue",
         "//content/deque",
+        "//content/linked_list",
     ],
     visibility = ["//visibility:public"],
 )
