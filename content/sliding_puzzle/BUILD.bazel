@@ -8,5 +8,6 @@ topic(
         "swapped",
         "next_boards",
         "can_be_solved",
+        "estimate",
     ],
 )
