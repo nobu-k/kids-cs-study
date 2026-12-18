@@ -1,0 +1,3 @@
+title = "index_of: find an element"
+summary = "Looking at one element after the other: linear search."
+needs = ["push"]
