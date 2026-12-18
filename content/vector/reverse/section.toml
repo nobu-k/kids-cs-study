@@ -1,0 +1,3 @@
+title = "reverse: turn the order around"
+summary = "Walking towards the middle from both ends."
+needs = ["push", "swap"]

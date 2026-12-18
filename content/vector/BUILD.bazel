@@ -15,5 +15,6 @@ topic(
         "extend",
         "index_of",
         "swap",
+        "reverse",
     ],
 )
