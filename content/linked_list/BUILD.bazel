@@ -14,5 +14,6 @@ topic(
         "remove",
         "reverse",
         "split",
+        "merge",
     ],
 )
