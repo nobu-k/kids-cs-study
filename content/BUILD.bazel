@@ -10,6 +10,7 @@ course(
         "//content/vector",
         "//content/stack",
         "//content/queue",
+        "//content/deque",
     ],
     visibility = ["//visibility:public"],
 )
