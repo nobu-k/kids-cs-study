@@ -14,6 +14,7 @@ course(
         "//content/linked_list",
         "//content/hash_map",
         "//content/binary_heap",
+        "//content/search_tree",
     ],
     visibility = ["//visibility:public"],
 )
