@@ -1,0 +1,3 @@
+title = "remove_min: remove the smallest element"
+summary = "Rebalancing when a side gets lower."
+needs = ["rebalance"]

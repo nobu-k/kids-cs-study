@@ -10,5 +10,6 @@ topic(
         "rotate_left",
         "rebalance",
         "insert",
+        "remove_min",
     ],
 )
