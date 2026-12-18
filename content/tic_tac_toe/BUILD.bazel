@@ -7,5 +7,6 @@ topic(
     sections = [
         "winner",
         "next_player",
+        "next_boards",
     ],
 )

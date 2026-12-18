@@ -1,0 +1,3 @@
+title = "next_boards: all possible moves"
+summary = "The edges of the game tree."
+needs = ["next_player"]
