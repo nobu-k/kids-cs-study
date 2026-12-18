@@ -8,5 +8,6 @@ topic(
         "path_length",
         "relax",
         "dijkstra",
+        "shortest_path",
     ],
 )
