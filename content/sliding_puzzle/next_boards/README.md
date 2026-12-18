@@ -1,6 +1,6 @@
 ### Model
 
-It seems that there are many kinds of moves: slide the 1 to the left, the 5 up, and so on. Look at
+It seems that there are many kinds of moves: slide the 1 down, the 2 to the left, and so on. Look at
 it from the other side: it is always the **gap** that moves, by one place up, down, left or right.
 So there are four possible moves at most.
 
