@@ -3,7 +3,9 @@
 A course on implementing data structures and algorithms. Students edit and run code
 right in the page. Each topic, e.g. a data structure, is split into sections that teach
 one thing each, e.g. one method. In a section, students write one small piece of a
-program; the code it builds on and the tests are provided, but folded.
+program; the code it builds on and the tests are provided, but folded. The last topics are
+puzzles, e.g. a maze. They lead from the model and the data structure to the algorithm, and
+the last section of each puzzle is a complete solution.
 
 The course comes in two versions with the same web UI:
 
@@ -125,7 +127,10 @@ several topics share are in `content/shared/`.
 - **Reordering sections:** change the order of `sections`. If a section's code or tests use
   another section, list that one in `needs` in `section.toml`. Then its code is provided even
   if it comes later.
-- **Adding a topic:** create its package and add it to `topics` in `content/BUILD.bazel`.
+- **Adding a topic:** create its package and add it to `topics` in `content/BUILD.bazel`. The
+  code of earlier sections is inserted at the line `#: sections` (Rust: `//: sections`) of the
+  base. So a topic with several sections needs `base.py` and `base.rs`, even if they contain
+  nothing else.
 - **Testing:** `bazel test //content/...` checks for every section and language that the
   solution passes the tests, and that the code students start with runs but fails them.
 
