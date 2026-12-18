@@ -32,7 +32,7 @@ fn test_the_gap_is_in_a_corner() {
     );
 }
 
-fn test_the_gap_is_at_the_side() {
+fn test_the_gap_is_at_the_left_side() {
     check(
         [1, 2, 3, 0, 4, 5, 6, 7, 8],
         &[
@@ -43,10 +43,22 @@ fn test_the_gap_is_at_the_side() {
     );
 }
 
+fn test_the_gap_is_at_the_right_side() {
+    check(
+        [1, 2, 3, 4, 5, 0, 7, 8, 6],
+        &[
+            [1, 2, 0, 4, 5, 3, 7, 8, 6],
+            [1, 2, 3, 4, 5, 6, 7, 8, 0],
+            [1, 2, 3, 4, 0, 5, 7, 8, 6],
+        ],
+    );
+}
+
 fn main() {
     run_tests![
         test_the_gap_is_in_the_middle,
         test_the_gap_is_in_a_corner,
-        test_the_gap_is_at_the_side,
+        test_the_gap_is_at_the_left_side,
+        test_the_gap_is_at_the_right_side,
     ];
 }
