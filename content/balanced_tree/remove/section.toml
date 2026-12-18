@@ -1,0 +1,3 @@
+title = "remove: delete any element and stay balanced"
+summary = "The complete balanced tree."
+needs = ["insert", "remove_min", "rebalance"]
