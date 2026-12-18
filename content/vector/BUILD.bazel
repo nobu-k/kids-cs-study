@@ -19,5 +19,6 @@ topic(
         "retain",
         "dedup",
         "insertion_sort",
+        "binary_search",
     ],
 )
