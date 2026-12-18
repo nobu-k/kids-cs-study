@@ -1,0 +1,3 @@
+title = "explore: search the maze"
+summary = "Breadth-first search on the cells."
+needs = ["open_neighbors"]

@@ -8,5 +8,6 @@ topic(
         "parse_maze",
         "find_cell",
         "open_neighbors",
+        "explore",
     ],
 )
