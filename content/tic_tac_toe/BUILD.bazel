@@ -8,5 +8,6 @@ topic(
         "winner",
         "next_player",
         "next_boards",
+        "outcome",
     ],
 )

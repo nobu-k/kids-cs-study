@@ -1,0 +1,3 @@
+title = "outcome: who wins in the end?"
+summary = "Minimax, the heart of the solution."
+needs = ["winner", "next_player", "next_boards"]
