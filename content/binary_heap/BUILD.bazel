@@ -8,5 +8,6 @@ topic(
         "is_heap",
         "push",
         "sift_down",
+        "pop",
     ],
 )
