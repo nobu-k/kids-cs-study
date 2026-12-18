@@ -9,5 +9,6 @@ topic(
         "find_cell",
         "open_neighbors",
         "explore",
+        "walk_back",
     ],
 )
