@@ -1,0 +1,3 @@
+title = "truncate: keep only the first elements"
+summary = "Shortening the vector to a given length."
+needs = ["push"]
