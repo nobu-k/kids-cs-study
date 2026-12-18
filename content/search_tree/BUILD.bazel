@@ -10,5 +10,6 @@ topic(
         "in_order",
         "min",
         "height",
+        "level_order",
     ],
 )
