@@ -15,5 +15,6 @@ topic(
         "reverse",
         "split",
         "merge",
+        "sort",
     ],
 )

@@ -1,0 +1,3 @@
+title = "sort: merge sort"
+summary = "Sorting by splitting and merging."
+needs = ["split", "merge"]
