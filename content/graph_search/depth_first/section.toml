@@ -1,0 +1,3 @@
+title = "depth_first: follow a way to its end"
+summary = "Recursion in a graph, and how not to walk in circles."
+show_baseline = true

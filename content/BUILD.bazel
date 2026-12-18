@@ -17,6 +17,7 @@ course(
         "//content/search_tree",
         "//content/balanced_tree",
         "//content/graph",
+        "//content/graph_search",
     ],
     visibility = ["//visibility:public"],
 )
