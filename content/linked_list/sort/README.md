@@ -14,8 +14,8 @@ along lists, so it fits perfectly. With `split` and `merge`, most of the work is
 
 ### Your task
 
-Write `sort`. It calls itself for the two halves, so it needs a case in which it stops. Which lists are
-sorted without doing anything?
+Write `sort`. It calls itself for the two halves, so it needs a case in which it stops. Which lists
+are sorted without doing anything?
 
 ### Cost
 

@@ -18,8 +18,8 @@ head -> [ 5 | next ] -> [ 7 | next ] -> [ 2 | next ] -> [ 9 | next ] -> None
 
 ### Your task
 
-Write `push_front`. Create a new node whose next node is the old head, and make it the new head. Does
-your code also work if the list is empty?
+Write `push_front`. Create a new node whose next node is the old head, and make it the new head.
+Does your code also work if the list is empty?
 
 In Rust, every node *owns* the next one, so you cannot have two links to the same node.
 `self.head.take()` moves the old head out of the list and leaves `None` behind. You can then move it

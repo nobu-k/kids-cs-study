@@ -9,8 +9,8 @@ push_back(9)   head -> [ 7 ] -> [ 2 ] -> [ 9 ] -> None
 
 Write `push_back`.
 
-In Python, stop *at* the last node, not after it: the last node is the one whose `next` is `None`. An
-empty list has no last node, so it needs its own case.
+In Python, stop *at* the last node, not after it: the last node is the one whose `next` is `None`.
+An empty list has no last node, so it needs its own case.
 
 In Rust there is an elegant way without a special case. Walk with a reference to the *link* instead
 of the node: `let mut link = &mut self.head;`. At the end, `link` refers to the link that is `None`,

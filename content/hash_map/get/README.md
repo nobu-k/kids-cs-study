@@ -17,8 +17,8 @@ return then.
 
 ### Cost
 
-O(1) on average. For comparison: searching in a vector takes O(n), and binary search in a sorted vector
-O(log n).
+O(1) on average. For comparison: searching in a vector takes O(n), and binary search in a sorted
+vector O(log n).
 
 ### In standard libraries
 

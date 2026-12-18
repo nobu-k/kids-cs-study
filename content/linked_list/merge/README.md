@@ -14,8 +14,8 @@ When one of the lists is empty, the rest of the other one can be attached as a w
 
 ### Your task
 
-Write `merge`. It moves all nodes of the other list into this one. If two elements are equal, the one
-from *this* list goes first.
+Write `merge`. It moves all nodes of the other list into this one. If two elements are equal, the
+one from *this* list goes first.
 
 The nodes are attached at the end of the result, so remember where that is. In Python, it helps to
 begin with an extra node whose value does not matter: then there is always a last node to attach to,

@@ -10,9 +10,9 @@ reverse()   None <- [ 7 ] <- [ 2 ] <- [ 9 ] <- head
 
 Write `reverse` without creating any nodes.
 
-One way to think about it: there are two lists, the rest of the old one and the reversed one, which is
-empty at first. Take the first node off the old list and put it in front of the reversed one, until
-the old list is empty.
+One way to think about it: there are two lists, the rest of the old one and the reversed one, which
+is empty at first. Take the first node off the old list and put it in front of the reversed one,
+until the old list is empty.
 
 ```text
 old           reversed

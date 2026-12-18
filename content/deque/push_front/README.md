@@ -21,7 +21,8 @@ Write `push_front`. The new element goes into the slot *before* the front, and t
 front. Before slot 0 comes the last slot.
 
 Watch out in Rust: `front` is a `usize`, which cannot be negative, so `self.front - 1` panics if
-`front` is 0. If you add the capacity first, the result never gets below zero, and `%` does the rest.
+`front` is 0. If you add the capacity first, the result never gets below zero, and `%` does the
+rest.
 
 If all slots are in use, call `grow` first (`_grow` in Python).
 

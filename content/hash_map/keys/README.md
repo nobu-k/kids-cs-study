@@ -1,4 +1,5 @@
-Sometimes you need everything that is in a map. `keys` goes through all buckets and collects the keys:
+Sometimes you need everything that is in a map. `keys` goes through all buckets and collects the
+keys:
 
 ```text
 bucket 0
@@ -9,8 +10,8 @@ bucket 3   ant: 5, cow: 3
 keys()     dog, cat, ant, cow
 ```
 
-The keys appear neither in alphabetical order nor in the order in which they were added. It depends on
-their hashes, and it can change when the map grows. Never rely on it.
+The keys appear neither in alphabetical order nor in the order in which they were added. It depends
+on their hashes, and it can change when the map grows. Never rely on it.
 
 ### Your task
 

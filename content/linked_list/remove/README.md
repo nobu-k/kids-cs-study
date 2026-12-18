@@ -1,5 +1,5 @@
-To remove a node, let the link *before* it point to the node *after* it. Nobody can reach the removed
-node then:
+To remove a node, let the link *before* it point to the node *after* it. Nobody can reach the
+removed node then:
 
 ```text
 position                 0        1        2
@@ -9,10 +9,11 @@ remove(1)      head -> [ 7 ] ----------> [ 9 ] -> None      returns 2
 
 ### Your task
 
-Write `remove`. It also returns the element. It is closely related to `insert`: in Python you need the
-node before the position, and in Rust the link to the node.
+Write `remove`. It also returns the element. It is closely related to `insert`: in Python you need
+the node before the position, and in Rust the link to the node.
 
-Is there a node at the position at all? When you are at the node before it, its `next` may be `None`.
+Is there a node at the position at all? When you are at the node before it, its `next` may be
+`None`.
 
 ### Cost
 
