@@ -8,5 +8,6 @@ topic(
         "new_towers",
         "can_move",
         "move_disk",
+        "count_moves",
     ],
 )
