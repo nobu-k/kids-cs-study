@@ -1,0 +1,3 @@
+title = "solve_sudoku: put it together"
+summary = "The complete solution, and a hard puzzle."
+needs = ["parse_sudoku", "digits_around", "candidates", "first_empty", "solve", "most_limited_cell"]

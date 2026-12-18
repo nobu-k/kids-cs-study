@@ -11,5 +11,6 @@ topic(
         "first_empty",
         "solve",
         "most_limited_cell",
+        "solve_sudoku",
     ],
 )
