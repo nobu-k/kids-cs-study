@@ -9,5 +9,6 @@ topic(
         "relax",
         "dijkstra",
         "shortest_path",
+        "a_star",
     ],
 )

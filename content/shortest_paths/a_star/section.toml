@@ -1,0 +1,3 @@
+title = "a_star: search in the direction of the goal"
+summary = "Finding the goal sooner with a good estimate."
+needs = ["relax"]
