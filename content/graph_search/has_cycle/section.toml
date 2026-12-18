@@ -1,0 +1,2 @@
+title = "has_cycle: detect circles"
+summary = "Knowing which nodes are still being visited."

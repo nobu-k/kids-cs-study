@@ -11,5 +11,6 @@ topic(
         "path",
         "components",
         "two_groups",
+        "has_cycle",
     ],
 )
