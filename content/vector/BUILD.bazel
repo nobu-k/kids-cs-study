@@ -20,5 +20,6 @@ topic(
         "dedup",
         "insertion_sort",
         "binary_search",
+        "partition",
     ],
 )
