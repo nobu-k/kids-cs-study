@@ -9,5 +9,6 @@ topic(
         "has_edge",
         "connect",
         "in_degrees",
+        "reversed",
     ],
 )

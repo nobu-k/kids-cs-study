@@ -1,0 +1,3 @@
+title = "reversed: turn all edges around"
+summary = "Building a new graph from an old one."
+needs = ["add_edge"]
