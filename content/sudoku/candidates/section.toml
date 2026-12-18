@@ -1,0 +1,3 @@
+title = "candidates: what is possible?"
+summary = "The digits that may be written into a cell."
+needs = ["digits_around"]

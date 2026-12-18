@@ -7,5 +7,6 @@ topic(
     sections = [
         "parse_sudoku",
         "digits_around",
+        "candidates",
     ],
 )
