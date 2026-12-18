@@ -1,0 +1,3 @@
+title = "solve: try, and take it back"
+summary = "Backtracking, the heart of the solution."
+needs = ["digits_around", "candidates", "first_empty"]

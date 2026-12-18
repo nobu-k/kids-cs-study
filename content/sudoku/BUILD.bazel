@@ -9,5 +9,6 @@ topic(
         "digits_around",
         "candidates",
         "first_empty",
+        "solve",
     ],
 )
