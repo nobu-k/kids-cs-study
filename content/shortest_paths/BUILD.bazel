@@ -12,5 +12,6 @@ topic(
         "a_star",
         "bellman_ford",
         "has_negative_cycle",
+        "all_distances",
     ],
 )
