@@ -29,6 +29,9 @@ Write `update_height` (`_update_height` in Python), which calculates the height 
 heights of its children. The children are up to date already, so do not go any deeper. `height`
 (`_height`) returns the height of a child, even if there is none.
 
+The tests write trees in a single line: `5(2, 8)` is a 5 with the children 2 and 8. A child that is
+missing is written as `-`.
+
 ### Cost
 
 O(1). Calculating the height from scratch would visit every node below.
