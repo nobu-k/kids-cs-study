@@ -9,5 +9,6 @@ topic(
         "next_boards",
         "can_be_solved",
         "estimate",
+        "explore",
     ],
 )

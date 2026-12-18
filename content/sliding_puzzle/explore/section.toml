@@ -1,0 +1,3 @@
+title = "explore: search with A*"
+summary = "Looking at the promising boards first."
+needs = ["swapped", "next_boards", "estimate"]
