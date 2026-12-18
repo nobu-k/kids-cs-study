@@ -1,0 +1,3 @@
+title = "remove: erase the element at a position"
+summary = "Shifting elements to the left to close a gap."
+needs = ["push"]
