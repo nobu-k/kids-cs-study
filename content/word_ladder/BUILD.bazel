@@ -7,5 +7,6 @@ topic(
     sections = [
         "is_one_step",
         "patterns",
+        "build_index",
     ],
 )

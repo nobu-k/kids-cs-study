@@ -1,0 +1,3 @@
+title = "build_index: sort the words into drawers"
+summary = "A hash map from patterns to words."
+needs = ["patterns"]
