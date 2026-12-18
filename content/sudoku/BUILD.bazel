@@ -10,5 +10,6 @@ topic(
         "candidates",
         "first_empty",
         "solve",
+        "most_limited_cell",
     ],
 )

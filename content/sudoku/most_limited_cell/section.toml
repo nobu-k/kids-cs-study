@@ -1,0 +1,3 @@
+title = "most_limited_cell: decide the easy things first"
+summary = "A small change that makes the search much faster."
+needs = ["digits_around", "candidates"]
