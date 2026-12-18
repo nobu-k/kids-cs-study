@@ -1,0 +1,2 @@
+title = "open_neighbors: the graph in the maze"
+summary = "Calculating the edges instead of storing them."

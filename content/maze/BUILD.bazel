@@ -7,5 +7,6 @@ topic(
     sections = [
         "parse_maze",
         "find_cell",
+        "open_neighbors",
     ],
 )
