@@ -7,5 +7,6 @@ topic(
     sections = [
         "add_edge",
         "has_edge",
+        "connect",
     ],
 )

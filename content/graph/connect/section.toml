@@ -1,0 +1,3 @@
+title = "connect: edges without a direction"
+summary = "Friendships instead of one-way streets."
+needs = ["add_edge"]
