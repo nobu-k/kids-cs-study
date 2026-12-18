@@ -17,5 +17,6 @@ topic(
         "swap",
         "reverse",
         "retain",
+        "dedup",
     ],
 )
