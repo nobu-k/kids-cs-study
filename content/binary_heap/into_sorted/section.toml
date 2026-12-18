@@ -1,0 +1,3 @@
+title = "into_sorted: heapsort"
+summary = "Sorting by taking out the smallest element again and again."
+needs = ["push", "pop"]

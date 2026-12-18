@@ -11,5 +11,6 @@ topic(
         "pop",
         "replace",
         "heapify",
+        "into_sorted",
     ],
 )
