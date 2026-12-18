@@ -24,6 +24,7 @@ course(
         "//content/sliding_puzzle",
         "//content/hanoi",
         "//content/sudoku",
+        "//content/tic_tac_toe",
     ],
     visibility = ["//visibility:public"],
 )
