@@ -13,5 +13,6 @@ topic(
         "insert",
         "remove",
         "reverse",
+        "split",
     ],
 )
