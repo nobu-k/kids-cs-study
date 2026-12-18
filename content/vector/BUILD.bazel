@@ -14,5 +14,6 @@ topic(
         "truncate",
         "extend",
         "index_of",
+        "swap",
     ],
 )
