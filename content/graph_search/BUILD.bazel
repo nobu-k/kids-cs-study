@@ -12,5 +12,6 @@ topic(
         "components",
         "two_groups",
         "has_cycle",
+        "topological_order",
     ],
 )
