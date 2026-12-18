@@ -1,0 +1,2 @@
+title = "remove_min: remove the smallest element"
+summary = "Taking a node out without losing its child."
