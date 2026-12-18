@@ -1,0 +1,3 @@
+title = "best_move: a player that never loses"
+summary = "The complete solution, and a game against itself."
+needs = ["winner", "next_player", "next_boards", "outcome_with_memory"]

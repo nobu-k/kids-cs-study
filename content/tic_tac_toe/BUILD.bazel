@@ -10,5 +10,6 @@ topic(
         "next_boards",
         "outcome",
         "outcome_with_memory",
+        "best_move",
     ],
 )
