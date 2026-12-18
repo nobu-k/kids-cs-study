@@ -7,5 +7,6 @@ topic(
     sections = [
         "brackets_match",
         "evaluate_postfix",
+        "to_postfix",
     ],
 )
