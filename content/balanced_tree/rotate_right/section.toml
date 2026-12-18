@@ -1,0 +1,3 @@
+title = "rotate_right: lift the left side"
+summary = "Changing the shape of a tree, but not its order."
+needs = ["update_height"]
