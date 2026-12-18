@@ -1,0 +1,3 @@
+title = "peek: look at the front"
+summary = "Reading the next element without removing it."
+needs = ["enqueue", "dequeue"]
