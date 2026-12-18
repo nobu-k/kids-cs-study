@@ -10,5 +10,6 @@ topic(
         "distances",
         "path",
         "components",
+        "two_groups",
     ],
 )
