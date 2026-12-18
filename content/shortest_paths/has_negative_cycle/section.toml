@@ -1,0 +1,3 @@
+title = "has_negative_cycle: ways without an end"
+summary = "When there is no shortest way at all."
+needs = ["relax", "bellman_ford"]

@@ -11,5 +11,6 @@ topic(
         "shortest_path",
         "a_star",
         "bellman_ford",
+        "has_negative_cycle",
     ],
 )
