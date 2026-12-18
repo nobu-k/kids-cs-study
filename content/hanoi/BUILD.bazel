@@ -9,5 +9,6 @@ topic(
         "can_move",
         "move_disk",
         "count_moves",
+        "find_moves",
     ],
 )
