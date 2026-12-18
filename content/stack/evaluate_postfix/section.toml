@@ -1,0 +1,2 @@
+title = "evaluate_postfix: a calculator"
+summary = "Keeping intermediate results on a stack."
