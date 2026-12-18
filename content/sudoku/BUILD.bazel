@@ -8,5 +8,6 @@ topic(
         "parse_sudoku",
         "digits_around",
         "candidates",
+        "first_empty",
     ],
 )
