@@ -1,0 +1,3 @@
+title = "components: find separate parts"
+summary = "Searching until every node has been visited."
+needs = ["depth_first"]

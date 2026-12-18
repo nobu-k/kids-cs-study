@@ -9,5 +9,6 @@ topic(
         "breadth_first",
         "distances",
         "path",
+        "components",
     ],
 )
