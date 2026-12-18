@@ -16,5 +16,6 @@ topic(
         "index_of",
         "swap",
         "reverse",
+        "retain",
     ],
 )

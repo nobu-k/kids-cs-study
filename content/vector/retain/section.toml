@@ -1,0 +1,3 @@
+title = "retain: keep the elements that match"
+summary = "Removing many elements in a single pass."
+needs = ["push", "swap", "truncate"]
