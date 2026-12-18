@@ -18,6 +18,7 @@ course(
         "//content/balanced_tree",
         "//content/graph",
         "//content/graph_search",
+        "//content/shortest_paths",
     ],
     visibility = ["//visibility:public"],
 )
