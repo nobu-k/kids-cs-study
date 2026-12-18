@@ -12,8 +12,9 @@ text  --parse_sudoku-->  grid  --solve-->  filled grid  -->  text
 Write `solve_sudoku`. It gets a puzzle as text and returns the solution as text: nine lines with
 nine digits, and no line break after the last one. If there is no solution, it returns `None`.
 
-Use `solve` together with `most_limited_cell`. With `first_empty`, the test with the hard puzzle
-takes so long that you will want to press Stop.
+Use `solve` together with `most_limited_cell`. With `first_empty`, the solution is the same, but the
+hard puzzle takes 20,000 times as many calls. In Python, you will probably press Stop before it is
+finished.
 
 ### Looking back
 
