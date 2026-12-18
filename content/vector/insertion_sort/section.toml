@@ -1,0 +1,3 @@
+title = "insertion_sort: sort a short vector"
+summary = "Growing a sorted part one element at a time."
+needs = ["push", "swap"]

@@ -18,5 +18,6 @@ topic(
         "reverse",
         "retain",
         "dedup",
+        "insertion_sort",
     ],
 )
