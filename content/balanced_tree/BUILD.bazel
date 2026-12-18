@@ -12,5 +12,6 @@ topic(
         "insert",
         "remove_min",
         "remove",
+        "from_sorted",
     ],
 )
