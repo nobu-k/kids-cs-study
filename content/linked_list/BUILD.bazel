@@ -11,5 +11,6 @@ topic(
         "get",
         "push_back",
         "insert",
+        "remove",
     ],
 )
