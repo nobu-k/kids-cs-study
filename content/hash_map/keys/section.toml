@@ -1,0 +1,3 @@
+title = "keys: list all keys"
+summary = "Visiting every bucket, and why there is no order."
+needs = ["hash"]

@@ -10,5 +10,6 @@ topic(
         "get",
         "remove",
         "grow",
+        "keys",
     ],
 )
