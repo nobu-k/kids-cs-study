@@ -1,0 +1,3 @@
+title = "get: look up a key"
+summary = "The method that hash maps exist for."
+needs = ["hash"]
