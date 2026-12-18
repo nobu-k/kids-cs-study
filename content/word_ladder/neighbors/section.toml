@@ -1,0 +1,3 @@
+title = "neighbors: open the right drawers"
+summary = "The edges of the graph, found quickly."
+needs = ["patterns"]
