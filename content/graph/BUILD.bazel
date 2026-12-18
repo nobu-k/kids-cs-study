@@ -8,5 +8,6 @@ topic(
         "add_edge",
         "has_edge",
         "connect",
+        "in_degrees",
     ],
 )

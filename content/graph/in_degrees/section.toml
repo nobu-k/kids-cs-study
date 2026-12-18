@@ -1,0 +1,2 @@
+title = "in_degrees: count the edges that arrive"
+summary = "Visiting every edge of a graph."
