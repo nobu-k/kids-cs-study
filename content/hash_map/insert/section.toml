@@ -1,0 +1,3 @@
+title = "insert: add or replace an entry"
+summary = "Looking in one bucket instead of everywhere."
+needs = ["hash", "grow"]
