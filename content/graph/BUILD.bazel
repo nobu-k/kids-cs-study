@@ -10,5 +10,6 @@ topic(
         "connect",
         "in_degrees",
         "reversed",
+        "to_matrix",
     ],
 )
