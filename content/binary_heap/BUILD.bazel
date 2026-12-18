@@ -7,5 +7,6 @@ topic(
     sections = [
         "is_heap",
         "push",
+        "sift_down",
     ],
 )
