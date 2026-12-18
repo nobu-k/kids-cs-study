@@ -11,5 +11,6 @@ topic(
         "explore",
         "walk_back",
         "draw_path",
+        "solve_maze",
     ],
 )

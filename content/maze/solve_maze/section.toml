@@ -1,0 +1,3 @@
+title = "solve_maze: put it together"
+summary = "The complete solution, and a maze that is worth it."
+needs = ["parse_maze", "find_cell", "open_neighbors", "explore", "walk_back", "draw_path"]
