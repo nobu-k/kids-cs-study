@@ -8,5 +8,6 @@ topic(
         "brackets_match",
         "evaluate_postfix",
         "to_postfix",
+        "next_greater",
     ],
 )

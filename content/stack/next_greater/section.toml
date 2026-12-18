@@ -1,0 +1,2 @@
+title = "next_greater: look ahead in one pass"
+summary = "A stack of positions that still wait for an answer."
