@@ -10,5 +10,6 @@ topic(
         "len",
         "get",
         "push_back",
+        "insert",
     ],
 )
