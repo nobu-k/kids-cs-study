@@ -108,8 +108,9 @@ body {
   padding: 1rem 1.5rem 2rem;
 }
 
-nav h2 {
-  margin: 1rem 0 0.5rem;
+nav summary {
+  margin: 0.75rem 0 0.25rem;
+  cursor: pointer;
   font-size: 0.8rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;

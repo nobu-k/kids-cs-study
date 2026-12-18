@@ -253,8 +253,8 @@ class App {
   }
 
   private renderNavigation(): void {
-    const children = this.topics.flatMap((topic) => {
-      const heading = document.createElement("h2");
+    const children = this.topics.map((topic) => {
+      const heading = document.createElement("summary");
       heading.textContent = topic.title;
       heading.title = topic.summary;
       const list = document.createElement("ol");
@@ -271,7 +271,9 @@ class App {
           return item;
         }),
       );
-      return [heading, list];
+      const details = document.createElement("details");
+      details.append(heading, list);
+      return details;
     });
     this.ui.lessonList.replaceChildren(...children);
   }
@@ -311,6 +313,7 @@ class App {
     for (const link of this.ui.lessonList.querySelectorAll<HTMLAnchorElement>("a")) {
       if (link.dataset.path === place.path) {
         link.setAttribute("aria-current", "page");
+        link.closest("details")?.setAttribute("open", "");
       } else {
         link.removeAttribute("aria-current");
       }
