@@ -1,0 +1,3 @@
+title = "replace: exchange the smallest element"
+summary = "Keeping only the largest elements."
+needs = ["sift_down"]

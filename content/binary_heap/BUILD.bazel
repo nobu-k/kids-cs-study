@@ -9,5 +9,6 @@ topic(
         "push",
         "sift_down",
         "pop",
+        "replace",
     ],
 )
