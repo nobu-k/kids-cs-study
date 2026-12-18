@@ -1,0 +1,3 @@
+title = "grow: make room for more elements"
+summary = "Unrolling the ring into a larger buffer."
+needs = ["enqueue", "dequeue"]

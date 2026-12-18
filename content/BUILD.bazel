@@ -9,6 +9,7 @@ course(
         "//content/getting_started",
         "//content/vector",
         "//content/stack",
+        "//content/queue",
     ],
     visibility = ["//visibility:public"],
 )

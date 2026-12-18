@@ -1,0 +1,4 @@
+title = "enqueue: add an element at the back"
+summary = "How a queue uses its buffer as a ring."
+needs = ["grow"]
+show_baseline = true

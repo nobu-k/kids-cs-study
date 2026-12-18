@@ -1,0 +1,3 @@
+title = "dequeue: remove the element at the front"
+summary = "Moving the front instead of the elements."
+needs = ["enqueue"]
