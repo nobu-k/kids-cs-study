@@ -10,5 +10,6 @@ topic(
         "sift_down",
         "pop",
         "replace",
+        "heapify",
     ],
 )

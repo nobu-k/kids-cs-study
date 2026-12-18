@@ -1,0 +1,3 @@
+title = "heapify: turn a list into a heap"
+summary = "Building a heap faster than element by element."
+needs = ["sift_down"]
