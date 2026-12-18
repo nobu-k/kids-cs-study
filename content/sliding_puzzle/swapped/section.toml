@@ -1,0 +1,3 @@
+title = "swapped: exchange two cells"
+summary = "Planning the solution, and choosing how to store the board."
+show_baseline = true

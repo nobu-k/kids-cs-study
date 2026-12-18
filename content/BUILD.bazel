@@ -21,6 +21,7 @@ course(
         "//content/shortest_paths",
         "//content/maze",
         "//content/word_ladder",
+        "//content/sliding_puzzle",
     ],
     visibility = ["//visibility:public"],
 )
