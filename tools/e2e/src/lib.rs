@@ -278,6 +278,33 @@ pub fn check_local_api(address: &str, token: &str) -> Result<()> {
                 .is_some_and(|output| output.contains("error")),
         "unexpected result for a compile error: {broken}"
     );
+
+    check_exercise(address, token)
+}
+
+/// Checks that an exercise compiles without warnings and reports failing tests
+/// as long as it is not solved.
+fn check_exercise(address: &str, token: &str) -> Result<()> {
+    let lessons = send(address, "GET", "/lessons.json", &[], None)?.json()?;
+    let segments = lessons["topics"]
+        .as_array()
+        .and_then(|topics| topics.iter().find(|topic| topic["id"] == "vector"))
+        .and_then(|topic| topic["sections"][0]["code"]["rust"].as_array())
+        .context("lessons.json has no Rust code for the first vector section")?;
+    let program: String = segments
+        .iter()
+        .filter_map(|segment| segment["code"].as_str())
+        .collect();
+    let outcome = run(address, token, "rust", &program, "")?;
+    ensure!(
+        outcome["phase"] == "run"
+            && outcome["exitCode"] == 1
+            && outcome["compilerOutput"] == ""
+            && outcome["stdout"]
+                .as_str()
+                .is_some_and(|output| output.contains("FAIL  ")),
+        "unexpected result for an exercise: {outcome}"
+    );
     Ok(())
 }
 

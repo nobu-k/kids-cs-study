@@ -1,0 +1,4 @@
+title = "push: add an element at the end"
+summary = "What a vector is made of, and how to append to it."
+needs = ["grow"]
+show_baseline = true
