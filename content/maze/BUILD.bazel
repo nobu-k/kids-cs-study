@@ -10,5 +10,6 @@ topic(
         "open_neighbors",
         "explore",
         "walk_back",
+        "draw_path",
     ],
 )
