@@ -35,7 +35,12 @@ fn test_a_single_node() {
 fn test_many_roads() {
     let g = many_roads();
     for start in [0, 17, 42] {
-        check(&g, start, &distances_by_trying(&g, start));
+        let distances = g.dijkstra(start);
+        let expected = distances_by_trying(&g, start);
+        for goal in 0..g.len() {
+            let what = format!("the distance from {start} to {goal}");
+            check_equal(&what, distances[goal], expected[goal]);
+        }
     }
 }
 

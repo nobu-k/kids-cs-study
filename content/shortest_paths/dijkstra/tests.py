@@ -29,4 +29,6 @@ def test_a_single_node():
 def test_many_roads():
     g = many_roads()
     for start in (0, 17, 42):
-        check_equal(f"g.dijkstra({start})", g.dijkstra(start), distances_by_trying(g, start))
+        distances = g.dijkstra(start)
+        for goal, expected in enumerate(distances_by_trying(g, start)):
+            check_equal(f"the distance from {start} to {goal}", distances[goal], expected)

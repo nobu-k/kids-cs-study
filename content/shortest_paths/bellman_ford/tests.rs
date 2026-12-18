@@ -31,7 +31,12 @@ fn test_a_cycle_whose_length_is_not_negative() {
 
 fn test_many_roads() {
     let g = many_roads();
-    check(&g, 0, &distances_by_trying(&g, 0));
+    let distances = g.bellman_ford(0);
+    let expected = distances_by_trying(&g, 0);
+    for goal in 0..g.len() {
+        let what = format!("the distance from 0 to {goal}");
+        check_equal(&what, distances[goal], expected[goal]);
+    }
 }
 
 fn main() {
