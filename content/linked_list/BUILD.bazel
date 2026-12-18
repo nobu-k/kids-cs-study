@@ -7,5 +7,6 @@ topic(
     sections = [
         "push_front",
         "pop_front",
+        "len",
     ],
 )
