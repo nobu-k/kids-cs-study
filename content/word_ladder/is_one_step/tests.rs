@@ -26,6 +26,7 @@ fn test_the_same_letters_in_another_order() {
 fn test_different_lengths() {
     check("cold", "colds", false);
     check("old", "cold", false);
+    check("cold", "cords", false);
 }
 
 fn main() {

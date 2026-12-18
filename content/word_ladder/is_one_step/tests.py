@@ -24,3 +24,4 @@ def test_the_same_letters_in_another_order():
 def test_different_lengths():
     check("cold", "colds", False)
     check("old", "cold", False)
+    check("cold", "cords", False)
