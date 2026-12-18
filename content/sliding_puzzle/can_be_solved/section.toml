@@ -1,0 +1,2 @@
+title = "can_be_solved: avoid a hopeless search"
+summary = "Recognizing boards that have no solution."
