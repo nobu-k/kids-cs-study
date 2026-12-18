@@ -1,0 +1,3 @@
+title = "remove: delete an entry"
+summary = "Taking a key out of its bucket."
+needs = ["hash"]

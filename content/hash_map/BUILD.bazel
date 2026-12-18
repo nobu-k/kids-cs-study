@@ -8,6 +8,7 @@ topic(
         "hash",
         "insert",
         "get",
+        "remove",
         "grow",
     ],
 )
