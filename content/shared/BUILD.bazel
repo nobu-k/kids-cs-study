@@ -1,0 +1,10 @@
+# Parts of the base files that several topics share. A base file inserts one with
+# an "include" directive.
+filegroup(
+    name = "shared",
+    srcs = glob([
+        "*.py",
+        "*.rs",
+    ]),
+    visibility = ["//content:__subpackages__"],
+)

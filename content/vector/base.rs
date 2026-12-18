@@ -1,18 +1,8 @@
-//: provided Buffer: a fixed number of slots, the only storage the vector may use
-// No section uses all methods, and exercises do not use their parameters yet.
-#![allow(dead_code, unused_variables)]
-
-use std::ops::{Index, IndexMut};
-
-/// A fixed number of slots in memory. A slot is `Some(element)` or empty: `None`.
-type Buffer<T> = Box<[Option<T>]>;
-
-/// Creates a buffer with `size` empty slots.
-fn allocate<T>(size: usize) -> Buffer<T> {
-    (0..size).map(|_| None).collect()
-}
+//: include ../shared/buffer.rs
 
 //: baseline Fields buffer and length, Vector::new(), v.len(), v[i]
+use std::ops::{Index, IndexMut};
+
 /// A variable-length array.
 pub struct Vector<T> {
     /// The elements are in the first `length` slots. The other slots are empty.

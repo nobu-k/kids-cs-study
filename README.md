@@ -118,7 +118,8 @@ def push(self, value):
 ```
 
 Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
-visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all.
+visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all. Parts that
+several topics share are in `content/shared/`.
 
 - **Adding a section:** create its directory and add it to `sections`.
 - **Reordering sections:** change the order of `sections`. If a section's code or tests use

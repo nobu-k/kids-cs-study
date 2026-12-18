@@ -5,7 +5,7 @@
 //! ```text
 //! topic.toml             title and summary
 //! base.py, base.rs       (optional) code shared by all sections, see `annotated`
-//! helpers.py, helpers.rs (optional) functions used by the tests
+//! helpers.py, helpers.rs (optional) functions used by the tests of all sections
 //! <section>/
 //!     section.toml       title, summary, needs, show_baseline
 //!     README.md          the description
@@ -156,7 +156,7 @@ impl Topic {
             }
             let base_path = spec.dir.join(format!("base.{}", language.extension));
             let base = read_optional(&base_path)?
-                .map(|text| parse_base(language, &text))
+                .map(|text| parse_base(language, &resolve_includes(language, &text, &spec.dir)?))
                 .transpose()
                 .with_context(|| format!("invalid {}", base_path.display()))?;
             let helpers = read_optional(&spec.dir.join(format!("helpers.{}", language.extension)))?;
@@ -330,6 +330,22 @@ impl Section {
     }
 }
 
+/// Replaces each `include <path>` directive with the contents of that file. The
+/// path is relative to `dir`.
+fn resolve_includes(language: &Language, text: &str, dir: &Path) -> Result<String> {
+    let mut resolved = String::new();
+    for line in text.lines() {
+        let directive = language.directive(line);
+        if let Some(path) = directive.and_then(|directive| directive.strip_prefix("include ")) {
+            resolved.push_str(&read(&dir.join(path.trim()))?);
+        } else {
+            resolved.push_str(line);
+            resolved.push('\n');
+        }
+    }
+    Ok(resolved)
+}
+
 /// Rust tests run only if `main` lists them, and the compiler does not complain
 /// about a forgotten one because unused code is allowed.
 fn check_rust_tests_are_listed(tests: &str) -> Result<()> {
@@ -483,6 +499,20 @@ run()
         let segments = program(&topic, "push", Variant::Starter);
         assert_eq!(segments[1].label, "Constructor");
         assert!(!segments[1].collapsed);
+    }
+
+    #[test]
+    fn bases_can_include_shared_files() {
+        let fixture = Fixture::vector();
+        fixture.file("shared/array.py", "#: provided Array\nclass Array: ...\n");
+        fixture.file(
+            "vector/base.py",
+            "#: include ../shared/array.py\n\n#: show\nclass V:\n    #: sections\n",
+        );
+        let topic = Topic::load(&fixture.topic(&["grow"])).unwrap();
+        let segments = program(&topic, "grow", Variant::Starter);
+        assert_eq!(segments[0].label, "Array");
+        assert_eq!(segments[0].code, "class Array: ...\n\n");
     }
 
     #[test]

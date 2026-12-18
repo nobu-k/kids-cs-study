@@ -10,6 +10,9 @@
 //! * `sections`: the place, and with its indentation the level, where the code of
 //!   the sections goes. Must be the last line.
 //!
+//! A line `include <path>` is replaced with another file before that (see
+//! `topic`), so that topics can share parts.
+//!
 //! In a section's code file (`code.py`, `code.rs`) the lines between `begin` and
 //! `end` are the solution, which students have to write themselves.
 

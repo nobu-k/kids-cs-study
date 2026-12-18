@@ -166,7 +166,7 @@ def topic(name, sections, visibility = ["//content:__pkg__"]):
     """
     _topic_sources(
         name = name,
-        srcs = native.glob(["**"], exclude = ["BUILD.bazel"]),
+        srcs = native.glob(["**"], exclude = ["BUILD.bazel"]) + ["//content/shared"],
         sections = sections,
         visibility = visibility,
     )
