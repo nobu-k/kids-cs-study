@@ -7,5 +7,6 @@ topic(
     sections = [
         "contains",
         "insert",
+        "in_order",
     ],
 )
