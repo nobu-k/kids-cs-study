@@ -1,0 +1,3 @@
+title = "next_boards: all possible moves"
+summary = "The edges of the graph."
+needs = ["swapped"]
