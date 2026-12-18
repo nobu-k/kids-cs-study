@@ -21,5 +21,6 @@ topic(
         "insertion_sort",
         "binary_search",
         "partition",
+        "sort",
     ],
 )
