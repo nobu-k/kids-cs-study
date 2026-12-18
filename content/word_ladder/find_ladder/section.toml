@@ -1,0 +1,3 @@
+title = "find_ladder: put it together"
+summary = "The complete solution: follow the numbers to the goal."
+needs = ["patterns", "build_index", "neighbors", "steps_to"]
