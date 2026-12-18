@@ -8,6 +8,7 @@ course(
     topics = [
         "//content/getting_started",
         "//content/vector",
+        "//content/stack",
     ],
     visibility = ["//visibility:public"],
 )
