@@ -10,5 +10,6 @@ topic(
         "grow",
         "insert",
         "remove",
+        "swap_remove",
     ],
 )
