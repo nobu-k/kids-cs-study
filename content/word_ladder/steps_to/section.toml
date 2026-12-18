@@ -1,0 +1,3 @@
+title = "steps_to: search backwards"
+summary = "How many steps is each word away from the goal?"
+needs = ["patterns", "neighbors"]

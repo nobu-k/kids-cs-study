@@ -9,5 +9,6 @@ topic(
         "patterns",
         "build_index",
         "neighbors",
+        "steps_to",
     ],
 )
