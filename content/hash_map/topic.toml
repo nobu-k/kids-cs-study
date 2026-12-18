@@ -1,0 +1,2 @@
+title = "Hash map"
+summary = "Finds the value that belongs to a key almost immediately, no matter how many there are."

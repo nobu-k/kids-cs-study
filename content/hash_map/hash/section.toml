@@ -1,0 +1,3 @@
+title = "hash: turn a text into a number"
+summary = "How a key determines its place."
+show_baseline = true
