@@ -1,0 +1,3 @@
+title = "dijkstra: always go on from the nearest node"
+summary = "The most famous algorithm for shortest ways."
+needs = ["relax"]
