@@ -10,5 +10,6 @@ topic(
         "dijkstra",
         "shortest_path",
         "a_star",
+        "bellman_ford",
     ],
 )
