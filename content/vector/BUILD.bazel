@@ -12,5 +12,6 @@ topic(
         "remove",
         "swap_remove",
         "truncate",
+        "extend",
     ],
 )

@@ -1,0 +1,3 @@
+title = "extend: add many elements at the end"
+summary = "Building a new method out of an existing one."
+needs = ["push"]
