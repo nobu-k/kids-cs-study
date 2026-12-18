@@ -111,6 +111,16 @@ js_test(
     entry_point = "testing/python_exec_test.mjs",
 )
 
+# Tests of the code editor's indentation rules.
+js_test(
+    name = "editor_test",
+    data = [
+        ":ts",
+        "//:package_json",
+    ],
+    entry_point = "testing/editor_test.mjs",
+)
+
 # Used by the lessons' *_python_test targets (see //content:lesson.bzl).
 copy_to_bin(
     name = "run_python_lesson",
