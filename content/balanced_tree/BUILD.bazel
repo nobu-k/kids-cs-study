@@ -9,5 +9,6 @@ topic(
         "rotate_right",
         "rotate_left",
         "rebalance",
+        "insert",
     ],
 )

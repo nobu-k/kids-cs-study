@@ -1,0 +1,3 @@
+title = "insert: add an element and stay balanced"
+summary = "Repairing the tree on the way back to the root."
+needs = ["rebalance"]
