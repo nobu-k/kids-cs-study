@@ -32,3 +32,5 @@ This function does much more work than `first_empty`: it calculates the candidat
 cells. But it makes the search so much shorter that it is worth it. For the hard puzzle in the next
 section, `solve` is called 482 times with this rule. With `first_empty`, it is called 9,727,397
 times.
+
+Press **Measure** to see where the better rule begins to pay off.
