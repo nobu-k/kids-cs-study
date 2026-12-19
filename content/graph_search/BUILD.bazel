@@ -10,6 +10,7 @@ topic(
         "distances",
         "path",
         "components",
+        "fill_groups",
         "two_groups",
         "has_cycle",
         "topological_order",

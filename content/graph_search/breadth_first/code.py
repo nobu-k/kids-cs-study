@@ -1,10 +1,10 @@
 def breadth_first(self, start):
     """Returns all nodes that can be reached from `start`, the nearest ones first."""
-    #: begin
     found = [False] * len(self)
     found[start] = True
     order = []
     queue = deque([start])
+    #: begin
     while queue:
         node = queue.popleft()
         order.append(node)

@@ -7,17 +7,7 @@ def two_groups(self):
     #: begin
     groups = [None] * len(self)
     for start in range(len(self)):
-        if groups[start] is not None:
-            continue
-        groups[start] = 0
-        queue = deque([start])
-        while queue:
-            node = queue.popleft()
-            for neighbor in self._neighbors[node]:
-                if groups[neighbor] is None:
-                    groups[neighbor] = 1 - groups[node]
-                    queue.append(neighbor)
-                elif groups[neighbor] == groups[node]:
-                    return None
+        if groups[start] is None and not self._fill_groups(start, groups):
+            return None
     return groups
     #: end

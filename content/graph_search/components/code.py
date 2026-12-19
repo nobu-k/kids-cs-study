@@ -3,9 +3,9 @@ def components(self):
 
     Every edge must lead in both directions.
     """
-    #: begin
     result = [None] * len(self)
     visited = [False] * len(self)
+    #: begin
     count = 0
     for start in range(len(self)):
         if not visited[start]:

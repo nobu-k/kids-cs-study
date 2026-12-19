@@ -1,0 +1,18 @@
+title = "fill_groups: there is never a choice"
+summary = "Making decisions during a search."
+animation = "two-groups"
+hints = [
+    "It is breadth-first search again. Instead of marks, store the group of each node: a node without a group has not been found yet.",
+    "A new neighbor gets the group `1 - group` of the current node. This turns 0 into 1, and 1 into 0.",
+    "If the neighbor has a group already, compare it. If it is the same as the one of the current node, the answer is `False`.",
+]
+
+[[questions]]
+question = "Which graph **cannot** be split into two groups so that neighbors are always in different groups?"
+choices = [
+    "A circle of 5 nodes",
+    "A circle of 6 nodes",
+    "A tree with 100 nodes",
+    "A graph without edges",
+]
+explanation = "On the way around the circle, the groups take turns. With an odd number of nodes, the last and the first one are in the same group."

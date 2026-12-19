@@ -25,10 +25,11 @@ visited    queue afterwards
 
 ### Your task
 
-Write `breadth_first`. You can use a queue of the standard library: in Python `deque` with `append`
-and `popleft`, in Rust `VecDeque` with `push_back` and `pop_front`.
+Write `breadth_first`. The beginning is provided: the start has been found, and it waits in the queue. This is
+a queue of the standard library: in Python `deque` with `append` and `popleft`, in Rust `VecDeque` with
+`push_back` and `pop_front`.
 
-Remember which nodes have been **found**, not only which ones have been visited. Mark a node as soon
+`found` remembers which nodes have been **found**, not only which ones have been visited. Mark a node as soon
 as it joins the queue. Otherwise it can join several times, like the 4 above.
 
 ### Cost
