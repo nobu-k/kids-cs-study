@@ -1,0 +1,9 @@
+title = "merge_sort: divide the work"
+summary = "Splitting a list until sorting it is trivial."
+needs = ["merge", "insertion_sort"]
+hints = [
+    "A list with fewer than two numbers is sorted. Return a copy of it. This is the case in which the function does not call itself.",
+    "Otherwise, calculate the middle: half of the length, rounded down. The part before it and the part from it on are the two halves. In Python these are the slices `numbers[:middle]` and `numbers[middle:]`, in Rust `&numbers[..middle]` and `&numbers[middle..]`.",
+    "Call `merge_sort` for each half. You may rely on it: it returns them sorted. Give both results to `merge`, and return what it returns.",
+]
+animation = "merge-sort"
