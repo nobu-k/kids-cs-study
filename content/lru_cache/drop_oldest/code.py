@@ -1,4 +1,4 @@
-def _drop_oldest(self):
+def _drop_oldest(self) -> None:
     """Removes the least recently used entry."""
     #: begin
     oldest = self._ends.previous

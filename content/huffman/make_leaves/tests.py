@@ -1,4 +1,4 @@
-def check(counts, expected):
+def check(counts: dict[str, int], expected: list[tuple[int, int, str]]) -> None:
     heap = make_leaves(counts)
     items = []
     while len(heap) > 0:

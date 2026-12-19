@@ -1,4 +1,4 @@
-def get(self, key):
+def get(self, key: str) -> int | None:
     """Returns the value for `key`, or None if it is not in the cache."""
     #: begin
     entry = self._entries.get(key)

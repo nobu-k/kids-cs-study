@@ -1,4 +1,4 @@
-def _add(self, key, value):
+def _add(self, key: str, value: int) -> None:
     """Adds an entry for a new key. If the cache is full, another entry is forgotten."""
     #: begin
     if len(self._entries) == self._capacity:

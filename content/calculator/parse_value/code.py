@@ -1,4 +1,4 @@
-def parse_value(word):
+def parse_value(word: str) -> Expression:
     """Returns the Number or the Name for a single word."""
     #: begin
     if word[0].isdigit():

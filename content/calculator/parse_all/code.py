@@ -1,4 +1,4 @@
-def parse_all(words):
+def parse_all(words: list[str]) -> Expression:
     """Returns the tree of all words. No word may be left over."""
     #: begin
     result = parse_sum(words)

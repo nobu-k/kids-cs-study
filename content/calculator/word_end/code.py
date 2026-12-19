@@ -1,4 +1,4 @@
-def word_end(text, start):
+def word_end(text: str, start: int) -> int:
     """Returns the position behind the word that begins at `start`."""
     #: begin
     end = start + 1

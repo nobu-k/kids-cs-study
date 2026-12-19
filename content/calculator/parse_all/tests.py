@@ -3,7 +3,7 @@ def test_whole_expressions():
     check_parse(parse_all, "x", "x")
 
 
-def check_mistake(text):
+def check_mistake(text: str) -> None:
     words = text.split()
     check_raises(f"parse_all({words})", ValueError, lambda: parse_all(words))
 

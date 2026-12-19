@@ -1,4 +1,4 @@
-def compress(text):
+def compress(text: str) -> tuple[str, Branch]:
     """Returns the bits of the compressed text, and the tree to read them."""
     #: begin
     tree = build_tree(count_letters(text))

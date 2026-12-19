@@ -1,4 +1,4 @@
-def run_program(lines):
+def run_program(lines: list[str]) -> list[str]:
     """Runs all lines, and returns the result of each line as a text."""
     variables = {}
     results = []

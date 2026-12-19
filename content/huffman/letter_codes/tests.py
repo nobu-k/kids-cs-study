@@ -1,4 +1,4 @@
-def check(tree, expected):
+def check(tree: Branch, expected: dict[str, str]) -> None:
     check_equal(f"letter_codes of the tree {describe(tree)}", letter_codes(tree), expected)
 
 

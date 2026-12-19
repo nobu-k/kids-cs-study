@@ -1,4 +1,4 @@
-def check(previous, letter, word, expected):
+def check(previous: list[int], letter: str, word: str, expected: list[int]) -> None:
     what = f"next_row({previous}, {letter!r}, {word!r})"
     check_equal(what, next_row(previous, letter, word), expected)
 

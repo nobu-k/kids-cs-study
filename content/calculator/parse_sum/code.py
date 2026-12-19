@@ -1,4 +1,4 @@
-def parse_sum(words):
+def parse_sum(words: list[str]) -> Expression:
     """Takes a sum from the front of `words` and returns its tree."""
     #: begin
     result = parse_product(words)

@@ -1,4 +1,4 @@
-def check(a, b, expected):
+def check(a: str, b: str, expected: int) -> None:
     check_equal(f"distance({a!r}, {b!r})", distance(a, b), expected)
 
 

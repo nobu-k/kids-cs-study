@@ -1,4 +1,4 @@
-def unknown_words(text, dictionary):
+def unknown_words(text: str, dictionary: set[str] | dict[str, int]) -> list[str]:
     """Returns the words of `text` that are not in the set `dictionary`, each of them once."""
     #: begin
     unknown = []

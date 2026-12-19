@@ -1,4 +1,4 @@
-def parse_factor(words):
+def parse_factor(words: list[str]) -> Expression:
     """Takes a factor from the front of `words` and returns its tree."""
     #: begin
     if not words:

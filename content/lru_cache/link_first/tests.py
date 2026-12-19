@@ -1,4 +1,4 @@
-def add(cache, key, value):
+def add(cache: Cache, key: str, value: int) -> None:
     entry = Entry(key, value)
     cache._entries[key] = entry
     cache._link_first(entry)

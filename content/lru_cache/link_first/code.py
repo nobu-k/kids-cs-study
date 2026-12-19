@@ -1,4 +1,4 @@
-def _link_first(self, entry):
+def _link_first(self, entry: Entry) -> None:
     """Inserts `entry` at the beginning of the list."""
     #: begin
     first = self._ends.next

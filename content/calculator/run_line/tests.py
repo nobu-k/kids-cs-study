@@ -1,4 +1,4 @@
-def check(line, variables, expected):
+def check(line: str, variables: dict[str, float], expected: float) -> None:
     check_equal(f"run_line({line!r}, {variables})", run_line(line, dict(variables)), expected)
 
 
@@ -18,7 +18,7 @@ def test_storing_a_variable():
 
 
 def test_changing_a_variable():
-    variables = {"x": 5}
+    variables: dict[str, float] = {"x": 5}
     run_line("x = x + 1", variables)
     check_equal("the variables after 'x = x + 1'", variables, {"x": 6})
 
@@ -36,6 +36,6 @@ def test_mistakes():
 
 
 def test_a_mistake_does_not_change_the_variables():
-    variables = {"x": 5}
+    variables: dict[str, float] = {"x": 5}
     check_raises("run_line('x = y', {'x': 5})", ValueError, lambda: run_line("x = y", variables))
     check_equal("the variables after that", variables, {"x": 5})

@@ -1,4 +1,4 @@
-def run_line(line, variables):
+def run_line(line: str, variables: dict[str, float]) -> float:
     """Calculates the value of `line`. If it begins with "name =", stores the value."""
     #: begin
     words = split_words(line)

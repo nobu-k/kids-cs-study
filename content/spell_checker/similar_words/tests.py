@@ -1,7 +1,7 @@
 WORDS = ["in", "plan", "plane", "planet", "plant", "tan", "tea", "ten", "to"]
 
 
-def check(word, words, limit, expected):
+def check(word: str, words: list[str], limit: int, expected: list[tuple[int, str]]) -> None:
     what = f"similar_words({word!r}, trie of {words}, {limit})"
     check_equal(what, similar_words(word, make_trie(words), limit), expected)
 
@@ -31,11 +31,11 @@ def test_an_empty_trie():
 def test_branches_are_skipped():
     class Closed(Node):
         @property
-        def children(self):
+        def children(self) -> None:
             raise AssertionError("the nodes below xy were visited, although the limit is exceeded")
 
         @children.setter
-        def children(self, value):
+        def children(self, value: dict[str, Node]) -> None:
             pass
 
     root = make_trie(["ten", "xy"])

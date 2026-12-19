@@ -1,4 +1,4 @@
-def decode(bits, tree):
+def decode(bits: str, tree: Branch) -> str:
     """Returns the text that was encoded as `bits` with the codes of `tree`."""
     #: begin
     letters = []

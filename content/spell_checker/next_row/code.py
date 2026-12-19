@@ -1,4 +1,4 @@
-def next_row(previous, letter, word):
+def next_row(previous: list[int], letter: str, word: str) -> list[int]:
     """Returns the row of the edit table below `previous`, for one more `letter`."""
     #: begin
     row = [previous[0] + 1]

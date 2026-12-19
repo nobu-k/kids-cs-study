@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: list[str]) -> None:
     check_equal(f"split_words({text!r})", split_words(text), expected)
 
 

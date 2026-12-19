@@ -1,14 +1,12 @@
 def test_a_number():
-    result = parse_value("12")
-    check_equal("parse_value('12') is a Number", isinstance(result, Number), True)
-    check_equal("its value", result.value, 12)
-    check_equal("the value of parse_value('3.5')", parse_value("3.5").value, 3.5)
+    check_equal("the class of parse_value('12')", type(parse_value("12")), Number)
+    check_equal("parse_value('12')", describe(parse_value("12")), "12")
+    check_equal("parse_value('3.5')", describe(parse_value("3.5")), "3.5")
 
 
 def test_a_name():
-    result = parse_value("price")
-    check_equal("parse_value('price') is a Name", isinstance(result, Name), True)
-    check_equal("its name", result.name, "price")
+    check_equal("the class of parse_value('price')", type(parse_value("price")), Name)
+    check_equal("parse_value('price')", describe(parse_value("price")), "price")
 
 
 def test_a_sign_is_a_mistake():

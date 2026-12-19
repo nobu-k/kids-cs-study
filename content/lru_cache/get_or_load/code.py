@@ -1,4 +1,4 @@
-def get_or_load(self, key, load):
+def get_or_load(self, key: str, load: Callable[[str], int]) -> int:
     """Returns the value for `key`. If it is unknown, gets it from `load(key)` and stores it."""
     #: begin
     value = self.get(key)

@@ -1,4 +1,4 @@
-def check(key, expected_value, expected_list):
+def check(key: str, expected_value: int | None, expected_list: str) -> None:
     cache = cache_of(5, [("C", 3), ("A", 1), ("B", 2)])
     check_equal(f"get({key!r}) with the list C=3 A=1 B=2", cache.get(key), expected_value)
     check_equal(f"the list after get({key!r})", describe(cache), expected_list)

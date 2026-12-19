@@ -1,9 +1,9 @@
-def check(expression, variables, expected):
+def check(expression: Expression, variables: dict[str, float], expected: float) -> None:
     what = f"evaluate of {describe(expression)} with {variables}"
     check_equal(what, evaluate(expression, variables), expected)
 
 
-def operation(left, operator, right):
+def operation(left: Expression, operator: str, right: Expression) -> Operation:
     return Operation(left, operator, right)
 
 

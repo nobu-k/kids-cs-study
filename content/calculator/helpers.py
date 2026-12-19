@@ -1,5 +1,8 @@
 # Functions used by the tests.
-def describe(expression):
+from collections.abc import Callable
+
+
+def describe(expression: Expression) -> str:
     """Returns an expression as text, with brackets around every operation."""
     if isinstance(expression, Number):
         return f"{expression.value:g}"
@@ -11,7 +14,9 @@ def describe(expression):
     return repr(expression)
 
 
-def check_parse(parse, text, expected, rest=""):
+def check_parse(
+    parse: Callable[[list[str]], Expression], text: str, expected: str, rest: str = ""
+) -> None:
     """Compares the tree for the words of `text`, and the words that are left."""
     words = text.split()
     what = f"{parse.__name__}({words})"

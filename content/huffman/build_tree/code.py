@@ -1,4 +1,4 @@
-def build_tree(counts):
+def build_tree(counts: dict[str, int]) -> Branch:
     """Returns the tree for letters that occur as often as `counts` says."""
     heap = make_leaves(counts)
     #: begin

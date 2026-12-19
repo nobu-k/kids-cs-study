@@ -1,4 +1,4 @@
-def check(counts, expected):
+def check(counts: dict[str, int], expected: str) -> None:
     check_equal(f"build_tree({counts})", describe(build_tree(counts)), expected)
 
 

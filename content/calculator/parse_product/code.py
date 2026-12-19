@@ -1,4 +1,4 @@
-def parse_product(words):
+def parse_product(words: list[str]) -> Expression:
     """Takes a product from the front of `words` and returns its tree."""
     #: begin
     result = parse_factor(words)

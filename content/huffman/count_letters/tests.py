@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: dict[str, int]) -> None:
     check_equal(f"count_letters({text!r})", count_letters(text), expected)
 
 

@@ -1,4 +1,4 @@
-def distance(a, b):
+def distance(a: str, b: str) -> int:
     """Returns the smallest number of changes that turn `a` into `b`."""
     #: begin
     row = list(range(len(b) + 1))

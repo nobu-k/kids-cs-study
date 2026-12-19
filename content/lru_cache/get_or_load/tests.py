@@ -1,9 +1,9 @@
-def check(capacity, keys, expected_loads):
+def check(capacity: int, keys: list[str], expected_loads: list[str]) -> None:
     """Asks for the length of each key, and compares for which ones it had to be calculated."""
     cache = Cache(capacity)
     loads = []
 
-    def load(key):
+    def load(key: str) -> int:
         loads.append(key)
         return len(key)
 

@@ -1,4 +1,4 @@
-def suggest(word, root, ranks):
+def suggest(word: str, root: Node, ranks: dict[str, int]) -> list[str]:
     """Returns the three best words for a wrong `word`. `ranks` contains the rank of each word."""
     #: begin
     similar = similar_words(word, root, 2)

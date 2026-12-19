@@ -1,4 +1,4 @@
-def check(capacity, pairs, key, value, expected):
+def check(capacity: int, pairs: list[tuple[str, int]], key: str, value: int, expected: str) -> None:
     cache = cache_of(capacity, pairs)
     what = f"the list {describe(cache)} with capacity {capacity} after put({key!r}, {value})"
     cache.put(key, value)

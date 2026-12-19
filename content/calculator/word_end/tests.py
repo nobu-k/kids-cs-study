@@ -1,4 +1,4 @@
-def check(text, start, expected):
+def check(text: str, start: int, expected: int) -> None:
     check_equal(f"word_end({text!r}, {start})", word_end(text, start), expected)
 
 

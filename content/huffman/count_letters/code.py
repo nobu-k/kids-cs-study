@@ -1,4 +1,4 @@
-def count_letters(text):
+def count_letters(text: str) -> dict[str, int]:
     """Returns how often each letter occurs in `text`."""
     #: begin
     counts = {}

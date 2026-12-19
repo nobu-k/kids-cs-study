@@ -1,4 +1,4 @@
-def split_words(text):
+def split_words(text: str) -> list[str]:
     """Returns the numbers, names and signs of `text` as a list of texts."""
     #: begin
     words = []

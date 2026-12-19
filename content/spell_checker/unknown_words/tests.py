@@ -1,7 +1,7 @@
 DICTIONARY = {"the", "dog", "and", "cat", "mouse"}
 
 
-def check(text, expected):
+def check(text: str, expected: list[str]) -> None:
     check_equal(f"unknown_words({text!r}, dictionary)", unknown_words(text, DICTIONARY), expected)
 
 

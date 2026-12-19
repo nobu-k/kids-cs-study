@@ -1,4 +1,4 @@
-def _unlink(self, entry):
+def _unlink(self, entry: Entry) -> None:
     """Takes `entry` out of the list."""
     #: begin
     entry.previous.next = entry.next

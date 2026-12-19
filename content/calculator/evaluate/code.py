@@ -1,4 +1,4 @@
-def calculate(left, operator, right):
+def calculate(left: float, operator: str, right: float) -> float:
     """Returns the result of a single operation."""
     if operator == "+":
         return left + right
@@ -9,7 +9,7 @@ def calculate(left, operator, right):
     return left / right
 
 
-def evaluate(expression, variables):
+def evaluate(expression: Expression, variables: dict[str, float]) -> float:
     """Returns the value of `expression`. `variables` contains the values of the names."""
     #: begin
     if isinstance(expression, Number):

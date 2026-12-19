@@ -1,4 +1,4 @@
-def check(text, codes, expected):
+def check(text: str, codes: dict[str, str], expected: str) -> None:
     check_equal(f"encode({text!r}, {codes})", encode(text, codes), expected)
 
 

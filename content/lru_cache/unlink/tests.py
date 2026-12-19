@@ -1,4 +1,4 @@
-def check(pairs, key, expected):
+def check(pairs: list[tuple[str, int]], key: str, expected: str) -> None:
     cache = cache_of(5, pairs)
     cache._unlink(cache._entries[key])
     check_equal(f"the list {describe(cache_of(5, pairs))} after taking out {key}", describe(cache), expected)

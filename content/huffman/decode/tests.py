@@ -1,4 +1,4 @@
-def check(bits, tree, expected):
+def check(bits: str, tree: Branch, expected: str) -> None:
     check_equal(f"decode({bits!r}, {describe(tree)})", decode(bits, tree), expected)
 
 

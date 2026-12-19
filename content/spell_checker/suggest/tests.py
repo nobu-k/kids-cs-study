@@ -1,4 +1,4 @@
-def check(word, words, expected):
+def check(word: str, words: list[str], expected: list[str]) -> None:
     """`words` begins with the most common word."""
     ranks = {word: rank for rank, word in enumerate(words)}
     what = f"suggest({word!r}) with the words {words}, the most common one first"

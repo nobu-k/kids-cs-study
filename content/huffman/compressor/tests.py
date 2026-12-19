@@ -11,7 +11,7 @@ def test_how_much_smaller():
     text = text if len(set(text)) > 1 else TEXT
     bits, tree = compress(text)
     counts, codes = count_letters(text), letter_codes(tree)
-    for letter in sorted(counts, key=counts.get, reverse=True)[:8]:
+    for letter in sorted(counts, key=lambda letter: counts[letter], reverse=True)[:8]:
         print(f"      {letter!r:<6} {counts[letter]:>7} times   {codes[letter]}")
     before = 8 * len(text.encode())
     print(f"      before: {before} bits, after: {len(bits)} bits, {100 * len(bits) / before:.0f} % of the original")

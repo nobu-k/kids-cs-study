@@ -1,5 +1,5 @@
 # Functions used by the tests.
-def cache_of(capacity, pairs):
+def cache_of(capacity: int, pairs: list[tuple[str, int]]) -> Cache:
     """Creates a cache without using its methods. The first pair is the most recently used one."""
     cache = Cache(capacity)
     for key, value in pairs:
@@ -11,7 +11,7 @@ def cache_of(capacity, pairs):
     return cache
 
 
-def describe(cache):
+def describe(cache: Cache) -> str:
     """Returns the entries as text, from the most to the least recently used one."""
     entries = []
     entry = cache._ends.next
