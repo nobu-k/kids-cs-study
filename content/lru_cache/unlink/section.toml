@@ -1,0 +1,8 @@
+title = "unlink: take an entry out of the middle"
+summary = "A list that can be followed in both directions."
+show_baseline = true
+hints = [
+    "Two entries have to change: the one before and the one after. The entry itself may keep its old links, because nobody uses them anymore.",
+    "The entry after the previous one becomes the entry's next one. The entry before the next one becomes the entry's previous one.",
+]
+animation = "unlink"
