@@ -1,0 +1,8 @@
+title = "best_values: pack the knapsack"
+summary = "A table with two directions."
+hints = [
+    "The first row, for no items, consists of zeros. Begin with a table that contains only this row, and append one row for each item.",
+    "The row for an item needs only the row before it. Leaving the item gives `previous[c]`. Taking it gives `value + previous[c - weight]`.",
+    "Taking an item is only possible if its weight is not greater than c. If it is possible, the entry is the larger one of the two numbers.",
+]
+animation = "knapsack"

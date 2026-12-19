@@ -8,5 +8,6 @@ topic(
         "climb_stairs",
         "fewest_coins",
         "chosen_coins",
+        "best_values",
     ],
 )
