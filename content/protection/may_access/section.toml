@@ -1,0 +1,16 @@
+title = "may_access: who are you?"
+summary = "Owner, group, or somebody else."
+hints = [
+    "If the user is the owner, the first three bits count. If not, but the user is in the group of the file, the next three. Otherwise, the last three.",
+    "Shift the mode by 6, 3 or 0 bits. Then read is 4, write is 2, and execute is 1.",
+]
+animation = "protection/may_access"
+
+[[questions]]
+question = "Why should you not work as the administrator all day?"
+choices = [
+    "Each program you start could then change everything",
+    "The computer becomes slower",
+    "Files get lost on their own",
+]
+explanation = "A harmful program has the rights of its user. With few rights, it can do little."

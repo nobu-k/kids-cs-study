@@ -1,0 +1,16 @@
+title = "check_password: do not store it"
+summary = "How can you check something that you do not know?"
+hints = [
+    "Put the salt in front of the given password, and calculate the `digest` of both together.",
+    "If the result is the stored number, the password was right.",
+]
+animation = "protection/check_password"
+
+[[questions]]
+question = "A website sends you your old password by email when you have forgotten it. What does that tell you?"
+choices = [
+    "It stores passwords in a readable form, which is dangerous",
+    "It has a very good memory",
+    "Its passwords are encrypted well",
+]
+explanation = "If it can read your password, so can a thief. A good website can only let you choose a new one."

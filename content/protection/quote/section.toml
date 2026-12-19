@@ -1,0 +1,16 @@
+title = "quote: data is not a program"
+summary = "The most famous security hole of all."
+hints = [
+    "Every `'` in the text becomes `''`: two of them stand for a letter, not for the end.",
+    "Then put one `'` in front of it and one behind it.",
+]
+animation = "protection/quote"
+
+[[questions]]
+question = "Is it enough to forbid the letter `'` in names?"
+choices = [
+    "No, people like O'Brien could not sign up",
+    "Yes, nobody needs it",
+    "No, because it makes the query slower",
+]
+explanation = "The data is not the problem. The problem is to mix it with the program."

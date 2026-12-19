@@ -1,0 +1,7 @@
+title = "safe_path: do not leave the folder"
+summary = "Two dots that open every door."
+hints = [
+    "Split the path at `/`, and collect the parts. `..` removes the last one. Skip `.` and empty parts.",
+    "If there is a `..` but nothing to remove, the path leaves the folder: return `None`.",
+]
+animation = "protection/safe_path"

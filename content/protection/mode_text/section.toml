@@ -1,0 +1,7 @@
+title = "mode_text: nine bits for each file"
+summary = "What does ´rwxr-x---´ mean?"
+hints = [
+    "Go through the letters `rwxrwxrwx`. The first one belongs to the bit 8, the last one to the bit 0.",
+    "If the bit is set, take the letter, otherwise a `-`. The bit `i` of a number is `mode >> i & 1`.",
+]
+animation = "protection/mode_text"

@@ -1,0 +1,7 @@
+title = "may_call: a program in a box"
+summary = "What does a calculator need the network for?"
+hints = [
+    "Go through the rules in order. The first one that fits decides.",
+    "A rule fits if its name is the call, or `*`. If none fits, the answer is no.",
+]
+animation = "protection/may_call"
