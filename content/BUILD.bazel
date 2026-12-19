@@ -47,6 +47,7 @@ course(
         "//content/garbage_collection",
         "//content/automata",
         "//content/cellular_automata",
+        "//content/network",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

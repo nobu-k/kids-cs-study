@@ -1,0 +1,16 @@
+title = "next_speed: share the internet"
+summary = "Nobody is in charge, and it works anyway."
+hints = [
+    "There are only two cases: a packet was lost, or everything has arrived.",
+    "Half of the speed, but at least 1: use `max`.",
+]
+
+[[questions]]
+question = "Why does a sender become slower when packets are lost?"
+choices = [
+    "Lost packets mean that the network is too full",
+    "It has to calculate more checksums",
+    "The receiver asks it to",
+    "The packets have become larger",
+]
+explanation = "If all senders became faster instead, soon nothing would arrive anymore. This happened in 1986, and then this rule was invented."

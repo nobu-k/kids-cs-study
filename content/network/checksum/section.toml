@@ -1,0 +1,17 @@
+title = "checksum: did it arrive correctly?"
+summary = "One more number that finds most mistakes."
+hints = [
+    "Add up all the bytes.",
+    "The result has to fit into one byte, so take the remainder of the division by 256.",
+]
+animation = "network-checksum"
+
+[[questions]]
+question = "The checksum is right. Is the message certainly right, too?"
+choices = [
+    "No, two mistakes can cancel each other out",
+    "Yes, that is what it is for",
+    "Yes, if the message is short",
+    "No, the checksum is always wrong at some point",
+]
+explanation = "If one byte becomes larger by 1 and another one smaller by 1, the sum stays the same. Better checksums make this very unlikely."

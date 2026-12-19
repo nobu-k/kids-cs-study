@@ -1,0 +1,17 @@
+title = "next_hop: which way?"
+summary = "Every router knows only the next step."
+hints = [
+    "Go through the table. Only the entries whose beginning fits the address are interesting: `startswith` in Python, `starts_with` in Rust.",
+    "Of those, take the one with the longest beginning.",
+]
+animation = "network-prefix"
+
+[[questions]]
+question = "Why does a router prefer the longest beginning that fits?"
+choices = [
+    "It describes the destination most exactly",
+    "It leads to the fastest wire",
+    "It comes first in the table",
+    "It needs less memory",
+]
+explanation = "“Germany, Berlin” is a better hint than only “Germany”."

@@ -1,0 +1,18 @@
+title = "window: do not wait for each one"
+summary = "Several packets can be on their way at the same time."
+hints = [
+    "First find the oldest packet that is not confirmed: begin at 0, and go on as long as the number is in `confirmed`.",
+    "The window begins there and contains `size` numbers. But it must not go beyond the last packet, `count - 1`.",
+    "Of these numbers, return those that are not confirmed yet.",
+]
+animation = "network-window"
+
+[[questions]]
+question = "A packet needs 100 ms to New York and back, and contains 1500 bytes. How much can you send per second if you wait for each confirmation?"
+choices = [
+    "15,000 bytes",
+    "150,000 bytes",
+    "1.5 million bytes",
+    "As much as the wire can carry",
+]
+explanation = "Ten packets per second, even if the wire is extremely fast. A window of 1000 packets makes it 1000 times faster."

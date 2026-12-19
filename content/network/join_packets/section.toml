@@ -1,0 +1,17 @@
+title = "join_packets: the right order"
+summary = "Packets overtake each other, get lost, or arrive twice."
+hints = [
+    "Put the packets into a dictionary, with the number as the key. A packet that arrives twice then does no harm.",
+    "Go through the numbers from 0 to `count - 1`. If one is missing, return `None`. Otherwise join the parts.",
+]
+animation = "network-join"
+
+[[questions]]
+question = "What is the number in each packet good for?"
+choices = [
+    "The receiver can sort them, and notices what is missing",
+    "The packets find their way through the network",
+    "The receiver knows who has sent them",
+    "The packets become smaller",
+]
+explanation = "It also recognizes a packet that arrives twice."

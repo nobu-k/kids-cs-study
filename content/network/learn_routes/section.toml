@@ -1,0 +1,8 @@
+title = "learn_routes: gossip among neighbors"
+summary = "How the routers find the shortest ways together."
+hints = [
+    "Go through everything that the neighbor knows. Your distance to a destination through this neighbor is `cost` plus its distance.",
+    "Write it down if the destination is new, or if the new way is shorter than the one that you know.",
+    "Return whether something has changed.",
+]
+animation = "network-routes"

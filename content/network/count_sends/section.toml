@@ -1,0 +1,17 @@
+title = "count_sends: again, until it works"
+summary = "The answer to lost packets is patience."
+hints = [
+    "Use a loop that sends the packet and counts. It ends when the confirmation has arrived.",
+    "The packet and the confirmation travel separately, and each can be lost. If `wire()` returns `False` for the packet, there is no confirmation at all: do not call `wire` for it.",
+]
+animation = "network-resend"
+
+[[questions]]
+question = "The sender gets no confirmation. What does it know?"
+choices = [
+    "Only that the packet or the confirmation was lost",
+    "The packet was lost",
+    "The receiver is switched off",
+    "The packet has arrived, but with mistakes",
+]
+explanation = "So it sends the packet again, and the receiver must be able to handle a packet that arrives twice."

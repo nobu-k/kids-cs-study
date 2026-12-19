@@ -1,0 +1,16 @@
+title = "split_message: packets"
+summary = "Nobody may block the wire for hours."
+hints = [
+    "The first packet begins at position 0, the next one at `size`, then at `2 * size`, and so on.",
+    "A slice may end behind the end of the text in Python. In Rust, `chunks` does all of this.",
+]
+
+[[questions]]
+question = "Why is a large file not sent as a single piece?"
+choices = [
+    "After a mistake, only one small packet has to be sent again",
+    "Small packets travel faster through the wire",
+    "The receiver would not know the length",
+    "It would need a checksum",
+]
+explanation = "And many computers can share the same wire: their packets take turns."
