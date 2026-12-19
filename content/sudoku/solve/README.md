@@ -27,8 +27,7 @@ Write `solve`. It fills the grid and returns true. If there is no solution, it r
 the grid must be the same as before.
 
 `choose_cell` is a *function*. Call it as `choose_cell(grid)` to get the next empty cell, or `None`.
-The tests use `first_empty` from the last section. So you can exchange the rule later without
-changing `solve`.
+The tests use `first_empty` from the last section.
 
 ### Cost
 

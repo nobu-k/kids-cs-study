@@ -1,5 +1,4 @@
-To delete an element, you first have to find it, as always. This section is about what comes after that: how to
-remove the element at the **root** of a tree. It depends on the children of the node:
+How do you remove the element at the **root** of a tree? It depends on the children of the node:
 
 **None or one child:** the child, if there is one, takes the place of the node. You know this from
 `remove_min`.

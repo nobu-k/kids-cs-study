@@ -1,5 +1,5 @@
-The words are still a flat list. Which operation comes first? To answer this once and for all, the
-calculator uses a **tree**. Each operation is a node, and its two sides are its children:
+Which operation comes first? To answer this, the calculator uses a **tree**. Each operation is a
+node, and its two sides are its children:
 
 ```text
 2 * (3 + 4)                     2 * 3 + 4
@@ -13,8 +13,7 @@ calculator uses a **tree**. Each operation is a node, and its two sides are its 
 
 The tree needs no brackets. What is deeper is calculated first.
 
-Before you write the part that builds the tree, write the part that uses it. This way you know
-exactly what the tree must look like.
+The part that uses the tree comes first. This way you know exactly what the tree must look like.
 
 ### Model
 
@@ -30,5 +29,5 @@ names, for example `{"x": 5}`.
 - The value of a name is in `variables`. If it is not there, report an error: in Python with `raise
   ValueError(f"unknown name {expression.name}")`, in Rust by returning `Err(format!("unknown name
   {name}"))`.
-- The value of an operation depends on the values of its two sides. How do you get those? Once you have them,
-  `calculate` knows the four operators. It is provided.
+- The value of an operation depends on the values of its two sides. How do you get those? Then
+  `calculate` (provided) does the rest.

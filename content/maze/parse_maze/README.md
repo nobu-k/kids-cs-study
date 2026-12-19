@@ -12,18 +12,16 @@ one. `S` is the start, `G` is the goal, and `#` is a wall:
 
 ### The plan
 
-You see the way at once, but a computer does not. Before you write code for a puzzle, answer three
-questions:
+Three questions come before the code of a puzzle:
 
-1. **Model:** How can the puzzle be described with something that you know already? Here, every free
-   cell is a *node*. Two free cells next to each other are connected by an *edge*. So a maze is a
-   **graph**, and a way out is a path in this graph.
-2. **Data structure:** What has to be stored? The map, as a table of characters. For the search, a
-   *queue* with the cells to visit, and a *hash map* that remembers how each cell was reached.
-3. **Algorithm:** What finds the answer? All steps have the same length, and we want as few as
-   possible. That is what **breadth-first search** does.
+1. **Model:** Every free cell is a *node*, and neighbors are connected by an *edge*. So a maze is a
+   **graph**, and a way out is a path in it.
+2. **Data structure:** A table of characters for the map, a *queue* with the cells to visit, and a
+   *hash map* that remembers how each cell was reached.
+3. **Algorithm:** All steps have the same length, and we want as few as possible. That is what
+   **breadth-first search** does.
 
-Each section solves one small part, and the last one puts the parts together.
+Each section solves one small part.
 
 ### Your task
 

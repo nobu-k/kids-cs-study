@@ -1,5 +1,5 @@
-How do the words become a tree? The trick is to describe the input with a few rules, and to write one function
-for each rule:
+How do the words become a tree? Describe the input with a few rules, and write one function for each
+of them:
 
 ```text
 sum       one or more products, with + or - between them

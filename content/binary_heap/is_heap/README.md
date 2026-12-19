@@ -1,6 +1,5 @@
-In a hospital, the patient who came first is not always treated first. A **priority queue** always
-hands out the most urgent element, which is the *smallest* one here. Sorting everything again and
-again would be slow. A **binary heap** does just enough work to know the smallest element.
+A **priority queue** always hands out the most urgent element, which is the *smallest* one here. A
+**binary heap** does just enough work to know it.
 
 A heap is a tree in which every element has up to two *children* below it. There is only one rule:
 **no element is smaller than its parent.** So the smallest element must be at the top, the *root*.
@@ -15,10 +14,10 @@ A heap is a tree in which every element has up to two *children* below it. There
    8   7
 ```
 
-The left and the right side are independent of each other. Here, 3 is above 4 and 7, but next to 2.
+The two sides are independent: 3 is above 4 and 7, but next to 2.
 
-The tree has no gaps: each level is filled from left to right. Therefore it needs no nodes and
-links. The levels are simply written into an array, one after the other:
+Each level is filled from left to right. So the tree needs no links: the levels are written into an
+array, one after the other:
 
 ```text
 position     0   1   2   3   4   5   6   7   8

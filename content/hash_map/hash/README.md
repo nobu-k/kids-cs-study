@@ -15,7 +15,7 @@ bucket 3   ant: 5, cow: 3
 ```
 
 To find "cat", only the entries of bucket 2 have to be compared. When several keys share a bucket,
-like "ant" and "cow", that is called a *collision*. It is normal, as long as there are not too many.
+like "ant" and "cow", that is a *collision*.
 
 ### Your task
 
@@ -29,9 +29,9 @@ new hash = hash * 31 + byte
 For "cat", whose bytes are 99, 97 and 116, this gives 99, then 99 * 31 + 97 = 3166, and then 3166 *
 31 + 116 = 98262.
 
-The hash of a long text would get huge, so only the last 64 bits are kept. In Python, calculate `%
-2**64` after each step. In Rust, use `u64` with `wrapping_mul` and `wrapping_add`, which drop the
-other bits. `key.encode()` (Python) and `key.bytes()` (Rust) return the bytes.
+Keep only the last 64 bits, because the hash of a long text would get huge: in Python, calculate `%
+2**64` after each step, and in Rust, use `u64` with `wrapping_mul` and `wrapping_add`.
+`key.encode()` (Python) and `key.bytes()` (Rust) return the bytes.
 
 ### What makes a good hash function?
 

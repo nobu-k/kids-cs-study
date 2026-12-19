@@ -1,5 +1,5 @@
-Large numbers have a small number of different **digits**: only ten. **Radix sort** sorts the
-numbers by their last digit, then by the digit before it, and so on up to the first one.
+**Radix sort** sorts the numbers by their last digit, then by the digit before it, and so on up to
+the first one.
 
 ```text
               by the ones     by the tens     by the hundreds
@@ -9,10 +9,8 @@ numbers by their last digit, then by the digit before it, and so on up to the fi
    90              ..              ..              ..
 ```
 
-It is surprising that this works. Shouldn't sorting by the tens destroy the order of the ones? It
-does not, if the method is **stable**: numbers with the same digit must stay in the order in which
-they were. Then 24 comes before 29 at the end, because it did so after the first round, and the
-second round does not swap two numbers with the same tens digit.
+This works if the method is **stable**: numbers with the same digit stay in the order in which they
+were. Then 24 comes before 29 at the end, because it did so after the first round.
 
 ### Algorithm
 

@@ -1,6 +1,5 @@
-X takes the first cell, O the second one, and X the third one. Or X begins with the third cell, O
-takes the second one, and X the first one. The games are different, but the **board is the same**.
-And what happens next does not depend on how the board came about.
+Different games can lead to the **same board**. And what happens next does not depend on how the
+board came about.
 
 ```text
 X . .  -->  X O .  -->  X O X

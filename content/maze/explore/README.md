@@ -13,14 +13,12 @@ one step away, after two seconds those that are two steps away, and so on:
 ### Algorithm
 
 That is **breadth-first search**. It takes a cell from the front of the queue and puts its new
-neighbors at the end. So the cells are visited in the order of their distance, and each of them is
-found on a shortest way.
+neighbors at the end, so each cell is found on a shortest way.
 
 ### Data structure
 
-In the topic about graph search, the nodes were numbers, and lists could be used to store something
-for each node. Here, the nodes are pairs. A **hash map** can have pairs as keys. It stores two
-things at once:
+The nodes are pairs here, so a **hash map** takes the place of the lists. It stores two things at
+once:
 
 - A cell that is a key *has been found*, so it must not be put into the queue again.
 - The value is the cell *from which* it was found. The next section needs it for the way back.

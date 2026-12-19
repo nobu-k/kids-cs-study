@@ -1,6 +1,5 @@
-If you take the 7 and the 8 out of the frame and put them back the wrong way round, the puzzle has
-**no solution**. A search would go through all 181,440 boards before it notices. There is a much
-faster way to find out.
+If you take the 7 and the 8 out of the frame and swap them, the puzzle has **no solution**. A search
+would go through all 181,440 boards before it notices.
 
 ### Model
 
@@ -13,17 +12,16 @@ one comes first:
 8 7
 ```
 
-What does a move do to the number of inversions?
+What does a move change?
 
-- If a tile moves to the **left or right**, the order of the tiles does not change at all.
-- If a tile moves **up or down**, it jumps over exactly two other tiles in this order. Each of these
-  two pairs either becomes an inversion or stops being one. So the number changes by 2, or it stays
-  the same.
+- A move to the **left or right** does not change the order.
+- A move **up or down** jumps over two other tiles. Each of these pairs becomes an inversion or
+  stops being one, so the number changes by 2 or stays the same.
 
 In both cases, an even number stays even, and an odd number stays odd. The solved board has 0
 inversions. So from a board with an *odd* number, you will never get there.
 
-It is also true that all boards with an even number can be solved, but that is harder to prove.
+All boards with an even number can be solved, but that is harder to prove.
 
 ### Your task
 

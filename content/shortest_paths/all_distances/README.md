@@ -1,6 +1,5 @@
-Road atlases have a table with the distances between all large cities. You could run one of the
-previous algorithms once for every city. The **Floyd-Warshall algorithm** calculates the whole table
-at once, and it is surprisingly short.
+Road atlases have a table with the distances between all large cities. The **Floyd-Warshall
+algorithm** calculates the whole table at once, and it is surprisingly short.
 
 At first, the table contains only the edges. Then one node after the other is allowed as a
 **stopover**. For each pair of nodes a and b, the question is: is it shorter to go from a to the

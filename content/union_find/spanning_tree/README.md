@@ -12,9 +12,8 @@ little as possible?
         8
 ```
 
-The result never has a circle. If it had one, you could leave out one of its cables and everything
-would still be connected. A choice of edges that connects everything without a circle is called a
-**spanning tree**.
+The result has no circle, because you could leave out one of its cables. A choice of edges that
+connects everything without a circle is called a **spanning tree**.
 
 ### Algorithm
 
@@ -22,8 +21,7 @@ Be greedy: look at the cables from the cheapest to the most expensive one. Buy a
 connects two houses that are not connected yet. Otherwise it would close a circle, so leave it out.
 
 This is **Kruskal's algorithm**. It is remarkable that such a simple strategy always finds the
-cheapest solution. In most problems, taking the best looking choice at every moment leads to a bad
-result.
+cheapest solution.
 
 ### Your task
 

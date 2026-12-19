@@ -11,13 +11,11 @@ code: 0 for left, 1 for right. So letters close to the root have short codes.
           c: 1 d: 1 b: 2 r: 2
 ```
 
-There is a second advantage. Codes have different lengths, so how do you know where one ends and the
-next one begins? Since letters are only at the ends of the ways, no code is the beginning of another
-one, and there is no need for a separator.
+Since letters are only at the ends of the ways, no code is the beginning of another one. So there is
+no need for a separator between the codes.
 
-The tree is built from the bottom. At the beginning, each letter is a tree of its own, with a single leaf. The
-next section unites them, the rarest ones first. "The rarest one" is a job for a **heap**, and `MinHeap` is
-provided.
+The tree is built from the bottom. At first, each letter is a tree of its own. The next section
+unites them, the rarest ones first. That is a job for a **heap**, and `MinHeap` is provided.
 
 ### Your task
 

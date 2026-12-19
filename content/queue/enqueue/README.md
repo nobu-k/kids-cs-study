@@ -1,9 +1,8 @@
 A **queue** works like the line at a counter: new elements join at the back, and the element that
 has waited longest leaves from the front.
 
-Could you use a vector? Adding at the end is fast. But removing the first element moves all the
-others, which is slow. A queue avoids that by leaving the elements where they are. Instead it
-remembers where the first one is:
+In a vector, removing the first element moves all the others. A queue leaves the elements where they
+are, and remembers where the first one is:
 
 - **buffer**: a fixed number of slots, as in a vector;
 - **front**: the slot of the first element;

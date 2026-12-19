@@ -1,6 +1,6 @@
-The edit distance of two words is the smallest number of letters that you have to insert, delete or
-replace to turn one into the other. The chapter Dynamic programming calculates it with a table. Here
-is the table for `lane`, the word that somebody typed, and `plan` from the dictionary:
+The edit distance is the smallest number of letters that you have to insert, delete or replace to
+turn one word into another. Here is its table for the typed word `lane` and `plan` from the
+dictionary:
 
 ```text
             l   a   n   e       <- word
@@ -11,12 +11,11 @@ is the table for `lane`, the word that somebody typed, and `plan` from the dicti
     n   4   3   2   1   2
 ```
 
-Look at it from a different side: each row only depends on the row **above it** and on **one
-letter**. So you can calculate it as you go through the letters of a word, and throw old rows away.
-This will be very useful in the trie.
+Each row only depends on the row **above it** and on **one letter**. So you can calculate it as you
+go through the letters of a word, and throw old rows away.
 
-The row after the letters `pla` is 3, 2, 1, 2, 3. It contains the distances from `pla` to each
-beginning of `lane`: to nothing, `l`, `la`, `lan`, and `lane`.
+The row after `pla` is 3, 2, 1, 2, 3: the distances from `pla` to nothing, `l`, `la`, `lan`, and
+`lane`.
 
 ### Your task
 

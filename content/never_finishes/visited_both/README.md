@@ -5,26 +5,23 @@ The program below is correct, and it looks harmless: a single loop, and a questi
 
 ### First, watch it
 
-Press **Run**. The table shows how long it takes for small concerts, and then for a festival with a
-million visitors (8 million in Rust). When you have seen enough, press **Stop**. (Rust programs are
-stopped after 10 seconds anyway.)
+Press **Run**. The table shows the times for small concerts, and then for a festival with a million
+visitors (8 million in Rust). Press **Stop** when you have seen enough.
 
-Compare the times in the table: the number of visitors doubles from row to row. What happens to the time?
+The number of visitors doubles from row to row. What happens to the time?
 
 ### What has happened?
 
-There is a second loop, and you cannot see it. A list does not know where its elements are. To answer
-`visitor in second`, it has to look at them one by one, up to a million times. And this happens for every
-single visitor of the first concert:
+There is a second loop that you cannot see. To answer `visitor in second`, the list has to look at
+its elements one by one. And this happens for every single visitor:
 
 ```text
 1,000 visitors:          1,000 ·     1,000  =          1 million steps       no problem
 1,000,000 visitors:  1,000,000 · 1,000,000  =  1,000,000 million steps       more than an hour
 ```
 
-This is O(n²). Twice as many visitors take **four times** as long, a thousand times as many take **a
-million times** as long. That is what makes it so dangerous: with the small lists that you try at home,
-everything is fine. The trouble begins when the program is a success.
+This is O(n²). With the small lists that you try at home, everything is fine. The trouble begins
+when the program is a success.
 
 ### Your task
 

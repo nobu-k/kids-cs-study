@@ -7,19 +7,16 @@ cold  ->  cord  ->  card  ->  ward  ->  warm
 
 ### The plan
 
-Before you write code for a puzzle, answer three questions:
+Three questions come before the code:
 
-1. **Model:** Where is the graph? There are no places and no roads, but there are *words*, and
-   *steps* from one word to another. So every word is a node, and two words are connected by an edge
-   if they differ in exactly one letter. A ladder is a path in this graph.
-2. **Data structure:** How do you find the neighbors of a word quickly? Comparing it with all other
-   words takes a long time if the list is long. A **hash map** will do much better.
+1. **Model:** Every word is a node, and two words are connected by an edge if they differ in exactly
+   one letter. A ladder is a path in this graph.
+2. **Data structure:** Comparing a word with all others takes long. A **hash map** finds its
+   neighbors faster.
 3. **Algorithm:** We want the ladder with the fewest steps, and all steps count the same. That is a
    case for **breadth-first search**, as in the maze.
 
 Do you see that this is nearly the same puzzle as the maze? Only the model shows it.
-
-Each section solves one small part, and the last one puts the parts together.
 
 ### Your task
 

@@ -1,5 +1,5 @@
-A graph can consist of several parts that are not connected, such as groups of friends who do not
-know each other, or islands without a bridge. Such a part is called a **connected component**:
+A graph can consist of several parts that are not connected, such as islands without a bridge. Such
+a part is called a **connected component**:
 
 ```text
 0 ----- 1        3 ----- 4        6

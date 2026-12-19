@@ -1,5 +1,5 @@
-Eight tiles lie in a frame with nine places. You can slide a tile into the gap if it is next to it.
-Put the tiles into the right order:
+Eight tiles lie in a frame with nine places. A tile next to the gap can slide into it. Put them into
+the right order:
 
 ```text
 8 1 3          1 2 3
@@ -9,18 +9,14 @@ Put the tiles into the right order:
 
 ### The plan
 
-Before you write code for a puzzle, answer three questions:
+Three questions come before the code:
 
-1. **Model:** What are the nodes of the graph? Not the tiles, and not the places. A node is a
-   **whole board**, i.e. one situation of the puzzle. Each move leads from one board to another. The
-   solution is a path from the given board to the solved one.
-2. **Data structure:** There are 181,440 boards that can be reached, so do not store the graph.
-   Calculate the next boards when they are needed. And because the search has to remember boards in
-   a *hash map*, a board must be something that can be a **key**.
-3. **Algorithm:** You can *see* whether a board is nearly solved, so use this knowledge: **A\*** looks at the
-   promising boards first.
-
-Each section solves one small part, and the last one puts the parts together.
+1. **Model:** A node is a **whole board**, i.e. one situation of the puzzle, and an edge is a move.
+   The solution is a path to the solved board.
+2. **Data structure:** A *hash map* remembers the boards, so a board must be something that can be a
+   **key**.
+3. **Algorithm:** You can *see* whether a board is nearly solved. **A\*** uses this knowledge, and
+   looks at the promising boards first.
 
 ### Data structure
 
@@ -33,10 +29,10 @@ We store the nine places in one list, row after row, and write 0 for the gap:
                                                    6 7 8
 ```
 
-In Python, the board is a **tuple**. A list cannot be a key of a `dict`, because it could change
-later. In Rust, it is an array, which is copied when it is assigned.
+In Python, the board is a **tuple**, because a list cannot be a key of a `dict`. In Rust, it is an
+array.
 
 ### Your task
 
 Write `swapped`. It returns a **new** board in which the contents of two positions are exchanged.
-The old board stays as it is: it is another node of the graph, and the search still needs it.
+The old board stays as it is.

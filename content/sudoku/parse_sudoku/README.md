@@ -1,5 +1,5 @@
-Fill the empty cells so that every row, every column and every box of 3 x 3 cells contains each of
-the digits 1 to 9 once:
+Fill the empty cells so that every row, every column and every box contains each of the digits 1 to
+9 once:
 
 ```text
 5 3 . | . 7 . | . . .         5 3 4 | 6 7 8 | 9 1 2
@@ -17,17 +17,14 @@ the digits 1 to 9 once:
 
 ### The plan
 
-Before you write code for a puzzle, answer three questions:
+Three questions come before the code:
 
-1. **Model:** What is a solution? Every empty cell gets a digit, and no digit may be twice in a row,
-   column or box. So we have to make a *series of decisions* that must fit together.
-2. **Data structure:** The puzzle is a table with 9 x 9 numbers. To find out which digits are still
-   possible in a cell, a *set* is useful.
-3. **Algorithm:** Make the first decision, then the next one, and so on. If you get stuck, take the
-   last decision back and try another one. This is called **backtracking**. It is a depth-first
-   search: a node is a partly filled puzzle, and an edge is a digit that you write into a cell.
-
-Each section solves one small part, and the last one puts the parts together.
+1. **Model:** A solution is a *series of decisions* that fit together: a digit for each empty cell,
+   and none twice in a row, column or box.
+2. **Data structure:** A table with 9 x 9 numbers. A *set* tells which digits are still possible in
+   a cell.
+3. **Algorithm:** Make one decision after the other. If you get stuck, take the last one back and
+   try another one. This is called **backtracking**.
 
 ### Your task
 

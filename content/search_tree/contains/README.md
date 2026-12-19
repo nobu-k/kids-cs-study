@@ -1,6 +1,5 @@
-In a sorted array, binary search finds an element quickly. But inserting one is slow, because all
-elements behind it have to move. In a linked list, inserting is easy, but searching is slow. A
-**binary search tree** combines the advantages of both.
+Inserting into a sorted array is slow, and so is searching in a linked list. A **binary search
+tree** is good at both.
 
 A tree consists of nodes, like a linked list. But each node has links to up to *two* others, its
 **children**. The node at the top is the **root**. For every node:

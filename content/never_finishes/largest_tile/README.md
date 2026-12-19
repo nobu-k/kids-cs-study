@@ -1,6 +1,5 @@
-You want to cover a rectangular floor with square tiles. They must not be cut, and they should be as large
-as possible. How large are they? This is the largest number that divides both sides, the **greatest common
-divisor**.
+You want to cover a rectangular floor with square tiles that are as large as possible, without
+cutting them. Their size is the **greatest common divisor** of both sides.
 
 The program below tries all sizes, beginning with the shorter side:
 
@@ -10,14 +9,12 @@ The program below tries all sizes, beginning with the shorter side:
 
 ### First, watch it
 
-Press **Run**. The last test has a width and a height with 19 digits. Such large numbers are normal in
-cryptography, where they have hundreds of digits. Press **Stop** when you have seen enough.
+Press **Run**. The last test has sides with 19 digits. Press **Stop** when you have seen enough.
 
 ### What has happened?
 
-There is no loop inside of a loop here, and the data is tiny: only two numbers. But the loop runs up to
-`height` times, and that number is huge. With **one more digit**, it is 10 times as large. So with respect to
-the number of digits, this is exponential, just like the grains on the chessboard.
+The data is tiny, only two numbers. But the loop runs up to `height` times, and with **one more
+digit**, this is 10 times as many. So for the number of digits, the cost is exponential.
 
 ### The idea that saves it
 
@@ -29,13 +26,13 @@ It is 2,300 years old, and comes from **Euclid**. Put in the largest squares tha
  147 × 21      7 squares of 21, and nothing is left:  21 is the answer
 ```
 
-Why is that right? A tile that fits into both sides also fits into the strip. So the strip and the shorter
-side have the same answer as the whole floor, but they are much smaller.
+A tile that fits into both sides also fits into the strip. So the strip and the shorter side have
+the same answer as the whole floor.
 
 ### Your task
 
-Write `largest_tile` with this idea. Three steps were enough for 1071 × 462, and the old program would have
-needed 441.
+Write `largest_tile` with this idea. Three steps are enough for 1071 × 462. The old program needs
+441.
 
 ### Cost
 

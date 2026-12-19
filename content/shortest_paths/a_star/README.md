@@ -1,10 +1,9 @@
-Suppose you look for the way from Paris to Berlin. Dijkstra's algorithm would spread in all
-directions, and visit Bordeaux and Marseille before it gets to Berlin. But you know on a map that
-they are in the wrong direction. **A\*** (say "A star") uses such knowledge.
+From Paris to Berlin, Dijkstra's algorithm spreads in all directions, and visits Bordeaux first. On
+a map, you see that this is the wrong direction. **A\*** (say "A star") uses such knowledge.
 
 It needs an **estimate** for each node: how far is it to the goal at least? On a map, this can be
-the distance as the crow flies, because no road is shorter. Then it does not take the node that is
-nearest to the *start*, but the one for which the whole way seems to be the shortest:
+the distance as the crow flies. Then it takes the node for which the whole way seems to be the
+shortest:
 
 ```text
 distance from the start  +  estimate to the goal

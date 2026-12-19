@@ -1,6 +1,5 @@
-Can a weight be negative? A road cannot have a negative length. But if the weights are costs, some
-edges may bring money *in*, for example when an electric car charges its battery on the way
-downhill.
+Can a weight be negative? If the weights are costs, some edges may bring money *in*, for example
+when an electric car charges its battery on the way downhill.
 
 ```text
             2
@@ -12,15 +11,11 @@ downhill.
       2
 ```
 
-Dijkstra's algorithm takes the 1 first, because it seems to be nearer than the 2, and goes on from
-there with a distance that is not final. Depending on how it is written, the result is wrong, or it
-has to repeat a lot of work. The reason is that a way can get *shorter* when it goes on.
+Dijkstra's algorithm takes the 1 first, and goes on with a distance that is not final.
 
-The **Bellman-Ford algorithm** does not try to be clever about the order. It relaxes all edges of
-the graph, then all of them again, and so on. How often is that necessary? After the first round,
-all shortest ways with one edge have been found, after the second round those with two edges, and so
-on. A shortest way visits no node twice. So with n nodes it has at most n - 1 edges, and **n - 1
-rounds** are enough.
+The **Bellman-Ford algorithm** relaxes all edges of the graph, then all of them again, and so on.
+After the first round, all shortest ways with one edge have been found, after the second round those
+with two edges. A shortest way visits no node twice, so **n - 1 rounds** are enough for n nodes.
 
 ### Your task
 

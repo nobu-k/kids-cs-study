@@ -14,16 +14,14 @@ whole tower to the last peg, with these rules:
 
 ### The plan
 
-Before you write code for a puzzle, answer three questions:
+Three questions come before the code:
 
-1. **Model:** What describes a situation in this puzzle? Only which disks are on which peg. Colors
-   and the material do not matter. A number is enough for a disk: 1 is the smallest.
+1. **Model:** What matters is only which disks are on which peg. A number is enough for a disk: 1 is
+   the smallest.
 2. **Data structure:** You can reach only the top of each tower. You know a data structure like
    that: the **stack**. So the puzzle consists of three stacks.
-3. **Algorithm:** How do you find the right moves? Here, **recursion** does nearly all the work: to
-   move a large tower, you first have to move a smaller one.
-
-Each section solves one small part, and the last one puts the parts together.
+3. **Algorithm:** **Recursion** does nearly all the work: to move a large tower, you first have to
+   move a smaller one.
 
 ### Your task
 

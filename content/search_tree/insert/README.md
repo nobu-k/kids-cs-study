@@ -26,8 +26,7 @@ changed tree**:
 - If the element is there already, nothing changes.
 
 Usually the returned root is the node that the method was called with. Only an empty tree gets a new
-root. It may seem odd to store the same child again, but this pattern makes removing elements much
-easier later.
+root.
 
 In Rust, the method receives the tree itself, not a reference. `let Some(mut node) = link else { ...
 };` deals with the empty tree. `node.left.take()` moves the left tree out, so that you can pass it

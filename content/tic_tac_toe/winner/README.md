@@ -1,5 +1,4 @@
-In this chapter, you write a computer player for tic-tac-toe. Two players take turns and put their
-sign, X or O, into an empty cell. X begins. Who has three in a row, a column or a diagonal wins:
+You write a computer player for tic-tac-toe. Who has three in a row, a column or a diagonal wins:
 
 ```text
 X . .       X . .       X . X       X O X       X O X
@@ -7,22 +6,15 @@ X . .       X . .       X . X       X O X       X O X
 . . .       . . .       . . .       . . .       . X .
 ```
 
-In a maze, the walls do not move. Here, there is an **opponent** who wants the opposite of what you want.
-
 ### The plan
 
-Before you write code for a puzzle, answer three questions:
+Three questions come before the code:
 
-1. **Model:** A node is a board, and an edge is a move. All games together form a **tree**: the
-   empty board is the root, its children are the boards after the first move, and the leaves are the
-   finished games.
-2. **Data structure:** A board needs nine characters. The tree is not stored, because it can be
-   calculated. Later, a *hash map* remembers the results, because the same boards appear again and
-   again.
-3. **Algorithm:** At the leaves, you can see who has won. Go back from there to the root: X takes the best
-   result for X, and O the best one for O. This is called **minimax**.
-
-Each section solves one small part, and the last one puts the parts together.
+1. **Model:** A node is a board, and an edge is a move. All games together form a **tree** with the
+   empty board as its root.
+2. **Data structure:** The tree is calculated, not stored. Later, a *hash map* remembers results.
+3. **Algorithm:** Go back from the finished games to the root. X takes the best result for X, and O
+   the best one for O. This is called **minimax**.
 
 ### Data structure
 
@@ -35,7 +27,7 @@ X O .
                                             6 7 8
 ```
 
-In Python, it is a string, and in Rust an array of characters. Both can be keys of a hash map.
+It is a string in Python, and an array of characters in Rust.
 
 ### Your task
 
