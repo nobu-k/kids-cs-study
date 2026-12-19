@@ -1,2 +1,8 @@
 title = "has_cycle: detect circles"
 summary = "Knowing which nodes are still being visited."
+hints = [
+    "Set the state to active at the beginning of the visit, and to done at its end.",
+    "For each neighbor there are three cases. Active: there is a cycle. New: visit it, and if this visit finds a cycle, return True, too. Done: ignore it.",
+    "If no neighbor leads to a cycle, return False after setting the state to done.",
+]
+animation = "has-cycle"

@@ -1,2 +1,7 @@
 title = "path: find the way"
 summary = "Following the traces back to the start."
+hints = [
+    "Begin with a list that only contains the goal. Then add the previous node of the last one, until the start is there.",
+    "If the goal has no previous node and is not the start, it cannot be reached. Check this first.",
+    "The list goes from the goal to the start. Turn it around at the end.",
+]

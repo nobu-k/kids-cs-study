@@ -1,2 +1,7 @@
 title = "distances: count the steps"
 summary = "What breadth-first search is best at."
+hints = [
+    "Take your solution of `breadth_first`, and replace the marks by the distances. None means that a node has not been found.",
+    "When a neighbor is found, its distance is the one of the current node plus 1.",
+]
+animation = "distances"

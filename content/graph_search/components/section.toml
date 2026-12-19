@@ -1,3 +1,8 @@
 title = "components: find separate parts"
 summary = "Searching until every node has been visited."
 needs = ["depth_first"]
+hints = [
+    "Go through all nodes with a loop. If a node has been visited, it belongs to a component already, and there is nothing to do.",
+    "Otherwise call `visit` with an empty list. Afterwards the list contains all nodes of the new component. Give each of them the current number, and increase the number.",
+]
+animation = "components"

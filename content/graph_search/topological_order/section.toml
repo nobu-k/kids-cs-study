@@ -1,2 +1,8 @@
 title = "topological_order: what comes first?"
 summary = "Putting tasks into an order that works."
+hints = [
+    "First collect all nodes that have to wait for nothing: their number is 0.",
+    "Take one of them and add it to the order. Reduce the number of each of its neighbors by 1. If it becomes 0, this neighbor is ready, too.",
+    "In a cycle, every node waits for another one, so none of them ever gets ready. Then the order is shorter than the number of nodes.",
+]
+animation = "topological-order"

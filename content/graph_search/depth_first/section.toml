@@ -1,3 +1,8 @@
 title = "depth_first: follow a way to its end"
 summary = "Recursion in a graph, and how not to walk in circles."
 show_baseline = true
+hints = [
+    "Mark the node **before** you look at its neighbors. Otherwise a neighbor could send the search back to it.",
+    "For each neighbor: if it has not been visited, call `visit` for it. The recursion finds the way back by itself.",
+]
+animation = "depth-first"

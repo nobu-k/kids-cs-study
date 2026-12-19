@@ -1,2 +1,7 @@
 title = "breadth_first: explore step by step"
 summary = "The other way to search, with a queue."
+hints = [
+    "You need three things: a list with a mark for each node, the order, and a queue. The start is marked and in the queue at the beginning.",
+    "As long as the queue is not empty: take a node from the front and add it to the order. Then mark each neighbor that has no mark yet and add it at the back.",
+]
+animation = "breadth-first"

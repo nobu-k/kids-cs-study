@@ -1,2 +1,8 @@
 title = "two_groups: separate all neighbors"
 summary = "Making decisions during a search."
+hints = [
+    "It is breadth-first search again. Instead of marks, store the group of each node.",
+    "A new neighbor gets the group `1 - group` of the current node: this turns 0 into 1 and 1 into 0.",
+    "If the neighbor has a group already, compare it. If it is the same as the one of the current node, the answer is None.",
+]
+animation = "two-groups"
