@@ -1,0 +1,7 @@
+title = "gcd: one line after the other"
+summary = "A table with the values of all variables."
+hints = [
+    "After `a = b`, both variables have the same value. What is `a % b` then?",
+    "The second statement needs the **old** value of a, but the first one has replaced it already.",
+    "Calculate both new values from the old ones, and then assign them at the same time: `a, b = b, a % b` in Python, `(a, b) = (b, a % b)` in Rust. Or keep the old value in an additional variable.",
+]

@@ -10,5 +10,6 @@ topic(
         "remove_all",
         "insert_at",
         "is_balanced",
+        "gcd",
     ],
 )
