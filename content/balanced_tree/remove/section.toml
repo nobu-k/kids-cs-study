@@ -1,3 +1,7 @@
 title = "remove: delete any element and stay balanced"
 summary = "The complete balanced tree."
 needs = ["insert", "remove_min", "rebalance"]
+hints = [
+    "The code is the same as in the chapter Search tree, until the last line.",
+    "If one child is missing, return the other one at once: it is balanced already. In all other cases, the last step is to rebalance the node.",
+]

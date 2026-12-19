@@ -1,3 +1,9 @@
 title = "rebalance: choose the right rotation"
 summary = "When one rotation is enough, and when two are needed."
 needs = ["update_height", "rotate_right", "rotate_left"]
+hints = [
+    "After updating the height, compare the heights of both sides. Only if they differ by more than 1, there is something to do.",
+    "If the left side is too high, look at the left child: is **its right** side higher than **its left** side? Then rotate the child to the left first, and store the result as the new left child.",
+    "The rotation of the node itself returns the new root. Return it.",
+]
+animation = "rebalance"

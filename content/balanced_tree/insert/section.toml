@@ -1,3 +1,8 @@
 title = "insert: add an element and stay balanced"
 summary = "Repairing the tree on the way back to the root."
 needs = ["rebalance"]
+hints = [
+    "Begin with the code of `insert_into` from the chapter Search tree. Only the last line is different.",
+    "Instead of the node, return what `rebalance` returns for it.",
+]
+animation = "balanced-insert"

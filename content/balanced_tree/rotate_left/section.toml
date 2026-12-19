@@ -1,3 +1,7 @@
 title = "rotate_left: lift the right side"
 summary = "The mirror image of the previous rotation."
 needs = ["update_height"]
+hints = [
+    "Take your solution of `rotate_right` and exchange left and right everywhere.",
+]
+animation = "rotate-left-tree"

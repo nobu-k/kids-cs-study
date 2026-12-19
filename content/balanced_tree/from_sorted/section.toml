@@ -1,3 +1,9 @@
 title = "from_sorted: build a tree at once"
 summary = "Choosing the middle element, again and again."
 needs = ["update_height"]
+hints = [
+    "If the part is empty, there is no node. This is the case in which the recursion stops.",
+    "Otherwise create a node with the element in the middle. Its children are the results for the parts before and after it.",
+    "When both children are finished, update the height of the node.",
+]
+animation = "from-sorted"

@@ -1,3 +1,9 @@
 title = "rotate_right: lift the left side"
 summary = "Changing the shape of a tree, but not its order."
 needs = ["update_height"]
+hints = [
+    "Give the new root a name first: it is the left child of the node. Then no part can get lost.",
+    "The right child of the new root becomes the left child of the old root. After that, the old root becomes the right child of the new root. The order of these two steps is important.",
+    "The old root is below the new one now. So update its height first.",
+]
+animation = "rotate-right"
