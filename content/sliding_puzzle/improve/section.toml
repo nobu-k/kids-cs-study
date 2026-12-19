@@ -1,0 +1,17 @@
+title = "improve: is this way better?"
+summary = "Keeping the best way to each board."
+hints = [
+    "How many moves does the neighbor need over `board`? One more than the board itself.",
+    "If the neighbor has a number already, and it is not greater than the new one, nothing has to change. Return `False`.",
+    "Otherwise store the new number in `moves` and the board in `previous`, and return `True`.",
+]
+
+[[questions]]
+question = "A search finds a board again, now with fewer moves than before. What does it have to update?"
+choices = [
+    "The number of moves, and the board before it",
+    "Only the number of moves",
+    "Only the board before it",
+    "Nothing, because the board was found already",
+]
+explanation = "If only the number changed, the way back would still use the longer way."

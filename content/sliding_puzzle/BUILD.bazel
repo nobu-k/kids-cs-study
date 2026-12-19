@@ -9,6 +9,7 @@ topic(
         "next_boards",
         "can_be_solved",
         "estimate",
+        "improve",
         "explore",
         "solve_puzzle",
     ],

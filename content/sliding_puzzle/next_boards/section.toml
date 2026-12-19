@@ -2,6 +2,6 @@ title = "next_boards: all possible moves"
 summary = "The edges of the graph."
 needs = ["swapped"]
 hints = [
-    "Find the gap first: `board.index(0)` in Python, `iter().position(...)` in Rust. Then calculate its row and column.",
-    "There are four independent questions: is there a row above, a row below, a column on the left, a column on the right? For each yes, add one board.",
+    "There are four independent questions: is there a row above, a row below, a column on the left, a column on the right?",
+    "For each yes, add one board. E.g. for the row above, swap the gap with the tile at `gap - 3`.",
 ]

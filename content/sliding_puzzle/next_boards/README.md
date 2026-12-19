@@ -17,8 +17,7 @@ So there are four possible moves at most.
 
 The board is stored as one long list. If the gap is at the position p:
 
-- Its row is p / 3 without the remainder, and its column is the remainder (`p // 3` and `p % 3` in
-  Python).
+- Its row is p / 3 without the remainder, and its column is the remainder.
 - One row up is p - 3, and one row down is p + 3.
 - One column to the left is p - 1, and to the right p + 1.
 
@@ -30,4 +29,4 @@ other end of the row above.
 
 Write `next_boards`. It returns a list with the boards after one move, in any order.
 
-`swapped` from the last section is provided.
+`swapped` from the last section is provided, and the function finds the gap with its row and column already.

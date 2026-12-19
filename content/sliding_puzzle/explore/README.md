@@ -1,31 +1,19 @@
-All parts of the graph are ready: the nodes are boards, `next_boards` knows the edges, and
-`estimate` knows roughly how far it is.
-
-### Algorithm
-
-The search works as in the topic about shortest paths. It takes the board with the smallest sum from
-a heap:
+Now the search itself. It is A\*, as in the topic about shortest paths. It takes the board with the smallest
+sum from a heap:
 
 ```text
 moves from the start  +  estimate to the solution
 ```
 
-Then it looks at the next boards. If a board is new, or if it has been reached with fewer moves than
-before, the search stores it and puts it into the heap. It stops when the solved board is taken out.
-
-### Data structure
-
-You need three things:
-
-- A **heap** with pairs of the sum and the board. `MinHeap` is provided.
-- A **hash map** with the number of moves for each board that was found.
-- A **hash map** with the *previous* board for each board that was found, as in the maze. For the
-  start, it is `None`.
+Then it looks at the next boards. If `improve` says that a board is new, or that this way is better, the board
+goes into the heap with its sum. The search stops when the solved board is taken out.
 
 ### Your task
 
-Write `explore`. It returns the hash map with the previous boards. The solved board can be reached
-from the start; the next section makes sure of that.
+Write `explore`. It returns the hash map with the previous boards. The beginning is provided: the two hash maps
+and the heap contain the start. `MinHeap` has pairs of the sum and the board.
+
+The solved board can be reached from the start; the next section makes sure of that.
 
 ### Is it worth it?
 
