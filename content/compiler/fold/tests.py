@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: str) -> None:
     check_equal(f"fold({text})", fold(parse_one(text)), parse_one(expected))
 
 

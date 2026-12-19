@@ -1,4 +1,4 @@
-def gcd_program():
+def gcd_program() -> str:
     """Returns a program that prints the greatest common divisor of a and b."""
     #: begin
     return """

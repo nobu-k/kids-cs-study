@@ -1,4 +1,4 @@
-def sweep(memory, roots):
+def sweep(memory: Memory, roots: list[int]) -> int:
     """Removes all objects that cannot be reached. Returns their number."""
     #: begin
     marked = mark(memory, roots)

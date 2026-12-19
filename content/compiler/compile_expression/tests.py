@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: Code) -> None:
     code = compile_expression(parse_one(text))
     check_equal(f"the code for {text}", code, expected)
 

@@ -1,4 +1,4 @@
-def run_if(statement, state):
+def run_if(statement: If, state: State) -> None:
     """Executes one of the two blocks of an If."""
     #: begin
     if evaluate(statement.condition, state) != 0:

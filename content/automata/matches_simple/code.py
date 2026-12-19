@@ -1,4 +1,4 @@
-def matches_simple(pattern, text):
+def matches_simple(pattern: str, text: str) -> bool:
     """Returns whether the text matches a pattern of letters and dots."""
     #: begin
     if pattern == "" or text == "":

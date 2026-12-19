@@ -1,4 +1,4 @@
-def fold(expression):
+def fold(expression: Expression) -> Expression:
     """Returns the expression, with all operations between numbers calculated."""
     #: begin
     if not isinstance(expression, Operation):

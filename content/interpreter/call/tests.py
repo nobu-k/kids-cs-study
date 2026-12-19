@@ -1,7 +1,7 @@
 SQUARE = "function square(x) { result = x * x }  "
 
 
-def check(text, expected):
+def check(text: str, expected: list[int]) -> None:
     check_equal(f"run({text!r})", run(text), expected)
 
 

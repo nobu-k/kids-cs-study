@@ -1,4 +1,4 @@
-def check(a, b, expected):
+def check(a: int, b: int, expected: int) -> None:
     state = state_with(a=a, b=b)
     run_block(parse(gcd_program()), state)
     check_equal(f"the output of your program for a = {a} and b = {b}", state.output, [expected])

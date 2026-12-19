@@ -1,4 +1,4 @@
-def history(rules, size):
+def history(rules: Rules, size: int) -> list[list[str]]:
     """Returns the cells from -size to size after each step, beginning with an empty tape."""
     #: begin
     machine = Machine("A", "")

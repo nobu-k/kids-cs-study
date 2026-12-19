@@ -1,7 +1,7 @@
 EVEN_ONES = {("even", "0"): "even", ("even", "1"): "odd", ("odd", "0"): "odd", ("odd", "1"): "even"}
 
 
-def check(accepting, text, expected):
+def check(accepting: list[str], text: str, expected: bool) -> None:
     result = accepts(EVEN_ONES, "even", accepting, text)
     check_equal(f"accepts(EVEN_ONES, 'even', {accepting}, {text!r})", result, expected)
 

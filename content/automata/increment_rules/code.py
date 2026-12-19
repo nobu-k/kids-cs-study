@@ -1,4 +1,4 @@
-def run_machine(rules, text, limit=10000):
+def run_machine(rules: Rules, text: str, limit: int = 10000) -> str:
     """Runs a machine from the state "a" until it stops. Returns the text on the tape."""
     machine = Machine("a", text)
     for _ in range(limit):
@@ -7,7 +7,7 @@ def run_machine(rules, text, limit=10000):
     return f"not stopped after {limit} steps"
 
 
-def increment_rules():
+def increment_rules() -> Rules:
     """Returns the rules that add 1 to a binary number."""
     #: begin
     return {

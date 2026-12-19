@@ -5,6 +5,7 @@
 #     {1: [2, 3], 2: [], 3: [2], 4: [3]}
 #
 # The roots are the objects that the variables of the program refer to.
+type Memory = dict[int, list[int]]
 
 
 #: sections

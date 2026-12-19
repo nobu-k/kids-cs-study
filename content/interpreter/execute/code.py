@@ -1,4 +1,4 @@
-def execute(statement, state):
+def execute(statement: Statement, state: State) -> None:
     """Executes a single statement."""
     #: begin
     if isinstance(statement, Set):

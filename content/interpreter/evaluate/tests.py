@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: int) -> None:
     result = evaluate(parse_one(text), state_with(x=5, y=2))
     check_equal(f"the value of {text} with x = 5 and y = 2", result, expected)
 

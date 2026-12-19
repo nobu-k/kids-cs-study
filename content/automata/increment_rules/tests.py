@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: str) -> None:
     check_equal(f"the tape that began with {text}", run_machine(increment_rules(), text), expected)
 
 

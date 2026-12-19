@@ -1,4 +1,4 @@
-def repeat(count, body):
+def repeat(count: Expression, body: Block) -> Block:
     """Returns statements that execute the body `count` times."""
     #: begin
     left = Name("left")

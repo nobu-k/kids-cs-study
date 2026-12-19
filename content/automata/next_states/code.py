@@ -1,4 +1,6 @@
-def next_states(table, states, character):
+def next_states(
+    table: dict[tuple[str, str], list[str]], states: set[str], character: str
+) -> set[str]:
     """Returns all states that the character leads to."""
     #: begin
     result = set()
@@ -8,7 +10,9 @@ def next_states(table, states, character):
     #: end
 
 
-def accepts_any(table, start, accepting, text):
+def accepts_any(
+    table: dict[tuple[str, str], list[str]], start: str, accepting: str, text: str
+) -> bool:
     """Returns whether one of the possible ways ends in the accepting state."""
     states = {start}
     for character in text:

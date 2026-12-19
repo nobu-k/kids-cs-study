@@ -1,4 +1,4 @@
-def mark(memory, roots):
+def mark(memory: Memory, roots: list[int]) -> set[int]:
     """Returns the set of all objects that can be reached from the roots."""
     #: begin
     marked = set()

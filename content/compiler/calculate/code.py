@@ -1,4 +1,4 @@
-def calculate(code):
+def calculate(code: Code) -> int:
     """Executes "push" and "calculate", and returns the last value on the stack."""
     stack = []
     for name, argument in code:

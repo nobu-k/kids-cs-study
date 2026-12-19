@@ -1,4 +1,4 @@
-def matches(pattern, text):
+def matches(pattern: str, text: str) -> bool:
     """Returns whether the text matches a pattern with letters, dots and stars."""
     if pattern == "":
         return text == ""

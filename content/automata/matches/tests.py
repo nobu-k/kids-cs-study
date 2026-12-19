@@ -1,4 +1,4 @@
-def check(pattern, text, expected):
+def check(pattern: str, text: str, expected: bool) -> None:
     check_equal(f"matches({pattern!r}, {text!r})", matches(pattern, text), expected)
 
 

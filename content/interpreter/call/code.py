@@ -1,4 +1,4 @@
-def call(expression, state):
+def call(expression: Call, state: State) -> int:
     """Runs a function, and returns its result."""
     function = state.functions[expression.name]
     values = [evaluate(argument, state) for argument in expression.arguments]

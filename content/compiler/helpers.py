@@ -1,10 +1,15 @@
 # Functions used by the tests.
-def parse_one(text):
+from collections.abc import Callable
+
+
+def parse_one(text: str) -> Expression:
     """Returns the tree of an expression."""
     return parse_expression(deque(re.findall(r"\w+|==|\S", text)))
 
 
-def execute_code(code, variables=None, limit=10000):
+def execute_code(
+    code: Code, variables: dict[str, int] | None = None, limit: int = 10000
+) -> tuple[list[int], int]:
     """Runs the code on the machine. Returns the output and the number of steps."""
     variables = dict(variables or {})
     stack, output = [], []
@@ -31,7 +36,9 @@ def execute_code(code, variables=None, limit=10000):
     return output, steps
 
 
-def check_output(compile, text, expected, **variables):
+def check_output(
+    compile: Callable[[Block], Code], text: str, expected: list[int], **variables: int
+) -> None:
     """Compiles and runs a program, and checks what it prints."""
     code = compile(parse(text))
     output, _ = execute_code(code, variables)

@@ -1,4 +1,4 @@
-def divisible_table():
+def divisible_table() -> dict[tuple[str, str], str]:
     """Returns the table of an automaton for binary numbers that are divisible by 3."""
     #: begin
     return {

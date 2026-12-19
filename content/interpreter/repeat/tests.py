@@ -1,4 +1,4 @@
-def check(count, body, expected, **variables):
+def check(count: str, body: str, expected: list[int], **variables: int) -> None:
     state = state_with(**variables)
     run_block(repeat(parse_one(count), parse(body)), state)
     check_equal(f"the output of: repeat {count} {{ {body} }}", state.output, expected)

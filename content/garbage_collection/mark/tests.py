@@ -1,4 +1,4 @@
-def check(memory, roots, expected):
+def check(memory: Memory, roots: list[int], expected: set[int]) -> None:
     check_equal(f"mark({memory}, {roots})", mark(memory, roots), expected)
 
 

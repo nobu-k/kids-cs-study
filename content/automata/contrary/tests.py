@@ -1,4 +1,4 @@
-def refutes(name, halts):
+def refutes(name: str, halts: Callable[[Contrary], bool]) -> None:
     program = Contrary(halts)
     claim = "stops" if halts(program) else "runs forever"
     truth = program.run()

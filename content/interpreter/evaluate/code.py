@@ -1,4 +1,4 @@
-def evaluate(expression, state):
+def evaluate(expression: Expression, state: State) -> int:
     """Returns the value of an expression."""
     if isinstance(expression, Call):  # This is for later.
         return call(expression, state)

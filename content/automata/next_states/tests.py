@@ -1,7 +1,7 @@
 TABLE = {("a", "0"): ["a", "b"], ("a", "1"): ["a"], ("b", "1"): ["c"]}
 
 
-def check(states, character, expected):
+def check(states: set[str], character: str, expected: set[str]) -> None:
     result = next_states(TABLE, states, character)
     check_equal(f"next_states(TABLE, {sorted(states)}, {character!r})", result, expected)
 

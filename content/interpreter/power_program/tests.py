@@ -1,4 +1,4 @@
-def check(base, n):
+def check(base: int, n: int) -> None:
     output = run(f"{power_program()} print power({base}, {n})")
     check_equal(f"the output of: print power({base}, {n})", output, [base**n])
 

@@ -8,7 +8,7 @@ print 3
 """
 
 
-def check(text, expected, **variables):
+def check(text: str, expected: list[int], **variables: int) -> None:
     state = state_with(**variables)
     run_block(parse(text), state)
     check_equal(f"the output with {variables}", state.output, expected)

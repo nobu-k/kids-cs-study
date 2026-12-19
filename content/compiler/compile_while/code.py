@@ -1,4 +1,4 @@
-def compile_while(statement):
+def compile_while(statement: While) -> Code:
     """Returns the code for a While."""
     condition = compile_expression(statement.condition)
     body = compile_block(statement.body)

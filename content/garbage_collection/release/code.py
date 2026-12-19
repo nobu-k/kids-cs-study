@@ -1,4 +1,4 @@
-def release(memory, counts, number):
+def release(memory: Memory, counts: dict[int, int], number: int) -> None:
     """One reference to the object has disappeared."""
     #: begin
     counts[number] -= 1

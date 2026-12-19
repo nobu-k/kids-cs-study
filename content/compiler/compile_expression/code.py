@@ -1,4 +1,4 @@
-def compile_expression(expression):
+def compile_expression(expression: Expression) -> Code:
     """Returns the code that leaves the value of the expression on the stack."""
     #: begin
     if isinstance(expression, Number):

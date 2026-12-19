@@ -1,4 +1,4 @@
-def power_program():
+def power_program() -> str:
     """Returns a program with a function power(base, n)."""
     #: begin
     return """
