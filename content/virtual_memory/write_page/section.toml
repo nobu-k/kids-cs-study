@@ -1,0 +1,16 @@
+title = "write_page: copy only if necessary"
+summary = "How a program doubles itself in no time."
+hints = [
+    "Count how many tables use the frame of this page, in all `tables` together.",
+    "If it is only one, nothing happens. Otherwise, this table gets the `free_frame` for this page. (The copying of the content is not part of this task.)",
+]
+animation = "virtual_memory/write_page"
+
+[[questions]]
+question = "A process with 2 GB makes a copy of itself, and the copy starts another program at once. How much is copied?"
+choices = [
+    "Almost nothing",
+    "2 GB",
+    "1 GB",
+]
+explanation = "The new program replaces the whole memory anyway. Without copy on write, 2 GB would have been copied for nothing."

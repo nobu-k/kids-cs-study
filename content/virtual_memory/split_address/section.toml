@@ -1,0 +1,7 @@
+title = "split_address: page and offset"
+summary = "An address is two numbers in one."
+hints = [
+    "The page is the result of the whole division by the page size, and the offset is the rest.",
+    "As the size is a power of two, the processor only has to cut the bits: `address >> bits` and `address & (size - 1)`.",
+]
+animation = "virtual_memory/split_address"

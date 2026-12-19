@@ -1,0 +1,7 @@
+title = "choose_frame: a second chance"
+summary = "Almost as good as LRU, but nearly free."
+hints = [
+    "Look at the frame at `hand`. If its bit is `True`, set it to `False`, and move the hand on. At the end, it begins again at 0.",
+    "The first frame whose bit is `False` has to go.",
+]
+animation = "virtual_memory/choose_frame"

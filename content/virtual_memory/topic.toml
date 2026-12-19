@@ -1,0 +1,4 @@
+title = "Virtual memory"
+summary = "Every program believes that it has the whole memory for itself."
+part = "How computers work"
+after = ["operating_system"]

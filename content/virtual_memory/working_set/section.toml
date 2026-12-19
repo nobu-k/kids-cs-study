@@ -1,0 +1,7 @@
+title = "working_set: how much is enough?"
+summary = "Too many programs, and nothing works anymore."
+hints = [
+    "Look at all windows: the pages from `start` to `start + window`.",
+    "For each of them, count the **different** pages, and return the greatest number.",
+]
+animation = "virtual_memory/working_set"

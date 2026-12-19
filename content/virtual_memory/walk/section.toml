@@ -1,0 +1,17 @@
+title = "walk: a table of tables"
+summary = "How to store a table with billions of entries."
+hints = [
+    "The address has three parts: 10 bits for the first table, 10 bits for the second one, and 12 bits for the offset.",
+    "If one of both entries is missing, return `None`. Otherwise, the real address is `frame * 4096 + offset`.",
+]
+animation = "virtual_memory/walk"
+
+[[questions]]
+question = "A program uses 3 pages in 2 different areas of its memory. How many small tables does it need?"
+choices = [
+    "2",
+    "3",
+    "1024",
+    "1",
+]
+explanation = "One for each area that is used. All the others do not exist, which saves almost all of the memory."

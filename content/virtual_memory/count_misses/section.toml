@@ -1,0 +1,7 @@
+title = "count_misses: remember the last translations"
+summary = "The most important cache of all."
+hints = [
+    "The page can only be in the slot `page % slots`.",
+    "If the slot contains another page, or nothing, count a miss, and store the page there.",
+]
+animation = "virtual_memory/count_misses"
