@@ -1,0 +1,18 @@
+title = "remove_root: fill the gap"
+summary = "What takes the place of a removed element?"
+needs = ["remove_min"]
+animation = "tree-remove"
+hints = [
+    "If one of the children is missing, return the other one. This also covers a node without any children.",
+    "With two children: `take_min` of the right child returns the new value of the node and the new right child.",
+]
+
+[[questions]]
+question = "You remove an element whose node has **two** children. Which element can take its place?"
+choices = [
+    "The smallest one of its right side",
+    "The largest one of its right side",
+    "Its left child, in any case",
+    "The last one that was added",
+]
+explanation = "It is larger than everything on the left side, and smaller than the rest of the right side. The *largest* one of the *left* side would work as well."

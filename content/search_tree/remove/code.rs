@@ -12,15 +12,7 @@ impl<T: Ord> SearchTree<T> {
         match value.cmp(&node.value) {
             Ordering::Less => node.left = Self::remove_from(node.left.take(), value),
             Ordering::Greater => node.right = Self::remove_from(node.right.take(), value),
-            Ordering::Equal => match (node.left.take(), node.right.take()) {
-                (None, child) | (child, None) => return child,
-                (left, Some(right)) => {
-                    let (next, rest) = Self::take_min(right);
-                    node.value = next;
-                    node.left = left;
-                    node.right = rest;
-                }
-            },
+            Ordering::Equal => return Self::remove_root(node),
         }
         Some(node)
         //: end

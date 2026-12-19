@@ -10,15 +10,11 @@ def _remove_from(self, node, value):
     #: begin
     if node is None:
         return None
+    if value == node.value:
+        return self._remove_root(node)
     if value < node.value:
         node.left = self._remove_from(node.left, value)
-    elif value > node.value:
-        node.right = self._remove_from(node.right, value)
-    elif node.left is None:
-        return node.right
-    elif node.right is None:
-        return node.left
     else:
-        node.value, node.right = self._take_min(node.right)
+        node.right = self._remove_from(node.right, value)
     return node
     #: end

@@ -1,19 +1,18 @@
 title = "remove: delete any element"
-summary = "Replacing an element by its successor."
-needs = ["insert", "in_order", "remove_min"]
+summary = "Find it, then replace its subtree."
+needs = ["insert", "in_order", "remove_min", "remove_root"]
 hints = [
     "Finding the node works as in `insert_into`: the new child is what `remove_from` returns for the old child.",
-    "When you have found the node: if one of its children is missing, return the other one. This also covers a node without any children.",
-    "With two children: `take_min` of the right child returns the new value of the node and the new right child.",
+    "When you have found the node, return what `remove_root` returns. The caller puts it in the right place.",
+    "If the subtree is empty, the element is not in the tree. Return the empty subtree.",
 ]
-animation = "tree-remove"
 
 [[questions]]
-question = "You remove an element whose node has **two** children. Which element can take its place?"
+question = "How many nodes does `remove` look at in a tree with the height h?"
 choices = [
-    "The smallest one of its right side",
-    "The largest one of its right side",
-    "Its left child, in any case",
-    "The last one that was added",
+    "At most about h",
+    "All of them",
+    "Always exactly two",
+    "Half of them",
 ]
-explanation = "It is larger than everything on the left side, and smaller than the rest of the right side. The *largest* one of the *left* side would work as well."
+explanation = "It follows a single way down. Even with two children, the search for the smallest element of the right side only continues on this way."
