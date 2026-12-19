@@ -1,5 +1,6 @@
 /** All animations. A section refers to one by its id, in section.toml. */
 import { dynamicProgrammingAnimations } from "./dynamic_programming.js";
+import { huffmanAnimations } from "./huffman.js";
 import { lruCacheAnimations } from "./lru_cache.js";
 import type { Animation } from "./scene.js";
 import { sortingAnimations } from "./sorting.js";
@@ -14,4 +15,5 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...dynamicProgrammingAnimations,
   ...trieAnimations,
   ...lruCacheAnimations,
+  ...huffmanAnimations,
 };
