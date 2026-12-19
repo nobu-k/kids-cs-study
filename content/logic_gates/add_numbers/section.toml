@@ -1,0 +1,18 @@
+title = "add_numbers: an adding machine"
+summary = "One full adder for each column."
+needs = ["add_three", "to_bits"]
+hints = [
+    "Go through both lists at the same time. Keep the carry in a variable. Which value does it have at the beginning?",
+    "`add_three` gives you the digit for the result, and the carry for the next column.",
+]
+animation = "gates-add-numbers"
+
+[[questions]]
+question = "Two numbers with 8 bits each are added: 200 + 100. The result has only 8 bits, too. What happens?"
+choices = [
+    "The last carry gets lost, and 44 comes out",
+    "The circuit notices the mistake and stops",
+    "The result is rounded to 255",
+    "The first digits are shifted to the right",
+]
+explanation = "300 − 256 = 44. This is called an *overflow*. In a C program, it can happen without any message."

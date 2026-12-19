@@ -1,0 +1,8 @@
+title = "negate: below zero"
+summary = "Why the computer needs no circuit for subtraction."
+needs = ["not_gate", "add_numbers", "to_bits"]
+hints = [
+    "Turn every bit around with `not_gate`.",
+    "The bits of 1 are `[1, 0, 0, …]`, with as many bits as the number has: `to_bits(1, len(bits))`.",
+]
+animation = "gates-negate"

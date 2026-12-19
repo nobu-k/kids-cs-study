@@ -1,0 +1,8 @@
+title = "add_bits: one plus one"
+summary = "The first circuit that calculates."
+needs = ["and_gate", "xor_gate"]
+hints = [
+    "Write the results as a table with two columns, `digit` and `carry`. You have seen both columns before.",
+    "The digit is 1 if exactly one input is 1. The carry is 1 if both are.",
+]
+animation = "gates-half-adder"

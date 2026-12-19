@@ -1,0 +1,2 @@
+def test_all_inputs():
+    check_gate("xor_gate", xor_gate, [0, 1, 1, 0])

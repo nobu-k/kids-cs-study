@@ -1,0 +1,21 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "logic_gates",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "not_gate",
+        "and_gate",
+        "or_gate",
+        "xor_gate",
+        "add_bits",
+        "add_three",
+        "to_bits",
+        "to_number",
+        "add_numbers",
+        "negate",
+        "choose",
+        "next_bits",
+    ],
+)

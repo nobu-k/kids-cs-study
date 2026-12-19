@@ -1,0 +1,17 @@
+title = "not_gate: the opposite"
+summary = "Everything in a computer is made of tiny switches."
+hints = [
+    "You have only one part, and it needs two inputs. What can you connect to the second one?",
+    "Connect the same wire to both inputs of `nand`.",
+]
+animation = "gates-not"
+
+[[questions]]
+question = "Why can all other gates be built from NAND gates?"
+choices = [
+    "NAND can play the role of NOT, AND and OR",
+    "NAND gates are faster than all the others",
+    "NAND gates have more inputs than the others",
+    "NAND gates need no electricity",
+]
+explanation = "With NOT, AND and OR, you can build every other circuit."

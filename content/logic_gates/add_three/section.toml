@@ -1,0 +1,8 @@
+title = "add_three: with the carry"
+summary = "Two half adders make a full one."
+needs = ["add_bits", "or_gate"]
+hints = [
+    "Add `a` and `b` with `add_bits`. Then add the carry from the right to the digit that comes out.",
+    "Both additions can have a carry, but never both at the same time. So combine the two carries with `or_gate`.",
+]
+animation = "gates-full-adder"

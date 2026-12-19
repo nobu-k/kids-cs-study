@@ -37,6 +37,7 @@ course(
         "//content/huffman",
         "//content/calculator",
         "//content/spell_checker",
+        "//content/logic_gates",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

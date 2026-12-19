@@ -1,0 +1,17 @@
+title = "to_number: and back"
+summary = "What the bits are worth."
+hints = [
+    "The first bit is worth 1. How much is the next one worth? And the one after it?",
+    "Keep the value of the current bit in a variable. It begins with 1 and doubles with each bit.",
+]
+animation = "gates-to-number"
+
+[[questions]]
+question = "How many different numbers can you write with 8 bits?"
+choices = [
+    "256",
+    "8",
+    "64",
+    "255",
+]
+explanation = "Each bit doubles the number of possibilities: 2 · 2 · 2 · … = 2⁸. They are the numbers from 0 to 255."

@@ -1,0 +1,18 @@
+title = "next_bits: a circuit that remembers"
+summary = "Memory is an output that is connected to its own input."
+needs = ["choose", "add_numbers", "to_bits", "to_number"]
+hints = [
+    "Each bit is stored on its own. For each one, there are two possibilities: the old value or the new one.",
+    "`choose(old, new, write)` is exactly this decision. Do it for all pairs of bits.",
+]
+animation = "gates-register"
+
+[[questions]]
+question = "How does a register keep its value?"
+choices = [
+    "Its output is fed into its own input again and again",
+    "It writes the value to the disk",
+    "Its gates stop working until a new value comes",
+    "It stores the value in a list",
+]
+explanation = "If nothing new is written, the old value goes around in a circle. Without electricity, it is gone."

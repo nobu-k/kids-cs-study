@@ -1,0 +1,18 @@
+title = "or_gate: at least one"
+summary = "The same part, with turned inputs."
+needs = ["not_gate"]
+hints = [
+    "When is OR equal to 0? Only if both inputs are 0. When is NAND equal to 0?",
+    "NAND is 0 only if both inputs are 1. So turn both inputs around first.",
+]
+animation = "gates-or"
+
+[[questions]]
+question = "“Not (a and b)” is the same as …"
+choices = [
+    "“(not a) or (not b)”",
+    "“(not a) and (not b)”",
+    "“a or b”",
+    "“not a and b”",
+]
+explanation = "This rule is named after De Morgan. It is useful in every `if` with a long condition."

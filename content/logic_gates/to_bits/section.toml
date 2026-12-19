@@ -1,0 +1,7 @@
+title = "to_bits: a number in binary"
+summary = "How the computer writes 13."
+hints = [
+    "The remainder of `number / 2` is the last bit. Then divide the number by 2, and the next bit is the last one.",
+    "Repeat this `count` times. The bits come out in the right order: the last digit first.",
+]
+animation = "gates-to-bits"

@@ -1,0 +1,8 @@
+title = "xor_gate: exactly one"
+summary = "Are the two inputs different?"
+needs = ["and_gate", "or_gate"]
+hints = [
+    "OR is nearly right. Only the last line of the table is wrong.",
+    "The result has to be 1 if `or_gate` says 1 **and** `nand` says 1.",
+]
+animation = "gates-xor"

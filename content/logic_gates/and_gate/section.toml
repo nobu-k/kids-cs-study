@@ -1,0 +1,8 @@
+title = "and_gate: both of them"
+summary = "Two gates, one behind the other."
+needs = ["not_gate"]
+hints = [
+    "Compare the tables of AND and NAND. What is the difference?",
+    "NAND is the opposite of AND. So take the opposite of it again.",
+]
+animation = "gates-and"
