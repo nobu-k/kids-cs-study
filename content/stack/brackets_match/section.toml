@@ -1,3 +1,9 @@
 title = "brackets_match: check brackets"
 summary = "What a stack is, and a first use for it."
 show_baseline = true
+hints = [
+    "When you read an opening bracket, put something on the stack. When you read a closing one, take something off. What should be on the stack, so that the comparison is easy?",
+    "Put the **closing** partner on the stack. Then a closing bracket in the text must be equal to the one that you take off.",
+    "There are two more mistakes to notice: a closing bracket while the stack is empty, and a stack that is not empty at the end.",
+]
+animation = "brackets-match"

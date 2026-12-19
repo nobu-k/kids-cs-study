@@ -1,2 +1,8 @@
 title = "to_postfix: translate an expression"
 summary = "Holding back operators until it is their turn."
+hints = [
+    "There are four kinds of words: `(`, `)`, operators, and numbers. Write one case for each of them, and begin with the simple ones.",
+    "For an operator: while the stack is not empty and `precedence` of the top is at least as high as the one of the new operator, move the top to the result. Then push the new one.",
+    "`precedence(\"(\")` is 0, so this loop stops at an opening bracket without a special check.",
+]
+animation = "to-postfix"

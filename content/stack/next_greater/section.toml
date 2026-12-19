@@ -1,2 +1,8 @@
 title = "next_greater: look ahead in one pass"
 summary = "A stack of positions that still wait for an answer."
+hints = [
+    "Begin with a result in which every answer is None. Then you only have to fill in the answers that you find.",
+    "At each position i: while the stack is not empty and the number at the position on top is smaller than the number at i, take the position off and store its answer.",
+    "Push i in any case, after this loop.",
+]
+animation = "next-greater"
