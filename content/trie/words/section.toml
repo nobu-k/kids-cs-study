@@ -1,0 +1,7 @@
+title = "words: list them in order"
+summary = "Visiting all nodes, and remembering the letters on the way."
+hints = [
+    "Look at the mark of the node first, and append `beginning` to `result` if it is set.",
+    "Then go through the children. In Python, use `sorted(node.children)` to get the letters in order. A `BTreeMap` in Rust is always in order.",
+    "The call for a child gets the child itself, the beginning with one more letter, and the same `result`.",
+]

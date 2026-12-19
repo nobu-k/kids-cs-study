@@ -8,5 +8,6 @@ topic(
         "insert",
         "find_node",
         "contains",
+        "words",
     ],
 )
