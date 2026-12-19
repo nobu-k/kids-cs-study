@@ -1,0 +1,9 @@
+title = "put: remember a value"
+summary = "Bringing the hash map and the list together."
+needs = ["unlink", "link_first", "drop_oldest", "get"]
+hints = [
+    "Check first whether the key exists. If so, change the value of its entry and move it to the beginning, as in `get`. Then you are done.",
+    "Otherwise, if the number of entries has reached the capacity, call `drop_oldest`.",
+    "Then create the entry, add it to the dictionary, and put it at the beginning of the list. Do not forget either of the two data structures.",
+]
+animation = "lru-cache"
