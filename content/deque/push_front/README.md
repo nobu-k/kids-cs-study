@@ -30,6 +30,8 @@ If all slots are in use, call `grow` first (`_grow` in Python).
 
 O(1) on average. In a vector, adding an element at the front moves all the others: O(n).
 
+Press **Measure** to see the difference.
+
 ### In standard libraries
 
 Rust `VecDeque::push_front` · C++ `std::deque::push_front` · Python `collections.deque.appendleft`
