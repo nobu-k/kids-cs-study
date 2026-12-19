@@ -98,6 +98,9 @@ pub struct SectionCode {
     /// The code with a placeholder or a wrong solution instead of the part
     /// students write, or `None` if the file has no `begin` and `end`.
     pub starter: Option<String>,
+    /// The size of the exercise: how many lines of the solution the starter lacks.
+    /// Blank lines, comments and lines with only closing brackets do not count.
+    pub lines_to_write: usize,
 }
 
 pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode> {
@@ -110,11 +113,19 @@ pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode
     let mut state = State::Before;
     let mut solution = String::new();
     let mut starter = String::new();
+    let mut missing: Vec<&str> = Vec::new();
+    let mut wrong: Vec<&str> = Vec::new();
     for (index, line) in text.trim().lines().enumerate() {
         let number = index + 1;
         match (language.directive(line), &state) {
-            (None, State::Inside) => push_line(&mut solution, line),
-            (None, State::Bug) => push_line(&mut starter, line),
+            (None, State::Inside) => {
+                push_line(&mut solution, line);
+                missing.push(line.trim());
+            }
+            (None, State::Bug) => {
+                push_line(&mut starter, line);
+                wrong.push(line.trim());
+            }
             (None, _) => {
                 push_line(&mut solution, line);
                 push_line(&mut starter, line);
@@ -132,8 +143,18 @@ pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode
             (Some(directive), _) => bail!("line {number}: unexpected directive `{directive}`"),
         }
     }
+    // What the wrong solution has already does not have to be written.
+    for line in wrong {
+        if let Some(index) = missing.iter().position(|other| *other == line) {
+            missing.swap_remove(index);
+        }
+    }
+    missing.retain(|line| {
+        !line.starts_with(language.comment) && line.contains(|c: char| !"()[]{};,".contains(c))
+    });
     Ok(SectionCode {
         solution,
+        lines_to_write: missing.len(),
         starter: match state {
             State::Before => None,
             State::Bug => bail!("`bug` without `begin`"),
@@ -221,6 +242,22 @@ mod tests {
         let code = parse_section_code(python(), text).unwrap();
         assert_eq!(code.solution, "def f():\n    return 2\n");
         assert_eq!(code.starter.unwrap(), "def f():\n    return 1\n");
+    }
+
+    #[test]
+    fn counts_the_lines_to_write() {
+        let count = |id, text| {
+            let language = Language::by_id(id).unwrap();
+            parse_section_code(language, text).unwrap().lines_to_write
+        };
+        let python = "def f():\n    y = 2\n    #: begin\n    # Why.\n    x = 1\n\n    return x\n    #: end\n";
+        assert_eq!(count("python", python), 2);
+        let rust =
+            "fn f() {\n    //: begin\n    for x in y {\n        g(x);\n    }\n    //: end\n}\n";
+        assert_eq!(count("rust", rust), 2);
+        let bug = "#: bug\na = 1\nb = 1\n#: begin\na = 1\na = 1\nb = 2\n#: end\n";
+        assert_eq!(count("python", bug), 2);
+        assert_eq!(count("python", "print(1)\n"), 0);
     }
 
     #[test]

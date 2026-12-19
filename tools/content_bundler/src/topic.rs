@@ -45,6 +45,10 @@ pub struct Segment {
 /// The label of the segment with the tests, which is folded at first.
 const TESTS_LABEL: &str = "Tests that check your code when you press Run (click to read them)";
 
+/// How many lines students have to write in a section at most. They should be able to
+/// finish a section in a short break.
+const MAX_LINES_TO_WRITE: usize = 12;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SegmentKind {
@@ -414,6 +418,13 @@ impl Section {
             };
             let section_code = parse_section_code(language, &text)
                 .with_context(|| format!("invalid {}", path.display()))?;
+            ensure!(
+                section_code.lines_to_write <= MAX_LINES_TO_WRITE,
+                "{}: students would have to write {} lines, but at most {MAX_LINES_TO_WRITE} are \
+                 allowed; split the section, or provide a part of the code",
+                path.display(),
+                section_code.lines_to_write
+            );
             let tests = read_optional(&dir.join(format!("tests.{}", language.extension)))?;
             ensure!(
                 section_code.starter.is_some() == tests.is_some(),
@@ -716,6 +727,12 @@ run()
             &["grow"],
             ("vector/grow/code.py", "print(1)"),
             "needs both `begin`/`end`",
+        );
+        let long = format!("#: begin\n{}#: end\n", "grow()\n".repeat(13));
+        check(
+            &["grow"],
+            ("vector/grow/code.py", &long),
+            "would have to write 13 lines",
         );
         check(
             &["push", "grow"],

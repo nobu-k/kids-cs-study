@@ -153,6 +153,15 @@ In an exercise about finding a bug, the wrong code stands between `bug` and `beg
 start with it instead of an empty function. It can also be correct, but hopelessly slow (see
 [Programs that never finish](#programs-that-never-finish)).
 
+A section should fit into a short break. So the build fails if students would have to write more
+than 12 lines (without comments and closing brackets; lines that they start with do not count).
+There are two ways to make a section smaller:
+
+- **Split it** if it contains two ideas: a helper function becomes a section of its own before it.
+- **Provide the rest** if only a part of it is new: put the known lines before `begin` or after
+  `end`. If the new lines are in the middle, put the known code between `bug` and `begin`, with a
+  comment at the place where something is missing.
+
 Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
 visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all. Parts that
 several topics share are in `content/shared/`.
