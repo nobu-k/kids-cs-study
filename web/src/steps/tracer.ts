@@ -58,8 +58,16 @@ class _CsTracer:
 
     def is_recorded(self, frame):
         code = frame.f_code
-        is_program = code.co_name == "<module>"
-        return code.co_filename == "main.py" and (is_program or self.first <= code.co_firstlineno <= self.last)
+        if code.co_filename != "main.py" or code.co_name == "<genexpr>":
+            return False
+        return code.co_name == "<module>" or self.first <= code.co_firstlineno <= self.last
+
+    def caller_of(self, frame):
+        """The function that has called this one. Generator expressions are parts of functions."""
+        frame = frame.f_back
+        while frame is not None and frame.f_code.co_name == "<genexpr>":
+            frame = frame.f_back
+        return frame
 
     def on_call(self, frame, event, argument):
         self.calls += 1
@@ -106,7 +114,7 @@ class _CsTracer:
         step["heap"] = self.heap
         caller = frame
         while caller is not None and self.is_recorded(caller):
-            caller = caller.f_back
+            caller = self.caller_of(caller)
         if caller is not None and caller.f_code.co_filename == "main.py":
             step["caller"] = [caller.f_lineno, self.lines[caller.f_lineno - 1].strip()]
         self.steps.append(step)
@@ -130,7 +138,7 @@ class _CsTracer:
             values = [frame.f_locals[name] for name in names if name != "self" and name in frame.f_locals]
             name = "lambda" if code.co_name == "<lambda>" else code.co_name
             stack.append(f"{name}({', '.join(self.short(value) for value in values)})")
-            frame = frame.f_back
+            frame = self.caller_of(frame)
         hidden = len(stack) - self.MAX_FRAMES
         if hidden > 0:
             stack[self.MAX_FRAMES - 1 : -1] = [f"... {hidden} more calls ..."]
@@ -215,8 +223,19 @@ class _CsTracer:
                 return content
         return None
 
-    def short(self, value, depth=1):
-        """A value as a short text."""
+    def short(self, value):
+        """A value as a short text. It shows as many levels of lists in lists as there is room for."""
+        text = self.shorten(value, 1)
+        for depth in (2, 3, 4):
+            if "..." not in text:
+                break
+            longer = self.shorten(value, depth)
+            if len(longer) > 30:
+                break
+            text = longer
+        return text
+
+    def shorten(self, value, depth):
         kind = type(value)
         if kind is float:
             return f"{value:.6g}"
@@ -231,9 +250,9 @@ class _CsTracer:
                 return brackets[0] + "..." + brackets[1]
             shown = list(value.items() if kind is dict else value)[:4]
             if kind is dict:
-                texts = [f"{self.short(key, depth - 1)}: {self.short(item, depth - 1)}" for key, item in shown]
+                texts = [f"{self.shorten(key, depth - 1)}: {self.shorten(item, depth - 1)}" for key, item in shown]
             else:
-                texts = [self.short(item, depth - 1) for item in shown]
+                texts = [self.shorten(item, depth - 1) for item in shown]
             return brackets[0] + ", ".join(texts) + (", ..." if len(value) > 4 else "") + brackets[1]
         if self.is_object(value):
             fields = [item for item in vars(value).values() if type(item) in (int, float, str)]

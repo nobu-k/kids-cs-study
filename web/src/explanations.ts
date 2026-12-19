@@ -5,7 +5,7 @@ const EXPLANATIONS: ReadonlyArray<readonly [pattern: RegExp, explanation: string
   // Python
   [
     /^RecursionError/,
-    "A function has called itself again and again. Is there a case in which it returns without a call, and does each call come closer to that case?",
+    "A function has called itself again and again. Is there a case in which it returns without a call, and does each call come closer to that case? If so, there are too many calls: Python allows about 1000 of them inside each other.",
   ],
   [
     /^IndentationError: expected an indented block/,

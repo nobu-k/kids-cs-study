@@ -55,6 +55,16 @@ test("steps of push", () => {
   assert.equal(arrow.x, frames[1].shapes.find((shape) => shape.note === "0").x);
 });
 
+test("recursion with nested data", () => {
+  const { steps } = traceSection("recursion/total_size", "test_many_levels");
+  assert.equal(steps[0].caller[1], 'check_equal(f"total_size({item})", total_size(item), expected)');
+  const deepest = steps.reduce((best, step) => (step.stack.length > best.stack.length ? step : best));
+  // The generator expression is not a function that students have written.
+  assert.deepEqual(deepest.stack, ["total_size([3, [10, [4]], 5])", "total_size([10, [4]])", "total_size([4])", "total_size(4)"]);
+  const long = traceSection("recursion/total_size", "test_100_levels").steps[0].stack[0];
+  assert.ok(long.length < 45, long);
+});
+
 test("chains, rings and trees", () => {
   const draw = (path, name) => {
     const { steps } = traceSection(path, name);
