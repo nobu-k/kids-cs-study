@@ -5,14 +5,26 @@ right in the page. Each topic, e.g. a data structure, is split into sections tha
 one thing each, e.g. one method. In a section, students write one small piece of a
 program; the code it builds on and the tests are provided, but folded.
 
+- **Start here:** how the page works, and what O(n) means.
 - **Data structures** and **algorithms**, from the vector to dynamic programming.
 - **Puzzles**, e.g. a maze, and **projects**, e.g. a spell checker. They lead from the model
   and the data structure to the algorithm. At the end, there is a complete program.
-- **Practice:** wrong programs in which students find the bug.
+- **Practice:** wrong programs in which students find the bug, and problems for which they
+  choose the data structure themselves.
 
-Hints can be revealed one after the other, animations show how the elements move, and some
-sections measure the student's code and draw a chart. The page remembers the progress in the
-browser.
+What helps students:
+
+- The tests show what was expected and what came out, side by side, and lead to the line.
+- **Step through** runs the student's own Python code line by line, with its variables and a
+  picture of its lists, chains and trees.
+- Hints can be revealed one after the other, and then an answer.
+- Animations show how the elements move. Some sections measure the student's code and draw a
+  chart.
+- Some days after a section was solved, the start page asks questions about it. The pauses
+  between them get longer.
+- Code and progress are stored in the browser. They can be saved to a file and loaded in another
+  browser.
+- After the first visit, the web version works without an internet connection.
 
 The course comes in two versions with the same web UI:
 
@@ -69,6 +81,7 @@ Pass server options as environment variables or as arguments after the image nam
 |---|---|
 | `web/` | The web UI (TypeScript, bundled with esbuild) and the static site `//web:site` |
 | `web/src/animation/` | The animations: one module per topic, and the player |
+| `web/src/steps/` | "Step through": records a run of the student's Python code and draws each step |
 | `content/` | The course content: one package per topic, bundled into `lessons.json` |
 | `server/` | The local server (Rust, axum): serves the site and compiles/runs Rust code |
 | `docker/` | The container image (rules_oci) and its end-to-end test |
@@ -83,6 +96,12 @@ Pass server options as environment variables or as arguments after the image nam
   local server, it adds runners for the server's languages.
 - Python runs in a Web Worker with Pyodide in both versions. Pyodide is served from
   the site itself (`pyodide/`), not from a CDN, so the local version works offline.
+- "Step through" runs a single test with a trace function ([tracer.ts](web/src/steps/tracer.ts))
+  that records the variables and the objects they lead to. Then
+  [drawing.ts](web/src/steps/drawing.ts) turns each step into a frame, like those of the
+  animations.
+- In the web version, a service worker ([service_worker.ts](web/src/service_worker.ts)) keeps a copy
+  of the site. It is only used if the server cannot be reached, so updates arrive at once.
 - Rust is sent to `POST api/run`. The server compiles it with `rustc` (no Cargo,
   no crates beyond `std`) and runs it with time, output, memory and file-size limits.
 - The image is based on the official `rust` image of the same release as the
@@ -104,10 +123,10 @@ topic(
 
 | File | Contents |
 |---|---|
-| `topic.toml` | `title`, `summary` and `part` of the topic, and optionally `independent` |
+| `topic.toml` | `title`, `summary` and `part` of the topic, and optionally `after` and `independent` |
 | `base.py`, `base.rs` | Code that all sections build on, e.g. the type and its constructor |
 | `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections |
-| `<section>/section.toml` | `title`, `summary`, `hints`, and optionally `animation`, `needs` and `show_baseline` |
+| `<section>/section.toml` | `title`, `summary`, `hints`, and optionally `animation`, `needs`, `show_baseline` and `questions` |
 | `<section>/README.md` | The explanation shown above the code |
 | `<section>/code.py`, `code.rs` | The section's code, including the solution |
 | `<section>/tests.py`, `tests.rs` | Tests of that code |
@@ -143,6 +162,8 @@ several topics share are in `content/shared/`.
   code of earlier sections is inserted at the line `#: sections` (Rust: `//: sections`) of the
   base. If the sections do not build on each other, set `independent = true` in `topic.toml`.
   Then a program contains only the sections listed in `needs`.
+- **Order of the topics:** `after` in `topic.toml` lists the topics that this one builds on. The page
+  suggests to do them first, and the build fails if one of them comes later.
 - **Testing:** `bazel test //content/...` checks for every section and language that the
   solution passes the tests, and that the code students start with runs but fails them. If
   there are measurements, it checks that they work.
@@ -155,6 +176,21 @@ optional `expected_output.txt` says what it must print. Later sections do not co
 Every exercise needs `hints`, a list of Markdown texts in `section.toml`. Students reveal them
 one after the other, and can see the answer after the last one. So begin with the idea and
 end with the details.
+
+### Questions
+
+Questions help students to remember a section some days later. The right choice comes first; the
+page mixes them. All texts are Markdown.
+
+```toml
+[[questions]]
+question = "What does it cost to remove the **first** of n elements?"
+choices = ["O(n)", "O(1)", "O(log n)"]
+explanation = "All the others move one slot to the left."
+```
+
+Ask about the idea, not about the syntax, so that the question fits all languages. The right choice
+should not be recognizable by its length.
 
 ### Animations
 
@@ -179,6 +215,8 @@ sections whose functions are measured in `needs`.
   `rustfmt_test` targets check it in `bazel test //...`.
 - **Lints:** `bazel build --config=lint //...` runs Clippy.
 - **Type checking:** `//web:ts` type-checks the TypeScript (part of `bazel test //...`).
+- **Tests of the page:** [app_test.mjs](web/testing/app_test.mjs) opens the complete page in
+  [jsdom](https://github.com/jsdom/jsdom), with the real content and Python.
 - **Container test:** `bazel test //docker:image_e2e_test` loads the image, starts
   a container and runs the end-to-end checks against it. It needs Docker, so it is
   tagged `manual` and is not part of `//...`.
