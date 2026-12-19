@@ -1,0 +1,4 @@
+title = "Containers"
+summary = "What is inside of Docker? Ordinary processes that see another world."
+part = "How computers work"
+after = ["file_system", "scheduling"]

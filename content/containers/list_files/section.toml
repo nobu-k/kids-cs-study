@@ -1,0 +1,16 @@
+title = "list_files: what is really there?"
+summary = "All layers together."
+hints = [
+    "Begin with the **lowest** layer, and go up. Each layer adds, replaces and deletes files.",
+    "The result contains only the files that exist at the end, sorted.",
+]
+animation = "containers/list_files"
+
+[[questions]]
+question = "100 containers use the same system of 500 MB. How much room do they need on the disk?"
+choices = [
+    "500 MB, and a little for each container",
+    "50 GB",
+    "5 MB",
+]
+explanation = "The layers below are the same files for all of them. That is also why a container starts in less than a second."

@@ -1,0 +1,7 @@
+title = "place_containers: which computer has room?"
+summary = "The work of Kubernetes, in ten lines."
+hints = [
+    "For each container, look for the first computer with enough room.",
+    "Subtract the need from its room, and note the number of the computer. If none has enough room, note `None`.",
+]
+animation = "containers/place_containers"

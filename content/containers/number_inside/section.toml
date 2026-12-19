@@ -1,0 +1,7 @@
+title = "number_inside: everybody is number 1"
+summary = "The same process has two names."
+hints = [
+    "Collect the processes of this container, in the order of their numbers outside.",
+    "The number inside is the place in this list, beginning with 1.",
+]
+animation = "containers/number_inside"

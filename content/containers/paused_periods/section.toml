@@ -1,0 +1,7 @@
+title = "paused_periods: your time is up"
+summary = "Why is my container slow, although the computer does nothing?"
+hints = [
+    "Add the new work of each period to what is left from before.",
+    "If it is more than `quota`, the container is paused in this period, and the rest is left for the next one. Otherwise, nothing is left.",
+]
+animation = "containers/paused_periods"

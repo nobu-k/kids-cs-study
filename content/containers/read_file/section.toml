@@ -1,0 +1,7 @@
+title = "read_file: files in layers"
+summary = "Like sheets of glass on top of each other."
+hints = [
+    "Go through the layers from the top. The first one that knows the path decides.",
+    "If the value there is `None`, the file is deleted, and the search is over.",
+]
+animation = "containers/read_file"
