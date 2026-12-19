@@ -1,4 +1,4 @@
-def test_dedup_drops_repeated_neighbours():
+def test_dedup_drops_repeated_neighbors():
     v = vector_of([7, 7, 2, 2, 2, 9])
     v.dedup()
     check_equal("the elements", elements(v), [7, 2, 9])

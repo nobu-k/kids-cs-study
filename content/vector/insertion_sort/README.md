@@ -12,10 +12,10 @@ put the next one where it belongs among them.
 ### Your task
 
 Write `insertion_sort`. Go through the positions from left to right. Let the element there
-trade places with its left neighbour for as long as the neighbour is greater. Use
+trade places with its left neighbor for as long as the neighbor is greater. Use
 `self[i] < self[j]` to compare two elements and `self.swap(i, j)` to exchange them.
 
-An element that reaches position 0 has no left neighbour anymore. Make sure that your code
+An element that reaches position 0 has no left neighbor anymore. Make sure that your code
 stops there.
 
 ### Cost

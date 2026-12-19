@@ -1,4 +1,4 @@
-title = "dedup: drop repeated neighbours"
+title = "dedup: drop repeated neighbors"
 summary = "Comparing each element with the last one that was kept."
 needs = ["push", "swap", "truncate"]
 animation = "vector-dedup"

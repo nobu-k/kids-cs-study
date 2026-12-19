@@ -12,7 +12,7 @@ you want to see everything that is near the root first, level by level. This is 
 level_order()     5, 2, 8, 1, 3, 7, 9
 ```
 
-Recursion does not help here, because neighbours in a level can be far away from each other in the
+Recursion does not help here, because neighbors in a level can be far away from each other in the
 tree. But a *queue* does. It contains the nodes that have been discovered, but not visited yet:
 
 ```text

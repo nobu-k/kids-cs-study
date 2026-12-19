@@ -5,7 +5,7 @@ before   [ 7 | 7 | 2 | 2 | 2 | 7 ]     length 6
 dedup()  [ 7 | 2 | 7 |   |   |   ]     length 3
 ```
 
-Only **neighbours** are compared, so the 7 at the end stays. If the vector is sorted, equal
+Only **neighbors** are compared, so the 7 at the end stays. If the vector is sorted, equal
 elements are always next to each other, and `dedup` leaves each value exactly once.
 
 ### Your task

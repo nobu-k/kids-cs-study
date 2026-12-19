@@ -15,7 +15,7 @@ Write `insert`. The check of the position is provided. There is a simple way tha
 calculation with the ring:
 
 1. Add the new element at the end that is closer to `position`, with `push_front` or `push_back`.
-2. Swap it with its neighbour, again and again, until it is at `position`.
+2. Swap it with its neighbor, again and again, until it is at `position`.
 
 `slot` (`_slot` in Python) tells you where an element is. To swap two slots in Rust, use
 `self.buffer.swap(a, b)`.

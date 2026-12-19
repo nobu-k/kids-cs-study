@@ -1,5 +1,5 @@
 def dedup(self):
-    """Keeps only the first of neighbouring equal elements."""
+    """Keeps only the first of neighboring equal elements."""
     #: begin
     kept = 0
     for i in range(self._length):

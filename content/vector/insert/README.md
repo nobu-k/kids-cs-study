@@ -13,7 +13,7 @@ Write `insert`. The check of the index is provided. The index may be equal to th
 then the new element goes to the end, like with `push`.
 
 Think about the **order** in which you move the elements. If you start with the leftmost
-one, you overwrite its right neighbour before you have moved that one.
+one, you overwrite its right neighbor before you have moved that one.
 
 As in `push`, call `grow` if all slots are in use.
 

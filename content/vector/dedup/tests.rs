@@ -1,4 +1,4 @@
-fn test_dedup_drops_repeated_neighbours() {
+fn test_dedup_drops_repeated_neighbors() {
     let mut v = vector_of(&[7, 7, 2, 2, 2, 9]);
     v.dedup();
     check_equal("the elements", elements(&v), vec![7, 2, 9]);
@@ -37,7 +37,7 @@ fn test_dedup_empties_the_slots() {
 
 fn main() {
     run_tests![
-        test_dedup_drops_repeated_neighbours,
+        test_dedup_drops_repeated_neighbors,
         test_dedup_keeps_equal_elements_that_are_apart,
         test_dedup_without_repetitions,
         test_dedup_when_all_elements_are_equal,
