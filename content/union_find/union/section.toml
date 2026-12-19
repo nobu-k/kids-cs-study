@@ -1,0 +1,8 @@
+title = "union: two groups become one"
+summary = "Connecting two trees by changing a single number."
+needs = ["find"]
+hints = [
+    "Find the roots of `a` and `b` first. From then on, you only need the two roots.",
+    "If the roots are the same, there is nothing to do. Otherwise, change the parent of one root to the other root.",
+]
+animation = "union-find-union"
