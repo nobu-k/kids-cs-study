@@ -1,4 +1,4 @@
-def check(temperatures, days, expected):
+def check(temperatures: list[int], days: int, expected: list[int]) -> None:
     check_equal(f"hottest({temperatures}, {days})", hottest(temperatures, days), expected)
 
 

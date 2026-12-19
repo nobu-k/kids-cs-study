@@ -1,4 +1,4 @@
-def check(books, days, expected):
+def check(books: list[int], days: int, expected: int) -> None:
     check_equal(f"pages_per_day({books}, {days})", pages_per_day(books, days), expected)
 
 

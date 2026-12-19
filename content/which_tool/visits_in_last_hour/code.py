@@ -1,4 +1,4 @@
-def visits_in_last_hour(times):
+def visits_in_last_hour(times: list[int]) -> list[int]:
     """Returns for each visit how many there were less than 60 minutes ago, with itself."""
     #: begin
     recent = deque()

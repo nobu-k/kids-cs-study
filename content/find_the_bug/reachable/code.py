@@ -1,7 +1,7 @@
 from collections import deque
 
 
-def reachable(neighbors, start):
+def reachable(neighbors: list[list[int]], start: int) -> list[int]:
     """Returns the nodes that can be reached from `start`, the closest ones first."""
     #: bug
     result = []

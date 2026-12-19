@@ -1,5 +1,5 @@
-def check(text, words, expected):
-    words = words.split()
+def check(text: str, all_words: str, expected: str | None) -> None:
+    words = all_words.split()
     check_equal(f"add_spaces({text!r}, {words})", add_spaces(text, words), expected)
 
 

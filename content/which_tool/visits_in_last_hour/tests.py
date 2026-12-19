@@ -1,4 +1,4 @@
-def check(times, expected):
+def check(times: list[int], expected: list[int]) -> None:
     check_equal(f"visits_in_last_hour({times})", visits_in_last_hour(times), expected)
 
 

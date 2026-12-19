@@ -1,4 +1,4 @@
-def check(rows, columns, cells, expected):
+def check(rows: int, columns: int, cells: list[tuple[int, int]], expected: list[list[int]]) -> None:
     what = f"mark_cells({rows}, {columns}, {cells})"
     check_equal(what, mark_cells(rows, columns, cells), expected)
 

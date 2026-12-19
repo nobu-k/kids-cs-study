@@ -1,4 +1,4 @@
-def sift_down(heap, i):
+def sift_down(heap: list[int], i: int) -> None:
     """Moves the number at index `i` down until no child is smaller."""
     #: bug
     while True:

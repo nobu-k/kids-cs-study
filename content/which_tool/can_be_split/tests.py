@@ -1,5 +1,5 @@
-def check(text, words, expected):
-    words = words.split()
+def check(text: str, all_words: str, expected: bool) -> None:
+    words = all_words.split()
     check_equal(f"can_be_split({text!r}, {words})", can_be_split(text, words), expected)
 
 

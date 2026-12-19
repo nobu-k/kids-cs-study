@@ -1,4 +1,4 @@
-def check(numbers, value, expected):
+def check(numbers: list[int], value: int, expected: list[int]) -> None:
     what = f"{numbers} after remove_all(numbers, {value})"
     remove_all(numbers, value)
     check_equal(what, numbers, expected)

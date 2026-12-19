@@ -1,4 +1,4 @@
-def pages_per_day(books, days):
+def pages_per_day(books: list[int], days: int) -> int:
     """Returns the smallest number of pages per day with which the books take at most `days` days."""
     #: begin
     low, high = 1, max(books)

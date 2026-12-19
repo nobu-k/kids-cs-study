@@ -1,4 +1,4 @@
-def check(a, b, expected):
+def check(a: int, b: int, expected: int) -> None:
     check_equal(f"gcd({a}, {b})", gcd(a, b), expected)
 
 

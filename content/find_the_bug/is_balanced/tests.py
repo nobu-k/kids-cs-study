@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: bool) -> None:
     check_equal(f"is_balanced({text!r})", is_balanced(text), expected)
 
 

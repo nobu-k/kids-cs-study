@@ -1,4 +1,4 @@
-def check(payments, expected):
+def check(payments: list[int], expected: int) -> None:
     check_equal(f"best_shifts({payments})", best_shifts(payments), expected)
 
 

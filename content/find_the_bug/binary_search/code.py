@@ -1,4 +1,4 @@
-def binary_search(numbers, wanted):
+def binary_search(numbers: list[int], wanted: int) -> int | None:
     """Returns the index of `wanted` in the sorted list, or None if it is not there."""
     #: bug
     start = 0

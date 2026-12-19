@@ -1,7 +1,7 @@
 PARTNERS = {")": "(", "]": "[", "}": "{"}
 
 
-def is_balanced(text):
+def is_balanced(text: str) -> bool:
     """Returns whether each bracket in `text` has a partner in the right order."""
     #: bug
     stack = []

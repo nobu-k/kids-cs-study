@@ -1,4 +1,4 @@
-def check(prices, amount, expected):
+def check(prices: list[int], amount: int, expected: tuple[int, int] | None) -> None:
     check_equal(f"pair_with_sum({prices}, {amount})", pair_with_sum(prices, amount), expected)
 
 

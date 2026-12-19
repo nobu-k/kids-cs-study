@@ -1,4 +1,4 @@
-def pair_with_sum(prices, amount):
+def pair_with_sum(prices: list[int], amount: int) -> tuple[int, int] | None:
     """Returns two of the prices that add up to `amount`, the smaller one first, or None."""
     #: begin
     seen = set()

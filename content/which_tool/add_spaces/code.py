@@ -1,9 +1,9 @@
-def last_words(text, words):
+def last_words(text: str, words: list[str]) -> list[str | None]:
     """Returns for each position a word that ends there, or None.
 
     The text in front of this word can be split, too.
     """
-    result = [None] * (len(text) + 1)
+    result: list[str | None] = [None] * (len(text) + 1)
     result[0] = ""
     for end in range(1, len(text) + 1):
         for word in words:
@@ -13,7 +13,7 @@ def last_words(text, words):
     return result
 
 
-def add_spaces(text, words):
+def add_spaces(text: str, words: list[str]) -> str | None:
     """Returns the text with spaces between its words, or None if that is not possible."""
     last_word = last_words(text, words)
     #: begin

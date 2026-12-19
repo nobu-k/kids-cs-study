@@ -1,5 +1,5 @@
-def check(commands, expected):
-    commands = commands.split()
+def check(line: str, expected: list[str]) -> None:
+    commands = line.split()
     check_equal(f"final_text({commands})", final_text(commands), expected)
 
 

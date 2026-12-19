@@ -1,11 +1,13 @@
-def choose_numbers(numbers, total):
+def choose_numbers(numbers: list[int], total: int) -> list[list[int]]:
     """Returns all ways to choose some of the positive `numbers` with the sum `total`."""
     ways = []
     search(numbers, total, [], ways)
     return ways
 
 
-def search(numbers, total, chosen, ways):
+def search(
+    numbers: list[int], total: int, chosen: list[int], ways: list[list[int]]
+) -> None:
     """Adds to `ways` all ways to reach the rest `total`, after `chosen` was chosen."""
     #: bug
     if total == 0:

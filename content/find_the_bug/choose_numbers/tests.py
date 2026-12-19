@@ -1,4 +1,4 @@
-def check(numbers, total, expected):
+def check(numbers: list[int], total: int, expected: list[list[int]]) -> None:
     check_equal(f"choose_numbers({numbers}, {total})", choose_numbers(numbers, total), expected)
 
 

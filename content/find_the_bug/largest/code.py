@@ -1,4 +1,4 @@
-def largest(numbers):
+def largest(numbers: list[int]) -> int:
     """Returns the largest number. There is at least one."""
     #: bug
     result = 0

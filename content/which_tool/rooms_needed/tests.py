@@ -1,4 +1,4 @@
-def check(meetings, expected):
+def check(meetings: list[tuple[int, int]], expected: int) -> None:
     check_equal(f"rooms_needed({meetings})", rooms_needed(meetings), expected)
 
 

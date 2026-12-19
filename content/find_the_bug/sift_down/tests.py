@@ -1,4 +1,4 @@
-def check(heap, expected):
+def check(heap: list[int], expected: list[int]) -> None:
     what = f"{heap} after sift_down(heap, 0)"
     sift_down(heap, 0)
     check_equal(what, heap, expected)

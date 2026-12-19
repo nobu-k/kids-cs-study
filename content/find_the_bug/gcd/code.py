@@ -1,4 +1,4 @@
-def gcd(a, b):
+def gcd(a: int, b: int) -> int:
     """Returns the largest number that divides both `a` and `b`."""
     #: bug
     while b != 0:

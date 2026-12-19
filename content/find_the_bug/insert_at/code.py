@@ -1,4 +1,4 @@
-def insert_at(numbers, position, value):
+def insert_at(numbers: list[int], position: int, value: int) -> None:
     """Inserts `value` at the index `position`."""
     #: bug
     numbers.append(value)

@@ -1,4 +1,4 @@
-def same_letters(words):
+def same_letters(words: list[str]) -> list[list[str]]:
     """Returns groups of the words that consist of the same letters."""
     #: begin
     groups = {}

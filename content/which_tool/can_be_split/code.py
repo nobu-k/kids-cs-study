@@ -1,4 +1,4 @@
-def can_be_split(text, words):
+def can_be_split(text: str, words: list[str]) -> bool:
     """Returns whether the text consists of words of the list."""
     #: begin
     # For each position, whether the text in front of it can be split.

@@ -1,4 +1,4 @@
-def final_text(commands):
+def final_text(commands: list[str]) -> list[str]:
     """Returns the words in the text after all commands.
 
     A command is "undo", "redo", or a word to write at the end of the text.

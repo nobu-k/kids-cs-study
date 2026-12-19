@@ -1,7 +1,7 @@
 NUMBERS = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 
 
-def check(numbers, wanted, expected):
+def check(numbers: list[int], wanted: int, expected: int | None) -> None:
     check_equal(f"binary_search({numbers}, {wanted})", binary_search(numbers, wanted), expected)
 
 

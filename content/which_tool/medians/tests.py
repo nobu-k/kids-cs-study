@@ -1,4 +1,4 @@
-def check(numbers, expected):
+def check(numbers: list[int], expected: list[int]) -> None:
     check_equal(f"medians({numbers})", medians(numbers), expected)
 
 

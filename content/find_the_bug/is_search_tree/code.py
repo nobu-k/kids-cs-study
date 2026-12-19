@@ -1,5 +1,7 @@
 class Node:
-    def __init__(self, value, left=None, right=None):
+    def __init__(
+        self, value: int, left: Node | None = None, right: Node | None = None
+    ) -> None:
         self.value = value
         self.left = left
         self.right = right
@@ -9,7 +11,7 @@ SMALLEST = float("-inf")
 LARGEST = float("inf")
 
 
-def is_search_tree(node, low=SMALLEST, high=LARGEST):
+def is_search_tree(node: Node | None, low: float = SMALLEST, high: float = LARGEST) -> bool:
     """Returns whether the tree is in order, and all its values are between `low` and `high`."""
     #: bug
     if node is None:

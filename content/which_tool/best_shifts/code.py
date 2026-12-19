@@ -1,4 +1,4 @@
-def best_shifts(payments):
+def best_shifts(payments: list[int]) -> int:
     """Returns the largest sum of payments without two days in a row."""
     #: begin
     # The best sums up to the day before yesterday, and up to yesterday.

@@ -1,4 +1,4 @@
-def check(numbers, position, value, expected):
+def check(numbers: list[int], position: int, value: int, expected: list[int]) -> None:
     what = f"{numbers} after insert_at(numbers, {position}, {value})"
     insert_at(numbers, position, value)
     check_equal(what, numbers, expected)

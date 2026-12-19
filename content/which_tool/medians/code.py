@@ -1,4 +1,4 @@
-def medians(numbers):
+def medians(numbers: list[int]) -> list[int]:
     """Returns the median after each of the numbers."""
     #: begin
     # The numbers in `lower` are negative, so that the largest one is on top.

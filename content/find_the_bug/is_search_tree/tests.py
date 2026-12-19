@@ -1,4 +1,4 @@
-def describe(node):
+def describe(node: Node | None) -> str:
     """Returns the tree as text: the value, and the two sides in brackets."""
     if node is None:
         return "-"
@@ -7,7 +7,7 @@ def describe(node):
     return f"{node.value}({describe(node.left)} {describe(node.right)})"
 
 
-def check(tree, expected):
+def check(tree: Node | None, expected: bool) -> None:
     check_equal(f"is_search_tree({describe(tree)})", is_search_tree(tree), expected)
 
 

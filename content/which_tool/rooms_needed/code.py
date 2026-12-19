@@ -1,4 +1,4 @@
-def rooms_needed(meetings):
+def rooms_needed(meetings: list[tuple[int, int]]) -> int:
     """Returns how many rooms are necessary for the meetings, pairs of start and end."""
     #: begin
     # When the meetings in the rooms end.

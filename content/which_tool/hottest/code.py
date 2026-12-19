@@ -1,4 +1,4 @@
-def hottest(temperatures, days):
+def hottest(temperatures: list[int], days: int) -> list[int]:
     """Returns the highest temperature of each period of `days` days in a row."""
     #: begin
     # The positions of days that can still become the hottest one. They get colder and colder.

@@ -1,4 +1,4 @@
-def count_islands(rows):
+def count_islands(rows: list[str]) -> int:
     """Returns the number of islands on the map. `#` is land, `.` is water."""
     # The column and the row of each cell with land.
     land = {(x, y) for y, row in enumerate(rows) for x, cell in enumerate(row) if cell == "#"}

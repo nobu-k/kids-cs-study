@@ -1,6 +1,6 @@
-def check(words, expected):
-    words = words.split()
-    expected = [group.split() for group in expected]
+def check(all_words: str, groups: list[str]) -> None:
+    words = all_words.split()
+    expected = [group.split() for group in groups]
     check_equal(f"same_letters({words})", same_letters(words), expected)
 
 

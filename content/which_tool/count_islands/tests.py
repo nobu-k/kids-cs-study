@@ -1,4 +1,4 @@
-def check(rows, expected):
+def check(rows: list[str], expected: int) -> None:
     check_equal(f"count_islands({rows})", count_islands(rows), expected)
 
 
