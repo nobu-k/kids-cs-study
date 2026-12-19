@@ -1,0 +1,7 @@
+title = "choose_numbers: what is left behind?"
+summary = "A recursion that does not clean up."
+hints = [
+    "Print `chosen` directly before and directly after the recursive call. In a correct program, both lines are the same.",
+    "They are not the same. The numbers that the call has tried are still in the list when it returns. Who should have taken them away?",
+    "After trying a number, take it away again before you try the next one: `chosen.pop()` after the recursive call. This is the most important rule of backtracking: whatever you do before the call, undo it after the call.",
+]

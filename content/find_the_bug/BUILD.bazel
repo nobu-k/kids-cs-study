@@ -15,5 +15,6 @@ topic(
         "sift_down",
         "is_search_tree",
         "reachable",
+        "choose_numbers",
     ],
 )
