@@ -8,5 +8,6 @@ topic(
         "unlink",
         "link_first",
         "get",
+        "drop_oldest",
     ],
 )

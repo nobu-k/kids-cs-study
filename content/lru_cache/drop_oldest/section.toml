@@ -1,0 +1,7 @@
+title = "drop_oldest: forget something"
+summary = "Making room by removing the entry that nobody has used for the longest time."
+needs = ["unlink"]
+hints = [
+    "The oldest entry is `ends.previous`. Remember it in a variable before you change anything.",
+    "Take it out of the list with `unlink`. Then delete its key from the dictionary.",
+]
