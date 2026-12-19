@@ -9,6 +9,8 @@ import { hashMapAnimations } from "./hash_map.js";
 import { huffmanAnimations } from "./huffman.js";
 import { linkedListAnimations } from "./linked_list.js";
 import { lruCacheAnimations } from "./lru_cache.js";
+import { mazeAnimations } from "./maze.js";
+import { puzzleAnimations } from "./puzzles.js";
 import { queueAnimations } from "./queue.js";
 import type { Animation } from "./scene.js";
 import { searchTreeAnimations } from "./search_tree.js";
@@ -40,4 +42,6 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...graphAnimations,
   ...graphSearchAnimations,
   ...shortestPathsAnimations,
+  ...mazeAnimations,
+  ...puzzleAnimations,
 };

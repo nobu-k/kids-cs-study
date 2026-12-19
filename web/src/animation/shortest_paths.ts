@@ -195,14 +195,14 @@ const aStar: Animation = {
         const cells = [...GRID].map((line, r) =>
           [...line].map((sign, c) => {
             const key = r + "-" + c;
-            states[key] = sign === "#" ? "wrong" : way.includes(key) ? "done" : key === current ? "focus" : visited.has(key) ? "compare" : "muted";
+            states[key] = sign === "#" ? "wall" : way.includes(key) ? "done" : key === current ? "focus" : visited.has(key) ? "compare" : "muted";
             const distance = distances[key];
             return sign === "#" ? "" : sign === "G" && !visited.has(key) ? "G" : distance === undefined ? "" : String(distance + estimate(r, c));
           }),
         );
         scene.step(caption, table(cells, { states: states, cellSize: 40 }));
       };
-      show(withEstimate ? "A*: the numbers are the distance from the start plus the estimate to the goal G. The red cells are a wall." : "Dijkstra's algorithm: the numbers are the distances from the start. The red cells are a wall.");
+      show(withEstimate ? "A*: the numbers are the distance from the start plus the estimate to the goal G." : "Dijkstra's algorithm: the numbers are the distances from the start. G is the goal.");
       for (;;) {
         const open = Object.keys(distances).filter((key) => !visited.has(key));
         const value = (key: string): number => {

@@ -5,7 +5,7 @@
  */
 
 /** What is special about a shape or a link. The player shows it with a color. */
-export type State = "focus" | "compare" | "done" | "muted" | "wrong";
+export type State = "focus" | "compare" | "done" | "muted" | "wrong" | "wall";
 
 /** Something at a place. The coordinates are those of its center. */
 export interface Shape {

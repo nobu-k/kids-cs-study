@@ -638,6 +638,11 @@ textarea {
   stroke: var(--border);
 }
 
+.shape.wall rect {
+  fill: var(--muted);
+  stroke: var(--muted);
+}
+
 .shape.muted text {
   fill: var(--muted);
 }
