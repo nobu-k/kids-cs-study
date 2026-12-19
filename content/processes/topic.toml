@@ -1,4 +1,4 @@
 title = "Processes and the shell"
 summary = "Programs that start other programs, and a small shell with pipes."
-part = "How computers work"
+part = "Operating systems"
 after = ["operating_system", "recursion"]

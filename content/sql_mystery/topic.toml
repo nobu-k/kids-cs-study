@@ -1,5 +1,5 @@
 title = "Mystery: the golden cup"
 summary = "A cup has disappeared. The data of a school knows who took it."
-part = "Puzzles"
+part = "Databases"
 after = ["sql_joins"]
 independent = true

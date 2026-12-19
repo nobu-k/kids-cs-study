@@ -1,4 +1,4 @@
 title = "File system"
 summary = "A disk is a row of numbered blocks. How do names, folders and files come out of it?"
-part = "How computers work"
+part = "Operating systems"
 after = ["operating_system", "hash_map"]

@@ -1,4 +1,4 @@
 title = "Network"
 summary = "How data arrives complete and in order, although the wires are bad."
-part = "Networks and data"
+part = "Networks"
 after = ["queue", "hash_map"]

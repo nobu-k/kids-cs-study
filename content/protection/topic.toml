@@ -1,4 +1,4 @@
 title = "Protection"
 summary = "Keep users, programs and secrets apart."
-part = "How computers work"
-after = ["file_system", "cryptography"]
+part = "Operating systems"
+after = ["file_system"]

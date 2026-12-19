@@ -1,4 +1,4 @@
 title = "Operating system"
 summary = "How many programs share one processor and one memory."
-part = "How computers work"
+part = "Operating systems"
 after = ["queue", "hash_map"]
