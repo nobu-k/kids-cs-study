@@ -1,0 +1,7 @@
+title = "sift_down: check the promise"
+summary = "Finding the first moment when something is wrong."
+hints = [
+    "Look at the test that fails. Both children of the top are smaller than the top. Which of them does the function choose?",
+    "If 4 moves to the top, its other child is 2. So the promise is broken at once.",
+    "The function takes the left child as soon as it is smaller than the parent, and does not even look at the right one. It must choose the **smaller** of the two children. Begin with the parent as the smallest one, and compare it with the left child and then the winner with the right child.",
+]
