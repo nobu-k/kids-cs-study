@@ -157,9 +157,8 @@ impl Topic {
             ensure!(ids.insert(id.as_str()), "duplicate section `{id}`");
             let section = Section::load(id, &spec.dir.join(id))
                 .with_context(|| format!("in section `{id}`"))?;
-            let is_exercise = section.code.values().any(|it| it.code.starter.is_some());
             ensure!(
-                !is_exercise || !section.meta.hints.is_empty(),
+                !section.is_exercise() || !section.meta.hints.is_empty(),
                 "section `{id}` is an exercise, so it needs hints"
             );
             sections.push(section);
@@ -317,12 +316,16 @@ impl Topic {
     }
 
     /// The other sections whose code the program of the section at `index`
-    /// includes: those before it, and those after it that are needed. If the
+    /// includes: the exercises before it, and all others that are needed. If the
     /// topic is `independent`, only those that are needed.
     fn provided_sections(&self, index: usize) -> (BTreeSet<usize>, BTreeSet<usize>) {
         let first = if self.meta.independent { index } else { 0 };
-        let mut earlier: BTreeSet<usize> = (first..index).collect();
-        let mut pending: Vec<usize> = (first..=index).collect();
+        // A section without an exercise is a complete program, e.g. a demonstration at
+        // the end of a topic. Nothing else builds on it.
+        let mut earlier: BTreeSet<usize> = (first..index)
+            .filter(|&i| self.sections[i].is_exercise())
+            .collect();
+        let mut pending: Vec<usize> = earlier.iter().copied().chain([index]).collect();
         while let Some(current) = pending.pop() {
             for need in &self.sections[current].meta.needs {
                 let needed = self.position(need).expect("checked when loading");
@@ -349,6 +352,12 @@ impl Topic {
 }
 
 impl Section {
+    /// Whether there is something to write. If not, the section shows a complete
+    /// program.
+    fn is_exercise(&self) -> bool {
+        self.code.values().any(|files| files.code.starter.is_some())
+    }
+
     fn load(id: &str, dir: &Path) -> Result<Self> {
         ensure!(
             is_valid_id(id),
@@ -585,6 +594,20 @@ run()
             labels(&program(&topic, "push", Variant::Starter))[2],
             "From earlier sections: pop, grow"
         );
+    }
+
+    #[test]
+    fn later_sections_do_not_contain_complete_programs() {
+        let fixture = Fixture::vector();
+        fixture.file("vector/demo/code.py", "print(\"demo\")\n");
+        fixture.file("vector/demo/README.md", "Look.\n");
+        fixture.file(
+            "vector/demo/section.toml",
+            "title = \"Demo\"\nsummary = \"\"",
+        );
+        let topic = Topic::load(&fixture.topic(&["grow", "demo", "push"])).unwrap();
+        let push = program(&topic, "push", Variant::Starter);
+        assert_eq!(labels(&push)[2], "From earlier sections: grow");
     }
 
     #[test]
