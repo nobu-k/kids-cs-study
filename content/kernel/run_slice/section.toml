@@ -1,0 +1,8 @@
+title = "run_slice: the timer rings"
+summary = "Nobody may keep the processor."
+needs = ["step"]
+hints = [
+    "Call `step` up to `slice` times.",
+    "If it returns a system call, stop at once, and return it. If the time is over, return `None`.",
+]
+animation = "kernel/run_slice"

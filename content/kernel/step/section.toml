@@ -1,0 +1,17 @@
+title = "step: one instruction"
+summary = "What a program may do alone, and what it may not."
+show_baseline = true
+hints = [
+    "Move `position` on first. A `\"jump\"` can change it again afterwards.",
+    "For a `\"call\"`, do nothing but return its name and its number: `return instruction[1:]`. In Rust: `return Some(call)`.",
+]
+animation = "kernel/step"
+
+[[questions]]
+question = "Why may a program not write to the screen or the disk itself?"
+choices = [
+    "It could disturb others, or read their data",
+    "It would be too slow",
+    "Programs do not know how to do it",
+]
+explanation = "The processor has two modes. In the mode for programs, such instructions do not work at all."

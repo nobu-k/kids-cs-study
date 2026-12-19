@@ -1,0 +1,7 @@
+title = "serve: what would you like?"
+summary = "The kernel answers a system call."
+hints = [
+    "`\"print\"`: append the value of the process to `output`.",
+    "`\"exit\"`: the state becomes `\"ended\"`. `\"sleep\"`: the state becomes `\"sleeping\"`, and the process wants to wake up at `now` plus the number.",
+]
+animation = "kernel/serve"

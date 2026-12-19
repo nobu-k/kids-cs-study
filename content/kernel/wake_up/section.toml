@@ -1,0 +1,7 @@
+title = "wake_up: good morning"
+summary = "Whose time has come?"
+hints = [
+    "Go through all processes. Only those with the state `\"sleeping\"` matter.",
+    "If `wake_at` is not after `now`, the state becomes `\"ready\"`.",
+]
+animation = "kernel/wake_up"

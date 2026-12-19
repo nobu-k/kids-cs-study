@@ -1,0 +1,8 @@
+title = "run_kernel: everything at the same time"
+summary = "The kernel starts."
+needs = ["step", "run_slice", "serve", "wake_up", "choose"]
+hints = [
+    "In each round: `wake_up`, then `choose`. If nobody is ready, only the time goes on.",
+    "Otherwise, run the chosen process with `run_slice`, remember it as `last`, and `serve` its call, if there was one.",
+]
+animation = "kernel/run_kernel"

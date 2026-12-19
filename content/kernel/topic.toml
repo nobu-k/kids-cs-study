@@ -1,0 +1,4 @@
+title = "Your own kernel"
+summary = "Run several programs on one processor: the heart of an operating system."
+part = "How computers work"
+after = ["tiny_computer", "operating_system"]

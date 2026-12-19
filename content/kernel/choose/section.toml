@@ -1,0 +1,7 @@
+title = "choose: who is next?"
+summary = "Once around the table."
+hints = [
+    "Begin with the process after `last`. After the last index comes 0 again: use `%`.",
+    "Look at each process once. `last` itself comes at the end, in case that nobody else is ready.",
+]
+animation = "kernel/choose"

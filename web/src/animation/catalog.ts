@@ -17,6 +17,7 @@ import { systemStories } from "./system_stories.js";
 import { sqlAnimations } from "./sql_stories.js";
 import { sqlJoinAnimations } from "./sql_join_stories.js";
 import { databaseStories } from "./database_stories.js";
+import { kernelStories } from "./kernel_stories.js";
 import { arrayTechniqueAnimations } from "./array_techniques.js";
 import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
@@ -70,6 +71,7 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...shortestPathsAnimations,
   ...mazeAnimations,
   ...puzzleAnimations,
+  ...kernelStories,
   ...databaseStories,
   ...sqlJoinAnimations,
   ...sqlAnimations,
