@@ -62,6 +62,49 @@ export function pointer(name: string, index: number, options: { x?: number; y?: 
   return { id: "pointer-" + name, kind: "text", x: slotX(index, x), y: y + 48 + 18 * line, text: "↑ " + name };
 }
 
+/** Elements on top of each other. The last one is on top, and `y` is the place of the first one. */
+export function pile(
+  items: ReadonlyArray<Item>,
+  options: { x?: number; y?: number; name?: string; states?: Record<number, State | undefined>; width?: number } = {},
+): Shape[] {
+  const { x = 0, y = 0, name = "stack", states = {}, width = 48 } = options;
+  return [
+    { id: name + "-name", kind: "text", x, y: y + 34, text: name },
+    ...items.map((item, index): Shape => ({
+      id: item.id,
+      kind: "box",
+      x,
+      y: y - index * 34,
+      text: item.text,
+      width,
+      height: 30,
+      state: states[index],
+    })),
+  ];
+}
+
+/** Slots in a circle, clockwise, with slot 0 at the top. `null` is an empty slot. */
+export function ring(
+  items: ReadonlyArray<Item | null>,
+  options: { radius?: number; states?: Record<number, State | undefined> } = {},
+): Shape[] {
+  const { radius = 100, states = {} } = options;
+  const places = items.map((_, index) => ringPlace(index, items.length, radius));
+  return [
+    ...places.map(([x, y], index): Shape => ({ id: "slot" + index, kind: "slot", x, y, text: "", note: String(index) })),
+    ...items.flatMap((item, index): Shape[] => {
+      const [x, y] = places[index] as [number, number];
+      return item === null ? [] : [{ id: item.id, kind: "box", x, y, text: item.text, width: 36, height: 36, state: states[index] }];
+    }),
+  ];
+}
+
+/** The place of a slot in a ring with `count` slots. */
+export function ringPlace(index: number, count: number, radius: number): [x: number, y: number] {
+  const angle = (2 * Math.PI * index) / count;
+  return [Math.round(radius * Math.sin(angle)), Math.round(-radius * Math.cos(angle))];
+}
+
 /** A text that is not part of a structure. */
 export function label(id: string, text: string, x: number, y: number): Shape {
   return { id, kind: "text", x, y, text };
