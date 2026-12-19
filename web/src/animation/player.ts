@@ -89,8 +89,10 @@ export class AnimationPlayer {
     this.slider.min = "0";
     this.slider.setAttribute("aria-label", "Step of the animation");
     this.slider.addEventListener("input", () => {
+      // pause() moves the slider back to the current step, so read it before.
+      const index = Number(this.slider.value);
       this.pause();
-      this.goTo(Number(this.slider.value), false);
+      this.goTo(index, false);
     });
     for (const button of [this.playButton, this.backButton, this.forwardButton]) {
       button.type = "button";
