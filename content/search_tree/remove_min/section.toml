@@ -1,2 +1,6 @@
 title = "remove_min: remove the smallest element"
 summary = "Taking a node out without losing its child."
+hints = [
+    "If there is no left child: the result is the value of the node, and its **right** child is what remains.",
+    "Otherwise call `take_min` for the left child. It returns two things. One is the result, and the other one is the new left child.",
+]

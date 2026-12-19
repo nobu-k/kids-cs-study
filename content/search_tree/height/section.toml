@@ -1,2 +1,7 @@
 title = "height: count the levels"
 summary = "What makes a search tree fast or slow."
+hints = [
+    "What is the height of an empty tree? This is the case in which the recursion stops.",
+    "Otherwise ask for the heights of both sides. Take the greater one and add 1 for the level of the node itself.",
+]
+animation = "tree-heights"

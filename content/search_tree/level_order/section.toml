@@ -1,2 +1,7 @@
 title = "level_order: list the elements level by level"
 summary = "Walking through a tree with a queue."
+hints = [
+    "Begin with a queue that contains the root, and continue as long as the queue is not empty.",
+    "In each round: take a node from the front, append its value to the result, and add its children at the back. Leave out children that do not exist.",
+]
+animation = "tree-level-order"

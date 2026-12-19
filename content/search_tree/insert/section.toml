@@ -1,2 +1,8 @@
 title = "insert: add an element"
 summary = "Changing a tree with recursion."
+hints = [
+    "Begin with the simplest case: if the tree is empty, the result is a new node with the value.",
+    "Otherwise compare. For a smaller value, the new left child is whatever `insert_into` returns for the old left child.",
+    "Return the node in the end, also if the value was there already.",
+]
+animation = "tree-insert"

@@ -1,3 +1,8 @@
 title = "contains: search for an element"
 summary = "How a tree is arranged, and how to find something in it."
 show_baseline = true
+hints = [
+    "Use a variable for the current node, and begin at the root. In each step it moves to the left or to the right child.",
+    "If the value is equal to the one of the node, return True. If there is no node anymore, the value is not in the tree.",
+]
+animation = "tree-contains"

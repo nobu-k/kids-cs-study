@@ -32,3 +32,5 @@ With n elements, the height is at least about log n and at most n. If the elemen
 random order, it is usually not more than two or three times the minimum. But sorted input is common
 in practice, and it leads to the worst case. *Balanced* trees, which are a topic of their own,
 rearrange their nodes to avoid that.
+
+Press **Measure** to see the difference between random and sorted input.
