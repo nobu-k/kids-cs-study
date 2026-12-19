@@ -1,3 +1,9 @@
 title = "grow: use more buckets"
 summary = "Why all entries have to move."
 needs = ["hash"]
+hints = [
+    "Keep the old buckets in a variable, and give the map new, empty ones.",
+    "Go through all entries of all old buckets. For each of them, ask `bucket_index` for its new bucket. It uses the new number of buckets now.",
+    "The length does not change, because no entry is added or removed.",
+]
+animation = "hash-map-grow"

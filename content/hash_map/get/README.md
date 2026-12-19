@@ -20,6 +20,8 @@ return then.
 O(1) on average. For comparison: searching in a vector takes O(n), and binary search in a sorted
 vector O(log n).
 
+Press **Measure** to compare the map with a list of entries.
+
 ### In standard libraries
 
 Rust `HashMap::get` · C++ `std::unordered_map::find` · Python `d.get(key)`

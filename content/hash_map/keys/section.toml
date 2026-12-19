@@ -1,3 +1,6 @@
 title = "keys: list all keys"
 summary = "Visiting every bucket, and why there is no order."
 needs = ["hash"]
+hints = [
+    "You need two loops: one for the buckets, and in it one for the entries of this bucket.",
+]
