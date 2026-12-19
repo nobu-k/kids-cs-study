@@ -4,6 +4,8 @@
  * the local server (Rust).
  */
 
+import type { Trace, TraceRequest } from "./steps/trace.js";
+
 /** Where a language's code is executed. */
 export type Location = "browser" | "local-server";
 
@@ -46,6 +48,8 @@ export interface Runner {
   warmUp(): void;
   /** Runs a program. Rejects only on infrastructure errors. */
   run(request: RunRequest, sink: OutputSink): Promise<RunResult>;
+  /** Records the steps of a program. Not all languages support this. */
+  trace?(request: TraceRequest): Promise<Trace | "invalid" | "stopped">;
   /** Stops the current run, if any; its run() promise then resolves as "stopped". */
   stop(): void;
 }

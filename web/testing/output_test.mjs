@@ -79,7 +79,7 @@ test("other values are compared as texts", () => {
 function show(...writes) {
   const root = window.document.getElementById("output");
   const lines = [];
-  const view = new OutputView(root, (line) => lines.push(line));
+  const view = new OutputView(root, { onLine: (line) => lines.push(line), onSteps() {} });
   view.clear();
   for (const [stream, text] of writes) {
     view.write(stream, text);

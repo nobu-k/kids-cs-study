@@ -12,7 +12,7 @@ import { ChartView } from "./chart.js";
 import { create } from "./dom.js";
 import { HelpView } from "./help.js";
 import { HomeView } from "./home.js";
-import { loadTopics, starterCode, type Section, type Segment, type Topic } from "./lessons.js";
+import { loadTopics, starterCode, testNames, testTitle, type Section, type Segment, type Topic } from "./lessons.js";
 import { MeasurementSink } from "./measurements.js";
 import { linkTo, Navigation, placesOf, type Place } from "./navigation.js";
 import { OutputView } from "./output.js";
@@ -21,6 +21,8 @@ import { progress } from "./progress.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
 import type { OutputSink, RunResult, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
+import { StepView } from "./steps/step_view.js";
+import type { Trace } from "./steps/trace.js";
 import { storage } from "./storage.js";
 
 /** Languages sections may have code for, in display order. */
@@ -50,6 +52,8 @@ interface Elements {
   program: HTMLElement;
   stdin: HTMLTextAreaElement;
   run: HTMLButtonElement;
+  step: HTMLButtonElement;
+  steps: HTMLElement;
   stop: HTMLButtonElement;
   measure: HTMLButtonElement;
   reset: HTMLButtonElement;
@@ -87,6 +91,8 @@ function getElements(): Elements {
     program: byId("program"),
     stdin: byId<HTMLTextAreaElement>("stdin"),
     run: byId<HTMLButtonElement>("run"),
+    step: byId<HTMLButtonElement>("step"),
+    steps: byId("steps"),
     stop: byId<HTMLButtonElement>("stop"),
     measure: byId<HTMLButtonElement>("measure"),
     reset: byId<HTMLButtonElement>("reset"),
@@ -121,6 +127,7 @@ class App {
   private readonly animation: AnimationPlayer;
   private readonly help: HelpView;
   private readonly chart: ChartView;
+  private readonly steps: StepView;
   private place: Place;
   private language = "";
   /** The code that was discarded by the last reset. */
@@ -139,11 +146,20 @@ class App {
     this.animation = new AnimationPlayer(ui.animation);
     this.help = new HelpView(ui.help);
     this.chart = new ChartView(ui.chart);
-    this.output = new OutputView(ui.output, (line) => this.program.showLine(line));
+    this.output = new OutputView(ui.output, {
+      onLine: (line) => this.program.showLine(line),
+      onSteps: (title) => void this.stepThrough(title),
+    });
+    this.steps = new StepView(ui.steps, {
+      onLine: (line) => this.program.markCurrent(line),
+      onTest: (test) => void this.stepThrough(testTitle(test)),
+      onShowLine: (line) => this.program.showLine(line),
+    });
     this.program = new ProgramView(ui.program, {
       onEdit: () => {
         storage.set(this.codeKey(), this.program.exercise);
         this.forgetDiscarded();
+        this.steps.hide();
       },
       onRun: () => void this.run(),
     });
@@ -229,6 +245,7 @@ class App {
     this.ui.run.addEventListener("click", () => {
       void this.run();
     });
+    this.ui.step.addEventListener("click", () => void this.stepThrough(this.interestingTest()));
     this.ui.stop.addEventListener("click", () => this.running?.stop());
     this.ui.measure.addEventListener("click", () => {
       void this.measure();
@@ -419,7 +436,56 @@ class App {
     this.ui.reset.textContent = "Reset code";
   }
 
+  /** The title of the test whose steps tell most: the first one that has failed or not ended. */
+  private interestingTest(): string | null {
+    const titles = testNames(this.currentProgram()).map(testTitle);
+    const results = this.output.testResults;
+    const problem = titles.find((title) => results.get(title) === false || (results.size > 0 && !results.has(title)));
+    return problem ?? titles[0] ?? null;
+  }
+
+  /** Shows the steps of a test, or of the whole program if there are no tests. */
+  private async stepThrough(title: string | null): Promise<void> {
+    const runner = this.runners.get(this.language);
+    if (runner?.trace === undefined || this.running !== null) {
+      return;
+    }
+    const { place } = this;
+    const names = testNames(this.currentProgram());
+    const test = names.find((name) => testTitle(name) === title) ?? null;
+    const [firstLine, lastLine] = this.program.exerciseLines;
+    this.running = runner;
+    this.updateButtons();
+    this.setStatus("Running step by step...", "");
+    this.showingResult = true;
+    let trace: Trace | "invalid" | "stopped";
+    try {
+      trace = await runner.trace({ code: this.program.source, test, firstLine, lastLine });
+    } catch (error) {
+      this.output.write("stderr", errorMessage(error) + "\n");
+      this.setStatus("error", "error");
+      return;
+    } finally {
+      this.running = null;
+      this.updateButtons();
+      runner.warmUp();
+    }
+    if (place !== this.place) {
+      return;
+    }
+    if (trace === "stopped") {
+      this.setStatus("stopped", "");
+    } else if (trace === "invalid") {
+      // Running the program shows what is wrong.
+      await this.run();
+    } else {
+      this.setStatus("", "");
+      this.steps.show(trace, names, test);
+    }
+  }
+
   private clearResults(): void {
+    this.steps.hide();
     this.output.clear();
     this.program.markErrors([]);
     this.chart.clear();
@@ -512,6 +578,10 @@ class App {
 
   private updateButtons(): void {
     this.ui.run.disabled = !this.runners.has(this.language) || this.running !== null;
+    const canStep = this.runners.get(this.language)?.trace !== undefined;
+    this.output.canStep = canStep;
+    this.ui.step.hidden = !canStep;
+    this.ui.step.disabled = this.ui.run.disabled;
     this.ui.measure.disabled = this.ui.run.disabled;
     this.ui.measure.hidden = !(this.language in this.place.section.measure);
     this.ui.stop.disabled = this.running === null;

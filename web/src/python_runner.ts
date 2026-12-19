@@ -1,4 +1,5 @@
 import type { WorkerRequest, WorkerResponse } from "./python_protocol.js";
+import type { Trace, TraceRequest } from "./steps/trace.js";
 import {
   exitSummary,
   stoppedResult,
@@ -18,6 +19,11 @@ interface ActiveRun {
   resolve(result: RunResult): void;
 }
 
+interface ActiveTrace {
+  id: number;
+  resolve(trace: Trace | "invalid" | "stopped"): void;
+}
+
 class StoppedError extends Error {
   constructor() {
     super("stopped");
@@ -33,6 +39,7 @@ export class PythonRunner implements Runner {
   private loaded = false;
   private rejectReady: ((error: Error) => void) | null = null;
   private active: ActiveRun | null = null;
+  private activeTrace: ActiveTrace | null = null;
   private nextId = 1;
   private readonly onStateChange: (state: RuntimeState, detail: string) => void;
 
@@ -70,6 +77,23 @@ export class PythonRunner implements Runner {
       this.active = { id, sink, started, resolve };
       const message: WorkerRequest = { type: "run", id, code: request.code, stdin: request.stdin };
       worker.postMessage(message);
+    });
+  }
+
+  async trace(request: TraceRequest): Promise<Trace | "invalid" | "stopped"> {
+    try {
+      await this.start();
+    } catch (error) {
+      if (error instanceof StoppedError) {
+        return "stopped";
+      }
+      throw error;
+    }
+    return new Promise((resolve) => {
+      const id = this.nextId++;
+      this.activeTrace = { id, resolve };
+      const message: WorkerRequest = { type: "trace", id, ...request };
+      this.worker?.postMessage(message);
     });
   }
 
@@ -130,6 +154,13 @@ export class PythonRunner implements Runner {
           }
         }
         break;
+      case "traced":
+        if (this.activeTrace?.id === message.id) {
+          const { resolve } = this.activeTrace;
+          this.activeTrace = null;
+          resolve(message.trace ?? "invalid");
+        }
+        break;
       case "done":
         if (this.active?.id === message.id) {
           const active = this.active;
@@ -167,6 +198,8 @@ export class PythonRunner implements Runner {
     this.ready = null;
     this.loaded = false;
     this.active = null;
+    this.activeTrace?.resolve("stopped");
+    this.activeTrace = null;
     const rejectReady = this.rejectReady;
     this.rejectReady = null;
     rejectReady?.(reason);

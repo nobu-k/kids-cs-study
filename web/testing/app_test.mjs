@@ -49,6 +49,37 @@ test("a failed test shows the difference and leads to its lines", async () => {
   assert.equal(marks(), 1);
 });
 
+test("the steps of a failed test", async () => {
+  const page = await openPage("#section=vector/push");
+  assert.equal(page.isVisible("#steps"), false);
+  const code = sectionOf("vector/push").answer.python;
+  page.enter("#editor", code.replace("if self", "if value != 7 and self").replace("= value", "= value + (value == 2)"));
+  assert.match(await page.run(), /1 of \d+ tests passed/);
+  page.click("#output .test.failed .step-button");
+  await page.until(() => page.isVisible("#steps"));
+  assert.equal(page.find("#steps select").selectedOptions[0].textContent, "push adds at the end");
+  assert.match(page.text("#steps .steps-calls"), /v\.push\(7\)/);
+  assert.equal(page.all("#program .line-mark.current").length, 1);
+
+  const line = () => page.find("#program .line-mark.current").style.getPropertyValue("--line");
+  const first = line();
+  page.click("#steps .step-controls button:nth-of-type(3)");
+  assert.notEqual(line(), first);
+  page.enter("#steps input[type=range]", "999");
+  assert.match(page.text("#steps .steps-caption"), /The test fails: the elements: expected \[7, 2, 9\], got \[7, 3, 9\]/);
+
+  page.enter("#steps select", "test_push_one_element", "change");
+  await page.until(() => page.find("#steps .step-counter").textContent.startsWith("1 /"));
+  page.enter("#editor", code);
+  assert.equal(page.isVisible("#steps"), false);
+  assert.equal(page.all("#program .line-mark.current").length, 0);
+
+  page.enter("#editor", code.replace("= value", "= = value"));
+  page.click("#step");
+  await page.until(() => page.text("#output").includes("SyntaxError"));
+  assert.equal(page.isVisible("#steps"), false);
+});
+
 test("code and progress are there again after a reload", async () => {
   const page = await openPage("#section=vector/push");
   page.enter("#editor", "mine");
@@ -168,7 +199,7 @@ test("hints appear one after the other, and then an answer", async () => {
 
 test("the animation can be moved to any step", async () => {
   const page = await openPage("#section=vector/push");
-  const counter = () => page.text("#animation .animation-counter");
+  const counter = () => page.text("#animation .step-counter");
   assert.match(counter(), /^1 \//);
   page.enter("#animation input[type=range]", "3");
   assert.match(counter(), /^4 \//);

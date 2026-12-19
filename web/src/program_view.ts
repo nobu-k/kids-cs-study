@@ -42,6 +42,7 @@ export class ProgramView {
   private editor: HTMLTextAreaElement | null = null;
   private updateColors: () => void = () => undefined;
   private marks: HTMLElement[] = [];
+  private current: HTMLElement | null = null;
 
   constructor(root: HTMLElement, handlers: ProgramViewHandlers) {
     this.root = root;
@@ -88,7 +89,7 @@ export class ProgramView {
     for (const line of lines) {
       const row = this.rowOf(line);
       if (row?.kind === "exercise") {
-        this.mark(row, line, "error");
+        this.marks.push(this.mark(row, line, "error"));
       }
     }
   }
@@ -107,18 +108,36 @@ export class ProgramView {
       this.editor.setSelectionRange(start, start);
     }
     this.root.querySelector(".line-mark.shown")?.remove();
-    this.mark(row, line, "shown").scrollIntoView({ block: "center", behavior: "smooth" });
+    const mark = this.mark(row, line, "shown");
+    this.marks.push(mark);
+    mark.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  /** Marks the line that a program has reached, or none. */
+  markCurrent(line: number | null): void {
+    this.current?.remove();
+    this.current = null;
+    const row = line === null ? undefined : this.rowOf(line);
+    if (line !== null && row !== undefined) {
+      this.current = this.mark(row, line, "current");
+      this.current.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  /** The numbers of the first and the last line of the exercise. */
+  get exerciseLines(): [first: number, last: number] {
+    const row = this.rows.find((other) => other.kind === "exercise");
+    return row === undefined ? [0, 0] : [row.first, row.first + lineCount(row.code()) - 1];
   }
 
   private rowOf(line: number): Row | undefined {
     return this.rows.find((row) => line >= row.first && line < row.first + lineCount(row.code()));
   }
 
-  private mark(row: Row, line: number, kind: "error" | "shown"): HTMLElement {
+  private mark(row: Row, line: number, kind: "error" | "shown" | "current"): HTMLElement {
     const mark = create("div", "line-mark " + kind);
     mark.style.setProperty("--line", String(line - row.first));
     row.lines.append(mark);
-    this.marks.push(mark);
     return mark;
   }
 

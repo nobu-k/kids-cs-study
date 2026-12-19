@@ -3,8 +3,9 @@
  * and a runaway program is stopped by terminating the worker.
  */
 import type { PyodideInterface } from "pyodide";
-import { installHarness, runPython } from "./python_exec.js";
-import type { OutputChunk, WorkerRequest, WorkerResponse } from "./python_protocol.js";
+import { installHarness, runPython, tracePython } from "./python_exec.js";
+import type { OutputChunk, RunMessage, TraceMessage, WorkerRequest, WorkerResponse } from "./python_protocol.js";
+import type { Trace } from "./steps/trace.js";
 
 interface WorkerScope {
   postMessage(message: WorkerResponse): void;
@@ -46,15 +47,23 @@ runtime.then(
 
 scope.onmessage = (event) => {
   const request = event.data;
-  if (request.type === "run") {
-    runtime.then(
-      (pyodide) => execute(pyodide, request),
-      () => undefined,
-    );
-  }
+  runtime.then(
+    (pyodide) => (request.type === "run" ? execute(pyodide, request) : record(pyodide, request)),
+    () => undefined,
+  );
 };
 
-function execute(pyodide: PyodideInterface, request: WorkerRequest): void {
+function record(pyodide: PyodideInterface, request: TraceMessage): void {
+  let trace: Trace | null = null;
+  try {
+    trace = tracePython(pyodide, request);
+  } catch {
+    // Not a valid program. The page runs it to show what is wrong.
+  }
+  scope.postMessage({ type: "traced", id: request.id, trace });
+}
+
+function execute(pyodide: PyodideInterface, request: RunMessage): void {
   const output = new OutputBuffer(request.id);
   const started = performance.now();
   let exitCode: number;

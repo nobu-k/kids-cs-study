@@ -30,6 +30,7 @@
           <div class="toolbar">
             <label>Language <select id="language"></select></label>
             <button id="run" type="button" class="primary" title="Run (Ctrl+Enter)" disabled>Run</button>
+            <button id="step" type="button" title="Watch your code run line by line" hidden>Step through</button>
             <button id="stop" type="button" disabled>Stop</button>
             <button id="measure" type="button" title="Measure how long your code takes" hidden>Measure</button>
             <button id="reset" type="button" title="Discard your changes to this section">Reset code</button>
@@ -37,6 +38,7 @@
           </div>
           <p id="language-note" class="language-note" hidden></p>
           <div id="program" class="program"></div>
+          <section id="steps" class="steps" aria-label="Your code, step by step" hidden></section>
           <div id="help" class="help" hidden></div>
           <details class="stdin">
             <summary>Standard input</summary>

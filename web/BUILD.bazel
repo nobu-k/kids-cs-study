@@ -182,6 +182,20 @@ js_test(
     entry_point = "testing/output_test.mjs",
 )
 
+# Tests how the steps of the student's code are recorded and shown.
+js_test(
+    name = "steps_test",
+    data = [
+        ":ts",
+        "//:node_modules/jsdom",
+        "//:node_modules/pyodide",
+        "//:package_json",
+        "//content:lessons",
+    ],
+    entry_point = "testing/steps_test.mjs",
+    env = {"LESSONS": "$(rootpath //content:lessons)"},
+)
+
 # Tests how the output of measurements is read.
 js_test(
     name = "measurements_test",

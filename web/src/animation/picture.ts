@@ -126,9 +126,19 @@ export class Picture {
     children.push(text);
     if (shape.note !== undefined) {
       const y = shape.noteAbove ? -height / 2 - 7 : height / 2 + 12;
-      const note = createSvg("text", { class: "note", "text-anchor": "middle", y });
+      const anchor = shape.noteBeside ? "start" : "middle";
+      const note = createSvg("text", { class: "note", "text-anchor": anchor, x: 0, y });
+      if (shape.noteBeside) {
+        note.setAttribute("x", String(width / 2 + 4));
+        note.setAttribute("y", "4");
+      }
       note.textContent = shape.note;
       children.push(note);
+    }
+    if (shape.tag !== undefined) {
+      const tag = createSvg("text", { class: "tag", "text-anchor": "middle", y: -height / 2 - 7 });
+      tag.textContent = shape.tag;
+      children.push(tag);
     }
     drawn.group.replaceChildren(...children);
   }
@@ -189,8 +199,13 @@ export class Picture {
       if (from === undefined || to === undefined) {
         continue;
       }
-      const [x1, y1] = borderPoint(from, to);
-      const [x2, y2] = borderPoint(to, from);
+      let [x1, y1] = borderPoint(from, to);
+      let [x2, y2] = borderPoint(to, from);
+      if (link.shift !== undefined) {
+        const distance = Math.hypot(x2 - x1, y2 - y1) || 1;
+        const [dx, dy] = [(-(y2 - y1) / distance) * link.shift, ((x2 - x1) / distance) * link.shift];
+        [x1, y1, x2, y2] = [x1 + dx, y1 + dy, x2 + dx, y2 + dy];
+      }
       for (const [name, value] of Object.entries({ x1, y1, x2, y2 })) {
         line.setAttribute(name, String(value));
       }

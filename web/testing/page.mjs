@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { JSDOM } from "jsdom";
 import { loadPyodide } from "pyodide";
 
-import { installHarness, runPython } from "../src/python_exec.js";
+import { installHarness, runPython, tracePython } from "../src/python_exec.js";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const lessonsJson = readFileSync(process.env.LESSONS, "utf8");
@@ -33,6 +33,16 @@ class FakeWorker {
 
   async postMessage(request) {
     const instance = await pyodide;
+    if (request.type === "trace") {
+      let trace = null;
+      try {
+        trace = tracePython(instance, request);
+      } catch {
+        // Not a valid program.
+      }
+      this.reply({ type: "traced", id: request.id, trace });
+      return;
+    }
     const output = (stream) => (text) => this.reply({ type: "output", id: request.id, chunks: [{ stream, text }] });
     const exitCode = runPython(instance, { ...request, onStdout: output("stdout"), onStderr: output("stderr") });
     this.reply({ type: "done", id: request.id, exitCode, durationMs: 1 });

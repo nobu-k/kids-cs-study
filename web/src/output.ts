@@ -18,9 +18,16 @@ export interface TestCounts {
   all: number;
 }
 
+export interface OutputHandlers {
+  /** Called when the user clicks on the number of a line of the program. */
+  onLine(line: number): void;
+  /** Called when the user wants to see the steps of a test, which has this title. */
+  onSteps(test: string): void;
+}
+
 export class OutputView implements OutputSink {
   private readonly root: HTMLElement;
-  private readonly onLine: (line: number) => void;
+  private readonly handlers: OutputHandlers;
   private length = 0;
   private full = false;
   private last: { stream: OutputStream; element: HTMLElement } | null = null;
@@ -37,12 +44,14 @@ export class OutputView implements OutputSink {
   /** The explanations that are visible already. */
   private readonly explained = new Set<string>();
   private readonly errors = new Set<number>();
+  private readonly results = new Map<string, boolean>();
+  /** Whether the steps of tests can be shown. */
+  canStep = false;
   private tests: TestCounts | null = null;
 
-  /** `onLine` is called when the user clicks on the number of a line of the program. */
-  constructor(root: HTMLElement, onLine: (line: number) => void) {
+  constructor(root: HTMLElement, handlers: OutputHandlers) {
     this.root = root;
-    this.onLine = onLine;
+    this.handlers = handlers;
   }
 
   /** The lines of the program that error messages refer to. */
@@ -53,6 +62,11 @@ export class OutputView implements OutputSink {
   /** How many tests have passed, if the program has run all tests. */
   get testCounts(): TestCounts | null {
     return this.tests;
+  }
+
+  /** Whether each test has passed, by its title. */
+  get testResults(): ReadonlyMap<string, boolean> {
+    return this.results;
   }
 
   clear(): void {
@@ -66,6 +80,7 @@ export class OutputView implements OutputSink {
     this.isError = true;
     this.firstError = null;
     this.errors.clear();
+    this.results.clear();
     this.explained.clear();
     this.tests = null;
   }
@@ -178,7 +193,15 @@ export class OutputView implements OutputSink {
     heading.append(mark, create("span", "test-name", name));
     if (failed) {
       element.append(heading);
+      if (this.canStep) {
+        const button = create("button", "step-button", "Step through");
+        button.type = "button";
+        button.title = "Watch your code run line by line in this test";
+        button.addEventListener("click", () => this.handlers.onSteps(name));
+        element.append(button);
+      }
     }
+    this.results.set(name, !failed);
     this.root.append(element);
     this.test = { element, failed };
     this.expected = null;
@@ -247,7 +270,7 @@ export class OutputView implements OutputSink {
     const link = create("button", "line-link", text.slice(start, end));
     link.type = "button";
     link.title = "Show this line";
-    link.addEventListener("click", () => this.onLine(line));
+    link.addEventListener("click", () => this.handlers.onLine(line));
     return [document.createTextNode(text.slice(0, start)), link, document.createTextNode(text.slice(end))];
   }
 }

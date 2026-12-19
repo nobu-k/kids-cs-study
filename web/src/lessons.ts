@@ -69,6 +69,17 @@ export async function loadTopics(url: string): Promise<Topic[]> {
   return bundle.topics;
 }
 
+/** The names of the test functions in a Python program. */
+export function testNames(program: Segment[]): string[] {
+  const tests = program.find((segment) => segment.kind === "tests")?.code ?? "";
+  return [...tests.matchAll(/^def (test_\w+)/gm)].map((match) => match[1] as string);
+}
+
+/** The name of a test as it appears in the report (see //content/harness). */
+export function testTitle(name: string): string {
+  return name.replace(/^test_/, "").replaceAll("_", " ");
+}
+
 /** The code students start with. */
 export function starterCode(program: Segment[]): string {
   return program.find((segment) => segment.kind === "exercise")?.code ?? "";

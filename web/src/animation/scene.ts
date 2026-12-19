@@ -22,6 +22,10 @@ export interface Shape {
   /** A small text below the shape, or above it. */
   note?: string | undefined;
   noteAbove?: boolean;
+  /** Whether the small text is on the right instead. */
+  noteBeside?: boolean;
+  /** Names of variables that refer to the shape, above it. */
+  tag?: string | undefined;
 }
 
 /** A line between two shapes. */
@@ -32,6 +36,8 @@ export interface Link {
   arrow?: boolean;
   text?: string | undefined;
   state?: State | undefined;
+  /** How far the line is beside the centers, so that two opposite links do not cover each other. */
+  shift?: number;
 }
 
 export interface Frame {
@@ -84,13 +90,18 @@ export function bounds(frames: Frame[]): { x: number; y: number; width: number; 
   let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const shape of frames.flatMap((frame) => frame.shapes)) {
     // About 7 units for each character of a text.
-    const textWidth = Math.max(shape.kind === "text" ? shape.text.length * 7.5 : 0, (shape.note ?? "").length * 6.5);
+    const textWidth = Math.max(
+      shape.kind === "text" ? shape.text.length * 7.5 : 0,
+      (shape.note ?? "").length * 6.5,
+      (shape.tag ?? "").length * 7.5,
+    );
     const halfWidth = Math.max(widthOf(shape), textWidth) / 2;
     const halfHeight = heightOf(shape) / 2;
     left = Math.min(left, shape.x - halfWidth);
-    right = Math.max(right, shape.x + halfWidth);
-    const noteHeight = shape.note === undefined ? 0 : NOTE_HEIGHT;
-    top = Math.min(top, shape.y - halfHeight - (shape.noteAbove ? noteHeight : 0));
+    right = Math.max(right, shape.x + (shape.noteBeside ? widthOf(shape) / 2 + textWidth : halfWidth));
+    const noteHeight = shape.note === undefined || shape.noteBeside ? 0 : NOTE_HEIGHT;
+    const tagHeight = shape.tag === undefined ? 0 : NOTE_HEIGHT;
+    top = Math.min(top, shape.y - halfHeight - Math.max(shape.noteAbove ? noteHeight : 0, tagHeight));
     bottom = Math.max(bottom, shape.y + halfHeight + (shape.noteAbove ? 0 : noteHeight));
   }
   const margin = 10;

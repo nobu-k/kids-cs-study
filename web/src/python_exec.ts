@@ -6,6 +6,8 @@
  * the exact code path the browser uses.
  */
 import type { PyodideInterface } from "pyodide";
+import type { Trace, TraceRequest } from "./steps/trace.js";
+import { TRACER } from "./steps/tracer.js";
 
 export interface PythonRun {
   code: string;
@@ -70,6 +72,25 @@ export function runPython(pyodide: PyodideInterface, run: PythonRun): number {
   const entry = pyodide.globals.get("_cs_study_run");
   try {
     return Number(entry(run.code));
+  } finally {
+    entry.destroy();
+  }
+}
+
+/** Runs a program and records its steps. Throws an error if it is not valid Python. */
+export function tracePython(pyodide: PyodideInterface, request: TraceRequest): Trace {
+  if (!pyodide.globals.has("_cs_study_trace")) {
+    pyodide.runPython(TRACER);
+  }
+  // The steps are what matters, not the output.
+  pyodide.setStdin({ read: () => 0 });
+  pyodide.setStdout({ write: (buffer: Uint8Array) => buffer.length });
+  pyodide.setStderr({ write: (buffer: Uint8Array) => buffer.length });
+  const entry = pyodide.globals.get("_cs_study_trace");
+  try {
+    // Python gets None for undefined, but a special value for null.
+    const test = request.test ?? undefined;
+    return JSON.parse(String(entry(request.code, test, request.firstLine, request.lastLine))) as Trace;
   } finally {
     entry.destroy();
   }

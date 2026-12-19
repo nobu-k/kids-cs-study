@@ -587,6 +587,14 @@ textarea {
   background: color-mix(in srgb, var(--error) 14%, transparent);
 }
 
+.line-mark.current {
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  /* Not behind the toolbar, and not behind the steps. */
+  scroll-margin-top: 5rem;
+  scroll-margin-bottom: 60vh;
+}
+
 .line-mark.shown {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -780,6 +788,13 @@ textarea {
   margin-left: 1.5rem;
 }
 
+.step-button {
+  margin: 0.2rem 0 0.2rem 1.5rem;
+  padding: 0.1rem 0.6rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+}
+
 .explanation {
   width: fit-content;
   margin: 0.3rem 0;
@@ -940,6 +955,119 @@ textarea {
   margin: 0.5rem 0;
 }
 
+/* Stays at the bottom of the window, so that the code above it is visible. */
+.steps {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  max-height: 58vh;
+  margin: 0.5rem 0;
+  padding: 0 1rem 0.5rem;
+  overflow: auto;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 12%);
+}
+
+.steps-top {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0.5rem 0;
+  background: var(--bg);
+}
+
+.steps-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.steps-heading h3 {
+  margin: 0 auto 0 0;
+  font-size: 1rem;
+  color: var(--fg);
+}
+
+.steps-heading select {
+  flex: 1 1 8rem;
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.steps-calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.steps-calls code {
+  font-family: var(--mono);
+}
+
+.steps-calls .arrow {
+  color: var(--muted);
+}
+
+.steps-caption {
+  margin: 0.25rem 0 0.4rem;
+}
+
+.steps-caption .ok {
+  color: var(--ok);
+}
+
+.steps-caption .failed {
+  color: var(--error);
+}
+
+.steps-variables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.steps-variables div {
+  display: flex;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.steps-variables .changed {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+}
+
+.steps-variables dt {
+  color: var(--muted);
+}
+
+.steps-variables dt::after {
+  content: " = ";
+  white-space: pre;
+}
+
+.steps-variables dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.steps-picture svg {
+  display: block;
+  width: 100%;
+}
+
 .hint {
   margin-bottom: 0.5rem;
   padding: 0.5rem 0.75rem;
@@ -1007,7 +1135,7 @@ textarea {
   text-align: center;
 }
 
-.animation-controls,
+.step-controls,
 .animation-numbers,
 .animation-numbers label {
   display: flex;
@@ -1016,16 +1144,16 @@ textarea {
   gap: 0.5rem;
 }
 
-.animation-controls input {
+.step-controls input {
   flex: 1;
   min-width: 6rem;
 }
 
-.animation-controls .primary {
+.step-controls .primary {
   min-width: 7rem;
 }
 
-.animation-counter {
+.step-counter {
   min-width: 4rem;
   font-size: 0.85rem;
   text-align: right;
@@ -1065,6 +1193,14 @@ textarea {
   stroke-width: 4px;
 }
 
+.shape text.tag {
+  fill: var(--accent);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+}
+
 .shape.text text {
   fill: var(--muted);
 }
@@ -1087,7 +1223,7 @@ textarea {
   stroke: var(--accent);
 }
 
-.shape.focus text:not(.note) {
+.shape.focus text:not(.note, .tag) {
   fill: var(--accent-fg);
   font-weight: 600;
 }

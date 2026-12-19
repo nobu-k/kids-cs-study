@@ -164,6 +164,7 @@ function introduction(): HTMLElement[] {
   for (const text of [
     "Each section asks you to write one small piece, such as one method of a data structure.",
     "Press Run. The tests tell you whether it works, and show what went wrong if it does not.",
+    "Press Step through to watch your Python code line by line, with a picture of its data.",
     "Stuck? There are hints, and an answer if you need it. Many sections have an animation, too.",
   ]) {
     steps.append(create("li", "", text));
