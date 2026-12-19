@@ -294,7 +294,7 @@ class App {
     const language =
       preferred !== null && languages.includes(preferred) ? preferred : (runnable[0] ?? languages[0] ?? "");
     this.ui.stdin.value = "";
-    this.help.show(section.hintsHtml, section.answer[language]);
+    this.help.show(section.hintsHtml);
     this.selectLanguage(language);
   }
 
@@ -320,8 +320,8 @@ class App {
     this.ui.language.value = id;
     const program = this.currentProgram();
     const code = storage.get(this.codeKey()) ?? starterCode(program);
-    this.program.show(program, code, "Your " + languageName(id) + " code");
-    this.help.setAnswer(this.place.section.answer[id]);
+    this.program.show(program, code, id, "Your " + languageName(id) + " code");
+    this.help.setAnswer(this.place.section.answer[id], id);
     this.clearResults();
     this.showingResult = false;
 

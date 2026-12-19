@@ -15,6 +15,11 @@
   --series-3: #00b894;
   --gridline: #e7e7e7;
   --axis: #c2c2c2;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-function: #6639ba;
+  --code-type: #953800;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -36,6 +41,11 @@
     --series-3: #00a888;
     --gridline: #303030;
     --axis: #474747;
+    --code-keyword: #ff7b72;
+    --code-string: #a5d6ff;
+    --code-number: #79c0ff;
+    --code-function: #d2a8ff;
+    --code-type: #ffa657;
   }
 }
 
@@ -403,17 +413,82 @@ textarea {
   border-left: 3px solid var(--accent);
 }
 
-.exercise textarea {
+.editor-area {
+  position: relative;
   flex: 1;
   min-width: 0;
+}
+
+.exercise textarea,
+.exercise .editor-colors {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  font: inherit;
+  tab-size: 4;
+}
+
+.exercise textarea {
+  position: relative;
+  display: block;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 0.5rem 0.75rem 0.5rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  font: inherit;
+  /* The text is drawn by .editor-colors behind it. */
+  color: transparent;
+  caret-color: var(--fg);
   resize: none;
+}
+
+.exercise textarea::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: transparent;
+}
+
+.exercise .editor-colors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: none;
+}
+
+.exercise .editor-colors code {
+  display: block;
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+@media (forced-colors: active) {
+  .exercise .editor-colors {
+    display: none;
+  }
+}
+
+.token-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.token-string {
+  color: var(--code-string);
+}
+
+.token-number {
+  color: var(--code-number);
+}
+
+.token-keyword {
+  color: var(--code-keyword);
+}
+
+.token-function {
+  color: var(--code-function);
+}
+
+.token-type {
+  color: var(--code-type);
 }
 
 .exercise:focus-within {

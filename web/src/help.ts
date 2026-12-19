@@ -1,5 +1,6 @@
 /** Help for students who are stuck: hints, one after the other, and then an answer. */
 import { create } from "./dom.js";
+import { highlighted } from "./highlight.js";
 
 export class HelpView {
   private readonly root: HTMLElement;
@@ -7,6 +8,7 @@ export class HelpView {
   private readonly button = create("button");
   private hints: string[] = [];
   private answer: string | undefined;
+  private language = "";
   /** How many hints are visible; one more than there are hints means: the answer, too. */
   private visible = 0;
 
@@ -22,16 +24,16 @@ export class HelpView {
   }
 
   /** Offers help for a section. Nothing is revealed at first. */
-  show(hintsHtml: string[], answer: string | undefined): void {
+  show(hintsHtml: string[]): void {
     this.hints = hintsHtml;
-    this.answer = answer;
     this.visible = 0;
     this.render();
   }
 
-  /** Exchanges the answer, e.g. because the student has chosen another language. */
-  setAnswer(answer: string | undefined): void {
+  /** Sets the answer in the language that the student has chosen. */
+  setAnswer(answer: string | undefined, language: string): void {
     this.answer = answer;
+    this.language = language;
     this.render();
   }
 
@@ -45,7 +47,8 @@ export class HelpView {
       return hint;
     });
     if (this.visible > this.hints.length && this.answer !== undefined) {
-      const code = create("pre", "answer", this.answer.replace(/\n$/, ""));
+      const code = create("pre", "answer");
+      code.append(...highlighted(this.answer.replace(/\n$/, ""), this.language));
       const hint = create("div", "hint");
       hint.append(create("strong", "", "One possible answer"), code);
       children.push(hint);

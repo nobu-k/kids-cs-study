@@ -5,7 +5,8 @@
  * Lines are numbered as in the complete program, because that is what error
  * messages refer to.
  */
-import { enhanceEditor } from "./editor.js";
+import { colorEditor, enhanceEditor } from "./editor.js";
+import { highlighted } from "./highlight.js";
 import type { Segment } from "./lessons.js";
 import { completeLines, lineCount, lineNumbers } from "./lines.js";
 
@@ -34,6 +35,7 @@ export class ProgramView {
   private readonly handlers: ProgramViewHandlers;
   private rows: Row[] = [];
   private editor: HTMLTextAreaElement | null = null;
+  private updateColors: () => void = () => undefined;
 
   constructor(root: HTMLElement, handlers: ProgramViewHandlers) {
     this.root = root;
@@ -41,9 +43,9 @@ export class ProgramView {
   }
 
   /** Shows `program` with `exercise` in the editor. `editorLabel` describes the editor. */
-  show(program: Segment[], exercise: string, editorLabel: string): void {
+  show(program: Segment[], exercise: string, language: string, editorLabel: string): void {
     this.rows = program.map((segment) =>
-      segment.kind === "exercise" ? this.editorRow(exercise, editorLabel) : readOnlyRow(segment),
+      segment.kind === "exercise" ? this.editorRow(exercise, language, editorLabel) : readOnlyRow(segment, language),
     );
     this.root.replaceChildren(...this.rows.map((row) => row.element));
     this.renumber();
@@ -68,11 +70,12 @@ export class ProgramView {
   set exercise(code: string) {
     if (this.editor !== null) {
       this.editor.value = code.replace(/\n$/, "");
+      this.updateColors();
       this.renumber();
     }
   }
 
-  private editorRow(exercise: string, label: string): Row {
+  private editorRow(exercise: string, language: string, label: string): Row {
     const editor = document.createElement("textarea");
     editor.id = "editor";
     editor.wrap = "off";
@@ -85,13 +88,15 @@ export class ProgramView {
       this.renumber();
       this.handlers.onEdit();
     });
-    enhanceEditor(editor, () => this.handlers.onRun());
+    enhanceEditor(editor, language, () => this.handlers.onRun());
+    const { element: area, update } = colorEditor(editor, language);
     this.editor = editor;
+    this.updateColors = update;
 
     const gutter = createGutter();
     const element = document.createElement("div");
     element.className = "segment code exercise";
-    element.append(gutter, editor);
+    element.append(gutter, area);
     return { kind: "exercise", element, gutter, range: null, code: () => this.exercise };
   }
 
@@ -112,11 +117,11 @@ export class ProgramView {
   }
 }
 
-function readOnlyRow(segment: Segment): Row {
+function readOnlyRow(segment: Segment, language: string): Row {
   const gutter = createGutter();
   const text = document.createElement("pre");
   text.className = "source";
-  text.textContent = segment.code;
+  text.append(...highlighted(segment.code, language));
   const code = document.createElement("div");
   code.className = "code";
   code.append(gutter, text);

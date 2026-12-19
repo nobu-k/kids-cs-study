@@ -121,6 +121,18 @@ js_test(
     entry_point = "testing/editor_test.mjs",
 )
 
+# Tests the colors of code.
+js_test(
+    name = "highlight_test",
+    data = [
+        ":ts",
+        "//:package_json",
+        "//content:lessons",
+    ],
+    entry_point = "testing/highlight_test.mjs",
+    env = {"LESSONS": "$(rootpath //content:lessons)"},
+)
+
 # Tests of the line numbering.
 js_test(
     name = "lines_test",
