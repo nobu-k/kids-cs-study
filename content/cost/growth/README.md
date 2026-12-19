@@ -8,8 +8,7 @@ elements and with 2n, and count the steps. The last sections have shown what hap
 | O(n) | linear | 2 times as many |
 | O(n²) | quadratic | 4 times as many |
 
-In reality, the numbers are not exact. For example, 4,950 steps become 19,900, which is 4.02 times as
-many. So your function needs to tolerate this:
+In reality, the numbers are not exact: 4,950 steps become 19,900, which is 4.02 times as many. So:
 
 - equal numbers mean O(1);
 - a factor below 1.5 means O(log n);
@@ -37,5 +36,4 @@ This table shows the number of steps. A computer manages about a billion simple 
 O(n log n) is what good sorting methods take. O(2ⁿ) is called *exponential*: one more element doubles
 the work. In the next section, you will see what "hopeless" means.
 
-Most of the time, we ask for the **worst case**: how many steps are there if the data is as bad as
-possible? When something else is meant, such as the average, the text says so.
+Usually, we ask for the **worst case**: how many steps are there if the data is as bad as possible?

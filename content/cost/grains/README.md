@@ -7,8 +7,8 @@ field     1    2    3    4     5     6   ...   64
 grains    1    2    4    8    16    32   ...    ?
 ```
 
-This time, the code is written already. It says exactly what the legend says: a field has as many
-grains as the one before, and the same number again. **The code is correct.**
+This time, the code is written already: a field has as many grains as the one before, and the same number again.
+**The code is correct.**
 
 ### First, watch it
 
@@ -37,8 +37,7 @@ Every field **doubles the work**. This cost is called **O(2ⁿ)**, or *exponenti
 | 40 | 1,099,511,627,775 | 18 minutes |
 | 64 | 18,446,744,073,709,551,615 | 585 years |
 
-The program is not wrong, and it is not in an endless loop. It would finish one day. But nobody will be
-there to see it. Python is slower than a billion calls per second, so there it takes even longer.
+The program is not in an endless loop. It would finish one day. But nobody will be there to see it.
 
 ### Your task
 
@@ -47,5 +46,4 @@ really have to ask the same question **twice**?
 
 ### Cost
 
-With a single call for each field, it is O(n): 64 calls instead of 18 quintillion. No computer in the
-world could have made up for this difference. Only the algorithm can.
+With a single call for each field, it is O(n): 64 calls instead of 18 quintillion.

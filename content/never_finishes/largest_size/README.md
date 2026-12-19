@@ -29,15 +29,11 @@ The tests ask your function for a normal computer, and for one that is **1,000 t
 | O(2ⁿ) | 29 | **39** |
 | O(n!) | 12 | **14** |
 
-(The tests leave out O(n). Your function tries one size after the other, so it would count to a trillion. That
-is too slow as well!)
+For O(n), the new computer handles 1,000 times as much. For O(2ⁿ), it handles **ten elements more**, and for O(n!)
+just two.
 
-For an algorithm with O(n), the new computer handles 1,000 times as much. For O(2ⁿ), it handles **ten elements
-more**. And for O(n!), where all orders are tried, it is just two.
-
-So if a program is too slow, look at its cost first. A faster computer, another programming language or
-a clever trick in one line make it 2, 10 or 100 times faster. That is welcome if it is nearly fast enough.
-It does not help if it needs 30,000 years.
+So if a program is too slow, look at its cost first. A faster computer or another programming language helps if it
+is nearly fast enough. It does not help if the program needs 30,000 years.
 
 ### A rule of thumb
 

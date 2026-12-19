@@ -23,9 +23,7 @@ questions:
 3. **Algorithm:** What finds the answer? All steps have the same length, and we want as few as
    possible. That is what **breadth-first search** does.
 
-Each section solves one small part, and the last one puts the parts together. You do not need your
-own code from the earlier sections: answers to them are provided. They are folded, so you can try it
-yourself first.
+Each section solves one small part, and the last one puts the parts together.
 
 ### Your task
 

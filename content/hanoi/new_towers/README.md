@@ -23,9 +23,7 @@ Before you write code for a puzzle, answer three questions:
 3. **Algorithm:** How do you find the right moves? Here, **recursion** does nearly all the work: to
    move a large tower, you first have to move a smaller one.
 
-Each section solves one small part, and the last one puts the parts together. You do not need your
-own code from the earlier sections: answers to them are provided. They are folded, so you can try it
-yourself first.
+Each section solves one small part, and the last one puts the parts together.
 
 ### Your task
 

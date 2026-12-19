@@ -19,9 +19,7 @@ Before you write code for a puzzle, answer three questions:
 
 Do you see that this is nearly the same puzzle as the maze? Only the model shows it.
 
-Each section solves one small part, and the last one puts the parts together. You do not need your
-own code from the earlier sections: answers to them are provided. They are folded, so you can try it
-yourself first.
+Each section solves one small part, and the last one puts the parts together.
 
 ### Your task
 

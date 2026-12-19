@@ -1,6 +1,5 @@
 A **map** finds the value that belongs to a key, like a dictionary: the key is a word, the value is
-its translation. If you kept the entries in a vector, you would have to compare the key with one
-entry after the other.
+its translation.
 
 A **hash map** calculates where to look instead. It has several **buckets**, and the key alone
 determines the bucket in which it belongs:
@@ -41,5 +40,4 @@ other bits. `key.encode()` (Python) and `key.bytes()` (Rust) return the bytes.
 - Similar keys give different numbers. Because of the multiplication, the *order* of the bytes
   matters: "ab" and "ba" have different hashes.
 
-Java uses this formula for its strings. Python and Rust use more complex functions with a random
-start value, so that nobody can prepare many keys for the same bucket on purpose.
+Java uses this formula for its strings.

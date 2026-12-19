@@ -27,9 +27,7 @@ Before you write code for a puzzle, answer three questions:
    last decision back and try another one. This is called **backtracking**. It is a depth-first
    search: a node is a partly filled puzzle, and an edge is a digit that you write into a cell.
 
-Each section solves one small part, and the last one puts the parts together. You do not need your
-own code from the earlier sections: answers to them are provided. They are folded, so you can try it
-yourself first.
+Each section solves one small part, and the last one puts the parts together.
 
 ### Your task
 

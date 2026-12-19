@@ -7,8 +7,7 @@ X . .       X . .       X . X       X O X       X O X
 . . .       . . .       . . .       . . .       . X .
 ```
 
-This is not like the other puzzles. In a maze, the walls do not move. Here, there is an **opponent**
-who wants the opposite of what you want.
+In a maze, the walls do not move. Here, there is an **opponent** who wants the opposite of what you want.
 
 ### The plan
 
@@ -20,13 +19,10 @@ Before you write code for a puzzle, answer three questions:
 2. **Data structure:** A board needs nine characters. The tree is not stored, because it can be
    calculated. Later, a *hash map* remembers the results, because the same boards appear again and
    again.
-3. **Algorithm:** Look at the end of the game first. There, you can see who has won. Then go back
-   from the leaves to the root: if it is X's turn, X takes the best result for X, and O takes the
-   best one for O. This is called **minimax**.
+3. **Algorithm:** At the leaves, you can see who has won. Go back from there to the root: X takes the best
+   result for X, and O the best one for O. This is called **minimax**.
 
-Each section solves one small part, and the last one puts the parts together. You do not need your
-own code from the earlier sections: answers to them are provided. They are folded, so you can try it
-yourself first.
+Each section solves one small part, and the last one puts the parts together.
 
 ### Data structure
 

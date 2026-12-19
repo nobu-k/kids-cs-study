@@ -17,13 +17,10 @@ Before you write code for a puzzle, answer three questions:
 2. **Data structure:** There are 181,440 boards that can be reached, so do not store the graph.
    Calculate the next boards when they are needed. And because the search has to remember boards in
    a *hash map*, a board must be something that can be a **key**.
-3. **Algorithm:** Breadth-first search would work, but it looks at tens of thousands of boards. You
-   can *see* whether a board is nearly solved, so use this knowledge: **A\*** looks at the promising
-   boards first.
+3. **Algorithm:** You can *see* whether a board is nearly solved, so use this knowledge: **A\*** looks at the
+   promising boards first.
 
-Each section solves one small part, and the last one puts the parts together. You do not need your
-own code from the earlier sections: answers to them are provided. They are folded, so you can try it
-yourself first.
+Each section solves one small part, and the last one puts the parts together.
 
 ### Data structure
 

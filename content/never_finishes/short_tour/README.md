@@ -1,7 +1,5 @@
-Someone has to deliver letters to some places and come back at the end. In which order should they go, so that
-the tour is **as short as possible**?
-
-The program below tries all orders, and keeps the best one. The result is perfect.
+Someone has to deliver letters to some places and come back at the end. Which order makes the tour **as short as
+possible**? The program below tries all orders, and keeps the best one. The result is perfect.
 
 ### First, watch it
 
@@ -10,19 +8,16 @@ sections of this chapter, and then press **Stop**.
 
 ### What has happened?
 
-After the start, there are 39 possibilities for the first place, 38 for the second, 37 for the third, and so
-on. That makes 39 · 38 · 37 · … · 1 orders, which is written **39!** This number has 47 digits. *O(n!)* is even
-worse than O(2ⁿ): here, one more place makes it 40 times as much work.
+After the start, there are 39 possibilities for the next place, then 38, then 37, and so on. That makes
+39 · 38 · 37 · … · 1 orders, which is written **39!** This number has 47 digits. *O(n!)* is even worse than
+O(2ⁿ).
 
 ### This time, nobody can save it
 
-This is the famous **travelling salesperson problem**. People have looked for a fast algorithm for almost a
-hundred years, and nobody has found one that always returns the shortest tour. Most experts believe that there
-is none. Whoever finds one, or proves that it is impossible, wins a million dollars: this is the question
-"P = NP?".
-
-There are many such problems: timetables, packing, planning the work in a factory. You should **recognize** them,
-so that you do not look for a perfect and fast solution for weeks.
+This is the famous **travelling salesperson problem**. For almost a hundred years, nobody has found a fast
+algorithm that always returns the shortest tour, and most experts believe that there is none. Timetables, packing
+and planning have the same difficulty. **Recognize** such problems, so that you do not look for a perfect and
+fast solution for weeks.
 
 ### The idea that helps
 
@@ -39,6 +34,3 @@ best one that is known.
 
 O(n²): for each step, look at all places that are left. For the 40 places, this rule finds a tour with a length of
 623. The best one that is known has 541. So your tour is 15 % longer, but you have it at once.
-
-A few simple improvements bring it even closer, for example to turn a part of the tour around whenever that makes it
-shorter.
