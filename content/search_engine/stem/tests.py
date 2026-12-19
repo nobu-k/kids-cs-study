@@ -1,4 +1,4 @@
-def check(word, expected):
+def check(word: str, expected: str) -> None:
     check_equal(f"stem({word!r})", stem(word), expected)
 
 

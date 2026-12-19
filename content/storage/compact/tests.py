@@ -1,4 +1,6 @@
-def check(slots, page_size, expected):
+def check(
+    slots: list[tuple[int, int] | None], page_size: int, expected: list[tuple[int, int] | None]
+) -> None:
     check_equal(f"compact({slots}, {page_size})", compact(slots, page_size), expected)
 
 

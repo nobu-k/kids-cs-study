@@ -1,4 +1,4 @@
-def check(keys, size, expected):
+def check(keys: list[str], size: int, expected: list[bool]) -> None:
     check_equal(f"make_filter({keys}, {size})", make_filter(keys, size), expected)
 
 

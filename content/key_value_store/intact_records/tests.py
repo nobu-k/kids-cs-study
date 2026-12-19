@@ -1,4 +1,4 @@
-def check(records, expected):
+def check(records: list[str], expected: list[str]) -> None:
     check_equal(f"intact_records({records})", intact_records(records), expected)
 
 

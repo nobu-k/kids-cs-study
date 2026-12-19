@@ -1,4 +1,4 @@
-def build_index(texts):
+def build_index(texts: list[list[str]]) -> dict[str, list[int]]:
     """Returns a map from each word to the numbers of its texts."""
     index = {}
     #: begin

@@ -1,4 +1,4 @@
-def apply(table, step, words, database):
+def apply(table: Table, step: str, words: list[str], database: dict[str, Table]) -> Table:
     """Does one step of a query, and returns the new table."""
     match step:
         case "FROM":
@@ -17,7 +17,7 @@ def apply(table, step, words, database):
             return project(table, words)
 
 
-def run(query, database):
+def run(query: str, database: dict[str, Table]) -> Table:
     """Returns the result of a query. The database maps names to tables."""
     table = Table([], [])
     #: begin

@@ -1,4 +1,4 @@
-def blocks_to_read(blocks, low, high):
+def blocks_to_read(blocks: list[tuple[int, int]], low: int, high: int) -> list[int]:
     """Returns the indexes of the blocks that may contain a value from low to high."""
     #: begin
     return [

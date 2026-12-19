@@ -1,4 +1,4 @@
-def tokens(query):
+def tokens(query: str) -> list[str]:
     """Returns the words, signs and texts of a query."""
     pieces = []
     rest = query.strip()

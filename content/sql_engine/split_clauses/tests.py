@@ -1,4 +1,4 @@
-def check(tokens, expected):
+def check(tokens: list[str], expected: dict[str, list[str]]) -> None:
     check_equal(f"split_clauses({tokens})", split_clauses(tokens), expected)
 
 

@@ -1,4 +1,4 @@
-def check(scores, count, expected):
+def check(scores: list[int], count: int, expected: list[int]) -> None:
     check_equal(f"best_texts({scores}, {count})", best_texts(scores, count), expected)
 
 

@@ -1,4 +1,4 @@
-def check(word_counts, texts, expected):
+def check(word_counts: list[tuple[int, int]], texts: int, expected: float) -> None:
     check_close(f"score({word_counts}, {texts})", score(word_counts, texts), expected)
 
 

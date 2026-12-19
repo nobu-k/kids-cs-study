@@ -1,4 +1,4 @@
-def check(query, columns, rows):
+def check(query: str, columns: list[str], rows: list[list[Value]]) -> None:
     database = {
         "book": Table(
             ["title", "author_id", "year"],

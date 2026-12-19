@@ -1,4 +1,4 @@
-def check(left, right, left_values, right_values, expected):
+def check(left: int, right: int, left_values: int, right_values: int, expected: int) -> None:
     what = f"join_size({left}, {right}, {left_values}, {right_values})"
     check_equal(what, join_size(left, right, left_values, right_values), expected)
 

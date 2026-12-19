@@ -1,4 +1,8 @@
-def merge(newer, older):
+# A key and its value, or None if the key has been deleted.
+type Row = tuple[str, str | None]
+
+
+def merge(newer: list[Row], older: list[tuple[str, str]]) -> list[Row]:
     """Merges two sorted tables. If a key is in both, the newer pair wins."""
     merged = []
     i = j = 0

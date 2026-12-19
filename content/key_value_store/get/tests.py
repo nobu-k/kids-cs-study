@@ -1,4 +1,4 @@
-def check(tables, key, expected):
+def check(tables: list[dict[str, str | None]], key: str, expected: str | None) -> None:
     check_equal(f"get({tables}, {key!r})", get(tables, key), expected)
 
 

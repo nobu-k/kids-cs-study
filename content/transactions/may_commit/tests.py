@@ -1,4 +1,4 @@
-def check(began, writes, commits, expected):
+def check(began: int, writes: list[str], commits: list[tuple[int, str]], expected: bool) -> None:
     what = f"may_commit({began}, {writes}, {commits})"
     check_equal(what, may_commit(began, writes, commits), expected)
 

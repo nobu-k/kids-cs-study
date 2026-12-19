@@ -1,4 +1,4 @@
-def check(data, expected):
+def check(data: list[int], expected: list[tuple[int, str]]) -> None:
     check_equal(f"read_rows({data})", read_rows(data), expected)
 
 

@@ -1,4 +1,4 @@
-def count_groups(table, name):
+def count_groups(table: Table, name: str) -> Table:
     """Returns a table with each value of a column, and how many rows have it."""
     place = table.columns.index(name)
     counts = {}

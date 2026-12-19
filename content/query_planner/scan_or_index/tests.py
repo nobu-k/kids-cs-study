@@ -1,4 +1,4 @@
-def check(matches, pages, expected):
+def check(matches: int, pages: int, expected: str) -> None:
     check_equal(f"scan_or_index({matches}, {pages})", scan_or_index(matches, pages), expected)
 
 

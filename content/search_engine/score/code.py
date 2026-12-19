@@ -1,4 +1,4 @@
-def score(word_counts, texts):
+def score(word_counts: list[tuple[int, int]], texts: int) -> float:
     """Returns how well a text fits. Each pair is (times, found_in) of a word."""
     #: begin
     total = 0

@@ -1,4 +1,4 @@
-def load(lines):
+def load(lines: list[str]) -> dict[str, str]:
     """Returns the keys and values after all lines of the log."""
     memory = {}
     #: begin

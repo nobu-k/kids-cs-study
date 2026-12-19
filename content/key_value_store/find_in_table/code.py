@@ -1,4 +1,6 @@
-def find_in_table(table, index, step, key):
+def find_in_table(
+    table: list[tuple[str, str]], index: list[tuple[str, int]], step: int, key: str
+) -> str | None:
     """Returns the value of a key, reading only one block of the table."""
     #: begin
     start = None

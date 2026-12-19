@@ -1,4 +1,4 @@
-def conflict(first, second):
+def conflict(first: Step, second: Step) -> bool:
     """Returns whether the order of the two steps matters."""
     #: begin
     other_transaction = first[0] != second[0]

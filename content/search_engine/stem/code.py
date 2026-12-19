@@ -1,7 +1,7 @@
 ENDINGS = ["ing", "ed", "es", "s"]
 
 
-def stem(word):
+def stem(word: str) -> str:
     """Returns the word without its ending."""
     #: begin
     for ending in ENDINGS:

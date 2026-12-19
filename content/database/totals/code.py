@@ -1,4 +1,4 @@
-def totals(orders):
+def totals(orders: list[Order]) -> dict[int, int]:
     """Returns the sum of the prices for each customer."""
     #: begin
     result = {}

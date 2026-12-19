@@ -1,4 +1,4 @@
-def check(token, expected):
+def check(token: str, expected: Value) -> None:
     check_equal(f"read_value({token!r})", read_value(token), expected)
 
 

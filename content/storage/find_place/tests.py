@@ -1,4 +1,4 @@
-def check(slots, length, page_size, expected):
+def check(slots: list[tuple[int, int]], length: int, page_size: int, expected: int | None) -> None:
     what = f"find_place({slots}, {length}, {page_size})"
     check_equal(what, find_place(slots, length, page_size), expected)
 

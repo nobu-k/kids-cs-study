@@ -1,4 +1,4 @@
-def check(column, expected):
+def check(column: list[str], expected: list[tuple[str, int]]) -> None:
     check_equal(f"run_lengths({column})", run_lengths(column), expected)
 
 

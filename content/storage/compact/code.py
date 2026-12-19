@@ -1,4 +1,6 @@
-def compact(slots, page_size):
+def compact(
+    slots: list[tuple[int, int] | None], page_size: int
+) -> list[tuple[int, int] | None]:
     """Returns the slots after all rows have been pushed to the end of the page."""
     result = []
     end = page_size

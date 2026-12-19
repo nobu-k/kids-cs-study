@@ -1,4 +1,4 @@
-def follows(first, second):
+def follows(first: list[int], second: list[int]) -> list[int]:
     """Returns the places of the first word directly before the second one."""
     #: begin
     places = set(second)

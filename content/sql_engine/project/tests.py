@@ -1,4 +1,4 @@
-def check(table, names, expected):
+def check(table: Table, names: list[str], expected: Table) -> None:
     check_equal(f"project({table}, {names})", project(table, names), expected)
 
 

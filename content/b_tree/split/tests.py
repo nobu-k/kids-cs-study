@@ -1,4 +1,4 @@
-def check(node, left, key, right):
+def check(node: Node, left: str, key: int, right: str) -> None:
     what = f"split({text_of(node)})"
     middle, new = split(node)
     check_equal(f"the key that {what} returns", middle, key)

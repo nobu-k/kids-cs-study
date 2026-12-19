@@ -1,4 +1,4 @@
-def merge_runs(runs):
+def merge_runs(runs: list[list[int]]) -> list[int]:
     """Merges sorted runs into one sorted list."""
     merged = []
     fronts = [0] * len(runs)

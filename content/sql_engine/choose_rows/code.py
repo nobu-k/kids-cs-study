@@ -1,4 +1,4 @@
-def choose_rows(table, name, operator, value):
+def choose_rows(table: Table, name: str, operator: str, value: Value) -> Table:
     """Returns the rows for which the condition holds, as a table."""
     #: begin
     place = table.columns.index(name)

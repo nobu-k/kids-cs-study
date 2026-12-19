@@ -1,4 +1,4 @@
-def check(texts, expected):
+def check(texts: list[list[str]], expected: dict[str, list[int]]) -> None:
     check_equal(f"build_index({texts})", build_index(texts), expected)
 
 

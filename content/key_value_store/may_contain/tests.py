@@ -1,4 +1,4 @@
-def check(bits, key, expected):
+def check(bits: list[bool], key: str, expected: bool) -> None:
     check_equal(f"may_contain({bits}, {key!r})", may_contain(bits, key), expected)
 
 

@@ -1,4 +1,4 @@
-def check(locks, transaction, kind, expected):
+def check(locks: list[tuple[int, str]], transaction: int, kind: str, expected: bool) -> None:
     what = f"may_lock({locks}, {transaction}, {kind!r})"
     check_equal(what, may_lock(locks, transaction, kind), expected)
 

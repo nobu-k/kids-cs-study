@@ -1,4 +1,4 @@
-def check(key, expected):
+def check(key: int, expected: bool) -> None:
     check_equal(f"contains({text_of(example())}, {key})", contains(example(), key), expected)
 
 

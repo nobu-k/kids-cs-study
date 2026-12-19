@@ -1,4 +1,4 @@
-def check(number, name, expected):
+def check(number: int, name: str, expected: list[int]) -> None:
     check_equal(f"write_row({number}, {name!r})", write_row(number, name), expected)
 
 

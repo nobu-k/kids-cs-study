@@ -1,4 +1,4 @@
-def join(left, right, left_name, right_name):
+def join(left: Table, right: Table, left_name: str, right_name: str) -> Table:
     """Returns the pairs of rows with equal values in these columns."""
     i = left.columns.index(left_name)
     j = right.columns.index(right_name)

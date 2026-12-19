@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: list[str]) -> None:
     check_equal(f"words({text!r})", words(text), expected)
 
 

@@ -1,4 +1,4 @@
-def check(first, second, expected):
+def check(first: list[int], second: list[int], expected: list[int]) -> None:
     check_equal(f"intersect({first}, {second})", intersect(first, second), expected)
 
 

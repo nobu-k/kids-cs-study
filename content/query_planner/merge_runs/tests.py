@@ -1,4 +1,4 @@
-def check(runs, expected):
+def check(runs: list[list[int]], expected: list[int]) -> None:
     check_equal(f"merge_runs({runs})", merge_runs(runs), expected)
 
 

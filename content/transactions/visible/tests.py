@@ -1,4 +1,4 @@
-def check(versions, snapshot, expected):
+def check(versions: list[tuple[int, int]], snapshot: int, expected: int | None) -> None:
     check_equal(f"visible({versions}, {snapshot})", visible(versions, snapshot), expected)
 
 

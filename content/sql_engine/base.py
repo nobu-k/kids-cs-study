@@ -1,13 +1,18 @@
 #: baseline Table: columns and rows
-from collections import namedtuple
+from typing import NamedTuple
 
-# The columns are a list of names. Each row is a list with a value for each column.
-# A value is a number or a text.
-Table = namedtuple("Table", "columns rows")
+# Something in a table: a number or a text.
+type Value = int | str
+
+
+# The names of the columns, and the rows. Each row has a value for each column.
+class Table(NamedTuple):
+    columns: list[str]
+    rows: list[list[Value]]
 
 
 #: provided is_word: letters, digits and _
-def is_word(letter):
+def is_word(letter: str) -> bool:
     """Returns whether the letter can be part of a name or a number."""
     return letter.isalnum() or letter == "_"
 

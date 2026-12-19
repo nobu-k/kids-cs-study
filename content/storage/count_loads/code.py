@@ -1,4 +1,4 @@
-def count_loads(pages, room):
+def count_loads(pages: list[int], room: int) -> int:
     """Returns how many pages are loaded, when the newest page is dropped."""
     kept = []
     loads = 0

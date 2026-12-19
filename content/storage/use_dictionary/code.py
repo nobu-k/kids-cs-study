@@ -1,4 +1,4 @@
-def use_dictionary(column):
+def use_dictionary(column: list[str]) -> tuple[list[str], list[int]]:
     """Returns the different values, and the index of each value of the column."""
     words = []
     codes = []

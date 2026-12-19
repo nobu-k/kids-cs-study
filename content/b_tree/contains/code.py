@@ -1,4 +1,4 @@
-def contains(node, key):
+def contains(node: Node, key: int) -> bool:
     """Returns whether the key is in the tree below this node."""
     #: begin
     position = bisect_left(node.keys, key)

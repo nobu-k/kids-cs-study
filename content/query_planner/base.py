@@ -3,7 +3,7 @@ from itertools import permutations
 
 
 #: provided order_cost: the rows between the joins
-def order_cost(sizes, shrink, order):
+def order_cost(sizes: list[int], shrink: list[list[int]], order: tuple[int, ...]) -> int:
     """Returns how many rows there are after all joins in this order together."""
     rows = sizes[order[0]]
     cost = 0

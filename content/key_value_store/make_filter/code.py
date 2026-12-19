@@ -1,4 +1,4 @@
-def make_filter(keys, size):
+def make_filter(keys: list[str], size: int) -> list[bool]:
     """Returns the bits of a Bloom filter for the keys."""
     bits = [False] * size
     #: begin

@@ -1,4 +1,4 @@
-def check(table, name, descending, expected):
+def check(table: Table, name: str, descending: bool, expected: Table) -> None:
     what = f"sort_rows({table}, {name!r}, {descending})"
     check_equal(what, sort_rows(table, name, descending), expected)
 

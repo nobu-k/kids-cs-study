@@ -1,4 +1,4 @@
-def check(versions, oldest, expected):
+def check(versions: list[tuple[int, int]], oldest: int, expected: list[tuple[int, int]]) -> None:
     check_equal(f"vacuum({versions}, {oldest})", vacuum(versions, oldest), expected)
 
 

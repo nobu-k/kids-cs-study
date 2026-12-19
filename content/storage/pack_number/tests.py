@@ -1,4 +1,4 @@
-def check(number, expected):
+def check(number: int, expected: list[int]) -> None:
     check_equal(f"pack_number({number})", pack_number(number), expected)
 
 

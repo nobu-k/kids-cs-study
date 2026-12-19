@@ -1,4 +1,4 @@
-def check(table, name, expected):
+def check(table: Table, name: str, expected: Table) -> None:
     check_equal(f"count_groups({table}, {name!r})", count_groups(table, name), expected)
 
 

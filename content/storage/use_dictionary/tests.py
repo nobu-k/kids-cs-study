@@ -1,4 +1,4 @@
-def check(column, expected):
+def check(column: list[str], expected: tuple[list[str], list[int]]) -> None:
     check_equal(f"use_dictionary({column})", use_dictionary(column), expected)
 
 

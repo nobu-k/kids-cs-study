@@ -1,4 +1,4 @@
-def intact_records(records):
+def intact_records(records: list[str]) -> list[str]:
     """Returns the texts of all records before the first damaged one."""
     texts = []
     #: begin

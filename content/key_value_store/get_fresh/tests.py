@@ -1,4 +1,4 @@
-def check(entries, key, now, expected):
+def check(entries: dict[str, tuple[str, int]], key: str, now: int, expected: str | None) -> None:
     check_equal(f"get_fresh({entries}, {key!r}, {now})", get_fresh(entries, key, now), expected)
 
 

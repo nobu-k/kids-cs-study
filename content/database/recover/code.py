@@ -1,4 +1,4 @@
-def recover(log):
+def recover(log: list[tuple[Any, ...]]) -> dict[str, int]:
     """Returns the data after all complete transactions."""
     #: begin
     complete = {entry[1] for entry in log if entry[0] == "commit"}

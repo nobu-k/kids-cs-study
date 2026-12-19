@@ -1,4 +1,10 @@
-def check(table, index, step, key, expected):
+def check(
+    table: list[tuple[str, str]],
+    index: list[tuple[str, int]],
+    step: int,
+    key: str,
+    expected: str | None,
+) -> None:
     what = f"find_in_table({table}, {index}, {step}, {key!r})"
     check_equal(what, find_in_table(table, index, step, key), expected)
 

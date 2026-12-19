@@ -1,4 +1,4 @@
-def check(low, high, expected):
+def check(low: int, high: int, expected: list[int]) -> None:
     check_equal(f"between({text_of(example())}, {low}, {high})", between(example(), low, high), expected)
 
 

@@ -1,4 +1,4 @@
-def check(newer, older, expected):
+def check(newer: list[Row], older: list[tuple[str, str]], expected: list[Row]) -> None:
     check_equal(f"merge({newer}, {older})", merge(newer, older), expected)
 
 

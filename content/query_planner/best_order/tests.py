@@ -1,4 +1,4 @@
-def check(sizes, shrink, expected):
+def check(sizes: list[int], shrink: list[list[int]], expected: list[int]) -> None:
     check_equal(f"best_order({sizes}, {shrink})", best_order(sizes, shrink), expected)
 
 

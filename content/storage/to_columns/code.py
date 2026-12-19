@@ -1,4 +1,4 @@
-def to_columns(rows):
+def to_columns(rows: list[list[int]]) -> list[list[int]]:
     """Returns the columns of a table as lists."""
     if not rows:
         return []

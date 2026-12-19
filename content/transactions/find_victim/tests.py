@@ -1,4 +1,4 @@
-def check(waits, expected):
+def check(waits: dict[int, int], expected: int | None) -> None:
     check_equal(f"find_victim({waits})", find_victim(waits), expected)
 
 

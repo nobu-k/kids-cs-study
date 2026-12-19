@@ -1,4 +1,4 @@
-def merge_join(customers, orders):
+def merge_join(customers: list[int], orders: list[int]) -> list[tuple[int, int]]:
     """Returns pairs of positions with equal keys. A customer is there only once."""
     pairs = []
     i = j = 0

@@ -1,4 +1,4 @@
-def who_is_first(steps):
+def who_is_first(steps: list[Step]) -> list[tuple[int, int]]:
     """Returns the pairs (a, b): a step of a comes before a conflicting one of b."""
     pairs = set()
     #: begin

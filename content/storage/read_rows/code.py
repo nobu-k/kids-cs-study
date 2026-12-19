@@ -1,4 +1,4 @@
-def read_rows(data):
+def read_rows(data: list[int]) -> list[tuple[int, str]]:
     """Returns the rows in a list of bytes, as pairs of number and name."""
     rows = []
     position = 0

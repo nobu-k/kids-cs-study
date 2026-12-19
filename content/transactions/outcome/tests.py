@@ -1,4 +1,4 @@
-def check(answers, expected):
+def check(answers: list[str | None], expected: str) -> None:
     check_equal(f"outcome({answers})", outcome(answers), expected)
 
 

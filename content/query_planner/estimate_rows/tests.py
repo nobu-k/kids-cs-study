@@ -1,4 +1,6 @@
-def check(counts, first, width, low, high, expected):
+def check(
+    counts: list[float], first: float, width: float, low: float, high: float, expected: float
+) -> None:
     what = f"estimate_rows({counts}, {first}, {width}, {low}, {high})"
     check_close(what, estimate_rows(counts, first, width, low, high), expected)
 

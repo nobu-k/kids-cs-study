@@ -17,7 +17,7 @@ def test_the_same_answers():
 def test_many_questions():
     orders = [Order(i * 7919 % 20000, i) for i in range(100000)]
 
-    def ask():
+    def ask() -> None:
         index = build_index(orders)
         for customer in range(20000):
             fast_orders_of(orders, index, customer)

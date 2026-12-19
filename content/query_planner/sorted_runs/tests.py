@@ -1,4 +1,4 @@
-def check(numbers, room, expected):
+def check(numbers: list[int], room: int, expected: list[list[int]]) -> None:
     check_equal(f"sorted_runs({numbers}, {room})", sorted_runs(numbers, room), expected)
 
 

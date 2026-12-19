@@ -1,4 +1,4 @@
-def check(table, name, operator, value, expected):
+def check(table: Table, name: str, operator: str, value: Value, expected: Table) -> None:
     what = f"choose_rows({table}, {name!r}, {operator!r}, {value})"
     check_equal(what, choose_rows(table, name, operator, value), expected)
 

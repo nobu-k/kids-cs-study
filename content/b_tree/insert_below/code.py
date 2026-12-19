@@ -1,4 +1,4 @@
-def insert(root, key):
+def insert(root: Node, key: int) -> Node:
     """Inserts a key into a tree, and returns its root."""
     parts = insert_below(root, key)
     if parts is None:
@@ -7,7 +7,7 @@ def insert(root, key):
     return Node([middle], [root, right])
 
 
-def insert_below(node, key):
+def insert_below(node: Node, key: int) -> tuple[int, Node] | None:
     """Inserts a key. Returns the result of `split` if the node was divided, or None."""
     position = bisect_left(node.keys, key)
     #: begin

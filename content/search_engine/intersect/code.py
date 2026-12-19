@@ -1,4 +1,4 @@
-def intersect(first, second):
+def intersect(first: list[int], second: list[int]) -> list[int]:
     """Returns the numbers that are in both sorted lists."""
     both = []
     i = j = 0

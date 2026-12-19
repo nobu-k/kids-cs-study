@@ -1,4 +1,4 @@
-def check(low, high, expected):
+def check(low: int, high: int, expected: list[int]) -> None:
     prices = [5, 7, 12, 30, 30, 99]
     check_equal(f"between({prices}, {low}, {high})", between(prices, low, high), expected)
 
@@ -20,7 +20,7 @@ def test_nothing_fits():
 def test_it_is_fast():
     prices = list(range(0, 2000000, 2))
 
-    def ask():
+    def ask() -> None:
         for low in range(0, 1000000, 100):
             between(prices, low, low + 10)
 

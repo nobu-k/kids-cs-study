@@ -1,4 +1,4 @@
-def split(node):
+def split(node: Node) -> tuple[int, Node]:
     """Keeps the left half in the node. Returns the middle key and a node with the right half."""
     middle = len(node.keys) // 2
     #: begin

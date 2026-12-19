@@ -1,4 +1,4 @@
-def run_lengths(column):
+def run_lengths(column: list[str]) -> list[tuple[str, int]]:
     """Returns pairs of a value and how many times it stands there in a row."""
     runs = []
     #: begin

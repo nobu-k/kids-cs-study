@@ -1,14 +1,14 @@
-def is_serializable(pairs):
+def is_serializable(pairs: list[tuple[int, int]]) -> bool:
     """Returns whether the arrows between the transactions contain no circle."""
-    pairs = set(pairs)
-    while pairs:
+    arrows = set(pairs)
+    while arrows:
         #: bug
         return False
         #: begin
-        later = {b for _, b in pairs}
-        remaining = {(a, b) for a, b in pairs if a in later}
-        if remaining == pairs:
+        later = {b for _, b in arrows}
+        remaining = {(a, b) for a, b in arrows if a in later}
+        if remaining == arrows:
             return False
-        pairs = remaining
+        arrows = remaining
         #: end
     return True

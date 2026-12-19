@@ -1,4 +1,4 @@
-def check(left, right, left_name, right_name, expected):
+def check(left: Table, right: Table, left_name: str, right_name: str, expected: Table) -> None:
     what = f"join({left}, {right}, {left_name!r}, {right_name!r})"
     check_equal(what, join(left, right, left_name, right_name), expected)
 

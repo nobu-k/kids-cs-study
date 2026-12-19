@@ -1,4 +1,4 @@
-def may_lock(locks, transaction, kind):
+def may_lock(locks: list[tuple[int, str]], transaction: int, kind: str) -> bool:
     """Returns whether the transaction may take a lock of this kind now."""
     #: begin
     others = [held for owner, held in locks if owner != transaction]

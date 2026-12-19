@@ -1,4 +1,4 @@
-def check(pairs, expected):
+def check(pairs: list[tuple[int, int]], expected: bool) -> None:
     check_equal(f"is_serializable({pairs})", is_serializable(pairs), expected)
 
 

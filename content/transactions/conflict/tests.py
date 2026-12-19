@@ -1,4 +1,4 @@
-def check(first, second, expected):
+def check(first: Step, second: Step, expected: bool) -> None:
     check_equal(f"conflict({first}, {second})", conflict(first, second), expected)
 
 

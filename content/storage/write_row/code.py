@@ -1,4 +1,4 @@
-def write_row(number, name):
+def write_row(number: int, name: str) -> list[int]:
     """Returns the bytes of a row, as a list of numbers from 0 to 255."""
     #: begin
     text = name.encode()

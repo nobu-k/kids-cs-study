@@ -1,5 +1,5 @@
 #: provided positions_of: three bits for a key, for the Bloom filter
-def positions_of(key, size):
+def positions_of(key: str, size: int) -> list[int]:
     """Returns three positions below `size` that always belong to this key."""
     number = 7
     for letter in key:

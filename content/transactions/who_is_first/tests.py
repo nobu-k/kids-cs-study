@@ -1,4 +1,4 @@
-def check(steps, expected):
+def check(steps: list[Step], expected: list[tuple[int, int]]) -> None:
     check_equal(f"who_is_first({steps})", who_is_first(steps), expected)
 
 

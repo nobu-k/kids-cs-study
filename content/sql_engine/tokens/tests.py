@@ -1,4 +1,4 @@
-def check(query, expected):
+def check(query: str, expected: list[str]) -> None:
     check_equal(f"tokens({query!r})", tokens(query), expected)
 
 

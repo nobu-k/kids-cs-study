@@ -1,4 +1,4 @@
-def pack_number(number):
+def pack_number(number: int) -> list[int]:
     """Returns the bytes of a number, with as few bytes as necessary."""
     packed = []
     #: begin

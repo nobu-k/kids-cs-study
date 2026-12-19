@@ -1,4 +1,4 @@
-def check(clauses, expected):
+def check(clauses: dict[str, list[str]], expected: list[str]) -> None:
     check_equal(f"plan({clauses})", plan(clauses), expected)
 
 

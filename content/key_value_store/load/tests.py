@@ -1,4 +1,4 @@
-def check(lines, expected):
+def check(lines: list[str], expected: dict[str, str]) -> None:
     check_equal(f"load({lines})", load(lines), expected)
 
 

@@ -1,4 +1,4 @@
-def check(customers, orders, expected):
+def check(customers: list[int], orders: list[int], expected: list[tuple[int, int]]) -> None:
     check_equal(f"merge_join({customers}, {orders})", merge_join(customers, orders), expected)
 
 

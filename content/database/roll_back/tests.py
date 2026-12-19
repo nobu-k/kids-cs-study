@@ -1,4 +1,6 @@
-def check(data, changes, expected):
+def check(
+    data: dict[str, int], changes: list[tuple[str, int | None]], expected: dict[str, int]
+) -> None:
     what = f"the data after roll_back({data}, {changes})"
     roll_back(data, changes)
     check_equal(what, data, expected)

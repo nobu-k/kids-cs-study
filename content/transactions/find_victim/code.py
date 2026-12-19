@@ -1,4 +1,4 @@
-def find_victim(waits):
+def find_victim(waits: dict[int, int]) -> int | None:
     """Returns the youngest transaction in a circle of waiting ones, or None."""
     #: begin
     in_circle = []

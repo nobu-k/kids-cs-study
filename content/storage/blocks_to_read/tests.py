@@ -1,4 +1,4 @@
-def check(blocks, low, high, expected):
+def check(blocks: list[tuple[int, int]], low: int, high: int, expected: list[int]) -> None:
     what = f"blocks_to_read({blocks}, {low}, {high})"
     check_equal(what, blocks_to_read(blocks, low, high), expected)
 

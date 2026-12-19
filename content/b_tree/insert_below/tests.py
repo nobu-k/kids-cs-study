@@ -1,11 +1,11 @@
-def tree_of(keys):
+def tree_of(keys: list[int]) -> Node:
     root = Node([])
     for key in keys:
         root = insert(root, key)
     return root
 
 
-def check(keys, expected):
+def check(keys: list[int], expected: str) -> None:
     check_equal(f"the tree after inserting {keys}", text_of(tree_of(keys)), expected)
 
 

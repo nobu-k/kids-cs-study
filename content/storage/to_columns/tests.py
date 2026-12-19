@@ -1,4 +1,4 @@
-def check(rows, expected):
+def check(rows: list[list[int]], expected: list[list[int]]) -> None:
     check_equal(f"to_columns({rows})", to_columns(rows), expected)
 
 

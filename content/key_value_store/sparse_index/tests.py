@@ -1,4 +1,4 @@
-def check(keys, step, expected):
+def check(keys: list[str], step: int, expected: list[tuple[str, int]]) -> None:
     check_equal(f"sparse_index({keys}, {step})", sparse_index(keys, step), expected)
 
 

@@ -1,4 +1,4 @@
-def check(pages, room, expected):
+def check(pages: list[int], room: int, expected: int) -> None:
     check_equal(f"count_loads({pages}, {room})", count_loads(pages, room), expected)
 
 

@@ -1,4 +1,4 @@
-def best_order(sizes, shrink):
+def best_order(sizes: list[int], shrink: list[list[int]]) -> list[int]:
     """Returns the order in which joining the tables costs the least."""
     #: begin
     orders = permutations(range(len(sizes)))

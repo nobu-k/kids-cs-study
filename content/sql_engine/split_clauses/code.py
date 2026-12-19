@@ -1,7 +1,7 @@
 KEYWORDS = ["SELECT", "FROM", "JOIN", "WHERE", "GROUP", "ORDER", "LIMIT"]
 
 
-def split_clauses(tokens):
+def split_clauses(tokens: list[str]) -> dict[str, list[str]]:
     """Returns a map from each keyword to the tokens after it."""
     clauses = {}
     current = None
