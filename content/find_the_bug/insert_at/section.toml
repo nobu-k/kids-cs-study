@@ -1,0 +1,7 @@
+title = "insert_at: be the computer"
+summary = "Executing the program with pencil and paper."
+hints = [
+    "Follow the loop for i = 1 and i = 2. Which value is in box 2 after the first round, and which value is copied to box 3 in the second round?",
+    "A copy destroys the value that was there before. Has this value been copied to a safe place already?",
+    "The loop goes from the left to the right, so the first copy destroys the value that the second copy needs. That is why the same value appears again and again. Go through the elements from the **right** to the left: then the place that you write to has always been copied already.",
+]

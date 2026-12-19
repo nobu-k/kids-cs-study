@@ -8,5 +8,6 @@ topic(
         "largest",
         "binary_search",
         "remove_all",
+        "insert_at",
     ],
 )
