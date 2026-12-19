@@ -1,2 +1,7 @@
 title = "to_matrix: store the edges in a table"
 summary = "Another way to represent a graph."
+hints = [
+    "First create a table in which everything is False. It has as many rows and columns as there are nodes.",
+    "Then go through all edges. For an edge from a to b, set the entry in row a and column b.",
+]
+animation = "graph-matrix"

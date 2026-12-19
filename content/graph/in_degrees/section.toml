@@ -1,2 +1,7 @@
 title = "in_degrees: count the edges that arrive"
 summary = "Visiting every edge of a graph."
+hints = [
+    "Begin with a list that has a 0 for each node.",
+    "Go through the lists of all nodes. Each entry is the target of an edge: increase the number of this target by 1.",
+]
+animation = "graph-in-degrees"

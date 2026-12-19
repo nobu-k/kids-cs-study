@@ -1,3 +1,6 @@
 title = "connect: edges without a direction"
 summary = "Friendships instead of one-way streets."
 needs = ["add_edge"]
+hints = [
+    "You have a method that adds an edge in one direction. Call it twice.",
+]

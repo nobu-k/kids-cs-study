@@ -1,3 +1,7 @@
 title = "add_edge: connect two nodes"
 summary = "What a graph is, and how to store one."
 show_baseline = true
+hints = [
+    "Each node has its own list of neighbors. To which of the two lists does the new neighbor belong?",
+]
+animation = "graph-add-edge"

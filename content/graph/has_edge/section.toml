@@ -1,2 +1,5 @@
 title = "has_edge: look for a connection"
 summary = "Reading the list of neighbors."
+hints = [
+    "Only the list of `source` is interesting. Is `target` in it? In Python, `in` answers this, and in Rust `contains`.",
+]
