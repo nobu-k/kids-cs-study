@@ -109,6 +109,7 @@ test("a reset can be undone until the code changes", async () => {
 test("the start page leads to the next section", async () => {
   const page = await openPage();
   assert.ok(page.isVisible("#home .how-to"));
+  assert.match(page.find("#home .about a").href, /licenses\.txt$/);
   assert.equal(page.isVisible("#lesson"), false);
   assert.match(page.find("#home .next-step a").href, /getting_started\/hello_world$/);
 

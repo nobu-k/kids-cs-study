@@ -8,6 +8,7 @@ export const SITE_FILES: readonly string[] = [
   "app/python_worker.js",
   "favicon.svg",
   "lessons.json",
+  "licenses.txt",
   "pyodide/pyodide-lock.json",
   "pyodide/pyodide.asm.mjs",
   "pyodide/pyodide.asm.wasm",

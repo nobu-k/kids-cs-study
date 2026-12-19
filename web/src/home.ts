@@ -39,6 +39,7 @@ export class HomeView {
         return section;
       }),
       this.backup(),
+      about(),
     );
   }
 
@@ -175,4 +176,13 @@ function introduction(): HTMLElement[] {
     steps.append(create("li", "", text));
   }
   return [steps];
+}
+
+/** The licenses must be available with the software that the site contains. */
+function about(): HTMLElement {
+  const element = create("p", "about", "Python and SQL run in your browser with Pyodide and SQLite. ");
+  const link = create("a", "", "Licenses of this software");
+  link.href = "licenses.txt";
+  element.append(link);
+  return element;
 }
