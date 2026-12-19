@@ -1,0 +1,7 @@
+title = "total_time: wait for the slowest"
+summary = "A meeting point for threads."
+hints = [
+    "In each phase, everybody waits for the slowest thread: the maximum.",
+    "The phases follow each other, so add up the maxima.",
+]
+animation = "synchronization/total_time"

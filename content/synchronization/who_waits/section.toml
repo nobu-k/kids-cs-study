@@ -1,0 +1,7 @@
+title = "who_waits: a lock with several places"
+summary = "A semaphore counts free places."
+hints = [
+    "`\"enter\"`: if fewer than `places` are inside, go in. Otherwise, join the end of the queue.",
+    "`\"leave\"`: remove this one from inside. If somebody waits, the first one goes in.",
+]
+animation = "synchronization/who_waits"

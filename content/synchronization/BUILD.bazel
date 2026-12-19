@@ -1,0 +1,14 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "synchronization",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "run_swaps",
+        "who_waits",
+        "total_time",
+        "pick_forks",
+        "is_safe",
+    ],
+)

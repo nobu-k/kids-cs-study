@@ -1,0 +1,7 @@
+title = "run_swaps: try it, and try again"
+summary = "Adding without a lock."
+hints = [
+    "In its first turn, a thread reads the counter, and remembers the value in `seen`.",
+    "In its next turn, it tries to swap. If the counter is still what it has seen, the counter grows by 1. Otherwise, this is a failure. In both cases, `seen` is empty again.",
+]
+animation = "synchronization/run_swaps"

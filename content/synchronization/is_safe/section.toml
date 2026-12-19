@@ -1,0 +1,7 @@
+title = "is_safe: the careful banker"
+summary = "Never promise more than you can keep."
+hints = [
+    "Look for a program whose remaining needs are covered by `free`. It can finish, and gives back what it holds: `free` grows.",
+    "Remove it, and look again. If no program can finish, but some are left, the state is not safe.",
+]
+animation = "synchronization/is_safe"

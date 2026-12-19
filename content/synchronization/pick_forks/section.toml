@@ -1,0 +1,16 @@
+title = "pick_forks: dinner for philosophers"
+summary = "Five people, five forks, and nobody eats."
+hints = [
+    "The philosopher `i` sits between the forks `i` and `(i + 1) % count`.",
+    "Take the fork with the **smaller** number first.",
+]
+animation = "synchronization/pick_forks"
+
+[[questions]]
+question = "Which other rule would also prevent the deadlock?"
+choices = [
+    "At most four of the five may take forks at the same time",
+    "Everybody takes the right fork first",
+    "Everybody eats faster",
+]
+explanation = "With four people and five forks, at least one of them gets two. It is a semaphore with four places."

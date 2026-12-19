@@ -1,0 +1,4 @@
+title = "Synchronization"
+summary = "Threads that wait for each other, without waiting forever."
+part = "How computers work"
+after = ["concurrency"]
