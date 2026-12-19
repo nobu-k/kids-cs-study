@@ -1,0 +1,5 @@
+title = "Recursion"
+summary = "A function that calls itself. The trees in the next topics need it."
+part = "Data structures"
+after = ["cost"]
+independent = true

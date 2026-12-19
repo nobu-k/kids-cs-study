@@ -12,6 +12,7 @@ import { lruCacheAnimations } from "./lru_cache.js";
 import { mazeAnimations } from "./maze.js";
 import { puzzleAnimations } from "./puzzles.js";
 import { queueAnimations } from "./queue.js";
+import { recursionAnimations } from "./recursion.js";
 import type { Animation } from "./scene.js";
 import { searchTreeAnimations } from "./search_tree.js";
 import { shortestPathsAnimations } from "./shortest_paths.js";
@@ -37,6 +38,7 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...linkedListAnimations,
   ...hashMapAnimations,
   ...binaryHeapAnimations,
+  ...recursionAnimations,
   ...searchTreeAnimations,
   ...balancedTreeAnimations,
   ...graphAnimations,

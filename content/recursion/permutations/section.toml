@@ -1,0 +1,19 @@
+title = "permutations: every order"
+summary = "A loop over the first element, and recursion for the rest."
+animation = "recursion-permutations"
+hints = [
+    "Who can be first? Everyone, one after the other: that is a loop. And then?",
+    "For each element that is first, get all orders of the **others** with a recursive call, and put the element in front of each of them.",
+    "As with the subsets, there is exactly one order of nothing: the empty one.",
+    "In Python, `items[:i] + items[i + 1:]` are all items except for the one at position `i`. In Rust: `let mut others = items.to_vec();` and `let first = others.remove(i);`.",
+]
+
+[[questions]]
+question = "5 people stand in a line. In how many orders can they do that?"
+choices = [
+    "120",
+    "25",
+    "32",
+    "15",
+]
+explanation = "5 can be first, then 4 are left for the second place, and so on: 5 · 4 · 3 · 2 · 1 = 120. This is called 5 factorial."

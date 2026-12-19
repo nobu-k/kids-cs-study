@@ -12,7 +12,8 @@ to its left and those to its right, and these two parts have nothing to do with 
 
 `sort` is provided. It calls `sort_range` (`_sort_range` in Python) for the whole vector, and
 this is the method to write. It sorts the positions from `low` up to, but not including,
-`high`, and calls **itself** for the two sides. This is called *recursion*.
+`high`, and calls **itself** for the two sides. This is called *recursion*, and the topic
+[Recursion](#section=recursion/digit_sum) explains it slowly. You can also do that one first.
 
 Every recursion needs a case in which it stops. Which parts are so short that there is nothing
 to sort? Remember that the pivot itself belongs to neither side.

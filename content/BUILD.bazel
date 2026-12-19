@@ -15,6 +15,7 @@ course(
         "//content/linked_list",
         "//content/hash_map",
         "//content/binary_heap",
+        "//content/recursion",
         "//content/search_tree",
         "//content/balanced_tree",
         "//content/trie",

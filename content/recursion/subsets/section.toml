@@ -1,0 +1,29 @@
+title = "subsets: with it, or without it"
+summary = "Each element doubles the number of choices."
+animation = "recursion-subsets"
+hints = [
+    "Look at the first element only. Each choice either contains it, or it does not. What is left to choose from in both cases?",
+    "First get all choices from the **other** elements with a recursive call. They are the ones without the first element. The ones with it are the same, with the first element in front.",
+    "From nothing, there is exactly one choice: to take nothing. So the easy case returns a list that contains an empty list, and not an empty list.",
+    "In Python: `rest = subsets(items[1:])`, then `rest + [[items[0]] + chosen for chosen in rest]`. In Rust, `items.split_first()` returns the first element and the others, or `None`.",
+]
+
+[[questions]]
+question = "How many ways are there to choose some of 10 different things, where none and all count as well?"
+choices = [
+    "1024",
+    "100",
+    "20",
+    "55",
+]
+explanation = "For each thing there are two possibilities: take it, or leave it. That makes 2 · 2 · … · 2 = 2¹⁰."
+
+[[questions]]
+question = "A list of all subsets of an **empty** list has how many elements?"
+choices = [
+    "One: the empty subset",
+    "None, because there is nothing to choose",
+    "Two: with and without",
+    "That is not defined",
+]
+explanation = "There is one way to choose from nothing: take nothing. If this case returned an empty list, all the results that are built from it would be empty, too."

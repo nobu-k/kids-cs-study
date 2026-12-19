@@ -1,0 +1,18 @@
+title = "power: half the problem"
+summary = "A million multiplications, or twenty."
+hints = [
+    "2¹⁰ is 2⁵ · 2⁵. So if you know 2⁵, one multiplication is enough. What do you do for 2¹¹?",
+    "Call the function for half the exponent, rounded down, and **store the result in a variable**. Multiply it with itself. If the exponent is odd, one factor is missing.",
+    "The easy case is the exponent 0: the result is 1, for every base.",
+    "`half = power(base, exponent // 2)` and `result = half * half`. If `exponent % 2 == 1`, return `result * base`, otherwise `result`.",
+]
+
+[[questions]]
+question = "`power` halves the exponent in each call. Why must the result of the call be stored instead of calling the function twice?"
+choices = [
+    "Two calls on each level make it O(n) again",
+    "The second call would return another result",
+    "A function may call itself only once",
+    "Two calls need twice the memory",
+]
+explanation = "The calls would double on each level while the exponent halves. At the end, there are as many calls as without the trick."

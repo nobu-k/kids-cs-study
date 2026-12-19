@@ -1,0 +1,18 @@
+title = "is_palindrome: from both ends"
+summary = "More than one easy case."
+hints = [
+    "Compare the first letter with the last one. If they are different, you know the answer. If they are equal, what is left to check?",
+    "The letters in between have to be a palindrome, too. That is the same question for a shorter text.",
+    "Two letters are removed each time. So the calls end with one letter, or with none at all. Both are palindromes: `if len(letters) < 2: return True`.",
+    "In Python, `letters[1:-1]` is the part in between. In Rust, it is `&letters[1..letters.len() - 1]`.",
+]
+
+[[questions]]
+question = "A recursive function removes **two** elements from a list before it calls itself. Which lists does it have to handle without a call?"
+choices = [
+    "Those with 0 and with 1 element",
+    "Only the empty list",
+    "Only those with 2 elements",
+    "Those with 1 and with 2 elements",
+]
+explanation = "A list with an even length ends at 0 elements, and one with an odd length at 1. If one of the two cases is missing, the function fails for half of all lists."

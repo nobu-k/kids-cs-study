@@ -1,4 +1,4 @@
 title = "Binary search tree"
 summary = "Keeps its elements in order and finds them by going left or right."
 part = "Data structures"
-after = ["linked_list"]
+after = ["linked_list", "recursion"]

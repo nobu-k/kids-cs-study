@@ -1,0 +1,18 @@
+title = "digit_sum: a function calls itself"
+summary = "One smaller problem, and a case that is easy."
+animation = "recursion-digit-sum"
+hints = [
+    "For which numbers do you know the answer at once, without any calculation?",
+    "A number with one digit is its own digit sum. For all others: which number has the same digits except for the last one?",
+    "If `n < 10`, return `n`. Otherwise, return the digit sum of `n // 10` (in Rust `n / 10`) plus `n % 10`.",
+]
+
+[[questions]]
+question = "What does every recursive function need, so that it does not call itself forever?"
+choices = [
+    "A case that it can answer without calling itself",
+    "A loop that counts the calls",
+    "Two different recursive calls",
+    "A variable outside of the function",
+]
+explanation = "And each call has to come closer to that case. Otherwise, it is never reached."

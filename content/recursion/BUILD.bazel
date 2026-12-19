@@ -1,0 +1,14 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "recursion",
+    # Students work on the sections in this order.
+    sections = [
+        "digit_sum",
+        "is_palindrome",
+        "power",
+        "total_size",
+        "subsets",
+        "permutations",
+    ],
+)
