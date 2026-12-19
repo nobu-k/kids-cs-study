@@ -1,0 +1,6 @@
+title = "link_first: put it at the beginning"
+summary = "Inserting an entry means changing four links."
+needs = ["unlink"]
+hints = [
+    "Store the old first entry, `ends.next`, in a variable. Then the order of the four assignments does not matter anymore.",
+]
