@@ -1,0 +1,7 @@
+title = "check_disk: after a power failure"
+summary = "Blocks that belong to nobody, or to two."
+hints = [
+    "Count for each block how many files use it.",
+    "A block is `lost` if it is marked as used, but no file has it. It is `shared` if more than one file has it.",
+]
+animation = "file_system/check_disk"

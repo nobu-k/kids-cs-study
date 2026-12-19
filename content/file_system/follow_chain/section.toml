@@ -1,0 +1,7 @@
+title = "follow_chain: one block leads to the next"
+summary = "The file system of memory cards."
+hints = [
+    "Begin with the first block. The table says which block comes after it.",
+    "The chain ends at `None`.",
+]
+animation = "file_system/follow_chain"

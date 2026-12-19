@@ -1,0 +1,16 @@
+title = "look_up: from the path to the file"
+summary = "A folder is only a file with names."
+hints = [
+    "Begin with the folder 0, the root. Split the path at `/`, and skip empty parts.",
+    "For each part, look into the current folder. If the name is not there, or if the current number is no folder, return `None`.",
+]
+animation = "file_system/look_up"
+
+[[questions]]
+question = "A file is renamed, but stays in its folder. What has to be changed on the disk?"
+choices = [
+    "Only the content of the folder",
+    "The whole file has to be written again",
+    "The inode of the file",
+]
+explanation = "The file does not know its name. So renaming is equally fast for a small text and for a film."

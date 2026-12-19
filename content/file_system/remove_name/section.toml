@@ -1,0 +1,7 @@
+title = "remove_name: one file, two names"
+summary = "When does a file really disappear?"
+hints = [
+    "The number of the file loses one name: its count goes down by 1.",
+    "Only if the count becomes 0, the file itself is gone. Return whether this is the case.",
+]
+animation = "file_system/remove_name"

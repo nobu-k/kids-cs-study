@@ -1,0 +1,7 @@
+title = "pieces: from bytes to blocks"
+summary = "A disk cannot read a single byte."
+hints = [
+    "The block is `position // size`, and the start in this block is `position % size`.",
+    "Take as much as possible from this block: the rest of the block, or the rest of what is wanted, whichever is smaller. Then go on.",
+]
+animation = "file_system/pieces"

@@ -1,0 +1,16 @@
+title = "take_blocks: where is room?"
+summary = "One bit per block."
+hints = [
+    "Collect the numbers of the blocks whose bit is `False`.",
+    "If there are fewer than `count`, return `None`. A half-written file is useless.",
+]
+animation = "file_system/take_blocks"
+
+[[questions]]
+question = "Why is a deleted file often still on the disk?"
+choices = [
+    "Only its blocks are marked as free",
+    "Deleting takes a whole day",
+    "The disk makes copies of everything",
+]
+explanation = "To delete it for real, its blocks have to be overwritten, or the disk must be encrypted."

@@ -1,0 +1,7 @@
+title = "total_size: where is all the room?"
+summary = "Folders in folders in folders."
+hints = [
+    "The size of a folder is the sum of everything that is in it. If something in it is a folder, ask the same function again.",
+    "An entry that is in `sizes` is a file, and one that is in `folders` is a folder.",
+]
+animation = "file_system/total_size"

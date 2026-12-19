@@ -1,0 +1,7 @@
+title = "find_block: a table with a table"
+summary = "Short files are fast, and long files are possible."
+hints = [
+    "The first numbers are in `direct`. Is `index` smaller than its length?",
+    "If not, look into `indirect`, at the position `index - len(direct)`.",
+]
+animation = "file_system/find_block"
