@@ -1,0 +1,17 @@
+title = "rooms_needed: meetings at the same time"
+summary = "How much of something is needed at the busiest moment?"
+hints = [
+    "Go through the meetings in the order in which they begin. When a meeting begins, what do you want to know about the rooms that are in use?",
+    "Only this: which room becomes free **first**, and is it free already? A **heap** with the ends of the meetings tells you immediately.",
+    "Sort the meetings by their start. If the smallest end in the heap is not after the start, this room is used again: replace its end. Otherwise a new room is necessary: add the end. At last, the heap has one entry for each room. In Rust, wrap the ends in `Reverse` to get the smallest one first.",
+]
+
+[[questions]]
+question = "Trains leave a station at different times, and a track is used until its train leaves. You always want to know which track is free next. What helps?"
+choices = [
+    "A heap with the times when the trains leave",
+    "A stack with the tracks",
+    "A hash map from the trains to the tracks",
+    "A binary search for the train",
+]
+explanation = "A heap always knows the smallest element, and new times can be added quickly."

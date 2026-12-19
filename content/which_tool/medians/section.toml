@@ -1,0 +1,17 @@
+title = "medians: the one in the middle"
+summary = "Numbers arrive one by one, and you want to know the middle at any time."
+hints = [
+    "Divide the numbers into a lower half and an upper half. Which number of the lower half do you need? And which one of the upper half is the next to move when the halves change?",
+    "Only the **largest** one of the lower half and the **smallest** one of the upper half. So use two **heaps**, and let the lower half have as many numbers as the upper one, or one more.",
+    "For a new number: add it to the lower half. Move the largest one of the lower half to the upper half. If the upper half is larger now, move its smallest one back. Then the median is the largest one of the lower half. In Python, `heapq` only knows the smallest number, so store negative numbers in the lower half. In Rust, use `Reverse` for the upper half.",
+]
+
+[[questions]]
+question = "You always need the largest element of one group and the smallest element of another one, while elements come and go. What do you use?"
+choices = [
+    "Two heaps",
+    "Two stacks",
+    "One sorted list",
+    "One hash map",
+]
+explanation = "A heap knows its smallest or its largest element, but not both. So each group gets its own heap."

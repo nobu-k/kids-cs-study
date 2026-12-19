@@ -1,0 +1,17 @@
+title = "visits_in_last_hour: how busy is it?"
+summary = "Counting what has happened recently, again and again."
+hints = [
+    "Which of the old visits can you forget, once you have looked at a new one? Can they ever matter again?",
+    "The oldest visits are the first ones to leave the last hour, and the newest ones are the last. So they leave in the order in which they came: a **queue**.",
+    "For each visit: add it at the back. Then remove visits from the front as long as they are 60 minutes old or more. The length of the queue is the number that you need.",
+]
+
+[[questions]]
+question = "A server should refuse a user who has sent more than 100 requests in the last minute. Which data structure keeps the times of the requests?"
+choices = [
+    "A queue",
+    "A stack",
+    "A search tree",
+    "A hash map",
+]
+explanation = "New requests come in at the back, and the oldest ones leave at the front."

@@ -1,0 +1,17 @@
+title = "same_letters: words with the same letters"
+summary = "Finding groups without comparing everything with everything."
+hints = [
+    "How could you change `listen` and `silent` so that both become the same?",
+    "Sort the letters of each word. Words of the same group get the same result, so this can be the key of a **hash map**.",
+    "The values of the map are the groups. In Python, `groups.setdefault(key, [])` returns the list for a key and creates it if necessary, and a `dict` keeps the order in which the keys were added. In Rust, a `HashMap` has no order. So keep the groups in a `Vec`, and let the map contain their positions.",
+]
+
+[[questions]]
+question = "You want to find all photos that were taken on the same day. What could be the key of a hash map?"
+choices = [
+    "The date of the photo, without the time",
+    "The photo itself",
+    "The number of photos on that day",
+    "The exact time when it was taken",
+]
+explanation = "The key has to be the same for everything that belongs together, and different for everything else."

@@ -1,0 +1,17 @@
+title = "best_shifts: work, but not two days in a row"
+summary = "The best choice when one decision limits the next."
+hints = [
+    "Taking every second day is not always the best plan, and neither is taking the best day first. Think about the last day only: there are just two possibilities.",
+    "If you work on the last day, you get its payment and the best sum up to **two** days before. If you do not, you get the best sum up to the day before. That is **dynamic programming**.",
+    "Go from day to day and calculate the best sum up to this day: `max(best sum up to yesterday, best sum up to the day before yesterday + payment)`. You need only these two numbers, not the whole table.",
+]
+
+[[questions]]
+question = "You choose the photos for a calendar. Each choice limits the next ones, and you want the best result altogether. What should you think of first?"
+choices = [
+    "Dynamic programming",
+    "Binary search",
+    "Always taking the best photo first",
+    "A queue",
+]
+explanation = "The best choice for now can be bad for the end result. Dynamic programming uses the best results of smaller problems of the same kind."

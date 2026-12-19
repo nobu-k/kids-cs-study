@@ -34,6 +34,7 @@ course(
         "//content/calculator",
         "//content/spell_checker",
         "//content/find_the_bug",
+        "//content/which_tool",
     ],
     visibility = ["//visibility:public"],
 )

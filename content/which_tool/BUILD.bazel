@@ -1,0 +1,20 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "which_tool",
+    # Students work on the sections in this order. They do not build on each other.
+    # Neighbors should not need the same tool, because that would be a hint.
+    sections = [
+        "final_text",
+        "pair_with_sum",
+        "count_islands",
+        "visits_in_last_hour",
+        "same_letters",
+        "best_shifts",
+        "rooms_needed",
+        "pages_per_day",
+        "medians",
+        "add_spaces",
+        "hottest",
+    ],
+)

@@ -1,0 +1,17 @@
+title = "hottest: the maximum of each week"
+summary = "The largest number of a window that moves on."
+hints = [
+    "Yesterday it was 20 degrees, today it is 25. Can yesterday still become the hottest day of some later period? What can you forget?",
+    "A day can be forgotten as soon as a later day is at least as hot. The days that remain get colder and colder. New days push some of them out at the back, and old days leave at the front: a **deque**.",
+    "Keep the positions of the days in the deque. For each day: remove colder or equal days from the back, add the new day, and remove the front if it has left the period. The front is always the hottest day of the period.",
+]
+
+[[questions]]
+question = "You want to add and remove elements at **both** ends of a list. Which data structure is made for this?"
+choices = [
+    "A deque",
+    "A stack",
+    "A queue",
+    "A heap",
+]
+explanation = "A stack uses one end only, and a queue adds at one end and removes at the other one."

@@ -1,0 +1,17 @@
+title = "count_islands: look at the map"
+summary = "How many pieces of land are there?"
+hints = [
+    "When you find land, how do you avoid counting the same island again when you get to its next cell?",
+    "The cells are the nodes of a **graph**, and neighbors with land are connected. An island is one separate part. So start a search at each cell with land that does not belong to a known island.",
+    "Python limits the depth of recursion to 1000 calls, and an island can be larger. Use a list of cells that still have to be visited: take one out, and put its neighbors with land in. Mark a cell, or turn it into water, as soon as you put it in.",
+]
+
+[[questions]]
+question = "You click on a point in a painting program, and the whole area of the same color is filled. What happens behind the scenes?"
+choices = [
+    "A search in a graph",
+    "A binary search",
+    "Sorting the points by their color",
+    "Dynamic programming",
+]
+explanation = "The points are the nodes, and neighbors of the same color are connected. The search visits everything that can be reached from the point."

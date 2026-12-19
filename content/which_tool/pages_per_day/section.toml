@@ -1,0 +1,17 @@
+title = "pages_per_day: finish in time"
+summary = "Looking for a number when you can only check whether it is enough."
+hints = [
+    "Suppose somebody tells you a number of pages. How do you find out how many days you need with it? Write this down first.",
+    "If 30 pages per day are enough, then 31 are enough as well. If 20 are too few, so are 19. So there is one border between “too few” and “enough”. How do you find a border quickly?",
+    "With **binary search**, not in a list, but between 1 and the length of the longest book. If the number in the middle is enough, the answer is this number or a smaller one. Otherwise it is larger. A book with `b` pages takes `b / k` days, rounded up: `(b + k - 1) // k` in Python, `b.div_ceil(k)` in Rust.",
+]
+
+[[questions]]
+question = "You look for the weakest engine with which a truck can climb a hill. Every test drive is expensive. How do you need only a few of them?"
+choices = [
+    "With a binary search: if an engine is strong enough, all stronger ones are",
+    "With dynamic programming: the hill consists of smaller hills",
+    "With a heap: the weakest engine is on top",
+    "There is no better way than trying one after the other",
+]
+explanation = "Each test drive rules out half of the engines, as long as they are sorted by their strength."

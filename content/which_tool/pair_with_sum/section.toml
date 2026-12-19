@@ -1,0 +1,17 @@
+title = "pair_with_sum: spend the whole voucher"
+summary = "Two things that cost exactly as much as you have."
+hints = [
+    "Suppose the voucher is worth 50 and you are looking at something for 18. What exactly are you looking for then?",
+    "You are looking for the price 32. So the question is: have I seen a 32 before? Which data structure answers this immediately?",
+    "Keep the prices that you have seen in a **hash set**. For each price, first ask whether `amount - price` is in the set, and only then add the price. Otherwise something for 25 would be its own partner.",
+]
+
+[[questions]]
+question = "For each person in a long list, you want to know whether their partner is in the list, too. What helps most?"
+choices = [
+    "A hash set with all names",
+    "A queue with all names",
+    "A second loop over all names",
+    "A heap with all names",
+]
+explanation = "The question “is it there?” takes constant time with a hash set. A second loop would make O(n²)."

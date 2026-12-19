@@ -1,0 +1,17 @@
+title = "final_text: undo and redo"
+summary = "A text editor that takes back what you did."
+hints = [
+    "Which word does “undo” remove if there are several? The one that was written first, or last? And which one does “redo” bring back?",
+    "Always the newest one, in both cases. That is what a **stack** is good for, and here you need two of them.",
+    "“undo” moves a word from the stack with the text to the stack with the undone words. “redo” moves it back. A new word clears the second stack.",
+]
+
+[[questions]]
+question = "A browser has a button that leads back to the previous page. How should it store the pages?"
+choices = [
+    "In a stack",
+    "In a queue",
+    "In a hash set",
+    "In a heap",
+]
+explanation = "The page that was visited last is the first one to go back to."
