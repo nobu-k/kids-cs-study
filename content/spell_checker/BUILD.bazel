@@ -8,5 +8,6 @@ topic(
         "unknown_words",
         "next_row",
         "distance",
+        "similar_words",
     ],
 )

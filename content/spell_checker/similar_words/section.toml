@@ -1,0 +1,9 @@
+title = "similar_words: search without looking everywhere"
+summary = "A trie shares the work between words, and skips whole branches."
+needs = ["next_row"]
+hints = [
+    "`row[-1]` (Python) or `row[row.len() - 1]` (Rust) is the distance between `letters` and the whole typed word.",
+    "For a child, the letters are `letters` plus its letter, and its row is `next_row(row, letter, word)`. All other arguments stay the same.",
+    "In Python, `sorted(node.children.items())` gives you the pairs of letter and child in alphabetical order. In Rust, a `BTreeMap` is always in order.",
+]
+animation = "similar-words"
