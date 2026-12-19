@@ -11,5 +11,6 @@ topic(
         "best_values",
         "packed_items",
         "edit_table",
+        "edit_steps",
     ],
 )
