@@ -1,13 +1,17 @@
-title = "Your own programming language"
-summary = "The finished program: write programs for your calculator."
-needs = [
-    "word_end",
-    "split_words",
-    "evaluate",
-    "parse_value",
-    "parse_factor",
-    "parse_product",
-    "parse_sum",
-    "parse_all",
-    "run_line",
+title = "run_program: your own programming language"
+summary = "The last part: run many lines, and survive mistakes."
+needs = ["run_line"]
+hints = [
+    "Go through the lines, and call `run_line` for each of them. Always pass the same `variables`, so that a line can use the results of the lines before it.",
+    "In Python, catch `ValueError` and `ZeroDivisionError` with `try` and `except`. In Rust, use `match` for `Ok` and `Err`.",
 ]
+
+[[questions]]
+question = "A line contains a mistake. Why does the program not simply stop?"
+choices = [
+    "The other lines can still be useful, and you see all mistakes at once",
+    "It is faster to continue",
+    "Mistakes cannot be noticed",
+    "Stopping is not possible",
+]
+explanation = "Real languages decide differently: Python stops at the first mistake in a running program, but a spreadsheet shows the mistake in one cell and goes on."

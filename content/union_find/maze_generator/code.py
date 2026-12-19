@@ -1,11 +1,7 @@
-import random
-
-WIDTH = 20
-HEIGHT = 10
-
-walls = all_walls(WIDTH, HEIGHT)
-random.shuffle(walls)
-opened = open_walls(WIDTH * HEIGHT, walls)
-
-print('print(solve_maze("""' + "\\")
-print("\n".join(draw_maze(WIDTH, HEIGHT, opened)) + '"""))')
+def shuffle(things, roll):
+    """Brings the elements of the list into a random order."""
+    #: begin
+    for last in range(len(things) - 1, 0, -1):
+        drawn = roll(last + 1)
+        things[last], things[drawn] = things[drawn], things[last]
+    #: end

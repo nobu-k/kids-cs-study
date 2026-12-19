@@ -1,3 +1,19 @@
-title = "A maze generator"
-summary = "The finished program: a new maze each time you press Run."
-needs = ["find", "union", "all_walls", "open_walls", "draw_maze"]
+title = "shuffle: a new maze each time"
+summary = "How to mix a list so that every order is equally likely."
+needs = ["all_walls", "open_walls", "draw_maze"]
+hints = [
+    "Go through the positions from the last one down to 1. (At position 0, there is nothing left to choose.)",
+    "For the position `last`, choose one of the positions 0 to `last` with `roll(last + 1)`, and swap both elements.",
+    "After that, the element at `last` is final. Never touch it again.",
+]
+animation = "shuffle"
+
+[[questions]]
+question = "A simpler idea: swap **each** element with any other one, chosen from the whole list. What is wrong with it?"
+choices = [
+    "Some orders become more likely than others",
+    "Some elements get lost",
+    "It never ends",
+    "Nothing, it is just as good",
+]
+explanation = "For 3 elements, there are 27 equally likely ways through the program, but only 6 orders, and 27 cannot be divided by 6. An online poker site had exactly this mistake in 1999."

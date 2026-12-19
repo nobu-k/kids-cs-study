@@ -1,20 +1,16 @@
-There is nothing to write in this section. All parts are finished, so put them together: take all
-walls, shuffle them, open those that connect two groups, and draw the result.
+All parts of the maze generator are finished. Only one thing is missing: `open_walls` looks at the walls in their order, so you always get the same maze. First, **shuffle** the walls.
 
-Press **Run** several times. You get a different maze each time. Change `WIDTH` and `HEIGHT` to get
-larger ones.
+Shuffling has to be fair: every order must be equally likely. Think of a hat with notes. Draw one of them, and put it at the end. Then draw from the rest, and so on. The
+list itself is the hat: its front part contains what has not been drawn yet.
 
-### Solve it with your own program
+```text
+A B C D       roll(4) = 1: B is drawn, swap it with the last one
+A D C | B     roll(3) = 0: A is drawn, swap it with the last one in the hat
+C D | A B     …
+```
 
-The program prints the maze as a function call. Copy the whole output, open the last section of the
-chapter **Maze**, and paste it after your `solve_maze` function. When you press Run there, your
-program solves a maze that your other program has built. (This works in Python. In Rust, only
-functions can be at this place.)
+### Your task
 
-### What union-find does here
+Write `shuffle`. `roll(limit)` returns a random number from 0 to `limit - 1`.
 
-With 20 x 10 cells, there are 370 walls, and for each of them the program asks: is there already a
-way between these two cells? Searching for a way each time would work, too, but it would look at
-most of the maze again and again. Union-find answers with a few steps.
-
-Try 100 x 100 cells, but only if your screen is large enough.
+The first test draws mazes. With 20 x 10 cells, the program asks 370 times whether there is already a way between two cells. Union-find needs only a few steps for each answer.

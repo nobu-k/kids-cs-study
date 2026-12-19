@@ -1,31 +1,22 @@
-There is nothing to write in this section. Run the program. It sorts three different lists with four
-methods and prints the times in milliseconds.
+Which method is the fastest one? **Measure** it. But be fair: each method must get the same, unsorted numbers. Some methods change the list itself, so give them a **copy**.
 
-### Questions
+### Your task
 
-Try to answer them before you read on.
+Write `milliseconds`: copy the numbers, look at the clock, call the method with the copy, and look at the clock again.
 
-1. Which method is the fastest for mixed numbers? For sorted ones?
-2. Insertion sort is last in the first column, but first in the second one. Why?
-3. Change `COUNT` to twice the value. Which times double, and which become four times as long?
-4. Change `COUNT` to 20. What happens to the order of the methods?
+The first test lets four methods compete. Then think about these questions:
 
-### Answers
+1. Insertion sort is last for mixed numbers, but first for sorted ones. Why?
+2. Change `COUNT` to twice the value. Which times double, and which become four times as long?
+3. Change `COUNT` to 20. What happens to the order?
 
-There is no best method. It depends on the data:
+### There is no best method
 
-| Method | Mixed numbers | Sorted already | Good to know |
+| Method | Mixed | Sorted already | Good to know |
 |---|---|---|---|
 | Insertion sort | O(n²) | O(n) | Hard to beat for short lists |
-| Merge sort | O(n log n) | O(n log n) | Never slow, and stable, but needs a second list |
+| Merge sort | O(n log n) | O(n log n) | Never slow, but needs a second list |
 | Quicksort | O(n log n) | O(n log n) | Needs no second list, O(n²) in rare cases |
 | Counting sort | O(n + k) | O(n + k) | Only for small whole numbers |
 
-### In standard libraries
-
-They combine methods. Python's `sorted` and Rust's `sort` look for parts of the list that are sorted
-already and merge them. For short parts, they use insertion sort. Rust's `sort_unstable` and C++'s
-`std::sort` begin with quicksort, use a simpler method for short parts, and switch to heapsort if
-the pivots are bad.
-
-Now you know why the sort functions of these languages are hundreds of lines long.
+So the functions in standard libraries **combine** them, for example merge sort with insertion sort for short parts.

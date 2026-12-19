@@ -1,6 +1,11 @@
-title = "Which one is the best?"
-summary = "An experiment with all methods on the same data."
-needs = ["insertion_sort", "merge", "merge_sort", "partition", "quicksort", "counting_sort"]
+title = "milliseconds: which one is the best?"
+summary = "Build a stopwatch, and let all methods compete."
+needs = ["insertion_sort", "merge_sort", "quicksort", "counting_sort"]
+hints = [
+    "Make a copy of the numbers **before** you look at the clock. The copy should not be measured.",
+    "In Python, `time.perf_counter()` returns the time in seconds. In Rust, `Instant::now()` starts a stopwatch, and `start.elapsed().as_secs_f64()` reads it.",
+    "One second has 1000 milliseconds.",
+]
 
 [[questions]]
 question = "No method that only **compares** elements can be faster than O(n log n) in general. How can counting sort and radix sort be faster?"

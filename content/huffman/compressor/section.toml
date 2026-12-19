@@ -1,3 +1,17 @@
-title = "How much smaller does it get?"
-summary = "The finished program: compress your own texts."
-needs = ["count_letters", "make_leaves", "build_tree", "letter_codes", "encode", "decode"]
+title = "compress: how much smaller does it get?"
+summary = "Put the parts together, and compress your own texts."
+needs = ["count_letters", "build_tree", "letter_codes", "encode", "decode"]
+hints = [
+    "Four steps: count the letters, build the tree, find the codes of the letters, and encode the text.",
+    "You have written a function for each of them. The result of each step is needed for the next one.",
+]
+
+[[questions]]
+question = "For which text does this method save the most?"
+choices = [
+    "A text in which a few letters appear very often",
+    "A text in which all letters are equally frequent",
+    "A very short text",
+    "A text with many different letters",
+]
+explanation = "The codes can only be short for some letters if others are rare. If all are equally frequent, all codes are equally long."

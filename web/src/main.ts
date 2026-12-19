@@ -386,9 +386,9 @@ class App {
     const program = this.currentProgram();
     const code = storage.get(this.codeKey()) ?? starterCode(program);
     this.program.show(program, code, id, "Your " + languageName(id) + " code");
-    // Tests do not read any input.
-    const hasTests = program.some((segment) => segment.kind === "tests");
-    (this.ui.stdin.closest("details") as HTMLElement).hidden = hasTests;
+    // Most tests do not read any input.
+    const tests = program.find((segment) => segment.kind === "tests");
+    (this.ui.stdin.closest("details") as HTMLElement).hidden = tests !== undefined && !tests.code.includes("stdin");
     this.help.setAnswer(this.place.section.answer[id], id);
     this.clearResults();
     this.forgetDiscarded();
