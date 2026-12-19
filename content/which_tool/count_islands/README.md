@@ -14,7 +14,8 @@ Cells that touch only at a corner do not. So there are 4 islands here.
 
 ### Your task
 
-Write `count_islands`. It gets the rows of the map and returns the number of islands.
+Write `count_islands`. It gets the rows of the map and returns the number of islands. The map has been read
+already: `land` is a set with the column and the row of each cell with land.
 
 Islands can be large, and they can have any shape. The last test has one with a very long coast.
 

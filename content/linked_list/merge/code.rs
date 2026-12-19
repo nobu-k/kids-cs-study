@@ -3,10 +3,11 @@ impl<T: Ord> LinkedList<T> {
     /// and the result is sorted, too. If two elements are equal, the one from
     /// this list goes first.
     pub fn merge(&mut self, other: LinkedList<T>) {
-        //: begin
         let mut a = self.head.take();
         let mut b = other.head;
+        // The link at the end of the result.
         let mut last = &mut self.head;
+        //: begin
         while let (Some(x), Some(y)) = (&a, &b) {
             let smaller = if y.value < x.value { &mut b } else { &mut a };
             let mut node = smaller.take().unwrap();

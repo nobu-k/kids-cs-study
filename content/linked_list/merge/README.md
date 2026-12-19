@@ -17,9 +17,9 @@ When one of the lists is empty, the rest of the other one can be attached as a w
 Write `merge`. It moves all nodes of the other list into this one. If two elements are equal, the
 one from *this* list goes first.
 
-The nodes are attached at the end of the result, so remember where that is. In Python, it helps to
-begin with an extra node whose value does not matter: then there is always a last node to attach to,
-and the result begins after the extra one. In Rust, keep a `&mut` reference to the last link.
+`a` and `b` are the first nodes that are left in the two lists. Each node is attached at the end of the result,
+so `last` remembers where that is. In Python, it is the last node: at the beginning an extra one, whose value
+does not matter. In Rust, it is the last link.
 
 ### Cost
 

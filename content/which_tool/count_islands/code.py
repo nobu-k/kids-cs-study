@@ -1,7 +1,8 @@
 def count_islands(rows):
     """Returns the number of islands on the map. `#` is land, `.` is water."""
-    #: begin
+    # The column and the row of each cell with land.
     land = {(x, y) for y, row in enumerate(rows) for x, cell in enumerate(row) if cell == "#"}
+    #: begin
     islands = 0
     while land:
         islands += 1

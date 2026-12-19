@@ -24,14 +24,8 @@ fn visit(
     if row.iter().any(|&entry| entry <= limit) {
         for (&letter, child) in &node.children {
             let letters = format!("{letters}{letter}");
-            visit(
-                child,
-                &letters,
-                &next_row(row, letter, word),
-                word,
-                limit,
-                found,
-            );
+            let row = next_row(row, letter, word);
+            visit(child, &letters, &row, word, limit, found);
         }
     }
     //: end

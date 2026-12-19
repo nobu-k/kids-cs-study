@@ -7,13 +7,11 @@ def final_text(commands):
     words = []
     undone = []
     for command in commands:
-        if command == "undo":
-            if words:
-                undone.append(words.pop())
-        elif command == "redo":
-            if undone:
-                words.append(undone.pop())
-        else:
+        if command == "undo" and words:
+            undone.append(words.pop())
+        elif command == "redo" and undone:
+            words.append(undone.pop())
+        elif command not in ("undo", "redo"):
             words.append(command)
             undone.clear()
     return words
