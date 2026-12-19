@@ -3,8 +3,7 @@ summary = "Looking in one bucket instead of everywhere."
 needs = ["hash", "grow"]
 hints = [
     "First search the bucket for the key. If it is there, change the value and return. Then everything below this loop is only for new keys.",
-    "For a new key, check whether the map has to grow, and add the entry after that.",
-    "Calculate the index of the bucket **again** after growing. The number of buckets has changed.",
+    "For a new key, add an entry at the end of the bucket. Do not forget to count it.",
 ]
 animation = "hash-map-insert"
 

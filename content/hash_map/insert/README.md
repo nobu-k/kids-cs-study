@@ -9,15 +9,14 @@ insert("cat", 8)    bucket 2   cat: 8, pig: 5       the same key again
 
 ### Your task
 
-Write `insert`. `bucket_index(key)` (`_bucket_index` in Python) returns the index of the right
-bucket; it uses your hash function. Look through this bucket:
+Write `insert`. The right bucket is in the variable `bucket` already. `bucket_index(key)` (`_bucket_index` in
+Python) has found it with your hash function. Look through this bucket:
 
 - If it has an entry with the key, replace the value. Nothing else changes.
 - Otherwise add an entry at the end of the bucket and count it.
 
-The map should not have more entries than buckets, or the buckets get long. So if there are as many
-entries as buckets *before you add one*, call `grow` (`_grow` in Python), which is provided for now.
-It changes the number of buckets. What does that mean for the index you calculated before?
+The map should not have more entries than buckets, or the buckets get long. The last lines of the method take care
+of that: they call `grow` (`_grow` in Python), which is provided for now.
 
 In Rust, the map has its own copy of the key: `key.to_string()`.
 
