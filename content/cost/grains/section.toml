@@ -1,0 +1,28 @@
+title = "grains: a program that never finishes"
+summary = "What happens if every step doubles the work: O(2ⁿ)."
+animation = "cost-grains"
+hints = [
+    "The function calls itself twice. What does the first call return, and what does the second one?",
+    "Both calls return the same number. So ask only once, and remember the answer in a variable.",
+    "`before = grains(field - 1)`, and then `return before + before`. Or `return 2 * grains(field - 1)`.",
+]
+
+[[questions]]
+question = "A program takes O(2ⁿ). For n = 30, it needs one second. How long does it take for n = 40?"
+choices = [
+    "About 17 minutes",
+    "About 1.3 seconds",
+    "About 10 seconds",
+    "About 2 minutes",
+]
+explanation = "10 more elements double the time 10 times: 2 · 2 · … · 2 = 1024 seconds."
+
+[[questions]]
+question = "A program is correct for all small inputs, but for a large one, it would take 1,000 years. What helps?"
+choices = [
+    "Another algorithm",
+    "A faster computer",
+    "Another programming language",
+    "More memory",
+]
+explanation = "A computer that is 100 times faster still needs 10 years. The right algorithm may need a moment."

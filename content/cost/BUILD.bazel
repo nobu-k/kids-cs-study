@@ -9,5 +9,6 @@ topic(
         "sum_up_to",
         "count_halvings",
         "growth",
+        "grains",
     ],
 )

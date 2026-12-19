@@ -1,3 +1,3 @@
 title = "How fast is it?"
-summary = "Counting steps: what O(1), O(log n), O(n) and O(n²) mean."
+summary = "Counting steps: what O(1), O(log n), O(n), O(n²) and O(2ⁿ) mean."
 part = "Start here"

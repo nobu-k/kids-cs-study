@@ -35,7 +35,7 @@ This table shows the number of steps. A computer manages about a billion simple 
 | O(2ⁿ) | 1,024 | a number with 302 digits | hopeless |
 
 O(n log n) is what good sorting methods take. O(2ⁿ) is called *exponential*: one more element doubles
-the work. You will meet both of them later.
+the work. In the next section, you will see what "hopeless" means.
 
 Most of the time, we ask for the **worst case**: how many steps are there if the data is as bad as
 possible? When something else is meant, such as the average, the text says so.
