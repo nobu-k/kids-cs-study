@@ -159,7 +159,7 @@ _section_program = rule(
     implementation = _section_program_impl,
     doc = "Generates the program of one section, as the UI runs it.",
     attrs = _BUNDLER_ATTRS | {
-        "language": attr.string(values = ["python", "rust"], mandatory = True),
+        "language": attr.string(values = ["python", "rust", "sql"], mandatory = True),
         "out": attr.output(mandatory = True),
         "section": attr.string(mandatory = True),
         "topic": attr.label(providers = [TopicInfo], mandatory = True),
@@ -174,7 +174,8 @@ def topic(name, sections, visibility = ["//content:__pkg__"]):
     """Declares a topic and tests for its sections.
 
     Generates `name`, for the `topics` of `course`, and for each section
-    `<section>_python_test` and `<section>_rust_test`.
+    `<section>_python_test`, `<section>_rust_test` and `<section>_sql_test`, depending on the
+    languages that it has code for.
 
     Args:
         name: the topic id, used in lessons.json and in URLs.
@@ -197,6 +198,8 @@ def topic(name, sections, visibility = ["//content:__pkg__"]):
             _python_test(name, section, expected_output)
         if _exists(section + "/code.rs"):
             _rust_test(name, section, expected_output)
+        if _exists(section + "/code.sql"):
+            _python_test(name, section, expected_output, language = "sql", extension = "sql")
 
 def _programs(topic, section, language, extension):
     """Generates the program variants to test; returns {variant: file name}."""
@@ -219,18 +222,20 @@ def _programs(topic, section, language, extension):
         )
     return files
 
-def _python_test(topic, section, expected_output):
-    programs = _programs(topic, section, "python", "py")
-    env = {
+def _python_test(topic, section, expected_output, language = "python", extension = "py"):
+    """Tests programs that run in the browser. Python contains the database engine for SQL."""
+    programs = _programs(topic, section, language, extension)
+    env = {"SECTION_LANGUAGE": language}
+    env.update({
         "SECTION_" + variant.upper(): "$(rootpath %s)" % program
         for variant, program in programs.items()
-    }
+    })
     data = programs.values() + ["//web:python_section_runtime"]
     if expected_output:
         env["SECTION_EXPECTED_OUTPUT"] = "$(rootpath %s)" % expected_output
         data.append(expected_output)
     js_test(
-        name = section + "_python_test",
+        name = "{}_{}_test".format(section, language),
         size = "small",
         data = data,
         entry_point = "//web:run_python_section",

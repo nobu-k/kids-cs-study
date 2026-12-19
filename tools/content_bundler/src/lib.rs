@@ -51,6 +51,9 @@ impl Spec {
     /// Reads the code that ends the programs in `language`.
     pub fn read_harness(&self, language: &Language) -> Result<Harness> {
         let read_one = |files: &BTreeMap<String, PathBuf>| {
+            if !language.has_harness {
+                return Ok(String::new());
+            }
             let path = files
                 .get(language.id)
                 .with_context(|| format!("the spec has no {} harness", language.id))?;

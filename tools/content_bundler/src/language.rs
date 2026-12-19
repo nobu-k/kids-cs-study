@@ -13,6 +13,9 @@ pub struct Language {
     pub placeholder: &'static [&'static str],
     /// Number of blank lines between top-level items.
     pub blank_lines: usize,
+    /// Whether the code that runs the tests is a part of the program. Otherwise it belongs
+    /// to the runner, see //web:src/sql_program.ts.
+    pub has_harness: bool,
 }
 
 pub const LANGUAGES: &[Language] = &[
@@ -22,6 +25,7 @@ pub const LANGUAGES: &[Language] = &[
         comment: "#",
         placeholder: &["# TODO: write your code here", "pass"],
         blank_lines: 2,
+        has_harness: true,
     },
     Language {
         id: "rust",
@@ -29,6 +33,15 @@ pub const LANGUAGES: &[Language] = &[
         comment: "//",
         placeholder: &["todo!(\"write your code here\")"],
         blank_lines: 1,
+        has_harness: true,
+    },
+    Language {
+        id: "sql",
+        extension: "sql",
+        comment: "--",
+        placeholder: &["-- TODO: write your SQL here"],
+        blank_lines: 1,
+        has_harness: false,
     },
 ];
 
@@ -62,5 +75,8 @@ mod tests {
         );
         assert_eq!(rust.directive("/// Docs"), None);
         assert_eq!(rust.directive("x(); // a: b"), None);
+        let sql = Language::by_id("sql").unwrap();
+        assert_eq!(sql.directive("--: end"), Some("end"));
+        assert_eq!(sql.directive("-- @test a"), None);
     }
 }

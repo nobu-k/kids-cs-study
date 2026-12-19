@@ -5,6 +5,7 @@ filegroup(
     srcs = glob([
         "*.py",
         "*.rs",
+        "*.sql",
     ]),
     visibility = ["//content:__subpackages__"],
 )

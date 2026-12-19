@@ -332,7 +332,10 @@ impl Topic {
                 kind: SegmentKind::Tests,
                 label: TESTS_LABEL.to_owned(),
                 collapsed: true,
-                code: joined(language, pieces.into_iter().flatten()),
+                code: joined(
+                    language,
+                    pieces.into_iter().flatten().filter(|code| !code.is_empty()),
+                ),
             });
         }
         Ok(segments)
