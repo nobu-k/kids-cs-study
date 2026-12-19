@@ -1,0 +1,18 @@
+title = "count_followers: what comes next?"
+summary = "A language model answers one question, again and again."
+show_baseline = true
+hints = [
+    "Go through all pairs of neighbors: the first and the second word, the second and the third one, and so on. `zip(words, words[1:])` does this in Python, `words.windows(2)` in Rust.",
+    "`counts[first]` is a dictionary of its own. Add 1 to the count of the second word in it. Both dictionaries may not have an entry yet.",
+]
+animation = "model-followers"
+
+[[questions]]
+question = "What does this model know about the meaning of the words?"
+choices = [
+    "Nothing, it only knows which words often stand next to each other",
+    "It knows what a fox is",
+    "It knows the grammar rules",
+    "It knows which sentences are true",
+]
+explanation = "Large models are much better at it, but they also begin with nothing but text."

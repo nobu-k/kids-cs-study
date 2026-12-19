@@ -1,0 +1,7 @@
+title = "choose: a little bit of chance"
+summary = "Frequent words more often, rare words less often."
+hints = [
+    "Imagine the counts as pieces of a ruler, one after the other. The number is a position on it.",
+    "Go through the words. If the number is smaller than the count, this is the word. Otherwise, subtract the count from the number, and go on.",
+]
+animation = "model-choose"

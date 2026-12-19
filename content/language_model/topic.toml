@@ -1,0 +1,4 @@
+title = "A tiny language model"
+summary = "A program that writes sentences, and how the large ones work."
+part = "Pictures and learning"
+after = ["hash_map", "machine_learning"]

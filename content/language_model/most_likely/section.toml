@@ -1,0 +1,17 @@
+title = "most_likely: the safe choice"
+summary = "And why a model that always takes it is boring."
+needs = ["count_followers"]
+hints = [
+    "Find the word with the largest count among the followers.",
+    "If two words have the same count, take the one that comes first in the alphabet. In Python, you can sort the words first: `max` returns the first one of several equal ones.",
+]
+
+[[questions]]
+question = "A model always chooses the most frequent follower. What do its texts look like?"
+choices = [
+    "They repeat the same words in a circle",
+    "They are the most beautiful ones",
+    "They contain every word of the story",
+    "They are different every time",
+]
+explanation = "As soon as a word appears for the second time, everything after it repeats as well."

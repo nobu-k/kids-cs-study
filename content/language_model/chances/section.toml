@@ -1,0 +1,17 @@
+title = "chances: the temperature"
+summary = "A knob between boring and crazy."
+hints = [
+    "Calculate `e^(score / temperature)` for each score: `math.exp(...)` in Python, `(...).exp()` in Rust.",
+    "Then divide each of these numbers by their sum. Now all of them together make 1.",
+]
+animation = "model-chances"
+
+[[questions]]
+question = "For which task should the temperature be low?"
+choices = [
+    "For an answer that must be exact, such as a date",
+    "For a poem",
+    "For ten different ideas for a name",
+    "For a funny story",
+]
+explanation = "With a low temperature, the model nearly always takes the most likely word."

@@ -1,0 +1,17 @@
+title = "merge_pair: what is a token?"
+summary = "Models do not read letters, and not quite words, either."
+hints = [
+    "Build a new list. Go through the parts with an index, and look at the current part and the next one.",
+    "If both together are the pair, append them as a single part, and go on two places further. Otherwise append the current part, and go on one place.",
+]
+animation = "model-tokens"
+
+[[questions]]
+question = "A model has to say how many r's are in “strawberry”, and gets it wrong. Why is this difficult for it?"
+choices = [
+    "It sees tokens such as “straw” and “berry”, not single letters",
+    "It cannot count to three",
+    "The word is not in its text",
+    "The letters are sorted",
+]
+explanation = "For the model, a token is just a number. The letters in it are not visible."

@@ -1,0 +1,19 @@
+title = "attention: which words matter?"
+summary = "The idea that made large models possible."
+needs = ["chances"]
+hints = [
+    "The score of a word is the dot product of the question and its key: multiply the numbers at the same positions, and add them up.",
+    "Turn the scores into chances with `chances(scores, 1)`. They say how much attention each word gets.",
+    "The result is the sum of `chance * value` for all words.",
+]
+animation = "model-attention"
+
+[[questions]]
+question = "In “the owl sleeps because **it** is tired”, which word should get much attention from “it”?"
+choices = [
+    "owl",
+    "because",
+    "the",
+    "tired",
+]
+explanation = "Then the model knows what “it” means. Which questions and keys are useful, the model learns on its own, with the method from `improve`."

@@ -1,0 +1,18 @@
+title = "write_text: once upon a time"
+summary = "Your program writes stories that nobody has written before."
+needs = ["count_followers", "choose"]
+hints = [
+    "Look up the followers of the last word of the text, and make a sorted list of pairs from them: `sorted(counts[word].items())` in Python.",
+    "The random number may be huge. Take the remainder of the division by the sum of all counts.",
+    "Append the word that `choose` returns.",
+]
+
+[[questions]]
+question = "The model sometimes writes sentences that are wrong, such as “the river sleeps”. Why?"
+choices = [
+    "It only looks at the last word, and has no idea of the whole sentence",
+    "The random numbers are broken",
+    "The story contains the same mistake",
+    "It has too many examples",
+]
+explanation = "Large models look at thousands of words at once. But they also choose what sounds likely, not what is true."

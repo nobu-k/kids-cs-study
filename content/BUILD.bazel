@@ -54,6 +54,7 @@ course(
         "//content/distributed",
         "//content/graphics",
         "//content/machine_learning",
+        "//content/language_model",
         "//content/find_the_bug",
         "//content/which_tool",
     ],
