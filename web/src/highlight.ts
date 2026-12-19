@@ -76,7 +76,7 @@ const SYNTAXES: Record<string, Syntax> = {
       "giu",
     ),
     keywords: words(
-      "add all alter and as asc begin between by case cascade check column commit conflict create cross default delete " +
+      "add all alter and as asc begin between by case cascade check column commit conflict create cross current default delete " +
         "desc distinct do drop each else end except exists explain filter following foreign from full glob group having if " +
         "in index inner insert integer intersect into is join key left like limit not null nulls offset on or order " +
         "outer over partition plan preceding primary query real recursive references returning right rollback row rows " +

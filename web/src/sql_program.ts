@@ -14,6 +14,8 @@
  *   -- name | born              columns and its rows. The order matters only with "in order",
  *   -- Emma | 1815              and the names of the columns only with "named".
  *
+ * Without any test, the results of all statements are shown.
+ *
  * Other comments in a test work on the database after the student's statements:
  *
  *   -- @check SELECT ...        a query whose result the next @expect describes
@@ -132,23 +134,33 @@ def compare(result, options, lines, captions):
         raise Failure(*problems)
 
 
-def run_test(tables, query, first_line, body, is_first):
-    database = sqlite3.connect(":memory:", isolation_level=None)
-    database.execute("PRAGMA foreign_keys = ON")
-    database.executescript(tables)
-    setup, *pieces = re.split(r"^-- @", body, flags=re.MULTILINE)
-    database.executescript(setup)
+class Database(sqlite3.Connection):
+    """A database in memory that counts its steps, and stops after too many."""
+
     steps = 0
 
-    def count_steps():
-        nonlocal steps
-        steps += STRIDE
-        return steps > MAX_STEPS
+    def count_steps(self):
+        self.steps += STRIDE
+        return self.steps > MAX_STEPS
 
+
+def open_database(tables):
+    database = sqlite3.connect(":memory:", isolation_level=None, factory=Database)
+    database.execute("PRAGMA foreign_keys = ON")
+    database.executescript(tables)
+    database.set_progress_handler(database.count_steps, STRIDE)
+    return database
+
+
+def run_test(tables, query, first_line, body, is_first):
+    database = open_database(tables)
+    setup, *pieces = re.split(r"^-- @", body, flags=re.MULTILINE)
+    database.executescript(setup)
     if not any(True for _ in statements(query)):
         raise Failure("There is no SQL yet.")
-    database.set_progress_handler(count_steps, STRIDE)
+    database.steps = 0
     result = execute(database, query, first_line)
+    steps = database.steps
     database.set_progress_handler(None, 0)
     captions = ["Your result", "Result"]
     for piece in pieces:
@@ -183,10 +195,32 @@ def run_test(tables, query, first_line, body, is_first):
                     captions = ["Your data afterwards", "The data afterwards"]
 
 
+def explore(tables, query, first_line):
+    """Runs a program without tests, and shows all its results."""
+    database = open_database(tables)
+    for start, statement in statements(query):
+        line = first_line + query[:start].count("\n")
+        try:
+            result = execute(database, statement, line)
+        except Failure as failure:
+            print("FAIL  your SQL")
+            for text in failure.args:
+                print(f"      {text}")
+            sys.exit(1)
+        words = " ".join(re.sub(r"--[^\n]*", "", statement).split())
+        if result:
+            show(words if len(words) < 80 else words[:77] + "...", *result)
+        else:
+            print(words)
+
+
 def run_sql(program):
     tables, rest = re.split(r"^-- @query\n", program, maxsplit=1, flags=re.MULTILINE)
     query, *pieces = re.split(r"^-- @test (.*)\n", rest, flags=re.MULTILINE)
     tests = list(zip(pieces[::2], pieces[1::2]))
+    if not tests:
+        explore(tables, query, tables.count("\n") + 2)
+        return
     passed = 0
     for number, (name, body) in enumerate(tests):
         try:

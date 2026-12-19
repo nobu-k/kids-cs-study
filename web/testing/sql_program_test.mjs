@@ -56,3 +56,14 @@ test("a query without an end is stopped", () => {
   assert.match(problems[0], /does not finish/);
   assert.match(check("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 2000) SELECT COUNT(*) FROM n;", "-- @steps 10\n").problems.at(-1), /10 are enough/);
 });
+
+test("without tests, all results are shown", () => {
+  let output = "";
+  const write = (text) => (output += text);
+  const run = (query) => runPython(pyodide, { code: sqlProgram(TABLES + query), stdin: "", onStdout: write, onStderr: write });
+  assert.equal(run("-- All pets.\nSELECT name FROM pet;\nDELETE FROM pet;\nSELECT COUNT(*) FROM pet"), 0);
+  assert.deepEqual(output.trim().split("\n").map((line) => line.split("\t")[1] ?? line), ["SELECT name FROM pet;", "DELETE FROM pet;", "SELECT COUNT(*) FROM pet"]);
+  output = "";
+  assert.equal(run("SELECT name FROM pet;\nSELECT nme FROM pet;"), 1);
+  assert.match(output, /FAIL  your SQL\n {6}no such column: nme\n {8}line 6/);
+});
