@@ -165,7 +165,7 @@ export class HomeView {
 }
 
 function introduction(): HTMLElement[] {
-  const steps = create("ol", "steps");
+  const steps = create("ol", "how-to");
   for (const text of [
     "Each section asks you to write one small piece, such as one method of a data structure.",
     "Press Run. The tests tell you whether it works, and show what went wrong if it does not.",

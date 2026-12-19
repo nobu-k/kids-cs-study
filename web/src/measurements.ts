@@ -49,6 +49,10 @@ export class MeasurementSink implements OutputSink {
     }
   }
 
+  wait(text: string): void {
+    this.output.wait(text);
+  }
+
   /** Handles a last line without a line break. */
   finish(): void {
     if (this.rest !== "") {

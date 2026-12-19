@@ -30,6 +30,8 @@ export type OutputStream = "stdout" | "stderr" | "info";
 /** Receives output while a program runs. */
 export interface OutputSink {
   write(stream: OutputStream, text: string): void;
+  /** Says what the user waits for. The text disappears when there is output, or at the end. */
+  wait(text: string): void;
 }
 
 export interface RunResult {

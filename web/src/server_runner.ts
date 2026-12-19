@@ -26,7 +26,7 @@ export class ServerRunner implements Runner {
     const controller = new AbortController();
     this.controller = controller;
     const started = performance.now();
-    sink.write("info", "Compiling and running on the local server...\n");
+    sink.wait("Compiling and running on the local server...");
     try {
       const outcome = await this.api.run(
         { language: this.language.id, code: request.code, stdin: request.stdin },

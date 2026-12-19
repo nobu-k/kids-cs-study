@@ -58,7 +58,7 @@ export class PythonRunner implements Runner {
     }
     const started = performance.now();
     if (!this.loaded) {
-      sink.write("info", "Loading Python...\n");
+      sink.wait("Loading Python...");
     }
     try {
       await this.start();

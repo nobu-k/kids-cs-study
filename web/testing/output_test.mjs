@@ -111,6 +111,18 @@ test("output without a line break is visible at once", () => {
   assert.equal(root.textContent, "Name: oops\nx");
 });
 
+test("what the user waits for disappears when there is output, or at the end", () => {
+  const { root, view } = show();
+  view.wait("Loading...");
+  assert.equal(root.textContent, "Loading...");
+  view.write("stdout", "done\n");
+  assert.equal(root.textContent, "done\n");
+  view.clear();
+  view.wait("Loading...");
+  view.finish();
+  assert.equal(root.textContent, "");
+});
+
 test("compiler messages lead to the program, and warnings are not errors", () => {
   const { root, view, lines } = show([
     "stderr",

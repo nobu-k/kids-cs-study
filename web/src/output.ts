@@ -48,6 +48,8 @@ export class OutputView implements OutputSink {
   /** Whether the steps of tests can be shown. */
   canStep = false;
   private tests: TestCounts | null = null;
+  /** What the user waits for. */
+  private waiting: HTMLElement | null = null;
 
   constructor(root: HTMLElement, handlers: OutputHandlers) {
     this.root = root;
@@ -83,12 +85,20 @@ export class OutputView implements OutputSink {
     this.results.clear();
     this.explained.clear();
     this.tests = null;
+    this.waiting = null;
+  }
+
+  wait(text: string): void {
+    this.waiting?.remove();
+    this.waiting = create("span", "stream-info", text);
+    this.root.append(this.waiting);
   }
 
   write(stream: OutputStream, text: string): void {
     if (text === "" || this.full) {
       return;
     }
+    this.endWaiting();
     const room = MAX_OUTPUT_CHARS - this.length;
     if (text.length > room) {
       this.writeLines(stream, text.slice(0, room));
@@ -103,11 +113,17 @@ export class OutputView implements OutputSink {
 
   /** Is called when the program has ended. */
   finish(): void {
+    this.endWaiting();
     // Students should look at the first problem first.
     const first = this.root.querySelector<HTMLElement>(".test.failed") ?? this.firstError;
     if (first !== null) {
       this.root.scrollTop += first.getBoundingClientRect().top - this.root.getBoundingClientRect().top - 12;
     }
+  }
+
+  private endWaiting(): void {
+    this.waiting?.remove();
+    this.waiting = null;
   }
 
   private writeLines(stream: OutputStream, text: string): void {
