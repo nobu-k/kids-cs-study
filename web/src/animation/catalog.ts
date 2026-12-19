@@ -1,10 +1,14 @@
 /** All animations. A section refers to one by its id, in section.toml. */
+import { binaryHeapAnimations } from "./binary_heap.js";
 import { calculatorAnimations } from "./calculator.js";
 import { dynamicProgrammingAnimations } from "./dynamic_programming.js";
+import { hashMapAnimations } from "./hash_map.js";
 import { huffmanAnimations } from "./huffman.js";
+import { linkedListAnimations } from "./linked_list.js";
 import { lruCacheAnimations } from "./lru_cache.js";
 import { queueAnimations } from "./queue.js";
 import type { Animation } from "./scene.js";
+import { searchTreeAnimations } from "./search_tree.js";
 import { sortingAnimations } from "./sorting.js";
 import { spellCheckerAnimations } from "./spell_checker.js";
 import { stackAnimations } from "./stack.js";
@@ -24,4 +28,8 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...spellCheckerAnimations,
   ...stackAnimations,
   ...queueAnimations,
+  ...linkedListAnimations,
+  ...hashMapAnimations,
+  ...binaryHeapAnimations,
+  ...searchTreeAnimations,
 };
