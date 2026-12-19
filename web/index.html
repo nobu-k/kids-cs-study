@@ -11,6 +11,7 @@
   <body>
     <header class="site-header">
       <h1>cs-study <span class="subtitle">Data structures &amp; algorithms</span></h1>
+      <span id="progress" class="progress"></span>
       <span id="mode" class="mode-badge">Detecting environment...</span>
     </header>
     <div id="notice" class="notice" role="alert" hidden></div>
@@ -23,22 +24,27 @@
           <h2 id="lesson-title">Loading...</h2>
           <div id="lesson-description"></div>
         </article>
+        <section id="animation" class="animation" aria-label="Animation" hidden></section>
         <section class="workspace" aria-label="Code">
           <div class="toolbar">
             <label>Language <select id="language"></select></label>
             <button id="run" type="button" class="primary" title="Run (Ctrl+Enter)" disabled>Run</button>
             <button id="stop" type="button" disabled>Stop</button>
+            <button id="measure" type="button" title="Measure how long your code takes" hidden>Measure</button>
             <button id="reset" type="button" title="Discard your changes to this section">Reset code</button>
             <span id="status" class="status" role="status"></span>
           </div>
           <p id="language-note" class="language-note" hidden></p>
           <div id="program" class="program"></div>
+          <div id="help" class="help" hidden></div>
           <details class="stdin">
             <summary>Standard input</summary>
             <textarea id="stdin" spellcheck="false" aria-label="Standard input"></textarea>
           </details>
           <h3>Output</h3>
           <pre id="output" class="output" aria-live="polite"></pre>
+          <p id="solved" class="solved-note" role="status" hidden></p>
+          <div id="chart" class="chart" hidden></div>
         </section>
       </main>
     </div>

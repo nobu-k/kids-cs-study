@@ -131,6 +131,28 @@ js_test(
     entry_point = "testing/lines_test.mjs",
 )
 
+# Tests that all animations work, also with other numbers.
+js_test(
+    name = "animation_test",
+    data = [
+        ":ts",
+        "//:package_json",
+        "//content:lessons",
+    ],
+    entry_point = "testing/animation_test.mjs",
+    env = {"LESSONS": "$(rootpath //content:lessons)"},
+)
+
+# Tests how the output of measurements is read.
+js_test(
+    name = "measurements_test",
+    data = [
+        ":ts",
+        "//:package_json",
+    ],
+    entry_point = "testing/measurements_test.mjs",
+)
+
 # Used by the *_python_test targets of the course content (see //content:topic.bzl).
 copy_to_bin(
     name = "run_python_section",

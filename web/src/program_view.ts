@@ -13,6 +13,7 @@ import { completeLines, lineCount, lineNumbers } from "./lines.js";
 const MIN_EDITOR_LINES = 5;
 
 interface Row {
+  kind: Segment["kind"];
   element: HTMLElement;
   gutter: HTMLElement;
   /** Shows which lines a folded segment has. */
@@ -53,6 +54,12 @@ export class ProgramView {
     return this.rows.map((row) => row.code()).join("");
   }
 
+  /** The program with other code in the place of the tests. */
+  sourceWith(ending: string): string {
+    const rows = this.rows.filter((row) => row.kind !== "tests");
+    return rows.map((row) => row.code()).join("") + ending;
+  }
+
   /** The code in the editor. */
   get exercise(): string {
     return completeLines(this.editor?.value ?? "");
@@ -85,7 +92,7 @@ export class ProgramView {
     const element = document.createElement("div");
     element.className = "segment code exercise";
     element.append(gutter, editor);
-    return { element, gutter, range: null, code: () => this.exercise };
+    return { kind: "exercise", element, gutter, range: null, code: () => this.exercise };
   }
 
   /** Updates the line numbers and the editor's height. */
@@ -115,7 +122,7 @@ function readOnlyRow(segment: Segment): Row {
   code.append(gutter, text);
   if (segment.label === "") {
     code.classList.add("segment");
-    return { element: code, gutter, range: null, code: () => segment.code };
+    return { kind: segment.kind, element: code, gutter, range: null, code: () => segment.code };
   }
 
   const label = document.createElement("span");
@@ -128,7 +135,7 @@ function readOnlyRow(segment: Segment): Row {
   details.className = "segment " + segment.kind;
   details.open = !segment.collapsed;
   details.append(summary, code);
-  return { element: details, gutter, range, code: () => segment.code };
+  return { kind: segment.kind, element: details, gutter, range, code: () => segment.code };
 }
 
 function createGutter(): HTMLElement {

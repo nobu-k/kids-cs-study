@@ -10,6 +10,11 @@
   --ok: #1a7f37;
   --warning: #9a6700;
   --error: #cf222e;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --gridline: #e7e7e7;
+  --axis: #c2c2c2;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -26,6 +31,11 @@
     --ok: #3fb950;
     --warning: #d29922;
     --error: #f85149;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --gridline: #303030;
+    --axis: #474747;
   }
 }
 
@@ -59,6 +69,12 @@ body {
   margin-left: 0.5rem;
   font-size: 0.9rem;
   font-weight: normal;
+  color: var(--muted);
+}
+
+.progress {
+  margin-left: auto;
+  font-size: 0.85rem;
   color: var(--muted);
 }
 
@@ -108,13 +124,48 @@ body {
   padding: 1rem 1.5rem 2rem;
 }
 
-nav summary {
-  margin: 0.75rem 0 0.25rem;
-  cursor: pointer;
-  font-size: 0.8rem;
+.part h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.part:first-child h3 {
+  margin-top: 0.25rem;
+}
+
+nav summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+nav summary::before {
+  content: "▸";
+  color: var(--muted);
+}
+
+nav details[open] summary::before {
+  content: "▾";
+}
+
+nav .count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+nav .count.complete {
+  color: var(--ok);
+}
+
+nav a.solved::after {
+  content: " ✓";
+  color: var(--ok);
 }
 
 nav ol {
@@ -410,6 +461,398 @@ textarea {
 .stream-info {
   color: var(--muted);
   font-style: italic;
+}
+
+.help {
+  margin: 0.5rem 0;
+}
+
+.hint {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--warning);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.hint p {
+  margin: 0.25rem 0;
+}
+
+.hint code,
+.hint pre {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.hint pre {
+  overflow-x: auto;
+  margin: 0.5rem 0 0.25rem;
+  tab-size: 4;
+}
+
+.solved-note {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ok);
+  border-radius: 6px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.solved-note a {
+  margin-left: 0.5rem;
+  color: var(--accent);
+}
+
+.animation {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.animation h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.animation-picture {
+  overflow-x: auto;
+}
+
+.animation-picture svg {
+  display: block;
+  width: 100%;
+  max-height: 26rem;
+  margin: 0 auto;
+}
+
+.animation-caption {
+  min-height: 3em;
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+.animation-controls,
+.animation-numbers,
+.animation-numbers label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.animation-controls input {
+  flex: 1;
+  min-width: 6rem;
+}
+
+.animation-controls .primary {
+  min-width: 7rem;
+}
+
+.animation-counter {
+  min-width: 4rem;
+  font-size: 0.85rem;
+  text-align: right;
+  color: var(--muted);
+}
+
+.animation-numbers {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.animation-numbers[hidden] {
+  display: none;
+}
+
+.animation-numbers input {
+  width: 18rem;
+}
+
+.animation-message {
+  color: var(--error);
+}
+
+.shape text,
+.link-text {
+  fill: var(--fg);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.shape text.note {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.shape.text text {
+  fill: var(--muted);
+}
+
+.shape rect,
+.shape circle {
+  fill: var(--panel);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.shape.slot rect {
+  fill: none;
+  stroke: var(--border);
+}
+
+.shape.focus rect,
+.shape.focus circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.shape.focus text:not(.note) {
+  fill: var(--accent-fg);
+  font-weight: 600;
+}
+
+.shape.compare rect,
+.shape.compare circle {
+  stroke: var(--warning);
+  stroke-width: 3;
+}
+
+.shape.done rect,
+.shape.done circle {
+  stroke: var(--ok);
+  stroke-width: 3;
+}
+
+.shape.wrong rect,
+.shape.wrong circle {
+  stroke: var(--error);
+  stroke-width: 3;
+}
+
+.shape.muted rect,
+.shape.muted circle {
+  stroke: var(--border);
+}
+
+.shape.muted text {
+  fill: var(--muted);
+}
+
+.shape.text.focus text {
+  fill: var(--accent);
+}
+
+.shape.text.compare text {
+  fill: var(--warning);
+}
+
+.shape.text.done text {
+  fill: var(--ok);
+}
+
+.shape.text.wrong text {
+  fill: var(--error);
+}
+
+.link {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.arrowhead {
+  fill: context-stroke;
+}
+
+.link.focus {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.link.compare {
+  stroke: var(--warning);
+  stroke-width: 3;
+}
+
+.link.done {
+  stroke: var(--ok);
+  stroke-width: 3;
+}
+
+.link.wrong {
+  stroke: var(--error);
+  stroke-width: 3;
+}
+
+.link.muted {
+  stroke: var(--border);
+}
+
+.chart {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.chart h4 {
+  margin: 0;
+}
+
+.chart-subtitle {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+.legend-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.line-key {
+  flex: none;
+  width: 1rem;
+  border-top: 2px solid;
+}
+
+.line-key.series-1 {
+  color: var(--series-1);
+}
+
+.line-key.series-2 {
+  color: var(--series-2);
+}
+
+.line-key.series-3 {
+  color: var(--series-3);
+}
+
+.plot {
+  position: relative;
+  max-width: 48rem;
+}
+
+.plot:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+}
+
+.plot .gridline {
+  stroke: var(--gridline);
+}
+
+.plot .axis,
+.plot .crosshair {
+  stroke: var(--axis);
+}
+
+.plot .tick {
+  fill: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot .line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.plot .marker {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.plot .line.series-1 {
+  stroke: var(--series-1);
+}
+
+.plot .line.series-2 {
+  stroke: var(--series-2);
+}
+
+.plot .line.series-3 {
+  stroke: var(--series-3);
+}
+
+.plot .marker.series-1 {
+  fill: var(--series-1);
+}
+
+.plot .marker.series-2 {
+  fill: var(--series-2);
+}
+
+.plot .marker.series-3 {
+  fill: var(--series-3);
+}
+
+.tooltip {
+  position: absolute;
+  top: 0.5rem;
+  margin-left: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip.left {
+  margin-left: -0.75rem;
+  transform: translateX(-100%);
+}
+
+.tooltip-title,
+.tooltip-row span {
+  color: var(--muted);
+}
+
+.tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart details {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.chart summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.chart table {
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart th,
+.chart td {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: right;
 }
 
 @media (max-width: 48rem) {

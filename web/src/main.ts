@@ -5,12 +5,20 @@
  * depends on the environment (see api.ts): Python always runs in the browser;
  * other languages (Rust) run only when the page is served by the local server.
  */
+import { ANIMATIONS } from "./animation/catalog.js";
+import { AnimationPlayer } from "./animation/player.js";
 import { detectEnvironment, saveToken, type Environment } from "./api.js";
+import { ChartView } from "./chart.js";
+import { create } from "./dom.js";
+import { HelpView } from "./help.js";
 import { loadTopics, starterCode, type Section, type Segment, type Topic } from "./lessons.js";
+import { MeasurementSink } from "./measurements.js";
+import { Navigation, placesOf, progress, type Place } from "./navigation.js";
 import { ProgramView } from "./program_view.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
 import type { OutputSink, OutputStream, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
+import { storage } from "./storage.js";
 
 /** Languages sections may have code for, in display order. */
 const LANGUAGE_NAMES: ReadonlyArray<readonly [id: string, name: string]> = [
@@ -23,19 +31,25 @@ const MAX_OUTPUT_CHARS = 200_000;
 
 interface Elements {
   mode: HTMLElement;
+  progress: HTMLElement;
   notice: HTMLElement;
   lessonList: HTMLElement;
   title: HTMLElement;
   description: HTMLElement;
+  animation: HTMLElement;
   language: HTMLSelectElement;
   languageNote: HTMLElement;
   program: HTMLElement;
   stdin: HTMLTextAreaElement;
   run: HTMLButtonElement;
   stop: HTMLButtonElement;
+  measure: HTMLButtonElement;
   reset: HTMLButtonElement;
   status: HTMLElement;
+  help: HTMLElement;
+  solved: HTMLElement;
   output: HTMLElement;
+  chart: HTMLElement;
 }
 
 function byId<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -49,46 +63,27 @@ function byId<T extends HTMLElement = HTMLElement>(id: string): T {
 function getElements(): Elements {
   return {
     mode: byId("mode"),
+    progress: byId("progress"),
     notice: byId("notice"),
     lessonList: byId("lesson-list"),
     title: byId("lesson-title"),
     description: byId("lesson-description"),
+    animation: byId("animation"),
     language: byId<HTMLSelectElement>("language"),
     languageNote: byId("language-note"),
     program: byId("program"),
     stdin: byId<HTMLTextAreaElement>("stdin"),
     run: byId<HTMLButtonElement>("run"),
     stop: byId<HTMLButtonElement>("stop"),
+    measure: byId<HTMLButtonElement>("measure"),
     reset: byId<HTMLButtonElement>("reset"),
     status: byId("status"),
+    help: byId("help"),
+    solved: byId("solved"),
     output: byId("output"),
+    chart: byId("chart"),
   };
 }
-
-/** localStorage, tolerating browsers where it is unavailable. */
-const storage = {
-  get(key: string): string | null {
-    try {
-      return localStorage.getItem("cs-study." + key);
-    } catch {
-      return null;
-    }
-  },
-  set(key: string, value: string): void {
-    try {
-      localStorage.setItem("cs-study." + key, value);
-    } catch {
-      // Not persisted.
-    }
-  },
-  remove(key: string): void {
-    try {
-      localStorage.removeItem("cs-study." + key);
-    } catch {
-      // Nothing to remove.
-    }
-  },
-};
 
 function languageName(id: string): string {
   return LANGUAGE_NAMES.find(([known]) => known === id)?.[1] ?? id;
@@ -149,21 +144,16 @@ class OutputView implements OutputSink {
   }
 }
 
-/** A section together with the topic it belongs to. */
-interface Place {
-  topic: Topic;
-  section: Section;
-  /** Identifies the section in URLs and in localStorage. */
-  path: string;
-}
-
 class App {
   private readonly ui: Elements;
-  private readonly topics: Topic[];
   private readonly places: Place[];
+  private readonly navigation: Navigation;
   private readonly runners = new Map<string, Runner>();
   private readonly output: OutputView;
   private readonly program: ProgramView;
+  private readonly animation: AnimationPlayer;
+  private readonly help: HelpView;
+  private readonly chart: ChartView;
   private place: Place;
   private language = "";
   private running: Runner | null = null;
@@ -174,10 +164,11 @@ class App {
 
   constructor(ui: Elements, topics: Topic[], environment: Environment) {
     this.ui = ui;
-    this.topics = topics;
-    this.places = topics.flatMap((topic) =>
-      topic.sections.map((section) => ({ topic, section, path: topic.id + "/" + section.id })),
-    );
+    this.places = placesOf(topics);
+    this.navigation = new Navigation(ui.lessonList, ui.progress, this.places);
+    this.animation = new AnimationPlayer(ui.animation);
+    this.help = new HelpView(ui.help);
+    this.chart = new ChartView(ui.chart);
     this.output = new OutputView(ui.output);
     this.program = new ProgramView(ui.program, {
       onEdit: () => storage.set(this.codeKey(), this.program.exercise),
@@ -199,7 +190,6 @@ class App {
     }
 
     this.renderEnvironment(environment);
-    this.renderNavigation();
     this.bindEvents();
     this.showSection(this.placeFromHash() ?? this.place);
   }
@@ -252,32 +242,6 @@ class App {
     this.ui.notice.hidden = false;
   }
 
-  private renderNavigation(): void {
-    const children = this.topics.map((topic) => {
-      const heading = document.createElement("summary");
-      heading.textContent = topic.title;
-      heading.title = topic.summary;
-      const list = document.createElement("ol");
-      const places = this.places.filter((place) => place.topic === topic);
-      list.append(
-        ...places.map(({ section, path }, index) => {
-          const link = document.createElement("a");
-          link.href = "#section=" + path;
-          link.textContent = index + 1 + ". " + section.title;
-          link.title = section.summary;
-          link.dataset.path = path;
-          const item = document.createElement("li");
-          item.append(link);
-          return item;
-        }),
-      );
-      const details = document.createElement("details");
-      details.append(heading, list);
-      return details;
-    });
-    this.ui.lessonList.replaceChildren(...children);
-  }
-
   private bindEvents(): void {
     window.addEventListener("hashchange", () => {
       const place = this.placeFromHash();
@@ -294,6 +258,9 @@ class App {
       void this.run();
     });
     this.ui.stop.addEventListener("click", () => this.running?.stop());
+    this.ui.measure.addEventListener("click", () => {
+      void this.measure();
+    });
     this.ui.reset.addEventListener("click", () => this.resetCode());
   }
 
@@ -310,14 +277,8 @@ class App {
     this.ui.title.textContent = section.title;
     // Trusted HTML: rendered from the section's Markdown at build time.
     this.ui.description.innerHTML = section.descriptionHtml;
-    for (const link of this.ui.lessonList.querySelectorAll<HTMLAnchorElement>("a")) {
-      if (link.dataset.path === place.path) {
-        link.setAttribute("aria-current", "page");
-        link.closest("details")?.setAttribute("open", "");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    }
+    this.navigation.select(place.path);
+    this.animation.show((section.animation !== null && ANIMATIONS[section.animation]) || null);
 
     const languages = this.languagesOf(section);
     this.ui.language.replaceChildren(
@@ -333,6 +294,7 @@ class App {
     const language =
       preferred !== null && languages.includes(preferred) ? preferred : (runnable[0] ?? languages[0] ?? "");
     this.ui.stdin.value = "";
+    this.help.show(section.hintsHtml, section.answer[language]);
     this.selectLanguage(language);
   }
 
@@ -359,7 +321,8 @@ class App {
     const program = this.currentProgram();
     const code = storage.get(this.codeKey()) ?? starterCode(program);
     this.program.show(program, code, "Your " + languageName(id) + " code");
-    this.output.clear();
+    this.help.setAnswer(this.place.section.answer[id]);
+    this.clearResults();
     this.showingResult = false;
 
     const runner = this.runners.get(id);
@@ -389,25 +352,59 @@ class App {
   private resetCode(): void {
     storage.remove(this.codeKey());
     this.program.exercise = starterCode(this.currentProgram());
-    this.output.clear();
+    this.clearResults();
   }
 
+  private clearResults(): void {
+    this.output.clear();
+    this.chart.clear();
+    this.ui.solved.hidden = true;
+  }
+
+  /** Runs the student's code with the tests. */
   private async run(): Promise<void> {
+    const { place, language } = this;
+    if (await this.execute(this.program.source, this.output)) {
+      progress.markSolved(place.path, language);
+      this.navigation.update();
+      this.showSolved(place);
+    }
+  }
+
+  /** Runs the student's code with the section's measurements and draws a chart. */
+  private async measure(): Promise<void> {
+    const measurements = this.place.section.measure[this.language];
+    if (measurements === undefined) {
+      return;
+    }
+    const sink = new MeasurementSink(this.output, () => this.chart.show(sink.measurements));
+    const ok = await this.execute(this.program.sourceWith(measurements), sink);
+    sink.finish();
+    if (!ok) {
+      this.output.write("info", "Measuring works best when your code passes the tests. Try Run first.\n");
+    }
+    this.ui.chart.scrollIntoView({ block: "nearest" });
+  }
+
+  /** Runs a program, and returns whether it was successful. */
+  private async execute(code: string, sink: OutputSink): Promise<boolean> {
     const runner = this.runners.get(this.language);
     if (runner === undefined || this.running !== null) {
-      return;
+      return false;
     }
     this.running = runner;
     this.updateButtons();
-    this.output.clear();
+    this.clearResults();
     this.showingResult = true;
     this.setStatus("Running...", "");
     try {
-      const result = await runner.run({ code: this.program.source, stdin: this.ui.stdin.value }, this.output);
+      const result = await runner.run({ code, stdin: this.ui.stdin.value }, sink);
       this.setStatus(result.summary + " (" + formatDuration(result.durationMs) + ")", result.ok ? "ok" : "error");
+      return result.ok;
     } catch (error) {
       this.output.write("stderr", errorMessage(error) + "\n");
       this.setStatus("error", "error");
+      return false;
     } finally {
       this.running = null;
       this.updateButtons();
@@ -417,8 +414,27 @@ class App {
     }
   }
 
+  private showSolved(place: Place): void {
+    if (place !== this.place) {
+      return;
+    }
+    const next = this.places[this.places.indexOf(place) + 1];
+    const message = create("span", "", "✓ Solved!");
+    this.ui.solved.replaceChildren(message);
+    if (next !== undefined) {
+      const link = create("a", "", "Next: " + (next.topic === place.topic ? "" : next.topic.title + ", ") + next.section.title);
+      link.href = "#section=" + next.path;
+      this.ui.solved.append(" ", link);
+    } else {
+      this.ui.solved.append(" That was the last section.");
+    }
+    this.ui.solved.hidden = false;
+  }
+
   private updateButtons(): void {
     this.ui.run.disabled = !this.runners.has(this.language) || this.running !== null;
+    this.ui.measure.disabled = this.ui.run.disabled;
+    this.ui.measure.hidden = !(this.language in this.place.section.measure);
     this.ui.stop.disabled = this.running === null;
   }
 
