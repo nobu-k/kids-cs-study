@@ -1,3 +1,9 @@
 title = "grow: make room for more elements"
 summary = "Unrolling the ring into a larger buffer."
 needs = ["enqueue", "dequeue"]
+hints = [
+    "Go through the elements in the order of the queue: i = 0 is the first one, and the last one is `length - 1`.",
+    "Element number i is in slot `(front + i) % capacity` of the old buffer, and moves to slot i of the new one.",
+    "The last step is easy to forget: the first element is in slot 0 now, so `front` is 0.",
+]
+animation = "queue-grow"

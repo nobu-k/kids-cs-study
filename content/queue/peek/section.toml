@@ -1,3 +1,6 @@
 title = "peek: look at the front"
 summary = "Reading the next element without removing it."
 needs = ["enqueue", "dequeue"]
+hints = [
+    "It is the beginning of `dequeue`, without the part that changes something.",
+]

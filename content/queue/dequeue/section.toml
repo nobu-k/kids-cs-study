@@ -1,3 +1,8 @@
 title = "dequeue: remove the element at the front"
 summary = "Moving the front instead of the elements."
 needs = ["enqueue"]
+hints = [
+    "Work in this order: check for an empty queue, read the element, empty its slot, move the front, decrease the length.",
+    "The next front is `(front + 1) % capacity`.",
+]
+animation = "queue-ring"

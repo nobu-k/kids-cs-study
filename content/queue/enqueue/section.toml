@@ -2,3 +2,8 @@ title = "enqueue: add an element at the back"
 summary = "How a queue uses its buffer as a ring."
 needs = ["grow"]
 show_baseline = true
+hints = [
+    "If the first element is in slot 5 and there are 4 elements, they are in the slots 5, 6, 7 and 8. The next one would go to slot 9, which is `front + length`.",
+    "If this number is too large, continue at the beginning: take the remainder of the division by the number of slots.",
+]
+animation = "queue-ring"
