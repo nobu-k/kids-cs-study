@@ -1,0 +1,8 @@
+title = "edit_table: how different are two words?"
+summary = "The edit distance, which spell checkers and version control use."
+hints = [
+    "Row 0 is `[0, 1, 2, ...]` up to the length of `b`. Each other row begins with its own number i.",
+    "Row i belongs to the letter `a[i - 1]`, and column j to the letter `b[j - 1]`, because row 0 and column 0 stand for no letters at all.",
+    "If the two letters are equal, the entry is `table[i - 1][j - 1]`. Otherwise it is 1 plus the smallest of the entries above, to the left, and diagonally above.",
+]
+animation = "edit-table"

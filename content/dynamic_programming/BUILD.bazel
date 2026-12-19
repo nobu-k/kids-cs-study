@@ -10,5 +10,6 @@ topic(
         "chosen_coins",
         "best_values",
         "packed_items",
+        "edit_table",
     ],
 )
