@@ -9,5 +9,6 @@ topic(
         "build_tree",
         "letter_codes",
         "encode",
+        "decode",
     ],
 )

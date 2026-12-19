@@ -1,0 +1,7 @@
+title = "decode: follow the signs"
+summary = "Getting the text back, bit by bit."
+hints = [
+    "You need a variable for the place in the tree where you are. It is the root at first, and after each letter.",
+    "For each bit: go to one side, then check whether you are at a leaf. If so, append its letter to the result and go back to the root.",
+]
+animation = "huffman-decode"
