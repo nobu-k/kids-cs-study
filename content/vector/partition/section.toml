@@ -1,3 +1,4 @@
 title = "partition: split around a pivot"
 summary = "The step that quicksort is made of."
 needs = ["push", "swap"]
+animation = "partition"

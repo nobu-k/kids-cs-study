@@ -1,3 +1,4 @@
 title = "swap_remove: erase without shifting"
 summary = "Giving up the order of the elements for speed."
 needs = ["push"]
+animation = "vector-swap-remove"

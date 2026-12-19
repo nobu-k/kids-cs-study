@@ -1,3 +1,4 @@
 title = "sort: quicksort"
 summary = "Sorting a long vector by splitting it again and again."
 needs = ["push", "partition"]
+animation = "quicksort"

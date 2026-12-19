@@ -1,3 +1,4 @@
 title = "binary_search: find an element in a sorted vector"
 summary = "Halving the part to search with every step."
 needs = ["push"]
+animation = "binary-search"

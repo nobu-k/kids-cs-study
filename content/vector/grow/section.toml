@@ -1,3 +1,4 @@
 title = "grow: make room for more elements"
 summary = "Moving to a larger buffer, and why its size doubles."
 needs = ["push"]
+animation = "vector-grow"

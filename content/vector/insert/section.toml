@@ -1,3 +1,4 @@
 title = "insert: add an element at any position"
 summary = "Shifting elements to the right to make a gap."
 needs = ["push", "grow"]
+animation = "vector-insert"
