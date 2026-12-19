@@ -11,5 +11,6 @@ topic(
         "insert_at",
         "is_balanced",
         "gcd",
+        "mark_cells",
     ],
 )

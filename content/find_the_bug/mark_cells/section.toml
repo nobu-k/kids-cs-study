@@ -1,0 +1,7 @@
+title = "mark_cells: look at the picture"
+summary = "Patterns in the output lead to the cause."
+hints = [
+    "In Python, one cell was marked, but a whole column has ones. In Rust, nothing was marked at all. So what did the program write to?",
+    "Ask yourself at each step: is this **the same** list, or a **copy** of it? In Python, `[row] * 3` is a list that contains the same row three times. In Rust, `clone()` creates a new vector.",
+    "Python: there is only one row, and the grid refers to it three times. Create a new row each time: `[[0] * columns for _ in range(rows)]`. Rust: the 1 is written into a copy, which is thrown away. Write into the grid itself: `grid[row][column] = 1`.",
+]
