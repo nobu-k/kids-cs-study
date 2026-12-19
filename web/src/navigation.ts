@@ -136,7 +136,7 @@ export class Navigation {
       let solved = 0;
       for (const { place, link } of entries) {
         const languages = progress.languagesOf(place.path);
-        const isSolved = languages.includes(language);
+        const isSolved = progress.isSolved(place.path, language);
         solved += isSolved ? 1 : 0;
         link.classList.toggle("solved", isSolved);
         link.classList.toggle("solved-otherwise", !isSolved && languages.length > 0);

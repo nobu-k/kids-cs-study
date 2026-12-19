@@ -7,8 +7,10 @@ export const progress = {
     const languages = storage.get("solved." + path);
     return languages === null ? [] : languages.split(",");
   },
+  /** A section in SQL has no other language, so it counts for all of them. */
   isSolved(path: string, language: string): boolean {
-    return this.languagesOf(path).includes(language);
+    const languages = this.languagesOf(path);
+    return languages.includes(language) || languages.includes("sql");
   },
   markSolved(path: string, language: string): void {
     const languages = new Set(this.languagesOf(path));

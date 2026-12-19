@@ -34,6 +34,15 @@ const EXPLANATIONS: ReadonlyArray<readonly [pattern: RegExp, explanation: string
   ],
   [/^IndexError: list index out of range/, "The last index of a list is one less than its length."],
   [/^ZeroDivisionError/, "The number after `/`, `//` or `%` is 0. Does this happen when something is empty?"],
+  // SQL
+  [/^near ".*": syntax error/, "The database does not understand the statement from here on. Often something before this word is wrong: a missing comma, a comma too many, or the parts are not in the order `SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`."],
+  [/^incomplete input/, "Something is missing at the end. Is there a bracket or a quote that was never closed?"],
+  [/^no such column/, "No table after `FROM` has a column with this name. Is it spelled correctly? Texts need single quotes: `'Rome'`."],
+  [/^no such table/, "There is no table with this name. Unfold the code above yours to see the tables."],
+  [/^ambiguous column name/, "More than one of the tables has a column with this name. Write the table in front: `book.id`."],
+  [/^misuse of aggregate/, "`WHERE` looks at single rows, before there are groups. A condition on `COUNT` or `SUM` belongs into `HAVING`."],
+  [/^SELECTs to the left and right of/, "Both queries must return the same number of columns."],
+  [/^(UNIQUE|FOREIGN KEY|CHECK|NOT NULL) constraint failed/, "A rule of the tables forbids this change."],
   // Rust: errors of the compiler
   [
     /^error\[E0382\]/,

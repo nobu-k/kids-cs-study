@@ -921,8 +921,59 @@ textarea {
   color: var(--fg);
 }
 
-/* A picture should not be cut off. */
-.output:has(.pictures) {
+.result-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0.5rem 0 1rem 1.5rem;
+  white-space: normal;
+}
+
+.result {
+  align-self: flex-start;
+  border-collapse: collapse;
+  background: var(--bg);
+}
+
+.result caption {
+  padding-bottom: 0.25rem;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.result th,
+.result td {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.result th {
+  background: var(--panel);
+}
+
+.result .number {
+  text-align: right;
+}
+
+.result .null,
+.result .note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.result .wrong td {
+  background: color-mix(in srgb, var(--error) 14%, var(--bg));
+}
+
+.result .missing td {
+  background: color-mix(in srgb, var(--ok) 14%, var(--bg));
+}
+
+/* Pictures and tables should not be cut off. */
+.output:has(.pictures, .result-tables) {
   max-height: none;
 }
 

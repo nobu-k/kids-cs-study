@@ -12,7 +12,9 @@ import { drawStep } from "../src/steps/drawing.js";
 const pyodide = await loadPyodide();
 installHarness(pyodide);
 const { topics } = JSON.parse(readFileSync(process.env.LESSONS, "utf8"));
-const sections = topics.flatMap((topic) => topic.sections.map((section) => ({ ...section, path: topic.id + "/" + section.id })));
+const sections = topics
+  .flatMap((topic) => topic.sections.map((section) => ({ ...section, path: topic.id + "/" + section.id })))
+  .filter((section) => "python" in section.code);
 
 /** Records the steps of a section's program, with `code` instead of the answer. */
 function traceSection(path, testName, code) {

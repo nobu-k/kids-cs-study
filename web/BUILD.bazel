@@ -126,6 +126,17 @@ js_test(
     entry_point = "testing/python_exec_test.mjs",
 )
 
+# Tests how SQL is run, also under Pyodide.
+js_test(
+    name = "sql_program_test",
+    data = [
+        ":ts",
+        "//:node_modules/pyodide",
+        "//:package_json",
+    ],
+    entry_point = "testing/sql_program_test.mjs",
+)
+
 # Tests of the code editor's indentation rules.
 js_test(
     name = "editor_test",

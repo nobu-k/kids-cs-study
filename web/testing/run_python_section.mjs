@@ -2,6 +2,7 @@
 // browser. Used by the *_python_test targets that topic() in //content:topic.bzl
 // generates. Inputs (paths relative to the runfiles root, from $(rootpath)):
 //
+//   SECTION_LANGUAGE         "python" or "sql", which Python runs with its database engine
 //   SECTION_SOLUTION         the program with the solution; must exit with code 0
 //   SECTION_EXPECTED_OUTPUT  (optional) file with its exact standard output
 //   SECTION_STARTER          (optional) the program students start with; its
@@ -19,6 +20,7 @@ import { loadPyodide } from "pyodide";
 
 import { describeTime, forecast } from "../src/forecast.js";
 import { installHarness, runPython } from "../src/python_exec.js";
+import { sqlProgram } from "../src/sql_program.js";
 
 /** A program that has not printed anything for this time is too slow. */
 const PATIENCE_MS = 5000;
@@ -33,6 +35,12 @@ function readInput(name) {
   }
   const inRunfiles = join(process.env.JS_BINARY__RUNFILES ?? "", "_main", path);
   return readFileSync(existsSync(path) ? path : inRunfiles, "utf8");
+}
+
+/** Reads a program, and turns it into one for Python. */
+function readProgram(name) {
+  const code = readInput(name);
+  return code !== null && process.env.SECTION_LANGUAGE === "sql" ? sqlProgram(code) : code;
 }
 
 function fail(message) {
@@ -112,7 +120,7 @@ function run(title, code) {
   return { exitCode, stdout };
 }
 
-const solution = readInput("SECTION_SOLUTION") ?? fail("SECTION_SOLUTION is not set");
+const solution = readProgram("SECTION_SOLUTION") ?? fail("SECTION_SOLUTION is not set");
 const result = run("Solution", solution);
 if (result.exitCode !== 0) {
   fail("the solution ended with exit code " + result.exitCode);
@@ -122,7 +130,7 @@ if (expected !== null && result.stdout !== expected) {
   fail("the solution did not print the expected output:\n" + expected);
 }
 
-const starter = readInput("SECTION_STARTER");
+const starter = readProgram("SECTION_STARTER");
 if (starter !== null) {
   // Most programs are so fast that they need no worker, which would have to load Python again.
   const mayHang = starter.slice(0, starter.lastIndexOf("def check_finishes(")).includes("check_finishes(");

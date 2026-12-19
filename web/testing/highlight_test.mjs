@@ -50,6 +50,11 @@ test("Rust", () => {
   assert.deepEqual(colored('r#"a"b"# 1', "rust"), ['string:r#"a"b"#', "number:1"]);
 });
 
+test("SQL", () => {
+  assert.deepEqual(colored("Select name, COUNT(*) FROM t -- all", "sql"), ["keyword:Select", "function:COUNT", "keyword:FROM", "comment:-- all"]);
+  assert.deepEqual(colored("WHERE a = 'it''s' AND b > 1.5", "sql"), ["keyword:WHERE", "string:'it''s'", "keyword:AND", "number:1.5"]);
+});
+
 test("no character of the course's programs is lost", () => {
   for (const section of topics.flatMap((topic) => topic.sections)) {
     for (const [language, program] of Object.entries(section.code)) {

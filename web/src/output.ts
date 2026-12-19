@@ -7,6 +7,7 @@ import { comparison } from "./comparison.js";
 import { create } from "./dom.js";
 import { explain } from "./explanations.js";
 import { PicturesView } from "./pictures.js";
+import { resultTable } from "./result_table.js";
 import type { OutputSink, OutputStream } from "./runner.js";
 
 /** The output panel keeps at most this many characters. */
@@ -56,6 +57,8 @@ export class OutputView implements OutputSink {
   private attempts: AttemptsView | null = null;
   /** The pictures that the current test draws. */
   private pictures: PicturesView | null = null;
+  /** The tables that the current test shows, side by side. */
+  private tables: HTMLElement | null = null;
   /** All pictures since the last call of clear(). */
   private readonly allPictures: PicturesView[] = [];
 
@@ -99,6 +102,7 @@ export class OutputView implements OutputSink {
     this.allPictures.forEach((pictures) => pictures.stop());
     this.allPictures.length = 0;
     this.pictures = null;
+    this.tables = null;
   }
 
   wait(text: string): void {
@@ -216,6 +220,10 @@ export class OutputView implements OutputSink {
         this.pictures.add(name, size);
       };
     }
+    if (command === "@table" && size !== undefined) {
+      const table = resultTable(name, size);
+      return table === null ? null : () => this.addTable(table);
+    }
     if (command === "@time" && this.attempts !== null) {
       return () => this.attempts?.end(Number(name));
     }
@@ -242,6 +250,14 @@ export class OutputView implements OutputSink {
     return null;
   }
 
+  private addTable(table: HTMLElement): void {
+    if (this.tables === null) {
+      this.tables = create("div", "result-tables");
+      this.root.append(this.tables);
+    }
+    this.tables.append(table);
+  }
+
   private addTest(name: string, failed: boolean): void {
     // Only the first failed test is unfolded.
     const isFirst = this.root.querySelector(".test.failed") === null;
@@ -265,6 +281,7 @@ export class OutputView implements OutputSink {
     this.results.set(name, !failed);
     this.attempts?.endTest();
     this.attempts = null;
+    this.tables = null;
     this.endPictures();
     this.root.append(element);
     this.test = { element, failed };

@@ -213,3 +213,20 @@ test("a single picture needs no controls", () => {
   const { root } = show(["stdout", "@picture\tone\t#\nok    draw\n"]);
   assert.equal(root.querySelector(".pictures .step-controls").hidden, true);
 });
+
+test("tables are shown next to each other, with marked rows", () => {
+  const table = (caption, value) => "@table\t" + caption + "\t" + JSON.stringify(value) + "\n";
+  const { root } = show([
+    "stdout",
+    table("Your result", { columns: ["name", "born"], rows: [["Ana", "7"], ["Ben", "NULL"]], marks: ["", "wrong"], all: 5 }) +
+      table("Expected", { columns: ["name", "born"], rows: [], marks: [] }) +
+      "FAIL  first\n      1 row should not be there.\n" +
+      table("Result", { columns: ["x"], rows: [["1"]] }) +
+      "ok    second\n",
+  ]);
+  const groups = [...root.querySelectorAll(".result-tables")];
+  assert.deepEqual(groups.map((group) => group.children.length), [2, 1]);
+  assert.deepEqual(texts(groups[0], "tr.wrong td"), ["Ben", "NULL"]);
+  assert.deepEqual(texts(groups[0], ".note"), ["and 3 more", "no rows"]);
+  assert.deepEqual(texts(groups[0], ".number"), ["7"]);
+});

@@ -46,7 +46,7 @@ export function colorEditor(textarea: HTMLTextAreaElement, language: string): { 
  * - Ctrl+Enter (Cmd+Enter on macOS) runs the code.
  */
 export function enhanceEditor(textarea: HTMLTextAreaElement, language: string, onRun: () => void): void {
-  const commentMark = language === "python" ? "#" : "//";
+  const commentMark = { python: "#", sql: "--" }[language] ?? "//";
   let tabMovesFocus = false;
   textarea.addEventListener("keydown", (event) => {
     if (event.isComposing) {

@@ -1,4 +1,4 @@
-/** Colors for code: splits a program into tokens, good enough for Python and Rust. */
+/** Colors for code: splits a program into tokens, good enough for Python, Rust and SQL. */
 import { create } from "./dom.js";
 
 export type TokenKind = "comment" | "string" | "number" | "keyword" | "function" | "type" | "";
@@ -15,6 +15,8 @@ interface Syntax {
   keywords: ReadonlySet<string>;
   /** The keywords before the name of a new function. */
   functionKeyword: string;
+  /** Whether capital letters in keywords do not matter. */
+  ignoresCase?: boolean;
 }
 
 function words(text: string): ReadonlySet<string> {
@@ -60,6 +62,30 @@ const SYNTAXES: Record<string, Syntax> = {
     ),
     functionKeyword: "fn",
   },
+  sql: {
+    tokens: new RegExp(
+      [
+        /(?<comment>--[^\n]*|\/\*[^]*?(?:\*\/|$))/u,
+        /(?<string>'(?:''|[^'\n])*'?)/u,
+        /(?<number>\b\d+(?:\.\d+)?)/u,
+        /(?<function>\b(?:avg|coalesce|count|dense_rank|lag|lead|length|lower|max|min|rank|round|row_number|sum|total|upper|julianday|date|strftime|substr)(?=\s*\())/iu,
+        /(?<word>[\p{L}_][\p{L}\d_]*)/u,
+      ]
+        .map((part) => part.source)
+        .join("|"),
+      "giu",
+    ),
+    keywords: words(
+      "add all alter and as asc begin between by case cascade check column commit conflict create cross default delete " +
+        "desc distinct do drop each else end except exists explain filter following foreign from full glob group having if " +
+        "in index inner insert integer intersect into is join key left like limit not null nulls offset on or order " +
+        "outer over partition plan preceding primary query real recursive references returning right rollback row rows " +
+        "select set strict table text then transaction trigger unbounded union unique update using values view when " +
+        "where window with",
+    ),
+    functionKeyword: "function",
+    ignoresCase: true,
+  },
 };
 
 /** Splits `code` into tokens. Their texts together are exactly `code`. */
@@ -100,7 +126,7 @@ export function tokenize(code: string, language: string): Token[] {
 }
 
 function wordKind(word: string, previous: string, syntax: Syntax): TokenKind {
-  if (syntax.keywords.has(word)) {
+  if (syntax.keywords.has(syntax.ignoresCase === true ? word.toLowerCase() : word)) {
     return "keyword";
   }
   if (previous === syntax.functionKeyword) {

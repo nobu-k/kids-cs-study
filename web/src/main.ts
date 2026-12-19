@@ -19,6 +19,7 @@ import { OutputView } from "./output.js";
 import { ProgramView } from "./program_view.js";
 import { progress } from "./progress.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
+import { SqlRunner } from "./sql_runner.js";
 import { review } from "./review.js";
 import type { OutputSink, RunResult, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
@@ -30,6 +31,7 @@ import { storage } from "./storage.js";
 const LANGUAGE_NAMES: ReadonlyArray<readonly [id: string, name: string]> = [
   ["python", "Python"],
   ["rust", "Rust"],
+  ["sql", "SQL"],
 ];
 
 /** After this time, the status line counts the seconds, and tells what to do if the program never ends. */
@@ -168,7 +170,9 @@ class App {
     });
     this.place = this.places[0] as Place;
 
-    this.runners.set("python", new PythonRunner((state, detail) => this.onPythonState(state, detail)));
+    const python = new PythonRunner((state, detail) => this.onPythonState(state, detail));
+    this.runners.set("python", python);
+    this.runners.set("sql", new SqlRunner(python));
     if (environment.kind === "local") {
       for (const language of environment.capabilities.languages) {
         const info = {
@@ -192,7 +196,7 @@ class App {
       case "local": {
         const languages = environment.capabilities.languages;
         badge.textContent =
-          "Local version: Python (browser)" + languages.map((language) => ", " + language.name).join("");
+          "Local version: Python, SQL (browser)" + languages.map((language) => ", " + language.name).join("");
         badge.title = languages.map((language) => language.version).join("\n");
         badge.classList.add("local");
         break;
@@ -203,7 +207,7 @@ class App {
         this.showTokenForm();
         break;
       case "web":
-        badge.textContent = "Web version: Python runs in your browser";
+        badge.textContent = "Web version: Python and SQL run in your browser";
         this.canWorkOffline = "serviceWorker" in navigator;
         break;
     }
@@ -299,12 +303,14 @@ class App {
   }
 
   private showProgress(): void {
-    this.navigation.update(this.language);
-    const counts = LANGUAGE_NAMES.map(([id, name]) => {
+    // There are only some sections in SQL. They count for the language of all the others.
+    const language = this.language === "sql" ? (storage.get("language") ?? "python") : this.language;
+    this.navigation.update(language);
+    const counts = LANGUAGE_NAMES.filter(([id]) => id !== "sql").map(([id, name]) => {
       const solved = this.places.filter((place) => progress.isSolved(place.path, id)).length;
       return { id, text: solved + " of " + this.places.length + " sections solved in " + name, solved };
     });
-    const shown = counts.filter(({ id, solved }) => id === this.language || solved > 0);
+    const shown = counts.filter(({ id, solved }) => id === language || solved > 0);
     this.ui.progress.textContent = shown.map(({ text }, index) => (index === 0 ? text : text.replace(/ of.* in/, " in"))).join(", ");
   }
 
@@ -405,7 +411,7 @@ class App {
       this.setStatus("", "");
     } else {
       this.ui.languageNote.hidden = true;
-      this.setStatus(id === "python" ? this.pythonStatus : runner.language.version ?? "", "");
+      this.setStatus(runner.language.location === "browser" ? this.pythonStatus : runner.language.version ?? "", "");
       runner.warmUp();
     }
     this.updateButtons();
@@ -618,7 +624,7 @@ class App {
         this.pythonStatus = "Python failed to load: " + detail;
         break;
     }
-    if (this.language === "python" && this.running === null && !this.showingResult) {
+    if (this.runners.get(this.language)?.language.location === "browser" && this.running === null && !this.showingResult) {
       this.setStatus(this.pythonStatus, state === "failed" ? "error" : "");
     }
   }

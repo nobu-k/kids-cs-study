@@ -276,3 +276,19 @@ test("Rust can be read, but not run, without the local server", async () => {
   assert.ok(page.isVisible("#language-note"));
   assert.ok(page.find("#run").disabled);
 });
+
+test("SQL runs in the browser, and counts as solved in every language", async () => {
+  const page = await openPage("#section=sql/choose_rows", { "cs-study.language": "rust" });
+  assert.equal(page.find("#language").value, "sql");
+  page.enter("#editor", "SELECT title FORM book;\n");
+  await page.run("#run");
+  assert.match(page.text("#output"), /near "book": syntax error/);
+  assert.ok(page.all("#output .line-link").length > 0);
+  page.enter("#editor", "SELECT title, pages FROM book WHERE pages >= 500;\n");
+  await page.run("#run");
+  assert.deepEqual(page.all("#output tr.wrong").map((row) => row.textContent), ["Five Hundred500"]);
+  page.enter("#editor", sectionOf("sql/choose_rows").answer.sql);
+  await page.run("#run");
+  assert.ok(page.isVisible("#solved"));
+  assert.match(page.text("#progress"), /1 in Rust/);
+});
