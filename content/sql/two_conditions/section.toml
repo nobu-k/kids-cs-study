@@ -1,0 +1,16 @@
+title = "AND, OR: more than one condition"
+summary = "Why brackets matter."
+hints = [
+    "There are three conditions: one for the genre, one for the year, and one for the pages.",
+    "`AND` is stronger than `OR`. Put the two conditions with `OR` in brackets.",
+    "`genre = 'science fiction' AND (year < 1850 OR pages < 150)`",
+]
+
+[[questions]]
+question = "What does `WHERE a OR b AND c` mean?"
+choices = [
+    "`a OR (b AND c)`",
+    "`(a OR b) AND c`",
+    "It is an error",
+]
+explanation = "`AND` is stronger than `OR`. With brackets, nobody has to remember this."

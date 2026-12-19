@@ -1,0 +1,20 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql",
+    # Students work on the sections in this order. Change it freely.
+    sections = [
+        "select_columns",
+        "choose_rows",
+        "two_conditions",
+        "search_title",
+        "longest_books",
+        "not_returned",
+        "countries",
+        "reading_time",
+        "short_or_long",
+        "book_numbers",
+        "books_per_genre",
+        "busy_readers",
+    ],
+)

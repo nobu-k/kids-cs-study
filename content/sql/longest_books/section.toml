@@ -1,0 +1,15 @@
+title = "ORDER BY, LIMIT: the top three"
+summary = "Sort the result, and keep only its beginning."
+hints = [
+    "`ORDER BY pages DESC` puts the longest book first.",
+    "`LIMIT 3` comes at the very end.",
+]
+
+[[questions]]
+question = "In which order does a query without `ORDER BY` return the rows?"
+choices = [
+    "In any order",
+    "In the order in which they were inserted",
+    "Sorted by the first column",
+]
+explanation = "It often looks like the order of insertion, until the database finds a faster way. Only `ORDER BY` is a promise."

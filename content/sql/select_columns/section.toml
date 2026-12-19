@@ -1,0 +1,16 @@
+title = "SELECT: choose the columns"
+summary = "Your first question to a database."
+show_baseline = true
+hints = [
+    "After `SELECT`, write the names of the columns with a comma between them. After `FROM` comes the table.",
+    "The columns are `title` and `year`, and the table is `book`.",
+]
+
+[[questions]]
+question = "What do you write in an SQL query?"
+choices = [
+    "What the result should contain",
+    "The steps that find the result",
+    "A loop over the rows",
+]
+explanation = "The database decides on its own how to find the result. That is why the same query can become faster without any change."

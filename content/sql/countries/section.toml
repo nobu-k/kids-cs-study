@@ -1,0 +1,6 @@
+title = "DISTINCT: no repetitions"
+summary = "Each value only once."
+hints = [
+    "`DISTINCT` comes directly after `SELECT`.",
+    "Sort the result with `ORDER BY country`.",
+]

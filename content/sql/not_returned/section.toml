@@ -1,0 +1,15 @@
+title = "IS NULL: a value that is missing"
+summary = "Unknown is not equal to unknown."
+hints = [
+    "`returned = NULL` is never true, not even for NULL.",
+    "Write `returned IS NULL`.",
+]
+
+[[questions]]
+question = "For which rows is `year <> 1900` true?"
+choices = [
+    "For all with a known year other than 1900",
+    "For all except those with 1900",
+    "Only for those without a year",
+]
+explanation = "If the year is NULL, the comparison is NULL too, and such a row is not in the result."

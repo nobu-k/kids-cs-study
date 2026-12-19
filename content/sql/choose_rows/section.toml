@@ -1,0 +1,6 @@
+title = "WHERE: choose the rows"
+summary = "Only the books that you are interested in."
+hints = [
+    "`WHERE` comes after `FROM`, followed by a condition.",
+    "The condition is `pages > 500`.",
+]

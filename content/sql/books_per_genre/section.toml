@@ -1,0 +1,6 @@
+title = "GROUP BY: one row for each group"
+summary = "How many books of each genre?"
+hints = [
+    "`GROUP BY genre` comes after `FROM book`.",
+    "Return `genre` and `COUNT(*)`.",
+]

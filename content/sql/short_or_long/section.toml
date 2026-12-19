@@ -1,0 +1,6 @@
+title = "CASE: decide for each row"
+summary = "An if inside of a query."
+hints = [
+    "The conditions are checked from top to bottom. The first one that is true wins.",
+    "`CASE WHEN pages < 200 THEN 'short' WHEN pages < 600 THEN 'medium' ELSE 'long' END AS length`",
+]

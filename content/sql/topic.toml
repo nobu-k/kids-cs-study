@@ -1,0 +1,5 @@
+title = "SQL: ask a database"
+summary = "Real questions to a real database: which rows, in which order, and how many?"
+part = "Databases"
+after = ["getting_started"]
+independent = true

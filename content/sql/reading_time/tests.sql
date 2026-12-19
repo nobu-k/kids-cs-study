@@ -1,0 +1,22 @@
+-- @test the time for each book
+-- @expect named
+-- title                           | hours
+-- Emma                            | 11.9
+-- Persuasion                      | 6.2
+-- Around the World in Eighty Days | 6.3
+-- The Mysterious Island           | 18.1
+-- Frankenstein                    | 7
+-- The Time Machine                | 3
+-- The War of the Worlds           | 7.2
+-- Botchan                         | 4.6
+-- Kokoro                          | 6.2
+-- War and Peace                   | 30.6
+-- Anna Karenina                   | 21.6
+-- Beowulf                         | 3
+
+-- @test a very short book
+DELETE FROM loan; DELETE FROM book WHERE id > 1; INSERT INTO book VALUES (13, 'Haiku', NULL, 'poem', 1690, 6);
+-- @expect
+-- title | hours
+-- Emma  | 11.9
+-- Haiku | 0.2

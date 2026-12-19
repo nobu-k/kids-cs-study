@@ -1,0 +1,15 @@
+title = "COUNT, MIN, AVG: one number for all rows"
+summary = "From many rows to a single one."
+hints = [
+    "There are three columns: `COUNT(*)`, `MIN(year)` and `AVG(pages)`.",
+    "Round the average with `ROUND(AVG(pages))`.",
+]
+
+[[questions]]
+question = "`COUNT(*)` is 12 and `COUNT(year)` is 11. What does this mean?"
+choices = [
+    "One book has no year",
+    "Two books are from the same year",
+    "One of the two is wrong",
+]
+explanation = "`COUNT(year)` leaves out NULL. `COUNT(*)` counts the rows, whatever they contain."

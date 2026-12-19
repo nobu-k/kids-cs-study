@@ -1,0 +1,15 @@
+title = "HAVING: choose groups"
+summary = "A condition for groups instead of rows."
+hints = [
+    "Group the loans by `member_id`.",
+    "The condition `COUNT(*) >= 3` is about a group, so it belongs into `HAVING`.",
+]
+
+[[questions]]
+question = "You want the towns with more than 100 members who joined after 2020. Where do the conditions belong?"
+choices = [
+    "The year into `WHERE`, the number into `HAVING`",
+    "Both into `WHERE`",
+    "The number into `WHERE`, the year into `HAVING`",
+]
+explanation = "The year belongs to a single member, so it is checked before grouping. The number exists only for a whole group."

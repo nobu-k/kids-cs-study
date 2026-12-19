@@ -1,0 +1,6 @@
+title = "LIKE: search in a text"
+summary = "A pattern with gaps."
+hints = [
+    "`%` stands for any text, also for an empty one.",
+    "The pattern `'The %'` fits texts that begin with \"The \".",
+]

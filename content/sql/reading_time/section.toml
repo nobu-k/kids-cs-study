@@ -1,0 +1,6 @@
+title = "AS: calculate a column"
+summary = "The result can contain more than the table."
+hints = [
+    "Divide by `40.0` and not by `40`.",
+    "`ROUND(pages / 40.0, 1) AS hours`",
+]

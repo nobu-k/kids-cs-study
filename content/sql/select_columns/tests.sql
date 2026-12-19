@@ -1,0 +1,34 @@
+-- @test all books
+-- @expect
+-- title                           | year
+-- Emma                            | 1815
+-- Persuasion                      | 1817
+-- Around the World in Eighty Days | 1872
+-- The Mysterious Island           | 1875
+-- Frankenstein                    | 1818
+-- The Time Machine                | 1895
+-- The War of the Worlds           | 1898
+-- Botchan                         | 1906
+-- Kokoro                          | 1914
+-- War and Peace                   | 1869
+-- Anna Karenina                   | 1878
+-- Beowulf                         | NULL
+
+-- @test with two more books
+INSERT INTO book VALUES (13, 'Dracula', NULL, 'novel', 1897, 418), (14, 'Dubliners', NULL, 'stories', 1914, 152);
+-- @expect
+-- title                           | year
+-- Emma                            | 1815
+-- Persuasion                      | 1817
+-- Around the World in Eighty Days | 1872
+-- The Mysterious Island           | 1875
+-- Frankenstein                    | 1818
+-- The Time Machine                | 1895
+-- The War of the Worlds           | 1898
+-- Botchan                         | 1906
+-- Kokoro                          | 1914
+-- War and Peace                   | 1869
+-- Anna Karenina                   | 1878
+-- Beowulf                         | NULL
+-- Dracula                         | 1897
+-- Dubliners                       | 1914

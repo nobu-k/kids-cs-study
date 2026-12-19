@@ -1,0 +1,25 @@
+-- @test all books
+-- @expect
+-- title                           | length
+-- Emma                            | medium
+-- Persuasion                      | medium
+-- Around the World in Eighty Days | medium
+-- The Mysterious Island           | long
+-- Frankenstein                    | medium
+-- The Time Machine                | short
+-- The War of the Worlds           | medium
+-- Botchan                         | short
+-- Kokoro                          | medium
+-- War and Peace                   | long
+-- Anna Karenina                   | long
+-- Beowulf                         | short
+
+-- @test at the borders
+DELETE FROM loan; DELETE FROM book WHERE id > 1; INSERT INTO book VALUES (13, 'A', NULL, 'novel', 2000, 199), (14, 'B', NULL, 'novel', 2000, 200), (15, 'C', NULL, 'novel', 2000, 599), (16, 'D', NULL, 'novel', 2000, 600);
+-- @expect
+-- title | length
+-- Emma  | medium
+-- A     | short
+-- B     | medium
+-- C     | medium
+-- D     | long
