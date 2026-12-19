@@ -1,0 +1,17 @@
+title = "count_halvings: from a million to one"
+summary = "What happens if every step halves the work: O(log n)."
+hints = [
+    "How many times can you halve 8? Write down each number on the way.",
+    "Repeat this as long as the number is larger than 1: halve it, and count the step.",
+    "`while n > 1:` with `n = n // 2` and `count += 1` in Python. In Rust, the parameter is `mut n` already, and `/` rounds down on its own.",
+]
+
+[[questions]]
+question = "A program takes O(log n), and 20 steps for a million elements. How many steps does it take for two million?"
+choices = [
+    "About 21",
+    "About 40",
+    "About 30",
+    "About 400",
+]
+explanation = "Each step halves the work. Twice as many elements need only one more halving."

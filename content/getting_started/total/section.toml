@@ -1,0 +1,7 @@
+title = "total: your first exercise"
+summary = "How exercises, tests and hints work."
+hints = [
+    "You need a variable for the sum so far. With which value does it begin?",
+    "Go through the numbers with a loop, and add each of them to the variable. Return it **after** the loop.",
+    "In Python: `result = 0`, then `for number in numbers:` with `result += number` inside, and `return result` at the end. In Rust, the variable has to be `mut`, and the last line of the function is just `result`.",
+]

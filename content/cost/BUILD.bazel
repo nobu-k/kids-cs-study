@@ -1,0 +1,13 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "cost",
+    # Students work on the sections in this order.
+    sections = [
+        "largest",
+        "has_duplicates",
+        "sum_up_to",
+        "count_halvings",
+        "growth",
+    ],
+)

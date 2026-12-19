@@ -2,5 +2,8 @@ load("//content:topic.bzl", "topic")
 
 topic(
     name = "getting_started",
-    sections = ["hello_world"],
+    sections = [
+        "hello_world",
+        "total",
+    ],
 )

@@ -1,3 +1,4 @@
 title = "Vector"
 summary = "An array whose length can change: Rust's Vec, C++'s std::vector, Python's list."
 part = "Data structures"
+after = ["cost"]

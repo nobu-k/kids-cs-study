@@ -1,0 +1,17 @@
+title = "sum_up_to: the same result with less work"
+summary = "When the amount of data does not matter: O(1)."
+hints = [
+    "Write the numbers from 1 to 6 in a row. Add the first and the last one, the second and the second to last, and so on. What do you notice?",
+    "Each pair has the same sum: 1 + 6, 2 + 5 and 3 + 4 are all 7. How many pairs are there? What if n is odd?",
+    "There are n / 2 pairs with the sum n + 1, so the result is n * (n + 1) / 2. Multiply first, then the division leaves no remainder: use `//` in Python.",
+]
+
+[[questions]]
+question = "What does it mean that something takes O(1), or constant time?"
+choices = [
+    "The time does not depend on the amount of data",
+    "It takes exactly one step",
+    "It takes less than one second",
+    "It is the fastest possible way",
+]
+explanation = "It may take a hundred steps, but these are the same hundred steps for ten elements and for a million."

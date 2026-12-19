@@ -1,0 +1,17 @@
+title = "has_duplicates: compare every pair"
+summary = "A loop inside of a loop: O(n²)."
+hints = [
+    "Take the first number. With which ones do you have to compare it? And the second one?",
+    "Use two loops, one inside of the other. The outer one goes through all positions, and the inner one through the positions **after** it. So you never compare a number with itself.",
+    "`for i in range(len(numbers)):` and inside of it `for j in range(i + 1, len(numbers)):` in Python. In Rust: `for i in 0..numbers.len()` and `for j in i + 1..numbers.len()`. As soon as two numbers are equal, return true.",
+]
+
+[[questions]]
+question = "A program with O(n²) takes 1 second for 1000 numbers. How long does it take for 10,000?"
+choices = [
+    "About 100 seconds",
+    "About 10 seconds",
+    "About 20 seconds",
+    "About 1000 seconds",
+]
+explanation = "Ten times as many numbers, and 10 * 10 times as many steps."

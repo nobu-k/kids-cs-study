@@ -1,0 +1,3 @@
+title = "How fast is it?"
+summary = "Counting steps: what O(1), O(log n), O(n) and O(n²) mean."
+part = "Start here"
