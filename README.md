@@ -170,6 +170,10 @@ There are two ways to make a section smaller:
   `end`. If the new lines are in the middle, put the known code between `bug` and `begin`, with a
   comment at the place where something is missing.
 
+The description should be short, too: the build fails if more than 180 words are visible, without
+code and tables. It ends with `### Your task`. The headings that follow, such as `### Cost` or
+`### In standard libraries`, are folded on the page under "Good to know".
+
 Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
 visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all. Parts that
 several topics share are in `content/shared/`.

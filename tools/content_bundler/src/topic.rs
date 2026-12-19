@@ -49,6 +49,9 @@ const TESTS_LABEL: &str = "Tests that check your code when you press Run (click 
 /// finish a section in a short break.
 const MAX_LINES_TO_WRITE: usize = 12;
 
+/// How many words of the description are visible at most, without code and tables.
+const MAX_WORDS_TO_READ: usize = 180;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SegmentKind {
@@ -445,13 +448,57 @@ impl Section {
             );
         }
         ensure!(!code.is_empty(), "there is no code");
+        let readme = read(&dir.join("README.md"))?;
+        let words = words_to_read(split_description(&readme).0);
+        ensure!(
+            words <= MAX_WORDS_TO_READ,
+            "README.md: students would have to read {words} words, but at most {MAX_WORDS_TO_READ} \
+             are allowed; shorten the text, or move a part of it behind the task, where it is folded"
+        );
         Ok(Self {
             id: id.to_owned(),
             meta,
-            readme: read(&dir.join("README.md"))?,
+            readme,
             code,
         })
     }
+}
+
+/// Splits a description behind the section about the task. What follows there, e.g. the
+/// cost, is good to know, but not necessary for the task.
+pub fn split_description(readme: &str) -> (&str, &str) {
+    let mut offset = 0;
+    let mut in_code = false;
+    let mut in_task = false;
+    for line in readme.split_inclusive('\n') {
+        if line.starts_with("```") {
+            in_code = !in_code;
+        } else if !in_code && line.starts_with("### ") {
+            if in_task {
+                return readme.split_at(offset);
+            }
+            in_task = line.trim_end() == "### Your task";
+        }
+        offset += line.len();
+    }
+    (readme, "")
+}
+
+/// Counts the words of a Markdown text, without code blocks, tables and folded parts.
+fn words_to_read(markdown: &str) -> usize {
+    let mut words = 0;
+    let mut in_code = false;
+    let mut in_details = false;
+    for line in markdown.lines() {
+        if line.starts_with("```") {
+            in_code = !in_code;
+        } else if line.starts_with("<details") || line.starts_with("</details") {
+            in_details = line.starts_with("<details");
+        } else if !in_code && !in_details && !line.starts_with('|') {
+            words += line.split_whitespace().count();
+        }
+    }
+    words
 }
 
 /// Replaces each `include <path>` directive with the contents of that file. The
@@ -757,6 +804,21 @@ run()
             ("vector/topic.toml", "title = \"V\"\nsumary = \"\""),
             "topic.toml",
         );
+    }
+
+    #[test]
+    fn splits_a_description_behind_the_task() {
+        let readme = "Look.\n\n```text\n### no\n```\n### Your task\n\nDo it.\n\n### Cost\n\nO(1)\n";
+        let (visible, more) = split_description(readme);
+        assert!(visible.ends_with("Do it.\n\n"), "{visible}");
+        assert_eq!(more, "### Cost\n\nO(1)\n");
+        assert_eq!(split_description("No task.\n"), ("No task.\n", ""));
+    }
+
+    #[test]
+    fn counts_only_visible_words() {
+        let text = "One two\n```text\na b c\n```\n| a | b |\n<details>\nx y\n</details>\nthree\n";
+        assert_eq!(words_to_read(text), 3);
     }
 
     #[test]

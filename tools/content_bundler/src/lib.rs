@@ -17,7 +17,7 @@ use pulldown_cmark::{Options, Parser, html};
 use serde::{Deserialize, Serialize};
 
 use crate::language::{LANGUAGES, Language};
-use crate::topic::{Harness, Question, Segment, Topic, Variant};
+use crate::topic::{Harness, Question, Segment, Topic, Variant, split_description};
 
 pub mod annotated;
 pub mod language;
@@ -165,7 +165,7 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
             id: section.id.clone(),
             title: section.meta.title.trim().to_owned(),
             summary: section.meta.summary.trim().to_owned(),
-            description_html: render_markdown(&section.readme),
+            description_html: render_description(&section.readme),
             code,
             hints_html: section
                 .meta
@@ -199,6 +199,23 @@ fn bundle_question(question: &Question) -> BundledQuestion {
             .collect(),
         explanation_html: render_markdown(&question.explanation),
     }
+}
+
+/// Renders a description. The parts behind the task are folded.
+fn render_description(readme: &str) -> String {
+    let (visible, more) = split_description(readme);
+    let mut html = render_markdown(visible);
+    if !more.is_empty() {
+        let titles: Vec<&str> = (more.lines())
+            .filter_map(|line| line.strip_prefix("### "))
+            .collect();
+        html.push_str(&format!(
+            "<details class=\"more\"><summary>Good to know: {}</summary>\n{}</details>\n",
+            titles.join(" · "),
+            render_markdown(more)
+        ));
+    }
+    html
 }
 
 /// Renders GitHub-flavoured Markdown (tables, strikethrough, task lists, footnotes) to HTML.
@@ -424,6 +441,18 @@ mod tests {
                 "{error:#}"
             );
         }
+    }
+
+    #[test]
+    fn folds_what_follows_the_task() {
+        let html = render_description("Look.\n\n### Your task\n\nDo it.\n\n### Cost\n\nO(1)\n");
+        let (visible, more) = html.split_once("<details").unwrap();
+        assert!(visible.contains("Do it."), "{html}");
+        assert!(
+            more.contains("<summary>Good to know: Cost</summary>"),
+            "{html}"
+        );
+        assert!(more.contains("<p>O(1)</p>"), "{html}");
     }
 
     #[test]

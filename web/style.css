@@ -902,6 +902,25 @@ textarea {
 }
 
 /* How long a test takes for inputs that get larger. */
+/* What follows the task in a description. */
+.more {
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 1rem;
+}
+
+.more > summary {
+  margin: 0 -1rem;
+  padding: 0.5rem 1rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.more[open] > summary {
+  color: var(--fg);
+}
+
 /* A picture should not be cut off. */
 .output:has(.pictures) {
   max-height: none;
