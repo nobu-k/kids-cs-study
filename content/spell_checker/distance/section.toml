@@ -1,0 +1,8 @@
+title = "distance: how similar are two words?"
+summary = "All rows, one after the other, but only one in memory."
+needs = ["next_row"]
+hints = [
+    "For a word with 4 letters, the first row is 0, 1, 2, 3, 4. In Python, use `list(range(...))`. In Rust, collect a range.",
+    "One variable is enough for the row. Replace it by the next one in each step.",
+]
+animation = "edit-table"

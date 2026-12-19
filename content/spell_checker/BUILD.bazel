@@ -7,5 +7,6 @@ topic(
     sections = [
         "unknown_words",
         "next_row",
+        "distance",
     ],
 )
