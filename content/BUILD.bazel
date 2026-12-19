@@ -59,6 +59,7 @@ course(
         "//content/sql_joins",
         "//content/sql_windows",
         "//content/sql_design",
+        "//content/sql_mistakes",
         "//content/sql_mystery",
         "//content/database",
         "//content/storage",

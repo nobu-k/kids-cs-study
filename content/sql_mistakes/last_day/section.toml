@@ -1,0 +1,7 @@
+title = "Nobody came on the 31st?"
+summary = "BETWEEN and the time of the day."
+hints = [
+    "Texts are compared letter by letter. `'2024-03-31 10:05'` is longer than `'2024-03-31'`, so it is greater.",
+    "Use two comparisons: `time >= '2024-03-01' AND time < '2024-04-01'`.",
+]
+animation = "sql_mistakes/last_day"

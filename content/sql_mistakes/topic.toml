@@ -1,0 +1,5 @@
+title = "SQL: find the mistake"
+summary = "Seven queries that look right, run without any error, and are wrong."
+part = "Databases"
+after = ["sql_joins"]
+independent = true

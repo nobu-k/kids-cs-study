@@ -1,0 +1,15 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql_mistakes",
+    # Students work on the sections in this order. Change it freely.
+    sections = [
+        "null_equals",
+        "lost_rows",
+        "counted_twice",
+        "not_in_null",
+        "whole_numbers",
+        "last_day",
+        "text_order",
+    ],
+)

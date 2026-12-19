@@ -82,7 +82,7 @@ export function tableStory(title: string, ...frames: readonly TableFrame[]): Ani
                 x += width;
               });
             };
-            const title = label(name + "/name", name, left, -HEIGHT - 4);
+            const title = label(name + "/name", spaces(name), left, -HEIGHT - 4);
             shapes.push({ ...title, x: left + (name.length * 8.4) / 2, state: "muted" });
             add(name + "/head/", table.columns, 0, true);
             table.rows.forEach(({ mark, cells }, line) => {

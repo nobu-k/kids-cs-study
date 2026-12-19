@@ -1,0 +1,7 @@
+title = "Is 95 more than 1005?"
+summary = "Numbers that are not numbers."
+hints = [
+    "Look at the table `game`: the points are stored as `TEXT`. Then the first digit decides.",
+    "`CAST(points AS INTEGER)` turns a text into a number. Sort by that.",
+]
+animation = "sql_mistakes/text_order"

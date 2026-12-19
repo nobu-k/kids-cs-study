@@ -1,0 +1,16 @@
+title = "Where is Gil?"
+summary = "A LEFT JOIN that loses rows after all."
+hints = [
+    "For a member without a loan, `lent` is NULL. What does `WHERE` do with this row?",
+    "The condition belongs to the join: `ON loan.member_id = member.id AND lent >= '2024-03-01'`.",
+]
+animation = "sql_mistakes/lost_rows"
+
+[[questions]]
+question = "A `LEFT JOIN` is followed by `WHERE right_table.x = 5`. What happens to rows without a partner?"
+choices = [
+    "They disappear",
+    "They stay, with NULL",
+    "They cause an error",
+]
+explanation = "Their `x` is NULL, so the condition is not true. In fact, it is an ordinary join now."

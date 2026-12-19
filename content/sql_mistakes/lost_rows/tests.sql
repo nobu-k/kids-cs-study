@@ -1,0 +1,22 @@
+-- @test everybody is in the list
+-- @expect
+-- name | …
+-- Ana  | 1
+-- Ben  | 1
+-- Cem  | 0
+-- Dora | 0
+-- Emil | 1
+-- Fay  | 2
+-- Gil  | 0
+
+-- @test no loans at all
+DELETE FROM loan;
+-- @expect
+-- name | …
+-- Ana  | 0
+-- Ben  | 0
+-- Cem  | 0
+-- Dora | 0
+-- Emil | 0
+-- Fay  | 0
+-- Gil  | 0

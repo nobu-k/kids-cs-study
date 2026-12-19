@@ -1,0 +1,7 @@
+title = "Who was not invited by anybody?"
+summary = "The result is empty, but it should not be."
+hints = [
+    "Is NULL equal to NULL? Nobody knows, because both are unknown.",
+    "There is a special comparison for this: `IS NULL`.",
+]
+animation = "sql_mistakes/null_equals"

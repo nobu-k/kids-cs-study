@@ -1,0 +1,7 @@
+title = "Zero percent?"
+summary = "A division that throws away too much."
+hints = [
+    "Both counts are whole numbers. What is `10 / 12`, if only the whole part stays?",
+    "Multiply by `100.0` first: then the numbers are not whole anymore.",
+]
+animation = "sql_mistakes/whole_numbers"

@@ -1,0 +1,16 @@
+title = "Who has invited nobody?"
+summary = "One NULL destroys the whole answer."
+hints = [
+    "Look at the result of the query in the brackets. There is a NULL in it.",
+    "Add `WHERE invited_by IS NOT NULL` to the query in the brackets.",
+]
+animation = "sql_mistakes/not_in_null"
+
+[[questions]]
+question = "`WHERE x NOT IN (1, 2, NULL)`: for which values of `x` is it true?"
+choices = [
+    "For none",
+    "For all except 1 and 2",
+    "Only for NULL",
+]
+explanation = "For 1 and 2, it is false. For all others, it is unknown, because of the NULL."
