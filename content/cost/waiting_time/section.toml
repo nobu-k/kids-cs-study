@@ -1,0 +1,29 @@
+title = "waiting_time: will it be done by tonight?"
+summary = "Try a program with little data, and predict how long it takes with a lot."
+formerly = ["growth"]
+hints = [
+    "How many times as long does it take for 2,000 photos as for 1,000? Divide the two times. This is the factor.",
+    "Begin with 1,000 photos and their time. Double the number of photos again and again, until you have `photos`. What happens to the time whenever you double?",
+    "Use two variables, for example `size` and `seconds`. As long as `size` is less than `photos`, multiply `size` by 2 and `seconds` by the factor.",
+]
+animation = "cost/waiting_time"
+
+[[questions]]
+question = "A program takes 2 seconds for 10,000 elements, and 8 seconds for 20,000. How long does it take for 40,000?"
+choices = [
+    "About 32 seconds",
+    "About 14 seconds",
+    "About 16 seconds",
+    "About 64 seconds",
+]
+explanation = "Twice as many elements take 4 times as long, so it is 4 · 8 seconds. The cost is O(n²)."
+
+[[questions]]
+question = "For very large data, which order is right, from fast to slow?"
+choices = [
+    "O(1), O(log n), O(n), O(n²)",
+    "O(1), O(n), O(log n), O(n²)",
+    "O(n²), O(n), O(log n), O(1)",
+    "O(log n), O(1), O(n²), O(n)",
+]
+explanation = "For a million elements, these are about 1, 20, a million and a trillion steps."

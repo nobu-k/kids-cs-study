@@ -39,12 +39,13 @@ export const algorithmStories: Record<string, Animation> = {
     ["6 / 2 = 3", "n: 100 50 25 12 6 3 | mmmmmf", "= count: 5"],
     ["3 / 2 = 1, rounded down. That is the end: 6 steps. For a million, it would be only 19.", "n: 100 50 25 12 6 3 1 | mmmmmmd", "= count: 6"],
   ),
-  "cost/growth": story(
-    "Double the data, and watch the steps",
-    ["How many steps does a program need for n and for 2n elements?", "n: 1000", "2n: 1000", "= O(1): the number does not change"],
-    ["Only a few more steps: the program halves the work in every step.", "n: 10 | .", "2n: 11 | f", "= O(log n): a little more"],
-    ["Twice as many steps: the program looks at each element.", "n: 1000 | .", "2n: 2000 | f", "= O(n): two times as many"],
-    ["Four times as many: the program looks at each pair.", "n: 1000 | .", "2n: 4000 | w", "= O(n²): four times as many"],
+  "cost/waiting_time": story(
+    "Three programs for your photos",
+    ["One shows the first photo, one makes all photos smaller, and one compares all pairs. Each takes 1 second for 1,000 photos.", "photos: 1000 2000 4000 8000 16000 32000 64000", "show~one: 1 _ _ _ _ _ _ | .......", "shrink~all: 1 _ _ _ _ _ _ | .......", "compare~all: 1 _ _ _ _ _ _ | .......", "= seconds"],
+    ["Now try 2,000 photos. The first one takes the same time, the second one 2 times as long, and the third one 4 times.", "photos: 1000 2000 4000 8000 16000 32000 64000", "show~one: 1 1 _ _ _ _ _ | .f.....", "shrink~all: 1 2 _ _ _ _ _ | .f.....", "compare~all: 1 4 _ _ _ _ _ | .f.....", "= O(1): the same, O(n): 2 times, O(n²): 4 times"],
+    ["From here on, you can calculate. Each time the photos double, the same thing happens again.", "photos: 1000 2000 4000 8000 16000 32000 64000", "show~one: 1 1 1 _ _ _ _ | ..c....", "shrink~all: 1 2 4 _ _ _ _ | ..c....", "compare~all: 1 4 16 _ _ _ _ | ..c....", "= O(1): the same, O(n): 2 times, O(n²): 4 times"],
+    ["8,000 photos: 1 second, 8 seconds, and 64 seconds.", "photos: 1000 2000 4000 8000 16000 32000 64000", "show~one: 1 1 1 1 _ _ _ | ...c...", "shrink~all: 1 2 4 8 _ _ _ | ...c...", "compare~all: 1 4 16 64 _ _ _ | ...c...", "= O(1): the same, O(n): 2 times, O(n²): 4 times"],
+    ["All 64,000 photos: 1 second, about a minute, and more than an hour. You know it without waiting for it.", "photos: 1000 2000 4000 8000 16000 32000 64000", "show~one: 1 1 1 1 1 1 1 | ......d", "shrink~all: 1 2 4 8 16 32 64 | ......d", "compare~all: 1 4 16 64 256 1024 4096 | ......w", "= 4096 seconds are 68 minutes"],
   ),
   "never_finishes/visited_both": story(
     "The loop that you cannot see",

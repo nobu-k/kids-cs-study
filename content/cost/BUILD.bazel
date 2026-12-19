@@ -8,7 +8,7 @@ topic(
         "has_duplicates",
         "sum_up_to",
         "count_halvings",
-        "growth",
+        "waiting_time",
         "grains",
     ],
 )

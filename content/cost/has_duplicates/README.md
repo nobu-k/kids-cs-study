@@ -8,29 +8,34 @@ the others:
            2 = 9 ?    2 = 2 !
 ```
 
+How many steps are that? This time, a step is a comparison. If no number occurs twice, you need all of them:
+
+```text
+1,000 numbers        499,500 steps
+2,000 numbers      1,999,000 steps      4 times as many
+```
+
+There are twice as many numbers, and each of them has twice as many others. So it takes **4 times** as long.
+This cost is written as **O(n²)**.
+
 ### Your task
 
 Write `has_duplicates`. It returns whether a number occurs more than once. Compare all pairs, with a
 loop inside of a loop.
 
-### Cost
+Then press **Measure** to compare it with `largest`, which is O(n).
 
-For n numbers, the outer loop has n rounds, and each time the inner loop has up to n rounds. If there
-are no duplicates, there are n * (n - 1) / 2 comparisons:
+### Why the difference matters
+
+For n numbers, there are n * (n - 1) / 2 comparisons:
 
 | n | comparisons |
 |---|---|
 | 10 | 45 |
-| 100 | 4,950 |
 | 1,000 | 499,500 |
 | 1,000,000 | 499,999,500,000 |
 
-With **twice** as many numbers, there are about **four times** as many steps. With ten times as many,
-there are a hundred times as many. This is written as **O(n²)** and called *quadratic*. The factor 1/2
-does not matter, just as before.
+For short lists, there is hardly a difference between O(n) and O(n²). But for a million numbers, `largest` takes a
+moment, and this method minutes or even hours. The factor 1/2 does not change that, so it is left out.
 
-Press **Measure** to compare it with `largest`, which is O(n). For short lists, there is hardly a
-difference. But for a million numbers, `largest` takes
-a moment, and this method minutes or even hours.
-
-You will find better ways to do this in the topics Sorting and Hash map.
+O(n²) is also called *quadratic*. You will find better ways to do this in the topics Sorting and Hash map.

@@ -340,6 +340,9 @@ test("other addresses lead to a section, too", async () => {
   assert.equal(await pathOf("vector/"), "vector/" + lessons.topics.find((topic) => topic.id === "vector").sections[0].id + "/");
   assert.equal(await pathOf("vector/push"), "vector/push");
   assert.equal(await pathOf("#section=vector/nothing"), "");
+  // Sections that have another name now.
+  assert.equal(await pathOf("cost/growth/"), "cost/waiting_time/");
+  assert.equal(await pathOf("#section=cost/growth"), "cost/waiting_time/");
   assert.equal(await pathOf("#section=vector/pop&token=secret"), "vector/pop/");
 });
 

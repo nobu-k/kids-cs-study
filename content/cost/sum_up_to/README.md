@@ -10,17 +10,20 @@ peace. Gauss had the result after a few seconds.
 3 + 4  =  7
 ```
 
+A loop that adds one number after the other takes O(n). Gauss needed the **same few steps** for every n: whether
+it is 100 or a million, it takes just as long. This cost is written as **O(1)**.
+
 ### Your task
 
-Write `sum_up_to`. It returns the sum of all numbers from 1 to n. You could write a loop, which takes
-O(n). But find a way **without** a loop: the last test asks for the sum up to a number with 18 digits.
+Write `sum_up_to`. It returns the sum of all numbers from 1 to n. Find a way **without** a loop: the last test
+asks for the sum up to a number with 18 digits.
 
-### Cost
+Then press **Measure** to compare your function with a loop.
 
-A formula takes the same few steps for every n. This is written as **O(1)** and called *constant*. It
-does not mean that there is only one step, but that their number does not depend on n.
+### What O(1) means
+
+It does not mean that there is only one step, but that the number of steps does not depend on n. So this cost is
+also called *constant*.
 
 In the next topics, you will see other things that take O(1), such as reading an element of an array
 at any position. Often, the trick is to calculate something instead of searching for it.
-
-Press **Measure** to compare your function with a loop.
