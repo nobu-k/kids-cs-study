@@ -1,4 +1,4 @@
-def check(numbers, limit):
+def check(numbers: list[int], limit: int) -> None:
     check_equal(f"counting_sort({numbers}, {limit})", counting_sort(numbers, limit), sorted(numbers))
 
 

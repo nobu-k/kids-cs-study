@@ -1,4 +1,6 @@
-def chosen_coins(coins, amount, fewest):
+def chosen_coins(
+    coins: list[int], amount: int, fewest: list[int | None]
+) -> list[int] | None:
     """Returns the fewest coins for `amount`, using the table from fewest_coins."""
     #: begin
     if fewest[amount] is None:

@@ -1,4 +1,7 @@
-def largest_size(steps_for, limit):
+from collections.abc import Callable
+
+
+def largest_size(steps_for: Callable[[int], int], limit: int) -> int:
     """Returns the largest n for which `steps_for(n)` is not more than `limit`."""
     #: begin
     n = 0

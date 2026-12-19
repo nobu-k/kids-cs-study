@@ -1,4 +1,4 @@
-def edit_table(a, b):
+def edit_table(a: str, b: str) -> list[list[int]]:
     """Returns the distances between the beginnings of `a` (rows) and `b` (columns)."""
     #: begin
     table = [list(range(len(b) + 1))]

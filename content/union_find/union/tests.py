@@ -1,4 +1,6 @@
-def check(parents, a, b, expected_result, expected_groups):
+def check(
+    parents: list[int], a: int, b: int, expected_result: bool, expected_groups: list[list[int]]
+) -> None:
     what = f"union({parents}, {a}, {b})"
     result = list(parents)
     check_equal(what, union(result, a, b), expected_result)

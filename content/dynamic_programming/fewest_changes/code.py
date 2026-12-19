@@ -1,4 +1,6 @@
-def fewest_changes(letter_a, letter_b, diagonal, above, left):
+def fewest_changes(
+    letter_a: str, letter_b: str, diagonal: int, above: int, left: int
+) -> int:
     """Returns the distance between two words that end with `letter_a` and `letter_b`.
 
     The other parameters are the distances without both letters, without `letter_a`,

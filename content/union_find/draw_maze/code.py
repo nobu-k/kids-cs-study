@@ -1,4 +1,4 @@
-def draw_maze(width, height, opened):
+def draw_maze(width: int, height: int, opened: list[tuple[int, int]]) -> list[str]:
     """Returns the lines of the maze in which the given walls are opened."""
     #: begin
     rows = [["#"] * (2 * width + 1) for _ in range(2 * height + 1)]

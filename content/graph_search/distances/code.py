@@ -1,10 +1,10 @@
-def distances(self, start):
+def distances(self, start: int) -> list[int | None]:
     """Returns a list with the number of steps from `start` to each node.
 
     It is None for nodes that cannot be reached.
     """
     #: begin
-    result = [None] * len(self)
+    result: list[int | None] = [None] * len(self)
     result[start] = 0
     queue = deque([start])
     while queue:

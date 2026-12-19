@@ -1,4 +1,4 @@
-def grid(rows):
+def grid(rows: list[str]) -> tuple[Graph, int, int, list[int]]:
     """Creates a graph from a map: S is the start, G the goal, and # an obstacle.
 
     Returns the graph, the start, the goal and the estimates.

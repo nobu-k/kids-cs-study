@@ -1,4 +1,4 @@
-def check_reversed(graph, expected):
+def check_reversed(graph: Graph, expected: list[list[int]]) -> None:
     result = graph.reversed()
     if result is None:
         raise CheckFailed("g.reversed(): expected a graph, got None")

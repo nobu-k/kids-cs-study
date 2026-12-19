@@ -1,4 +1,4 @@
-def longest_unique(songs):
+def longest_unique(songs: list[int]) -> int:
     """Returns the length of the longest part of the list without a repetition."""
     #: begin
     window = set()

@@ -1,4 +1,4 @@
-def check(coins, amount, fewest, expected):
+def check(coins: list[int], amount: int, fewest: list[int | None], expected: int | None) -> None:
     check_equal(f"fewest_for({coins}, {amount}, {fewest})", fewest_for(coins, amount, fewest), expected)
 
 

@@ -1,4 +1,4 @@
-def check(previous, capacity, weight, value, expected):
+def check(previous: list[int], capacity: int, weight: int, value: int, expected: int) -> None:
     what = f"best_with_item({previous}, {capacity}, {weight}, {value})"
     check_equal(what, best_with_item(previous, capacity, weight, value), expected)
 

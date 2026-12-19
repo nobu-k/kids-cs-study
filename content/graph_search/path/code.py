@@ -1,4 +1,4 @@
-def path(self, start, goal):
+def path(self, start: int, goal: int) -> list[int] | None:
     """Returns the nodes on a shortest way from `start` to `goal`.
 
     Returns None if there is no way.
@@ -14,12 +14,12 @@ def path(self, start, goal):
     return result
     #: end
 
-def _previous_nodes(self, start):
+def _previous_nodes(self, start: int) -> list[int | None]:
     """Returns for each node the one before it on a shortest way from `start`.
 
     It is None for `start` and for nodes that cannot be reached.
     """
-    previous = [None] * len(self)
+    previous: list[int | None] = [None] * len(self)
     queue = deque([start])
     while queue:
         node = queue.popleft()

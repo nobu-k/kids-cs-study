@@ -1,4 +1,4 @@
-def check(cell_count, walls, expected):
+def check(cell_count: int, walls: list[tuple[int, int]], expected: list[tuple[int, int]]) -> None:
     check_equal(f"open_walls({cell_count}, {walls})", open_walls(cell_count, walls), expected)
 
 

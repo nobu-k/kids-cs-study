@@ -1,4 +1,4 @@
-def check(path, expected):
+def check(path: list[int], expected: int | None) -> None:
     check_equal(f"g.path_length({path})", sample().path_length(path), expected)
 
 

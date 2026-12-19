@@ -1,4 +1,4 @@
-def sort_by_digit(numbers, power):
+def sort_by_digit(numbers: list[int], power: int) -> list[int]:
     """Returns the numbers in the order of one digit.
 
     `power` is 1 for the ones, 10 for the tens, and so on. Numbers with the same
@@ -12,7 +12,7 @@ def sort_by_digit(numbers, power):
     #: end
 
 
-def radix_sort(numbers):
+def radix_sort(numbers: list[int]) -> list[int]:
     """Returns a sorted list with the same numbers. None of them is negative."""
     largest = max(numbers, default=0)
     result = list(numbers)

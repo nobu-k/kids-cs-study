@@ -1,4 +1,6 @@
-def check(node_count, edges, expected):
+def check(
+    node_count: int, edges: list[tuple[int, int, int]], expected: list[tuple[int, int, int]]
+) -> None:
     check_equal(f"spanning_tree({node_count}, {edges})", spanning_tree(node_count, edges), expected)
 
 

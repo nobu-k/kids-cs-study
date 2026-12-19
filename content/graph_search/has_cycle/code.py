@@ -1,4 +1,4 @@
-def has_cycle(self):
+def has_cycle(self) -> bool:
     """Returns True if there is a way that leads back to where it began."""
     states = ["new"] * len(self)
     for node in range(len(self)):
@@ -6,7 +6,7 @@ def has_cycle(self):
             return True
     return False
 
-def _finds_cycle(self, node, states):
+def _finds_cycle(self, node: int, states: list[str]) -> bool:
     """Visits `node`, which is new. Returns True if there is a cycle behind it.
 
     The states are "new", "active" and "done".

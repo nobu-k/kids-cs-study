@@ -1,4 +1,10 @@
-def check(before, source, edge, after, improved):
+def check(
+    before: list[int | None],
+    source: int,
+    edge: tuple[int, int],
+    after: list[int | None],
+    improved: bool,
+) -> None:
     """Relaxes an edge, given as (target, weight)."""
     distances = list(before)
     result = Graph(len(before))._relax(distances, source, Edge(*edge))

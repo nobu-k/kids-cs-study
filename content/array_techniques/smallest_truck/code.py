@@ -1,4 +1,4 @@
-def smallest_truck(weights, days):
+def smallest_truck(weights: list[int], days: int) -> int:
     """Returns the smallest capacity that delivers all packages within `days` days."""
     #: begin
     low = max(weights)

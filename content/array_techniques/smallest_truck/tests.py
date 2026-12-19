@@ -1,4 +1,4 @@
-def check(weights, days, expected):
+def check(weights: list[int], days: int, expected: int) -> None:
     check_equal(f"smallest_truck({weights}, {days})", smallest_truck(weights, days), expected)
 
 

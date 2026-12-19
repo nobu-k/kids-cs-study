@@ -1,4 +1,4 @@
-def largest_sum(numbers):
+def largest_sum(numbers: list[int]) -> int:
     """Returns the largest sum of a contiguous part with at least one number."""
     #: begin
     current = largest = numbers[0]

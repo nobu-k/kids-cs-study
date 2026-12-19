@@ -1,4 +1,4 @@
-def check(numbers, target, expected):
+def check(numbers: list[int], target: int, expected: tuple[int, int] | None) -> None:
     actual = pair_in_sorted(numbers, target)
     actual = None if actual is None else tuple(actual)
     check_equal(f"pair_in_sorted({numbers}, {target})", actual, expected)

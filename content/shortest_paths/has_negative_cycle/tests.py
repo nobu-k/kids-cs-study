@@ -1,4 +1,4 @@
-def check(graph, start, expected):
+def check(graph: Graph, start: int, expected: bool) -> None:
     what = f"g.has_negative_cycle({start})"
     check_equal(what, graph.has_negative_cycle(start), expected)
 

@@ -1,4 +1,4 @@
-def check(parents, expected):
+def check(parents: list[int], expected: int) -> None:
     check_equal(f"count_groups({parents})", count_groups(parents), expected)
 
 

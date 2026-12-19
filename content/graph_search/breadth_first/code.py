@@ -1,4 +1,4 @@
-def breadth_first(self, start):
+def breadth_first(self, start: int) -> list[int]:
     """Returns all nodes that can be reached from `start`, the nearest ones first."""
     found = [False] * len(self)
     found[start] = True

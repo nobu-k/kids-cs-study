@@ -1,4 +1,4 @@
-def check(left, right):
+def check(left: list[int], right: list[int]) -> None:
     expected = sorted(left + right)
     check_equal(f"merge({left}, {right})", merge(left, right), expected)
 

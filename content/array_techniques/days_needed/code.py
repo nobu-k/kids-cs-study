@@ -1,4 +1,4 @@
-def days_needed(weights, capacity):
+def days_needed(weights: list[int], capacity: int) -> int:
     """Returns how many days a truck needs that can carry `capacity` per day."""
     #: begin
     days = 0

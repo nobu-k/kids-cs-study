@@ -1,8 +1,8 @@
-def distance_to(self, start, goal):
+def distance_to(self, start: int, goal: int) -> tuple[int | None, list[int]]:
     """Returns the length of the shortest way from `start` to `goal`, or None, and a
     list of the visited nodes. No weight may be negative.
     """
-    distances = [None] * len(self)
+    distances: list[int | None] = [None] * len(self)
     distances[start] = 0
     visited = []
     is_visited = [False] * len(self)

@@ -1,4 +1,4 @@
-def climb_stairs(steps):
+def climb_stairs(steps: int) -> int:
     """Returns in how many ways you can climb `steps` steps, taking one or two at a time."""
     #: begin
     ways = [1, 1]

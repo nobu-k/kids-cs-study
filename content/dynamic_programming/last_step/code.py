@@ -1,4 +1,4 @@
-def last_step(a, b, table, i, j):
+def last_step(a: str, b: str, table: list[list[int]], i: int, j: int) -> str:
     """Returns how the entry in row `i` and column `j` of the table from edit_table came about.
 
     This is "keep", "replace", "delete" or "insert".

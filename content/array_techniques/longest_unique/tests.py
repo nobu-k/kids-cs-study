@@ -1,4 +1,4 @@
-def check(songs, expected):
+def check(songs: list[int], expected: int) -> None:
     check_equal(f"longest_unique({songs})", longest_unique(songs), expected)
 
 

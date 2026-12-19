@@ -1,4 +1,6 @@
-def check(parents, element, expected_root, expected_parents):
+def check(
+    parents: list[int], element: int, expected_root: int, expected_parents: list[int]
+) -> None:
     what = f"find_and_shorten({parents}, {element})"
     result = list(parents)
     check_equal(what, find_and_shorten(result, element), expected_root)

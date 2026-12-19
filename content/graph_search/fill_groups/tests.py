@@ -1,10 +1,10 @@
-def check(graph, start, expected):
-    groups = [None] * len(graph)
+def check(graph: Graph, start: int, expected: list[int | None]) -> None:
+    groups: list[int | None] = [None] * len(graph)
     check_equal(f"g._fill_groups({start}, groups)", graph._fill_groups(start, groups), True)
     check_equal(f"the groups after g._fill_groups({start}, groups)", groups, expected)
 
 
-def check_impossible(graph):
+def check_impossible(graph: Graph) -> None:
     check_equal("g._fill_groups(0, groups)", graph._fill_groups(0, [None] * len(graph)), False)
 
 

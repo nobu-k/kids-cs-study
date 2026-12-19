@@ -1,4 +1,4 @@
-def pair_in_sorted(numbers, target):
+def pair_in_sorted(numbers: list[int], target: int) -> tuple[int, int] | None:
     """Returns the positions of two numbers with the sum `target`, or None.
 
     The numbers are in ascending order.

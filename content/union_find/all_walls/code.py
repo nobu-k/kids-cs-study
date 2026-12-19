@@ -1,4 +1,4 @@
-def all_walls(width, height):
+def all_walls(width: int, height: int) -> list[tuple[int, int]]:
     """Returns a pair of cells for each wall between two neighbors."""
     #: begin
     walls = []

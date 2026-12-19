@@ -1,4 +1,4 @@
-def check(numbers, low, high):
+def check(numbers: list[int], low: int, high: int) -> None:
     what = f"partition({numbers}, {low}, {high})"
     pivot = numbers[(low + high) // 2]
     result = list(numbers)

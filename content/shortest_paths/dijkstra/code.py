@@ -1,9 +1,9 @@
-def dijkstra(self, start):
+def dijkstra(self, start: int) -> list[int | None]:
     """Returns a list with the length of the shortest way from `start` to each node.
 
     It is None for nodes that cannot be reached. No weight may be negative.
     """
-    distances = [None] * len(self)
+    distances: list[int | None] = [None] * len(self)
     distances[start] = 0
     heap = MinHeap()
     heap.push((0, start))

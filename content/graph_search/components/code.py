@@ -1,9 +1,9 @@
-def components(self):
+def components(self) -> list[int]:
     """Returns a list with the number of the connected component of each node.
 
     Every edge must lead in both directions.
     """
-    result = [None] * len(self)
+    result: list[int | None] = [None] * len(self)
     visited = [False] * len(self)
     #: begin
     count = 0

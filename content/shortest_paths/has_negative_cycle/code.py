@@ -1,4 +1,4 @@
-def has_negative_cycle(self, start):
+def has_negative_cycle(self, start: int) -> bool:
     """Returns True if a cycle with a negative length can be reached from `start`."""
     #: begin
     distances = self.bellman_ford(start)

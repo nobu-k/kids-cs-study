@@ -1,7 +1,7 @@
 NUMBERS = [3, 1, 4, 1, 5]
 
 
-def check(low, high, expected):
+def check(low: int, high: int, expected: int) -> None:
     prefix = prefix_sums(NUMBERS)
     check_equal(f"the sum of {NUMBERS} from {low} up to {high}", range_sum(prefix, low, high), expected)
 

@@ -1,5 +1,5 @@
 # Functions used by the tests.
-def graph_of(node_count, edges):
+def graph_of(node_count: int, edges: list[tuple[int, int, int]]) -> Graph:
     """Creates a graph from edges of the form (source, target, weight)."""
     graph = Graph(node_count)
     for source, target, weight in edges:
@@ -7,12 +7,12 @@ def graph_of(node_count, edges):
     return graph
 
 
-def sample():
+def sample() -> Graph:
     """Creates the graph from the description of path_length."""
     return graph_of(4, [(0, 1, 4), (0, 2, 1), (2, 1, 2), (1, 3, 5), (2, 3, 8)])
 
 
-def many_roads():
+def many_roads() -> Graph:
     """Creates a graph with 60 nodes, and edges with different weights."""
     edges = []
     for a in range(60):
@@ -21,7 +21,7 @@ def many_roads():
     return graph_of(60, edges)
 
 
-def distances_by_trying(graph, start):
+def distances_by_trying(graph: Graph, start: int) -> list[int | None]:
     """Calculates the distances in a slow, but simple way, to compare with."""
     best = {start: 0}
     changed = True

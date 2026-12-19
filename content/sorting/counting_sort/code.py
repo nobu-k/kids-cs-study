@@ -1,4 +1,4 @@
-def counting_sort(numbers, limit):
+def counting_sort(numbers: list[int], limit: int) -> list[int]:
     """Returns a sorted list with the same numbers, which are all in range(limit)."""
     #: begin
     counts = [0] * limit

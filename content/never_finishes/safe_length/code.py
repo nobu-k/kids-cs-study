@@ -1,4 +1,4 @@
-def safe_length(symbols, guesses_per_second, years):
+def safe_length(symbols: int, guesses_per_second: int, years: int) -> int:
     """Returns the shortest length for which guessing takes at least `years` years.
 
     The passwords consist of `symbols` different symbols, at least 2.

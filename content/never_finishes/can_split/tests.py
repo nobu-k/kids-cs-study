@@ -1,4 +1,4 @@
-def check(values, expected):
+def check(values: list[int], expected: bool) -> None:
     check_equal(f"can_split({values})", can_split(values), expected)
 
 
@@ -26,7 +26,7 @@ def test_one_coin():
     check([4], False)
 
 
-def collection(coins):
+def collection(coins: int) -> bool:
     """All values are even, but half of the total is odd. So it is not possible."""
     values = [2 * (i * 7 % 19 + 1) for i in range(coins)]
     if sum(values) % 4 == 0:

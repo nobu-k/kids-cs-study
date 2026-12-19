@@ -18,7 +18,7 @@ def test_the_competition():
         print(f"      {name:<16}", *[f"{time:>14.2f}" for time in times])
 
 
-def wait(_):
+def wait(_: list[int]) -> None:
     """Does nothing for 20 milliseconds."""
     end = time.perf_counter() + 0.02
     while time.perf_counter() < end:
@@ -35,7 +35,7 @@ def test_a_method_that_takes_20_milliseconds():
 def test_the_method_gets_a_copy():
     numbers, received = [3, 1, 2], []
 
-    def method(copy):
+    def method(copy: list[int]) -> None:
         received.extend(copy)
         copy.sort()
 

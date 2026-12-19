@@ -1,4 +1,4 @@
-def check_digit(numbers, power, expected):
+def check_digit(numbers: list[int], power: int, expected: list[int]) -> None:
     check_equal(f"sort_by_digit({numbers}, {power})", sort_by_digit(numbers, power), expected)
 
 

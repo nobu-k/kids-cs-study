@@ -1,4 +1,4 @@
-def visited_both(first, second):
+def visited_both(first: list[int], second: list[int]) -> int:
     """Returns how many numbers are in both lists."""
     #: bug
     count = 0

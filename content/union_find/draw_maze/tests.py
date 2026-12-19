@@ -1,4 +1,4 @@
-def check(width, height, opened, expected):
+def check(width: int, height: int, opened: list[tuple[int, int]], expected: list[str]) -> None:
     what = f"draw_maze({width}, {height}, {opened})"
     result = draw_maze(width, height, opened)
     check_equal(what + ", line by line", result, expected)

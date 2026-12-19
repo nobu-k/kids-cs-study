@@ -1,4 +1,4 @@
-def check(places, longest):
+def check(places: list[tuple[int, int]], longest: float) -> None:
     """Checks that the tour visits every place once, and that it is not longer than `longest`."""
     order = list(short_tour(places))
     check_equal(f"the first place of the tour {order}", order[:1], [0])
@@ -28,7 +28,7 @@ def test_seven_places():
     check(many_places(7), 380)
 
 
-def many_places(count):
+def many_places(count: int) -> list[tuple[int, int]]:
     """Places that look as if they were at random."""
     return [((i * 7919 + 13) % 101, (i * 4729 + 50) % 97) for i in range(count)]
 

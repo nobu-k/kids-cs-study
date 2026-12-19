@@ -1,4 +1,4 @@
-def check(graph, expected):
+def check(graph: Graph, expected: bool) -> None:
     check_equal("g.has_cycle()", graph.has_cycle(), expected)
 
 

@@ -1,4 +1,4 @@
-def check(numbers):
+def check(numbers: list[int]) -> None:
     check_equal(f"merge_sort({numbers})", merge_sort(numbers), sorted(numbers))
 
 

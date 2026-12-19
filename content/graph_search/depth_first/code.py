@@ -1,11 +1,11 @@
-def depth_first(self, start):
+def depth_first(self, start: int) -> list[int]:
     """Returns all nodes that can be reached from `start`, in the order of the visits."""
     visited = [False] * len(self)
     order = []
     self._visit(start, visited, order)
     return order
 
-def _visit(self, node, visited, order):
+def _visit(self, node: int, visited: list[bool], order: list[int]) -> None:
     """Visits `node` and all nodes that can be reached from it, except visited ones.
 
     Appends each of them to `order`.

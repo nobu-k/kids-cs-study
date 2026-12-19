@@ -1,4 +1,4 @@
-def to_matrix(self):
+def to_matrix(self) -> list[list[bool]]:
     """Returns a table in which `table[a][b]` says whether an edge leads from a to b."""
     #: begin
     table = [[False] * len(self) for _ in range(len(self))]

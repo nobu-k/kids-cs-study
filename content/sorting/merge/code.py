@@ -1,4 +1,4 @@
-def merge(left, right):
+def merge(left: list[int], right: list[int]) -> list[int]:
     """Returns a sorted list with all numbers of two sorted lists."""
     result = []
     i = j = 0

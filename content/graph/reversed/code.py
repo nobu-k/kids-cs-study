@@ -1,4 +1,4 @@
-def reversed(self):
+def reversed(self) -> Graph:
     """Returns a new graph in which all edges lead in the opposite direction."""
     #: begin
     result = Graph(len(self))

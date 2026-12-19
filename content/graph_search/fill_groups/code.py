@@ -1,4 +1,4 @@
-def _fill_groups(self, start, groups):
+def _fill_groups(self, start: int, groups: list[int | None]) -> bool:
     """Puts `start` into group 0, and all nodes that it can reach into the right group.
 
     Returns False if two neighbors end up in the same group, and True otherwise.

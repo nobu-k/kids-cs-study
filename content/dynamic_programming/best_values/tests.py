@@ -1,4 +1,4 @@
-def check(items, capacity, expected):
+def check(items: list[tuple[int, int]], capacity: int, expected: list[list[int]]) -> None:
     check_equal(f"best_values({items}, {capacity})", best_values(items, capacity), expected)
 
 

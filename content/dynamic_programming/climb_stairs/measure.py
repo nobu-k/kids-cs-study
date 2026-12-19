@@ -1,10 +1,10 @@
-def climb_with_recursion(steps):
+def climb_with_recursion(steps: int) -> int:
     if steps < 2:
         return 1
     return climb_with_recursion(steps - 1) + climb_with_recursion(steps - 2)
 
 
-def measure_all():
+def measure_all() -> None:
     cases = {
         "table": lambda steps: time_of(lambda: climb_stairs(steps)),
         "recursion": lambda steps: time_of(lambda: climb_with_recursion(steps)),

@@ -1,19 +1,19 @@
 SECOND = 1000000000
 
 
-def square(n):
+def square(n: int) -> int:
     return n * n
 
 
-def power_of_two(n):
+def power_of_two(n: int) -> int:
     return 2**n
 
 
-def factorial(n):
+def factorial(n: int) -> int:
     return 1 if n == 0 else n * factorial(n - 1)
 
 
-def check(name, steps_for, limit, expected):
+def check(name: str, steps_for: Callable[[int], int], limit: int, expected: int) -> None:
     check_equal(f"the largest n for {name} and {limit} steps", largest_size(steps_for, limit), expected)
 
 

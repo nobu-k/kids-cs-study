@@ -1,4 +1,4 @@
-def merge_sort(numbers):
+def merge_sort(numbers: list[int]) -> list[int]:
     """Returns a sorted list with the same numbers."""
     #: begin
     if len(numbers) < 2:

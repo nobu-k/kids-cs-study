@@ -1,4 +1,4 @@
-def check(width, height, expected):
+def check(width: int, height: int, expected: list[tuple[int, int]]) -> None:
     check_equal(f"all_walls({width}, {height}), sorted", sorted(all_walls(width, height)), expected)
 
 

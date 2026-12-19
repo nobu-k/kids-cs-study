@@ -1,4 +1,8 @@
-def shuffle(things, roll):
+from collections.abc import Callable
+from typing import Any
+
+
+def shuffle(things: list[Any], roll: Callable[[int], int]) -> None:
     """Brings the elements of the list into a random order."""
     #: begin
     for last in range(len(things) - 1, 0, -1):

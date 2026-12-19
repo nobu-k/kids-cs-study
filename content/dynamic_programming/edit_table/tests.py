@@ -1,4 +1,4 @@
-def check_distance(a, b, expected):
+def check_distance(a: str, b: str, expected: int) -> None:
     table = edit_table(a, b)
     check_equal(f"the number of rows of edit_table({a!r}, {b!r})", len(table), len(a) + 1)
     check_equal(f"the last entry of edit_table({a!r}, {b!r})", table[-1][-1], expected)

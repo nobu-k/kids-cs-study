@@ -1,4 +1,4 @@
-def check(a, b, i, j, expected):
+def check(a: str, b: str, i: int, j: int, expected: str) -> None:
     table = edit_table(a, b)
     check_equal(f"last_step({a!r}, {b!r}, table, {i}, {j})", last_step(a, b, table, i, j), expected)
 

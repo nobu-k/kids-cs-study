@@ -1,4 +1,4 @@
-def largest_tile(width, height):
+def largest_tile(width: int, height: int) -> int:
     """Returns the side of the largest square tile that covers a floor without cutting."""
     #: bug
     side = min(width, height)

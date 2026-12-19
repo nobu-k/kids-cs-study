@@ -1,4 +1,4 @@
-def partition(numbers, low, high):
+def partition(numbers: list[int], low: int, high: int) -> tuple[int, int]:
     """Groups the positions from `low` up to, but not including, `high`.
 
     Returns where the group of numbers that are equal to the pivot begins and ends.

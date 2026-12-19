@@ -1,4 +1,6 @@
-def check(unions, expected_parents, expected_sizes):
+def check(
+    unions: list[tuple[int, int]], expected_parents: list[int], expected_sizes: dict[int, int]
+) -> None:
     """Performs the unions and compares the parents, and the sizes of the roots."""
     parents = list(range(len(expected_parents)))
     sizes = [1] * len(parents)

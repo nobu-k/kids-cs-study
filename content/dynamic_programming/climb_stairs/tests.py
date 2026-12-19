@@ -1,4 +1,4 @@
-def check(steps, expected):
+def check(steps: int, expected: int) -> None:
     check_equal(f"climb_stairs({steps})", climb_stairs(steps), expected)
 
 

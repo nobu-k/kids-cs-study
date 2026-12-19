@@ -1,4 +1,4 @@
-def check_order(graph):
+def check_order(graph: Graph) -> None:
     order = graph.topological_order()
     if order is None:
         raise CheckFailed("g.topological_order(): expected a list of nodes, got None")

@@ -1,4 +1,4 @@
-def check(width, height, expected):
+def check(width: int, height: int, expected: int) -> None:
     check_equal(f"largest_tile({width}, {height})", largest_tile(width, height), expected)
 
 
@@ -26,7 +26,7 @@ def test_nothing_in_common():
     check(9, 8, 1)
 
 
-def floor_with(digits):
+def floor_with(digits: int) -> int:
     """The answer is 6, and nothing between 6 and the height divides both sides."""
     size = 10 ** (digits - 1)
     return largest_tile(6 * size, 6 * (size - 1))

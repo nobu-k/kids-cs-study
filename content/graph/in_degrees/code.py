@@ -1,4 +1,4 @@
-def in_degrees(self):
+def in_degrees(self) -> list[int]:
     """Returns a list with the number of edges that lead to each node."""
     #: begin
     result = [0] * len(self)

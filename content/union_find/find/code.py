@@ -1,4 +1,4 @@
-def find(parents, element):
+def find(parents: list[int], element: int) -> int:
     """Returns the root of the group to which `element` belongs."""
     #: begin
     while parents[element] != element:

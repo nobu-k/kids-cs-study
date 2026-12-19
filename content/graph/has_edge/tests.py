@@ -1,4 +1,4 @@
-def check(graph, source, target, expected):
+def check(graph: Graph, source: int, target: int, expected: bool) -> None:
     what = f"g.has_edge({source}, {target})"
     check_equal(what, graph.has_edge(source, target), expected)
 

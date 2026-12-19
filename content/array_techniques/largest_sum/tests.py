@@ -1,4 +1,4 @@
-def check(numbers, expected):
+def check(numbers: list[int], expected: int) -> None:
     check_equal(f"largest_sum({numbers})", largest_sum(numbers), expected)
 
 

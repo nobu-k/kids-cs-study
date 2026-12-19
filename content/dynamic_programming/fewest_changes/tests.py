@@ -1,4 +1,6 @@
-def check(letter_a, letter_b, diagonal, above, left, expected):
+def check(
+    letter_a: str, letter_b: str, diagonal: int, above: int, left: int, expected: int
+) -> None:
     what = f"fewest_changes({letter_a!r}, {letter_b!r}, {diagonal}, {above}, {left})"
     check_equal(what, fewest_changes(letter_a, letter_b, diagonal, above, left), expected)
 

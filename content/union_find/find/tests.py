@@ -1,4 +1,4 @@
-def check(parents, element, expected):
+def check(parents: list[int], element: int, expected: int) -> None:
     check_equal(f"find({parents}, {element})", find(parents, element), expected)
 
 

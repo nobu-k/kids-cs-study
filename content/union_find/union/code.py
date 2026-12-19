@@ -1,4 +1,4 @@
-def union(parents, a, b):
+def union(parents: list[int], a: int, b: int) -> bool:
     """Unites the groups of `a` and `b`. Returns False if they are the same group."""
     #: begin
     root_a = find(parents, a)

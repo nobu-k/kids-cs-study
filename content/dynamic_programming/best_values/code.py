@@ -1,4 +1,4 @@
-def best_values(items, capacity):
+def best_values(items: list[tuple[int, int]], capacity: int) -> list[list[int]]:
     """Returns the table of the best values: a row for each number of items, a column for each capacity."""
     #: begin
     table = [[0] * (capacity + 1)]

@@ -1,4 +1,4 @@
-def check(first, second, expected):
+def check(first: list[int], second: list[int], expected: int) -> None:
     check_equal(f"visited_both({first}, {second})", visited_both(first, second), expected)
 
 
@@ -19,12 +19,12 @@ def test_an_empty_concert():
     check([1, 2], [], 0)
 
 
-def two_concerts(visitors):
+def two_concerts(visitors: int) -> int:
     """Half of the visitors of the first concert come again."""
     return visited_both(range_list(0, visitors), range_list(visitors // 2, visitors))
 
 
-def range_list(start, count):
+def range_list(start: int, count: int) -> list[int]:
     return list(range(start, start + count))
 
 

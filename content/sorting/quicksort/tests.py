@@ -1,4 +1,4 @@
-def check(numbers):
+def check(numbers: list[int]) -> None:
     result = list(numbers)
     quicksort(result)
     check_equal(f"quicksort({numbers})", result, sorted(numbers))

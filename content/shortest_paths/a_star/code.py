@@ -1,4 +1,6 @@
-def a_star(self, start, goal, estimates):
+def a_star(
+    self, start: int, goal: int, estimates: list[int]
+) -> tuple[int | None, list[int]]:
     """Returns the length of the shortest way from `start` to `goal`, or None, and a
     list of the visited nodes.
 
@@ -7,7 +9,7 @@ def a_star(self, start, goal, estimates):
     """
     #: bug
     # TODO: this is `distance_to`. Use the estimates in the heap.
-    distances = [None] * len(self)
+    distances: list[int | None] = [None] * len(self)
     distances[start] = 0
     visited = []
     is_visited = [False] * len(self)
@@ -26,7 +28,7 @@ def a_star(self, start, goal, estimates):
                 heap.push((distances[edge.target], edge.target))
     return None, visited
     #: begin
-    distances = [None] * len(self)
+    distances: list[int | None] = [None] * len(self)
     distances[start] = 0
     visited = []
     is_visited = [False] * len(self)

@@ -1,4 +1,4 @@
-def union_by_size(parents, sizes, a, b):
+def union_by_size(parents: list[int], sizes: list[int], a: int, b: int) -> bool:
     """Unites the groups of `a` and `b`, and attaches the smaller tree to the larger one."""
     #: begin
     root_a = find(parents, a)

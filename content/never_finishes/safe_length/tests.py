@@ -1,4 +1,4 @@
-def check(symbols, guesses_per_second, years, expected):
+def check(symbols: int, guesses_per_second: int, years: int, expected: int) -> None:
     what = f"safe_length({symbols}, {guesses_per_second}, {years})"
     check_equal(what, safe_length(symbols, guesses_per_second, years), expected)
 

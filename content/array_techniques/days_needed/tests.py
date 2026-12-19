@@ -1,4 +1,4 @@
-def check(weights, capacity, expected):
+def check(weights: list[int], capacity: int, expected: int) -> None:
     check_equal(f"days_needed({weights}, {capacity})", days_needed(weights, capacity), expected)
 
 

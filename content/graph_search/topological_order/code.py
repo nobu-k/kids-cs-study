@@ -1,4 +1,4 @@
-def topological_order(self):
+def topological_order(self) -> list[int] | None:
     """Returns all nodes in an order in which every edge leads forward.
 
     Returns None if there is no such order, because the graph has a cycle.
@@ -17,7 +17,7 @@ def topological_order(self):
     return order if len(order) == len(self) else None
     #: end
 
-def _in_degrees(self):
+def _in_degrees(self) -> list[int]:
     """Returns a list with the number of edges that lead to each node."""
     result = [0] * len(self)
     for targets in self._neighbors:

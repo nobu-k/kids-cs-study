@@ -1,4 +1,4 @@
-def check(a, b, expected):
+def check(a: str, b: str, expected: list[str]) -> None:
     steps = edit_steps(a, b, edit_table(a, b))
     check_equal(f"edit_steps({a!r}, {b!r}, table)", steps, expected)
 

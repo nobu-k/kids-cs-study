@@ -1,4 +1,4 @@
-def _relax(self, distances, source, edge):
+def _relax(self, distances: list[int | None], source: int, edge: Edge) -> bool:
     """Improves the distance of `edge.target` if the way through `source` is shorter.
 
     A distance is None if no way is known. Returns True if there was an

@@ -1,4 +1,4 @@
-def can_split(values):
+def can_split(values: list[int]) -> bool:
     """Returns whether the values can be split into two groups with the same sum."""
     if sum(values) % 2 == 1:
         return False
@@ -7,7 +7,7 @@ def can_split(values):
     return can_reach(values, half)
 
 
-def can_reach(values, amount):
+def can_reach(values: list[int], amount: int) -> bool:
     """Returns whether some of the values have this sum."""
     if amount == 0:
         return True

@@ -1,4 +1,4 @@
-def check(numbers):
+def check(numbers: list[int]) -> None:
     result = list(numbers)
     insertion_sort(result)
     check_equal(f"insertion_sort({numbers})", result, sorted(numbers))

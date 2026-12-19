@@ -1,4 +1,6 @@
-def packed_items(items, capacity, table):
+def packed_items(
+    items: list[tuple[int, int]], capacity: int, table: list[list[int]]
+) -> list[int]:
     """Returns the numbers of the items in the best selection, using the table from best_values."""
     #: begin
     packed = []

@@ -1,4 +1,4 @@
-def check_possible(graph):
+def check_possible(graph: Graph) -> None:
     groups = graph.two_groups()
     if groups is None:
         raise CheckFailed("g.two_groups(): expected a list of groups, got None")

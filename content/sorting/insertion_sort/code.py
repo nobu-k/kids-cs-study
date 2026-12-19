@@ -1,4 +1,4 @@
-def insertion_sort(numbers):
+def insertion_sort(numbers: list[int]) -> None:
     """Sorts the list `numbers` itself."""
     #: begin
     for i in range(1, len(numbers)):
