@@ -1,0 +1,8 @@
+title = "chosen_coins: read the table backwards"
+summary = "From the number of coins to the coins themselves."
+needs = ["fewest_coins"]
+hints = [
+    "First check whether the amount is possible at all. If so, every step that you take will find a coin, so you need not check it again.",
+    "A coin is right if it is not larger than the amount and if `fewest[amount - coin]` is exactly one less than `fewest[amount]`.",
+    "Subtract the coin from the amount and go on until the amount is 0.",
+]

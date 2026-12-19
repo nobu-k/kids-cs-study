@@ -7,5 +7,6 @@ topic(
     sections = [
         "climb_stairs",
         "fewest_coins",
+        "chosen_coins",
     ],
 )
