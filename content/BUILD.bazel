@@ -16,6 +16,7 @@ course(
         "//content/binary_heap",
         "//content/search_tree",
         "//content/balanced_tree",
+        "//content/sorting",
         "//content/graph",
         "//content/graph_search",
         "//content/shortest_paths",

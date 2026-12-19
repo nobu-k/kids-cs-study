@@ -1,0 +1,8 @@
+title = "insertion_sort: put each number in its place"
+summary = "Sorting a list by making a sorted part longer and longer."
+hints = [
+    "Go through the positions 1, 2, 3 and so on. For each of them, remember the number there in a variable. Now its place is a gap that you can fill.",
+    "The gap moves to the left as long as there is a left neighbor **and** this neighbor is larger than the remembered number. Copy the neighbor into the gap, then the neighbor's place is the new gap.",
+    "When the loop ends, put the remembered number into the gap. This is also right if the loop has not moved anything.",
+]
+animation = "insertion-sort-shift"
