@@ -1,0 +1,9 @@
+title = "union_by_size: keep the trees low"
+summary = "Why it matters which root becomes the new one."
+needs = ["find", "union"]
+hints = [
+    "Begin like in `union`: find both roots, and stop if they are the same.",
+    "If the tree of `a` is smaller, swap the two roots in your variables. After that, you always attach `root_b` to `root_a`, and there is only one case left.",
+    "The new tree has the elements of both trees. Add the size of the attached root to the size of the other one.",
+]
+animation = "union-by-size"

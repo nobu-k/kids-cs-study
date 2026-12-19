@@ -8,5 +8,6 @@ topic(
         "find",
         "union",
         "count_groups",
+        "union_by_size",
     ],
 )
