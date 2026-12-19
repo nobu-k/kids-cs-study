@@ -1,5 +1,5 @@
-/** Animations for the topics "Your own language" and "A compiler". */
-import { label, tree, type TreeNode } from "./layout.js";
+/** Animations for the topics "Your own language", "A compiler" and "Garbage collection". */
+import { graph, label, tree, type TreeNode } from "./layout.js";
 import { Recorder, type Animation, type Shape, type State } from "./scene.js";
 
 const LINE = 28;
@@ -162,9 +162,202 @@ const call: Animation = {
   },
 };
 
+/** Runs code on the machine with a stack: the list of instructions, the stack, and the variables. */
+function machine(title: string, code: ReadonlyArray<readonly [name: string, argument?: number | string]>, initial: Readonly<Record<string, number>>): Animation {
+  return {
+    title,
+    frames() {
+      const scene = new Recorder();
+      const values: Record<string, number> = { ...initial };
+      const stack: Array<{ id: string; value: number }> = [];
+      const output: number[] = [];
+      let created = 0;
+      let position = 0;
+      const lines = code.map((instruction) => instruction.join(" "));
+      const bottom = Math.max(code.length * LINE - 40, 120);
+      const push = (value: number): void => {
+        stack.push({ id: "value" + created, value });
+        created += 1;
+      };
+      const show = (caption: string, current: number, state?: State): void =>
+        scene.step(caption, [
+          ...listing(lines, current, { state }),
+          label("stack-name", "stack", 170, bottom + 34),
+          ...stack.map(({ id, value }, index): Shape => ({ id, kind: "box", x: 170, y: bottom - index * 34, width: 60, height: 30, text: String(value), state: index === stack.length - 1 ? "done" : undefined })),
+          ...(Object.keys(values).length === 0 ? [] : variables("variables", values, 280, 34)),
+          ...(output.length === 0 ? [] : [label("output", "output: " + output.join(" "), 280, bottom)]),
+        ]);
+      show("The machine begins with an empty stack.", -1);
+      for (let steps = 0; position < code.length && steps < 60; steps += 1) {
+        const [name, argument = 0] = code[position] as readonly [string, (number | string)?];
+        const at = position;
+        position += 1;
+        if (name === "push") {
+          push(Number(argument));
+          show("Put " + argument + " on the stack.", at);
+        } else if (name === "load") {
+          push(values[argument] as number);
+          show("Put the value of " + argument + " on the stack.", at);
+        } else if (name === "store") {
+          values[argument] = (stack.pop() as { value: number }).value;
+          show("Take the value from the stack, and store it in " + argument + ".", at);
+        } else if (name === "print") {
+          output.push((stack.pop() as { value: number }).value);
+          show("Take the value from the stack, and print it.", at);
+        } else if (name === "calculate") {
+          const right = (stack.pop() as { value: number }).value;
+          const left = (stack.pop() as { value: number }).value;
+          push(argument === "+" ? left + right : argument === "-" ? left - right : left * right);
+          show("Take two values, and put the result back: " + left + " " + argument + " " + right + " = " + stack[stack.length - 1]?.value + ".", at);
+        } else {
+          const condition = name === "skip" ? 0 : (stack.pop() as { value: number }).value;
+          if (condition === 0) {
+            position += Number(argument);
+          }
+          const what = Number(argument) < 0 ? "Go back " + -Number(argument) + " instructions." : "Skip " + argument + " instructions.";
+          show(name === "skip" ? what : condition === 0 ? "The value is 0. " + what : "The value is " + condition + ", not 0: just go on.", at, "compare");
+        }
+      }
+      show("There are no more instructions. The machine stops.", -1);
+      return scene.frames;
+    },
+  };
+}
+
+const calculate = machine("(2 + 3) * 4 without brackets", [["push", 2], ["push", 3], ["calculate", "+"], ["push", 4], ["calculate", "*"]], {});
+const compiledIf = machine("if x { print 1 } else { print 2 }", [["load", "x"], ["skip_if_zero", 3], ["push", 1], ["print"], ["skip", 2], ["push", 2], ["print"]], { x: 5 });
+const compiledWhile = machine("while x { x = x - 1 }", [["load", "x"], ["skip_if_zero", 5], ["load", "x"], ["push", 1], ["calculate", "-"], ["store", "x"], ["skip", -7]], { x: 2 });
+
+/** The tree of (2 + 3) * x. */
+const leaf = (id: string, text: string): TreeNode => ({ id, text, children: [] });
+
+const compileExpression: Animation = {
+  title: "The tree of (2 + 3) * x becomes a list",
+  frames() {
+    const scene = new Recorder();
+    const root: TreeNode = { id: "times", text: "*", children: [{ id: "plus", text: "+", children: [leaf("two", "2"), leaf("three", "3")] }, leaf("x", "x")] };
+    const code: string[] = [];
+    const done: string[] = [];
+    const show = (caption: string, current?: string): void => {
+      const states = Object.fromEntries(done.map((id) => [id, "done" as const]));
+      const { shapes, links } = tree(root, { columnWidth: 80, states: current === undefined ? states : { ...states, [current]: "focus" } });
+      scene.step(caption, [...shapes, ...listing(code, current === undefined ? -1 : code.length - 1, { x: 320, y: 4, width: 130 })], links);
+    };
+    const visit = (node: TreeNode): void => {
+      const [left, right] = node.children;
+      if (left === undefined || right === undefined) {
+        code.push(node.text === "x" ? "load x" : "push " + node.text);
+        show(node.text === "x" ? "A name becomes a load." : "A number becomes a push.", node.id);
+      } else {
+        show("An operation: the left side comes first.", node.id);
+        visit(left);
+        visit(right);
+        code.push("calculate " + node.text);
+        show("Both sides are done. Now their values are on the stack, so calculate.", node.id);
+      }
+      done.push(node.id);
+    };
+    show("Walk through the tree, and write down the instructions.");
+    visit(root);
+    show("This is the code for the whole expression.");
+    return scene.frames;
+  },
+};
+
+const fold: Animation = {
+  title: "The compiler calculates x * (60 * 60) + (10 - 3)",
+  frames() {
+    const scene = new Recorder();
+    const operation = (id: string, text: string, left: TreeNode, right: TreeNode): TreeNode => ({ id, text, children: [left, right] });
+    const seconds = operation("b", "*", leaf("b1", "60"), leaf("b2", "60"));
+    const rest = operation("d", "-", leaf("d1", "10"), leaf("d2", "3"));
+    const whole = (first: TreeNode, second: TreeNode): TreeNode => operation("a", "+", operation("c", "*", leaf("x", "x"), first), second);
+    const show = (caption: string, root: TreeNode, states: Record<string, State> = {}): void => {
+      const { shapes, links } = tree(root, { columnWidth: 70, states });
+      scene.step(caption, shapes, links);
+    };
+    const result = (id: string, text: string): TreeNode => ({ id, text, children: [], kind: "box", width: 60 });
+    show("Look for operations between two numbers.", whole(seconds, rest));
+    show("60 * 60 has two numbers.", whole(seconds, rest), { b: "focus", b1: "compare", b2: "compare" });
+    show("It becomes the number 3600.", whole(result("b", "3600"), rest), { b: "done" });
+    show("x * 3600 stays as it is. The compiler does not know x.", whole(result("b", "3600"), rest), { c: "wrong", x: "wrong" });
+    show("10 - 3 has two numbers.", whole(result("b", "3600"), rest), { d: "focus", d1: "compare", d2: "compare" });
+    show("It becomes 7. Two operations less for each run.", whole(result("b", "3600"), result("d", "7")), { d: "done" });
+    return scene.frames;
+  },
+};
+
+const MEMORY_PLACES = [[0, 60], [100, 0], [100, 120], [200, 60], [300, 0], [300, 120], [400, 60]] as const;
+
+function memory(title: string, play: (show: (caption: string, options: { states?: Record<number, State>; gone?: ReadonlySet<number>; notes?: string[]; root?: boolean }) => void) => void, edges: ReadonlyArray<readonly [number, number]>, count: number): Animation {
+  return {
+    title,
+    frames() {
+      const scene = new Recorder();
+      play((caption, { states = {}, gone = new Set(), notes, root = true }) => {
+        const alive = edges.filter(([from, to]) => !gone.has(from) && !gone.has(to));
+        const { shapes, links } = graph(MEMORY_PLACES.slice(0, count), alive.map(([from, to]) => ({ from, to })), { directed: true, states, ...(notes === undefined ? {} : { notes }) });
+        const variable: Shape = { id: "variable", kind: "box", x: -130, y: 60, width: 74, text: "variable" };
+        scene.step(
+          caption,
+          [variable, ...shapes.filter((shape) => ![...gone].some((node) => shape.id === (shapes[node] as Shape).id))],
+          [...links, ...(root && !gone.has(0) ? [{ id: "root", from: "variable", to: (shapes[0] as Shape).id, arrow: true }] : [])],
+        );
+      });
+      return scene.frames;
+    },
+  };
+}
+
+const MARK_EDGES = [[0, 1], [0, 2], [2, 3], [4, 3], [5, 6], [6, 5], [4, 6]] as const;
+
+const mark = memory(
+  "Follow the references, beginning at the variable",
+  (show) => {
+    const marked: number[] = [];
+    const states = (current?: number): Record<number, State> => ({ ...Object.fromEntries(marked.map((node) => [node, "done" as const])), ...(current === undefined ? {} : { [current]: "focus" as const }) });
+    show("Which objects does the program still need?", {});
+    for (const [node, caption] of [
+      [0, "The variable refers to 0. Mark it."],
+      [2, "0 refers to 1 and 2. Go to 2, and mark it."],
+      [3, "2 refers to 3. Mark it."],
+      [1, "1 is still left. Mark it."],
+    ] as const) {
+      show(caption, { states: states(node) });
+      marked.push(node);
+    }
+    const garbage = { 4: "wrong", 5: "wrong", 6: "wrong" } as const;
+    show("No path leads to 4, 5 and 6, although some of them refer to each other. They are garbage.", { states: { ...states(), ...garbage } });
+    show("Sweep: everything without a mark is removed.", { states: states(), gone: new Set([4, 5, 6]) });
+  },
+  MARK_EDGES,
+  7,
+);
+
+const count = memory(
+  "The last reference disappears",
+  (show) => {
+    const counts = (zero: number, one: number, two: number, three: number, four: number): string[] => [zero, one, two, three, four].map(String);
+    show("Below each object is the number of references to it.", { notes: counts(1, 1, 1, 2, 1) });
+    show("The variable lets go of 0. Its count becomes 0.", { notes: counts(0, 1, 1, 2, 1), root: false, states: { 0: "wrong" } });
+    show("So 0 is removed, and its references to 1 and 2 disappear.", { notes: counts(0, 0, 0, 2, 1), gone: new Set([0]), states: { 1: "wrong", 2: "wrong" } });
+    show("1 and 2 are removed, too. 2 had a reference to 3.", { notes: counts(0, 0, 0, 1, 1), gone: new Set([0, 1, 2]), states: { 3: "compare" } });
+    show("3 stays. Object 4 still needs it.", { notes: counts(0, 0, 0, 1, 1), gone: new Set([0, 1, 2]), states: { 3: "done" } });
+  },
+  [[0, 1], [0, 2], [2, 3], [4, 3]],
+  5,
+);
+
 export const languageAnimations: Record<string, Animation> = {
   "language-evaluate": evaluate,
   "language-execute": execute,
   "language-while": whileLoop,
   "language-call": call,
+  "compiler-calculate": calculate,
+  "compiler-expression": compileExpression,
+  "compiler-if": compiledIf,
+  "compiler-while": compiledWhile,
+  "compiler-fold": fold,
+  "garbage-mark": mark,
+  "garbage-count": count,
 };

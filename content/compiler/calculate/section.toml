@@ -1,0 +1,19 @@
+title = "calculate: a machine with a stack"
+summary = "Calculate without brackets and without a tree."
+show_baseline = true
+hints = [
+    "`push` puts its number on the stack.",
+    "`calculate` takes two values from the stack, and puts the result back on it. You can use `apply(operator, left, right)`.",
+    "The value on top of the stack is the **right** one, because it was pushed last.",
+]
+animation = "compiler-calculate"
+
+[[questions]]
+question = "What is the result of: push 10, push 4, calculate -, push 2, calculate *?"
+choices = [
+    "12",
+    "2",
+    "-12",
+    "20",
+]
+explanation = "10 - 4 is 6, and 6 · 2 is 12."

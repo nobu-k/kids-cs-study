@@ -1,0 +1,9 @@
+title = "compile_while: skip backwards"
+summary = "A loop is a jump to an earlier instruction."
+needs = ["compile_expression", "compile_statement", "compile_if"]
+hints = [
+    "The beginning is like an `if` without `else`: the condition, and then skip the body and the `skip` behind it.",
+    "The last `skip` goes back to the first instruction of the condition. Count what is between them: the condition, the `skip_if_zero`, the body, and the `skip` itself.",
+    "So the number is minus the length of everything, including the `skip`.",
+]
+animation = "compiler-while"

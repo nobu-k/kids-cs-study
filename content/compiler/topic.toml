@@ -1,0 +1,4 @@
+title = "A compiler"
+summary = "Translate your language into instructions for a machine."
+part = "Languages"
+after = ["interpreter", "machine_code"]

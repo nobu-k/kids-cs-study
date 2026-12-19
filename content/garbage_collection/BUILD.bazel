@@ -1,0 +1,12 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "garbage_collection",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "mark",
+        "sweep",
+        "release",
+    ],
+)

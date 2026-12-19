@@ -1,0 +1,4 @@
+title = "Garbage collection"
+summary = "How a language finds out which memory nobody needs anymore."
+part = "Languages"
+after = ["graph_search"]

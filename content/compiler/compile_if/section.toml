@@ -1,0 +1,19 @@
+title = "compile_if: skip a block"
+summary = "The machine has no blocks, only a list of instructions."
+needs = ["compile_expression", "compile_statement", "compile_while"]
+hints = [
+    "Compile the three parts first: the condition, the block `then` and the block `otherwise`.",
+    "If the condition is 0, skip the block `then`, and the `skip` behind it as well. So the number is the length of `then` plus 1.",
+    "At the end of `then`, skip the whole block `otherwise`. Here the number is just its length.",
+]
+animation = "compiler-if"
+
+[[questions]]
+question = "Why is there a `skip` between the two blocks?"
+choices = [
+    "Otherwise, the second block would run after the first one",
+    "It leaves the loop",
+    "It removes the condition from the stack",
+    "It makes both blocks equally long",
+]
+explanation = "The machine simply goes on with the next instruction. It does not know that the blocks belong to an `if`."

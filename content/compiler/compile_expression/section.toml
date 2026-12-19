@@ -1,0 +1,18 @@
+title = "compile_expression: from the tree to the code"
+summary = "The interpreter, but it writes down what it would do."
+hints = [
+    "The code for a number is a single `push`, and the code for a name is a single `load`.",
+    "For an operation: first the code of the left side, then the code of the right side, and then `calculate`. Both sides are compiled with a recursive call.",
+    "The lists are joined with `+` in Python. In Rust, `extend` adds one list to another.",
+]
+animation = "compiler-expression"
+
+[[questions]]
+question = "What is the difference between this function and `evaluate` in the last chapter?"
+choices = [
+    "It returns instructions instead of a value",
+    "It needs no recursion",
+    "It visits the nodes in a different order",
+    "It only works without variables",
+]
+explanation = "Both visit the left side, the right side, and then the node itself. This order is called *postorder*."

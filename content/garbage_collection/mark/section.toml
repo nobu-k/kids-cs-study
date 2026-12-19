@@ -1,0 +1,19 @@
+title = "mark: what is still needed"
+summary = "Everything that the program can still reach."
+show_baseline = true
+hints = [
+    "This is a search in a graph, like the ones that you know. Begin with the roots.",
+    "Keep a stack with the objects that you still have to visit. Take one, and skip it if it is marked already.",
+    "Otherwise mark it, and put everything that it refers to on the stack.",
+]
+animation = "garbage-mark"
+
+[[questions]]
+question = "Two objects refer to each other, but no variable leads to them. Are they garbage?"
+choices = [
+    "Yes, because the program cannot reach them",
+    "No, because something refers to each of them",
+    "Only one of them",
+    "It depends on their size",
+]
+explanation = "What counts is a path from a variable. The next but one section shows why this question is important."

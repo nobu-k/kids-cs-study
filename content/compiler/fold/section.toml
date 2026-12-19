@@ -1,0 +1,19 @@
+title = "fold: calculate in advance"
+summary = "The compiler makes your program faster."
+needs = ["compile_expression", "compile_statement", "compile_if", "compile_while"]
+hints = [
+    "A `Number` or a `Name` cannot become simpler: return it as it is.",
+    "For an `Operation`, fold the left and the right side first. They may become numbers.",
+    "If both are numbers now, calculate with `apply` and return a new `Number`. Otherwise, return an `Operation` with the folded sides.",
+]
+animation = "compiler-fold"
+
+[[questions]]
+question = "A compiler turns `day = 24 * 60 * 60` into `day = 86400`. What does that mean for you?"
+choices = [
+    "You can write the version that is easier to read, at no cost",
+    "You should calculate such numbers by hand",
+    "The program calculates the product in each run",
+    "The variable can no longer be changed",
+]
+explanation = "Compilers know many such tricks. So write for people first."

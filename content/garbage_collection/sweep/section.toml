@@ -1,0 +1,7 @@
+title = "sweep: remove the rest"
+summary = "The second half of the garbage collector."
+needs = ["mark"]
+hints = [
+    "Call `mark` first. Everything that is not in its result has to go.",
+    "In Python, you must not change a dictionary while you are going through it. Go through a copy of the keys: `list(memory)`. In Rust, `retain` keeps the elements for which a function returns `true`.",
+]

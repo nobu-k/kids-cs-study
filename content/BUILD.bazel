@@ -43,6 +43,8 @@ course(
         "//content/operating_system",
         "//content/concurrency",
         "//content/interpreter",
+        "//content/compiler",
+        "//content/garbage_collection",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

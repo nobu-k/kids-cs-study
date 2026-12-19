@@ -1,0 +1,17 @@
+title = "release: count the references"
+summary = "Another idea: remove an object as soon as the last one lets go."
+hints = [
+    "Subtract 1 from `counts[number]`. If it is still greater than 0, there is nothing else to do.",
+    "If it is 0, the object disappears. All objects that it refers to lose a reference. That is the same task again: call `release` for each of them.",
+]
+animation = "garbage-count"
+
+[[questions]]
+question = "Two objects refer to each other, and no variable leads to them anymore. What happens with reference counting?"
+choices = [
+    "Both stay in the memory forever",
+    "Both are removed at once",
+    "The older one is removed",
+    "The program stops with an error",
+]
+explanation = "Each of them still has a count of 1. Python counts references, too. So it also has a collector for such circles, and Rust leaves them to you (`Rc` and `Weak`)."
