@@ -1,0 +1,8 @@
+title = "fewest_coins: giving change"
+summary = "Why taking the largest coin is not always right."
+hints = [
+    "The table begins with `[0]`, because the amount 0 needs no coins. Then calculate the entries for 1, 2 and so on, up to `amount`, in one loop.",
+    "For each amount, go through the coins. A coin is possible if it is not larger than the amount and if the table entry for the rest is not `None`.",
+    "Collect the numbers of all possible coins and take the smallest one plus 1. If no coin is possible, the entry is `None`.",
+]
+animation = "coin-table"
