@@ -226,7 +226,9 @@ pub(crate) mod testing {
             for (id, needs) in [("push", "grow"), ("pop", "push"), ("grow", "push")] {
                 fixture.file(
                     &format!("vector/{id}/section.toml"),
-                    &format!("title = \"{id}\"\nsummary = \"\"\nneeds = [\"{needs}\"]"),
+                    &format!(
+                        "title = \"{id}\"\nsummary = \"\"\nneeds = [\"{needs}\"]\nhints = [\"Try it.\"]"
+                    ),
                 );
                 fixture.file(&format!("vector/{id}/README.md"), "Some *text*.\n");
                 fixture.file(
@@ -238,7 +240,7 @@ pub(crate) mod testing {
             // Without needs, `grow` can be used on its own.
             fixture.file(
                 "vector/grow/section.toml",
-                "title = \"grow\"\nsummary = \"\"",
+                "title = \"grow\"\nsummary = \"\"\nhints = [\"Try it.\"]",
             );
             fixture
         }
@@ -327,7 +329,7 @@ mod tests {
                 .contains("time_push()")
         );
         let pop = &json["topics"][0]["sections"][1];
-        assert_eq!(pop["hintsHtml"], serde_json::json!([]));
+        assert_eq!(pop["hintsHtml"][0], "<p>Try it.</p>\n");
         assert_eq!(pop["measure"], serde_json::json!({}));
         assert!(pop["animation"].is_null());
     }

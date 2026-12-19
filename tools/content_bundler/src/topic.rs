@@ -157,6 +157,11 @@ impl Topic {
             ensure!(ids.insert(id.as_str()), "duplicate section `{id}`");
             let section = Section::load(id, &spec.dir.join(id))
                 .with_context(|| format!("in section `{id}`"))?;
+            let is_exercise = section.code.values().any(|it| it.code.starter.is_some());
+            ensure!(
+                !is_exercise || !section.meta.hints.is_empty(),
+                "section `{id}` is an exercise, so it needs hints"
+            );
             sections.push(section);
         }
 
@@ -596,7 +601,7 @@ run()
         // grow can be used on its own.
         fixture.file(
             "vector/push/section.toml",
-            "title = \"Push\"\nsummary = \"\"",
+            "title = \"Push\"\nsummary = \"\"\nhints = [\"Try it.\"]",
         );
         let topic = Topic::load(&fixture.topic(&["grow", "push"])).unwrap();
         let push = program(&topic, "push", Variant::Starter);
@@ -608,7 +613,7 @@ run()
         let fixture = Fixture::vector();
         fixture.file(
             "vector/push/section.toml",
-            "title = \"Push\"\nsummary = \"\"\nneeds = [\"grow\"]\nshow_baseline = true",
+            "title = \"Push\"\nsummary = \"\"\nneeds = [\"grow\"]\nshow_baseline = true\nhints = [\"Try it.\"]",
         );
         let topic = Topic::load(&fixture.topic(&["push", "grow"])).unwrap();
         let segments = program(&topic, "push", Variant::Starter);
@@ -652,6 +657,14 @@ run()
             &["push", "grow"],
             ("vector/grow/code.rs", "fn main() {}"),
             "the same languages",
+        );
+        check(
+            &["grow"],
+            (
+                "vector/grow/section.toml",
+                "title = \"Grow\"\nsummary = \"\"",
+            ),
+            "needs hints",
         );
         check(
             &["grow"],
