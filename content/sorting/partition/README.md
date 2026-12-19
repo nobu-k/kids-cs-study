@@ -32,5 +32,6 @@ Look at the number at `i`, the first one that you have not looked at yet:
 ### Your task
 
 Write `partition` for the positions from `low` up to, but not including, `high`. The pivot is chosen
-already. Return two positions: where the group of equal numbers begins, and where it ends (the
+already, and the three positions have their first values: nothing has been looked at yet, and the three groups
+are empty. Return two positions: where the group of equal numbers begins, and where it ends (the
 position after its last number).

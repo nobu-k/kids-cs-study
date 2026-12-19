@@ -4,8 +4,8 @@ def partition(numbers, low, high):
     Returns where the group of numbers that are equal to the pivot begins and ends.
     """
     pivot = numbers[(low + high) // 2]
-    #: begin
     start, i, end = low, low, high
+    #: begin
     while i < end:
         if numbers[i] < pivot:
             numbers[i], numbers[start] = numbers[start], numbers[i]

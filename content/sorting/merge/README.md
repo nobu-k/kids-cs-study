@@ -16,8 +16,8 @@ left          right          result
 ### Your task
 
 Write `merge`. It returns a new list with all numbers of `left` and `right`. Do not remove numbers
-from the two lists, because removing the first element of a list is slow. Remember with an index how
-far you have come in each of them.
+from the two lists, because removing the first element of a list is slow. The index `i` remembers how far you
+have come in `left`, and `j` the same for `right`.
 
 At some point one list is used up. What can you do with the rest of the other one?
 

@@ -3,8 +3,8 @@
 /// Returns where the group of numbers that are equal to the pivot begins and ends.
 fn partition(numbers: &mut [u64], low: usize, high: usize) -> (usize, usize) {
     let pivot = numbers[(low + high) / 2];
-    //: begin
     let (mut start, mut i, mut end) = (low, low, high);
+    //: begin
     while i < end {
         if numbers[i] < pivot {
             numbers.swap(i, start);

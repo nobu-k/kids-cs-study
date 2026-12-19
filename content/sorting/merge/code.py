@@ -1,8 +1,8 @@
 def merge(left, right):
     """Returns a sorted list with all numbers of two sorted lists."""
-    #: begin
     result = []
     i = j = 0
+    #: begin
     while i < len(left) and j < len(right):
         if right[j] < left[i]:
             result.append(right[j])
