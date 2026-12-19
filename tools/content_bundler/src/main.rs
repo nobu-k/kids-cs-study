@@ -54,7 +54,7 @@ fn main() -> Result<()> {
     let spec: Spec = serde_json::from_str(&spec_text)
         .with_context(|| format!("invalid spec {}", args.spec.display()))?;
     let output = match args.command {
-        Command::Bundle => serde_json::to_string_pretty(&build_bundle(&spec)?)? + "\n",
+        Command::Bundle => serde_json::to_string(&build_bundle(&spec)?)? + "\n",
         Command::Program {
             section,
             language,
