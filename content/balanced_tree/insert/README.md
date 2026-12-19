@@ -31,6 +31,8 @@ It is the same method as in the binary search tree, with one difference: at the 
 O(log n), guaranteed. Try it in your head: the elements 1 to 7 in ascending order give a perfect
 tree now, not a list.
 
+Press **Measure** to compare this with a tree that is not rebalanced.
+
 ### In standard libraries
 
 Rust `BTreeSet::insert` · C++ `std::set::insert`. C++ uses *red-black trees*, which are balanced a
