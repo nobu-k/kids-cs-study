@@ -96,7 +96,7 @@ topic(
 
 | File | Contents |
 |---|---|
-| `topic.toml` | `title` and `summary` of the topic |
+| `topic.toml` | `title`, `summary` and `part` of the topic, and optionally `independent` |
 | `base.py`, `base.rs` | Code that all sections build on, e.g. the type and its constructor |
 | `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections |
 | `<section>/section.toml` | `title`, `summary`, and optionally `needs` and `show_baseline` |
@@ -129,8 +129,8 @@ several topics share are in `content/shared/`.
   if it comes later.
 - **Adding a topic:** create its package and add it to `topics` in `content/BUILD.bazel`. The
   code of earlier sections is inserted at the line `#: sections` (Rust: `//: sections`) of the
-  base. So a topic with several sections needs `base.py` and `base.rs`, even if they contain
-  nothing else.
+  base. If the sections do not build on each other, set `independent = true` in `topic.toml`.
+  Then a program contains only the sections listed in `needs`.
 - **Testing:** `bazel test //content/...` checks for every section and language that the
   solution passes the tests, and that the code students start with runs but fails them.
 

@@ -3,7 +3,7 @@
 //! A topic is a directory with
 //!
 //! ```text
-//! topic.toml             title and summary
+//! topic.toml             title, summary, part, independent
 //! base.py, base.rs       (optional) code shared by all sections, see `annotated`
 //! helpers.py, helpers.rs (optional) functions used by the tests of all sections
 //! <section>/
@@ -79,6 +79,10 @@ pub struct TopicMeta {
     pub summary: String,
     /// The part of the course, e.g. "Puzzles". The UI groups the topics by it.
     pub part: String,
+    /// Whether the sections do not build on each other. Then a program contains
+    /// only the sections that its section `needs`.
+    #[serde(default)]
+    pub independent: bool,
 }
 
 /// Contents of `section.toml`.
@@ -88,7 +92,8 @@ pub struct SectionMeta {
     pub title: String,
     pub summary: String,
     /// Sections whose code this section's code or tests use. Only matters for
-    /// sections that come later in the topic: earlier ones are always included.
+    /// sections that come later in the topic, unless the topic is `independent`:
+    /// earlier ones are always included.
     #[serde(default)]
     pub needs: Vec<String>,
     /// Whether to unfold the `baseline` parts of the base.
@@ -223,29 +228,26 @@ impl Topic {
                 code: part.code.clone(),
             }));
         }
-        // Without a base there is nothing to build on: sections are independent.
-        if topic_code.base.is_some() {
-            let (earlier, later) = self.provided_sections(index);
-            for (label, ids) in [
-                ("From earlier sections", earlier),
-                ("Provided for now, covered in a later section", later),
-            ] {
-                if ids.is_empty() {
-                    continue;
-                }
-                let names: Vec<_> = ids.iter().map(|&i| self.sections[i].id.as_str()).collect();
-                let code: String = ids
-                    .iter()
-                    .map(|&i| &self.sections[i].code[language.id].code.solution)
-                    .map(|solution| indented(solution, indent) + "\n")
-                    .collect();
-                segments.push(Segment {
-                    kind: SegmentKind::Provided,
-                    label: format!("{label}: {}", names.join(", ")),
-                    collapsed: true,
-                    code,
-                });
+        let (earlier, later) = self.provided_sections(index);
+        for (label, ids) in [
+            ("From earlier sections", earlier),
+            ("Provided for now, covered in a later section", later),
+        ] {
+            if ids.is_empty() {
+                continue;
             }
+            let names: Vec<_> = ids.iter().map(|&i| self.sections[i].id.as_str()).collect();
+            let code: String = ids
+                .iter()
+                .map(|&i| &self.sections[i].code[language.id].code.solution)
+                .map(|solution| indented(solution, indent) + "\n")
+                .collect();
+            segments.push(Segment {
+                kind: SegmentKind::Provided,
+                label: format!("{label}: {}", names.join(", ")),
+                collapsed: true,
+                code,
+            });
         }
 
         let code = match variant {
@@ -310,10 +312,12 @@ impl Topic {
     }
 
     /// The other sections whose code the program of the section at `index`
-    /// includes: those before it, and those after it that are needed.
+    /// includes: those before it, and those after it that are needed. If the
+    /// topic is `independent`, only those that are needed.
     fn provided_sections(&self, index: usize) -> (BTreeSet<usize>, BTreeSet<usize>) {
-        let mut earlier: BTreeSet<usize> = (0..index).collect();
-        let mut pending: Vec<usize> = (0..=index).collect();
+        let first = if self.meta.independent { index } else { 0 };
+        let mut earlier: BTreeSet<usize> = (first..index).collect();
+        let mut pending: Vec<usize> = (first..=index).collect();
         while let Some(current) = pending.pop() {
             for need in &self.sections[current].meta.needs {
                 let needed = self.position(need).expect("checked when loading");
@@ -576,6 +580,27 @@ run()
             labels(&program(&topic, "push", Variant::Starter))[2],
             "From earlier sections: pop, grow"
         );
+    }
+
+    #[test]
+    fn independent_sections_contain_only_what_they_need() {
+        let fixture = Fixture::vector();
+        fixture.file(
+            "vector/topic.toml",
+            "title = \"V\"\nsummary = \"\"\npart = \"P\"\nindependent = true",
+        );
+        let topic = Topic::load(&fixture.topic(&["grow", "push", "pop"])).unwrap();
+        // pop needs push, which needs grow.
+        let pop = program(&topic, "pop", Variant::Starter);
+        assert_eq!(labels(&pop)[2], "From earlier sections: grow, push");
+        // grow can be used on its own.
+        fixture.file(
+            "vector/push/section.toml",
+            "title = \"Push\"\nsummary = \"\"",
+        );
+        let topic = Topic::load(&fixture.topic(&["grow", "push"])).unwrap();
+        let push = program(&topic, "push", Variant::Starter);
+        assert_eq!(labels(&push), ["", "Constructor", "", TESTS_LABEL]);
     }
 
     #[test]
