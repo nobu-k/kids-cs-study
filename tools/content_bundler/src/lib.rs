@@ -17,14 +17,14 @@ use pulldown_cmark::{Options, Parser, html};
 use serde::{Deserialize, Serialize};
 
 use crate::language::{LANGUAGES, Language};
-use crate::topic::{Segment, Topic, Variant};
+use crate::topic::{Harness, Segment, Topic, Variant};
 
 pub mod annotated;
 pub mod language;
 pub mod topic;
 
 /// Version of the `lessons.json` format (checked by the web UI).
-pub const FORMAT_VERSION: u32 = 2;
+pub const FORMAT_VERSION: u32 = 3;
 
 /// Input written by the Bazel rules.
 #[derive(Debug, Deserialize)]
@@ -32,6 +32,8 @@ pub const FORMAT_VERSION: u32 = 2;
 pub struct Spec {
     /// For each language id, the file with the code that runs a section's tests.
     pub harness: BTreeMap<String, PathBuf>,
+    /// For each language id, the file with the code that runs measurements.
+    pub measure_harness: BTreeMap<String, PathBuf>,
     pub topics: Vec<TopicSpec>,
 }
 
@@ -46,13 +48,18 @@ pub struct TopicSpec {
 }
 
 impl Spec {
-    /// Reads the test harness for `language`.
-    pub fn read_harness(&self, language: &Language) -> Result<String> {
-        let path = self
-            .harness
-            .get(language.id)
-            .with_context(|| format!("the spec has no {} harness", language.id))?;
-        read(path)
+    /// Reads the code that ends the programs in `language`.
+    pub fn read_harness(&self, language: &Language) -> Result<Harness> {
+        let read_one = |files: &BTreeMap<String, PathBuf>| {
+            let path = files
+                .get(language.id)
+                .with_context(|| format!("the spec has no {} harness", language.id))?;
+            read(path)
+        };
+        Ok(Harness {
+            tests: read_one(&self.harness)?,
+            measure: read_one(&self.measure_harness)?,
+        })
     }
 }
 
@@ -70,6 +77,8 @@ pub struct BundledTopic {
     pub id: String,
     pub title: String,
     pub summary: String,
+    /// The part of the course. The UI groups the topics by it.
+    pub part: String,
     pub sections: Vec<BundledSection>,
 }
 
@@ -82,6 +91,15 @@ pub struct BundledSection {
     pub description_html: String,
     /// The starter program for each language id.
     pub code: BTreeMap<&'static str, Vec<Segment>>,
+    /// Hints that students can reveal one after the other.
+    pub hints_html: Vec<String>,
+    /// For each language id, what students could write in the exercise segment.
+    pub answer: BTreeMap<&'static str, String>,
+    /// For each language id, the code that replaces the tests in order to measure
+    /// the program. Empty if there is nothing to measure.
+    pub measure: BTreeMap<&'static str, String>,
+    /// The id of an animation in //web:src/animation/catalog.ts.
+    pub animation: Option<String>,
 }
 
 /// Loads and validates all topics of `spec`, keeping their order.
@@ -106,11 +124,20 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
     let mut sections = Vec::with_capacity(topic.sections.len());
     for (index, section) in topic.sections.iter().enumerate() {
         let mut code = BTreeMap::new();
+        let mut answer = BTreeMap::new();
+        let mut measure = BTreeMap::new();
         for language in LANGUAGES {
             if topic.has_language(language) {
                 let harness = spec.read_harness(language)?;
                 let program = topic.program(index, language, Variant::Starter, &harness)?;
                 code.insert(language.id, program);
+                answer.extend(
+                    topic
+                        .answer(index, language)
+                        .map(|text| (language.id, text)),
+                );
+                let measurements = topic.measurements(index, language, &harness);
+                measure.extend(measurements.map(|text| (language.id, text)));
             }
         }
         sections.push(BundledSection {
@@ -119,12 +146,22 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
             summary: section.meta.summary.trim().to_owned(),
             description_html: render_markdown(&section.readme),
             code,
+            hints_html: section
+                .meta
+                .hints
+                .iter()
+                .map(|hint| render_markdown(hint))
+                .collect(),
+            answer,
+            measure,
+            animation: section.meta.animation.clone(),
         });
     }
     Ok(BundledTopic {
         id: topic.id.clone(),
         title: topic.meta.title.trim().to_owned(),
         summary: topic.meta.summary.trim().to_owned(),
+        part: topic.meta.part.trim().to_owned(),
         sections,
     })
 }
@@ -176,9 +213,10 @@ pub(crate) mod testing {
                 dir: tempfile::tempdir().unwrap(),
             };
             fixture.file("harness.py", "run()\n");
+            fixture.file("measure.py", "measure()\n");
             fixture.file(
                 "vector/topic.toml",
-                "title = \" Vector \"\nsummary = \"Arrays\"",
+                "title = \" Vector \"\nsummary = \"Arrays\"\npart = \"Data structures\"",
             );
             fixture.file(
                 "vector/base.py",
@@ -220,9 +258,10 @@ pub(crate) mod testing {
         }
 
         pub fn spec(&self, topics: Vec<TopicSpec>) -> Spec {
-            let harness = self.dir.path().join("harness.py");
+            let python = |name| BTreeMap::from([("python".to_owned(), self.dir.path().join(name))]);
             Spec {
-                harness: BTreeMap::from([("python".to_owned(), harness)]),
+                harness: python("harness.py"),
+                measure_harness: python("measure.py"),
                 topics,
             }
         }
@@ -259,6 +298,38 @@ mod tests {
             .unwrap();
         let code = exercise["code"].as_str().unwrap();
         assert!(code.contains("TODO") && !code.contains("do_push"), "{code}");
+    }
+
+    #[test]
+    fn bundles_help_and_measurements() {
+        let fixture = Fixture::vector();
+        fixture.file(
+            "vector/push/section.toml",
+            "title = \"push\"\nsummary = \"\"\nhints = [\"Use `grow`.\"]\nanimation = \"push\"",
+        );
+        fixture.file("vector/push/measure.py", "time_push()\n");
+        let spec = fixture.spec(vec![fixture.topic(&["push", "pop"])]);
+        let json = serde_json::to_value(build_bundle(&spec).unwrap()).unwrap();
+        assert_eq!(json["topics"][0]["part"], "Data structures");
+        let push = &json["topics"][0]["sections"][0];
+        assert_eq!(push["hintsHtml"][0], "<p>Use <code>grow</code>.</p>\n");
+        assert_eq!(push["animation"], "push");
+        assert!(
+            push["answer"]["python"]
+                .as_str()
+                .unwrap()
+                .contains("do_push()")
+        );
+        assert!(
+            push["measure"]["python"]
+                .as_str()
+                .unwrap()
+                .contains("time_push()")
+        );
+        let pop = &json["topics"][0]["sections"][1];
+        assert_eq!(pop["hintsHtml"], serde_json::json!([]));
+        assert_eq!(pop["measure"], serde_json::json!({}));
+        assert!(pop["animation"].is_null());
     }
 
     #[test]

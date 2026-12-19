@@ -1,2 +1,3 @@
-title = "Puzzle: Sliding tiles"
+title = "Sliding tiles"
 summary = "Solving a puzzle with 181,440 situations by looking at a few of them."
+part = "Puzzles"

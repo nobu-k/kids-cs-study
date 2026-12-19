@@ -1,2 +1,3 @@
-title = "Puzzle: Maze"
+title = "Maze"
 summary = "Finding the shortest way out of a maze."
+part = "Puzzles"

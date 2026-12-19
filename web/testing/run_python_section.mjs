@@ -6,6 +6,8 @@
 //   SECTION_EXPECTED_OUTPUT  (optional) file with its exact standard output
 //   SECTION_STARTER          (optional) the program students start with; its
 //                            tests must fail
+//   SECTION_MEASURE          (optional) the program that measures the solution;
+//                            must print measurements for the chart
 //
 // The Rust counterpart is //tools/section_test.
 import { existsSync, readFileSync } from "node:fs";
@@ -65,5 +67,14 @@ if (starter !== null) {
   const { exitCode, stdout } = run("Starter", starter);
   if (exitCode !== 1 || !stdout.includes("FAIL  ")) {
     fail("the tests must fail with the starter code, but it ended with exit code " + exitCode);
+  }
+}
+
+const measure = readInput("SECTION_MEASURE");
+if (measure !== null) {
+  const { exitCode, stdout } = run("Measurements", measure);
+  const points = stdout.split("\n").filter((line) => line.startsWith("@point\t"));
+  if (exitCode !== 0 || !stdout.includes("@chart\t") || points.length < 2) {
+    fail("the program must print a chart with measurements; it ended with exit code " + exitCode);
   }
 }

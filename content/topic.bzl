@@ -10,7 +10,8 @@ programs that the UI runs:
 
   * the solution must pass the section's tests (or print expected_output.txt, for
     a section without tests);
-  * the code students start with must run, but fail the tests.
+  * the code students start with must run, but fail the tests;
+  * the section's measurements, if it has any, must work with the solution.
 
 Rust is compiled with the Bazel Rust toolchain (the same release as the rustc in
 the local version's container image). Python runs under Pyodide in Node.js, i.e.
@@ -64,8 +65,16 @@ _BUNDLER_ATTRS = {
         default = "//content/harness:harness.py",
         allow_single_file = True,
     ),
+    "_python_measure": attr.label(
+        default = "//content/harness:measure.py",
+        allow_single_file = True,
+    ),
     "_rust_harness": attr.label(
         default = "//content/harness:harness.rs",
+        allow_single_file = True,
+    ),
+    "_rust_measure": attr.label(
+        default = "//content/harness:measure.rs",
         allow_single_file = True,
     ),
 }
@@ -73,10 +82,20 @@ _BUNDLER_ATTRS = {
 def _run_bundler(ctx, topics, out, command, mnemonic):
     """Runs //tools/content_bundler on the given TopicInfos."""
     spec = ctx.actions.declare_file(ctx.label.name + ".spec.json")
+    harnesses = [
+        ctx.file._python_harness,
+        ctx.file._python_measure,
+        ctx.file._rust_harness,
+        ctx.file._rust_measure,
+    ]
     ctx.actions.write(spec, json.encode_indent({
         "harness": {
             "python": ctx.file._python_harness.path,
             "rust": ctx.file._rust_harness.path,
+        },
+        "measure_harness": {
+            "python": ctx.file._python_measure.path,
+            "rust": ctx.file._rust_measure.path,
         },
         "topics": [
             {"dir": topic.dir, "id": topic.id, "sections": topic.sections}
@@ -87,7 +106,7 @@ def _run_bundler(ctx, topics, out, command, mnemonic):
         executable = ctx.executable._bundler,
         arguments = ["--spec", spec.path, "--out", out.path] + command,
         inputs = depset(
-            [spec, ctx.file._python_harness, ctx.file._rust_harness],
+            [spec] + harnesses,
             transitive = [topic.files for topic in topics],
         ),
         outputs = [out],
@@ -144,7 +163,7 @@ _section_program = rule(
         "out": attr.output(mandatory = True),
         "section": attr.string(mandatory = True),
         "topic": attr.label(providers = [TopicInfo], mandatory = True),
-        "variant": attr.string(values = ["starter", "solution"], mandatory = True),
+        "variant": attr.string(values = ["starter", "solution", "measure"], mandatory = True),
     },
 )
 
@@ -179,10 +198,15 @@ def topic(name, sections, visibility = ["//content:__pkg__"]):
         if _exists(section + "/code.rs"):
             _rust_test(name, section, expected_output)
 
-def _programs(topic, section, language, extension, exercise):
+def _programs(topic, section, language, extension):
     """Generates the program variants to test; returns {variant: file name}."""
     files = {}
-    for variant in ["solution", "starter"] if exercise else ["solution"]:
+    variants = ["solution"]
+    if _exists("{}/tests.{}".format(section, extension)):
+        variants.append("starter")
+    if _exists("{}/measure.{}".format(section, extension)):
+        variants.append("measure")
+    for variant in variants:
         files[variant] = "{}_{}.{}".format(section, variant, extension)
         _section_program(
             name = "{}_{}_{}_source".format(section, language, variant),
@@ -196,7 +220,7 @@ def _programs(topic, section, language, extension, exercise):
     return files
 
 def _python_test(topic, section, expected_output):
-    programs = _programs(topic, section, "python", "py", _exists(section + "/tests.py"))
+    programs = _programs(topic, section, "python", "py")
     env = {
         "SECTION_" + variant.upper(): "$(rootpath %s)" % program
         for variant, program in programs.items()
@@ -214,7 +238,7 @@ def _python_test(topic, section, expected_output):
     )
 
 def _rust_test(topic, section, expected_output):
-    programs = _programs(topic, section, "rust", "rs", _exists(section + "/tests.rs"))
+    programs = _programs(topic, section, "rust", "rs")
     binaries = {}
     for variant, program in programs.items():
         binaries[variant] = "{}_rust_{}".format(section, variant)

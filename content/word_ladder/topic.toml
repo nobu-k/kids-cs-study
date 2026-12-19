@@ -1,2 +1,3 @@
-title = "Puzzle: Word ladder"
+title = "Word ladder"
 summary = "Getting from one word to another, one letter at a time."
+part = "Puzzles"

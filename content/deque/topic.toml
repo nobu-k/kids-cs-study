@@ -1,2 +1,3 @@
 title = "Deque"
 summary = "A queue that is open at both ends, with fast access to every position."
+part = "Data structures"

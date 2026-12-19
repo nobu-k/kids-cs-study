@@ -43,6 +43,8 @@ enum ProgramVariant {
     /// The code students start with.
     Starter,
     Solution,
+    /// The solution with the measurements instead of the tests.
+    Measure,
 }
 
 fn main() -> Result<()> {
@@ -61,6 +63,7 @@ fn main() -> Result<()> {
             let variant = match variant {
                 ProgramVariant::Starter => Variant::Starter,
                 ProgramVariant::Solution => Variant::Solution,
+                ProgramVariant::Measure => Variant::Measure,
             };
             program(&spec, &section, &language, variant)?
         }

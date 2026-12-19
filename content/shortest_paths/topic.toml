@@ -1,2 +1,3 @@
 title = "Shortest paths"
 summary = "Finding the best way when the roads have different lengths."
+part = "Algorithms"

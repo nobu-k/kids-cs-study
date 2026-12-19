@@ -14,6 +14,10 @@ def _section_test_impl(ctx):
         env["SECTION_STARTER"] = ctx.executable.starter.short_path
         files.append(ctx.executable.starter)
         targets.append(ctx.attr.starter)
+    if ctx.executable.measure:
+        env["SECTION_MEASURE"] = ctx.executable.measure.short_path
+        files.append(ctx.executable.measure)
+        targets.append(ctx.attr.measure)
     if ctx.file.expected_output:
         env["SECTION_EXPECTED_OUTPUT"] = ctx.file.expected_output.short_path
         files.append(ctx.file.expected_output)
@@ -33,13 +37,19 @@ section_test = rule(
     doc = """Checks that a section's solution works and that its starter code does not yet.
 
 `solution` must exit with code 0 and, if given, print exactly `expected_output`.
-`starter` must run and report failing tests. The driver is //tools/section_test.
+`starter` must run and report failing tests. `measure` must print measurements. The
+driver is //tools/section_test.
 """,
     test = True,
     attrs = {
         "expected_output": attr.label(
             doc = "File with the solution's exact standard output.",
             allow_single_file = True,
+        ),
+        "measure": attr.label(
+            doc = "The program that measures the solution.",
+            executable = True,
+            cfg = "target",
         ),
         "solution": attr.label(
             doc = "The section's program with the solution.",

@@ -5,6 +5,8 @@
 //! * `SECTION_EXPECTED_OUTPUT` (optional): file with its exact standard output.
 //! * `SECTION_STARTER` (optional): the program students start with. Its tests
 //!   must fail, otherwise they do not test what students have to write.
+//! * `SECTION_MEASURE` (optional): the program that measures the solution. It must
+//!   print measurements for the chart.
 //!
 //! The Python counterpart is web/testing/run_python_section.mjs.
 
@@ -45,6 +47,18 @@ fn check() -> Result<(), String> {
         if output.status.code() != Some(1) || !reports_failure {
             return Err(format!(
                 "the tests must fail with the starter code, but it ended with {}",
+                output.status
+            ));
+        }
+    }
+
+    if let Ok(measure) = env::var("SECTION_MEASURE") {
+        let output = run(&measure)?;
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let points = stdout.lines().filter(|line| line.starts_with("@point\t"));
+        if !output.status.success() || !stdout.contains("@chart\t") || points.count() < 2 {
+            return Err(format!(
+                "the program must print a chart with measurements; it ended with {}",
                 output.status
             ));
         }

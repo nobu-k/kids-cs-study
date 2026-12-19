@@ -7,15 +7,17 @@
 //! base.py, base.rs       (optional) code shared by all sections, see `annotated`
 //! helpers.py, helpers.rs (optional) functions used by the tests of all sections
 //! <section>/
-//!     section.toml       title, summary, needs, show_baseline
+//!     section.toml       title, summary, hints, needs, show_baseline, animation
 //!     README.md          the description
 //!     code.py, code.rs   the section's code, see `annotated`
 //!     tests.py, tests.rs the tests of an exercise
+//!     measure.py, measure.rs (optional) a program that measures the section's code
 //! ```
 //!
 //! A section's program consists of the base, the code of the other sections it
 //! builds on, the section's own code and its tests. Everything but the section's
-//! own code is folded in the UI, so students see only what they work on.
+//! own code is folded in the UI, so students see only what they work on. To
+//! measure the code, the UI replaces the tests with the section's measurements.
 
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
@@ -58,6 +60,15 @@ pub enum SegmentKind {
 pub enum Variant {
     Starter,
     Solution,
+    /// The solution with the measurements instead of the tests.
+    Measure,
+}
+
+/// The code at the end of a program that runs its tests or its measurements.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Harness {
+    pub tests: String,
+    pub measure: String,
 }
 
 /// Contents of `topic.toml`.
@@ -66,6 +77,8 @@ pub enum Variant {
 pub struct TopicMeta {
     pub title: String,
     pub summary: String,
+    /// The part of the course, e.g. "Puzzles". The UI groups the topics by it.
+    pub part: String,
 }
 
 /// Contents of `section.toml`.
@@ -81,6 +94,11 @@ pub struct SectionMeta {
     /// Whether to unfold the `baseline` parts of the base.
     #[serde(default)]
     pub show_baseline: bool,
+    /// Hints in Markdown, which students can reveal one after the other.
+    #[serde(default)]
+    pub hints: Vec<String>,
+    /// The id of an animation in //web:src/animation/catalog.ts.
+    pub animation: Option<String>,
 }
 
 #[derive(Debug)]
@@ -110,6 +128,7 @@ pub struct Section {
 struct SectionFiles {
     code: SectionCode,
     tests: Option<String>,
+    measure: Option<String>,
 }
 
 impl Topic {
@@ -125,6 +144,7 @@ impl Topic {
         ensure!(!spec.sections.is_empty(), "a topic needs a section");
         let meta: TopicMeta = read_toml(&spec.dir.join("topic.toml"))?;
         ensure!(!meta.title.trim().is_empty(), "the title is empty");
+        ensure!(!meta.part.trim().is_empty(), "the part is empty");
 
         let mut sections = Vec::with_capacity(spec.sections.len());
         let mut ids = HashSet::new();
@@ -173,13 +193,13 @@ impl Topic {
         })
     }
 
-    /// The program of the section at `index`. `harness` is added after the tests.
+    /// The program of the section at `index`. It ends with the code from `harness`.
     pub fn program(
         &self,
         index: usize,
         language: &Language,
         variant: Variant,
-        harness: &str,
+        harness: &Harness,
     ) -> Result<Vec<Segment>> {
         let section = &self.sections[index];
         let files = section
@@ -229,7 +249,7 @@ impl Topic {
         }
 
         let code = match variant {
-            Variant::Solution => &files.code.solution,
+            Variant::Solution | Variant::Measure => &files.code.solution,
             Variant::Starter => files.code.starter.as_ref().unwrap_or(&files.code.solution),
         };
         segments.push(Segment {
@@ -239,25 +259,54 @@ impl Topic {
             code: indented(code, indent),
         });
 
-        if let Some(tests) = &files.tests {
-            let gap = "\n".repeat(language.blank_lines);
+        if variant == Variant::Measure {
+            segments.push(Segment {
+                kind: SegmentKind::Tests,
+                label: String::new(),
+                collapsed: true,
+                code: self
+                    .measurements(index, language, harness)
+                    .context("the section has no measurements")?,
+            });
+        } else if let Some(tests) = &files.tests {
             let pieces = [
                 Some(tests.as_str()),
                 topic_code.helpers.as_deref(),
-                Some(harness),
+                Some(harness.tests.as_str()),
             ];
             segments.push(Segment {
                 kind: SegmentKind::Tests,
                 label: TESTS_LABEL.to_owned(),
                 collapsed: true,
-                code: pieces
-                    .into_iter()
-                    .flatten()
-                    .map(|piece| format!("{gap}{}\n", piece.trim()))
-                    .collect(),
+                code: joined(language, pieces.into_iter().flatten()),
             });
         }
         Ok(segments)
+    }
+
+    /// The code that measures the section at `index`, if there is any. It takes
+    /// the place of the tests in the section's program.
+    pub fn measurements(
+        &self,
+        index: usize,
+        language: &Language,
+        harness: &Harness,
+    ) -> Option<String> {
+        let files = self.sections[index].code.get(language.id)?;
+        let measure = files.measure.as_deref()?;
+        Some(joined(language, [measure, harness.measure.as_str()]))
+    }
+
+    /// The code that a student could have written in the section at `index`, or
+    /// `None` if the section is not an exercise.
+    pub fn answer(&self, index: usize, language: &Language) -> Option<String> {
+        let code = &self.sections[index].code.get(language.id)?.code;
+        code.starter.as_ref()?;
+        let base = self.code[language.id].base.as_ref();
+        Some(indented(
+            &code.solution,
+            base.map_or("", |base| base.indent.as_str()),
+        ))
     }
 
     /// The other sections whose code the program of the section at `index`
@@ -315,11 +364,13 @@ impl Section {
             if let (Some(tests), "rust") = (&tests, language.id) {
                 check_rust_tests_are_listed(tests)?;
             }
+            let measure = read_optional(&dir.join(format!("measure.{}", language.extension)))?;
             code.insert(
                 language.id,
                 SectionFiles {
                     code: section_code,
                     tests,
+                    measure,
                 },
             );
         }
@@ -365,6 +416,15 @@ fn check_rust_tests_are_listed(tests: &str) -> Result<()> {
     Ok(())
 }
 
+/// Joins pieces of code, with the language's usual gap before each of them.
+fn joined<'a>(language: &Language, pieces: impl IntoIterator<Item = &'a str>) -> String {
+    let gap = "\n".repeat(language.blank_lines);
+    pieces
+        .into_iter()
+        .map(|piece| format!("{gap}{}\n", piece.trim()))
+        .collect()
+}
+
 fn indented(code: &str, indent: &str) -> String {
     code.lines()
         .map(|line| {
@@ -386,7 +446,12 @@ mod tests {
     use super::*;
     use crate::testing::Fixture;
 
-    const HARNESS: &str = "run()";
+    fn harness() -> Harness {
+        Harness {
+            tests: "run()".to_owned(),
+            measure: "measure()".to_owned(),
+        }
+    }
 
     fn program(topic: &Topic, section: &str, variant: Variant) -> Vec<Segment> {
         topic
@@ -394,7 +459,7 @@ mod tests {
                 topic.position(section).unwrap(),
                 Language::by_id("python").unwrap(),
                 variant,
-                HARNESS,
+                &harness(),
             )
             .unwrap()
     }
@@ -467,6 +532,28 @@ run()
         let solution = source(&program(&topic, "pop", Variant::Solution));
         assert!(solution.contains("        do_pop()\n"), "{solution}");
         assert!(!solution.contains("TODO"), "{solution}");
+    }
+
+    #[test]
+    fn measurements_replace_the_tests() {
+        let fixture = Fixture::vector();
+        fixture.file("vector/pop/measure.py", "time_pop()\n");
+        let topic = Topic::load(&fixture.topic(&["push", "pop", "grow"])).unwrap();
+        let measured = source(&program(&topic, "pop", Variant::Measure));
+        assert!(
+            measured.ends_with("        do_pop()\n\n\ntime_pop()\n\n\nmeasure()\n"),
+            "{measured}"
+        );
+        let python = Language::by_id("python").unwrap();
+        assert_eq!(topic.measurements(0, python, &harness()), None);
+    }
+
+    #[test]
+    fn the_answer_has_the_indentation_of_the_program() {
+        let fixture = Fixture::vector();
+        let topic = Topic::load(&fixture.topic(&["push", "pop", "grow"])).unwrap();
+        let answer = topic.answer(1, Language::by_id("python").unwrap());
+        assert_eq!(answer.unwrap(), "    def pop(self):\n        do_pop()\n");
     }
 
     #[test]

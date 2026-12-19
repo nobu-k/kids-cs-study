@@ -14,7 +14,9 @@
 //! `topic`), so that topics can share parts.
 //!
 //! In a section's code file (`code.py`, `code.rs`) the lines between `begin` and
-//! `end` are the solution, which students have to write themselves.
+//! `end` are the solution, which students have to write themselves. They find a
+//! placeholder there. If students should correct a wrong solution instead, the
+//! lines between `bug` and `begin` are that wrong solution.
 
 use anyhow::{Context, Result, bail, ensure};
 
@@ -93,14 +95,15 @@ pub fn parse_base(language: &Language, text: &str) -> Result<Base> {
 pub struct SectionCode {
     /// The complete code.
     pub solution: String,
-    /// The code with a placeholder instead of the part students write, or
-    /// `None` if the file has no `begin` and `end`.
+    /// The code with a placeholder or a wrong solution instead of the part
+    /// students write, or `None` if the file has no `begin` and `end`.
     pub starter: Option<String>,
 }
 
 pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode> {
     enum State {
         Before,
+        Bug,
         Inside,
         After,
     }
@@ -111,6 +114,7 @@ pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode
         let number = index + 1;
         match (language.directive(line), &state) {
             (None, State::Inside) => push_line(&mut solution, line),
+            (None, State::Bug) => push_line(&mut starter, line),
             (None, _) => {
                 push_line(&mut solution, line);
                 push_line(&mut starter, line);
@@ -122,6 +126,8 @@ pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode
                 }
                 state = State::Inside;
             }
+            (Some("bug"), State::Before) => state = State::Bug,
+            (Some("begin"), State::Bug) => state = State::Inside,
             (Some("end"), State::Inside) => state = State::After,
             (Some(directive), _) => bail!("line {number}: unexpected directive `{directive}`"),
         }
@@ -130,6 +136,7 @@ pub fn parse_section_code(language: &Language, text: &str) -> Result<SectionCode
         solution,
         starter: match state {
             State::Before => None,
+            State::Bug => bail!("`bug` without `begin`"),
             State::Inside => bail!("`begin` without `end`"),
             State::After => Some(starter),
         },
@@ -209,6 +216,14 @@ mod tests {
     }
 
     #[test]
+    fn the_starter_can_be_a_wrong_solution() {
+        let text = "def f():\n    #: bug\n    return 1\n    #: begin\n    return 2\n    #: end\n";
+        let code = parse_section_code(python(), text).unwrap();
+        assert_eq!(code.solution, "def f():\n    return 2\n");
+        assert_eq!(code.starter.unwrap(), "def f():\n    return 1\n");
+    }
+
+    #[test]
     fn code_without_directives_has_no_starter() {
         let code = parse_section_code(python(), "print(1)\n").unwrap();
         assert_eq!(code.solution, "print(1)\n");
@@ -223,6 +238,8 @@ mod tests {
             "#: begin\n#: begin\n#: end\n",
             "#: begin\n#: end\n#: begin\n#: end\n",
             "#: start\n",
+            "#: bug\nx = 1\n",
+            "#: bug\n#: end\n",
         ] {
             assert!(parse_section_code(python(), text).is_err(), "{text:?}");
         }

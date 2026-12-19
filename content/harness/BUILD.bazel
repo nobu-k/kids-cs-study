@@ -1,9 +1,11 @@
-# The code that runs a section's tests, for each language. It is added to the end
-# of the programs of all exercises (see //content:topic.bzl).
+# The code at the end of the programs, for each language (see //content:topic.bzl):
+# harness.* runs a section's tests, and measure.* runs its measurements.
 exports_files(
     [
         "harness.py",
         "harness.rs",
+        "measure.py",
+        "measure.rs",
     ],
     visibility = ["//content:__subpackages__"],
 )

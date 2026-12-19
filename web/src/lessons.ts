@@ -10,6 +10,8 @@ export interface Topic {
   id: string;
   title: string;
   summary: string;
+  /** The part of the course, e.g. "Puzzles". */
+  part: string;
   sections: Section[];
 }
 
@@ -22,6 +24,14 @@ export interface Section {
   descriptionHtml: string;
   /** The program for each language id ("python", "rust", ...). */
   code: Record<string, Segment[]>;
+  /** Hints, rendered from Markdown at build time. */
+  hintsHtml: string[];
+  /** For each language id, code that solves the exercise. */
+  answer: Record<string, string>;
+  /** For each language id, the code that replaces the tests to measure the program. */
+  measure: Record<string, string>;
+  /** The id of an animation in animation/catalog.ts. */
+  animation: string | null;
 }
 
 /** A piece of a program. The program is the concatenation of its segments. */
@@ -40,7 +50,7 @@ export interface Segment {
 }
 
 /** The lessons.json format version this UI understands (see //tools/content_bundler). */
-const FORMAT_VERSION = 2;
+const FORMAT_VERSION = 3;
 
 export async function loadTopics(url: string): Promise<Topic[]> {
   const response = await fetch(url, { cache: "no-cache" });
