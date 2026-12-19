@@ -1,0 +1,9 @@
+title = "parse_factor: the smallest parts"
+summary = "Numbers, names, and everything in brackets."
+needs = ["parse_sum", "parse_product"]
+show_baseline = true
+hints = [
+    "Check first whether the list is empty. In Rust, `pop_front` returns `None` in this case, and `.ok_or(\"...\")?` turns this into an error.",
+    "Look only at the first character of the word to find out its kind: a digit, a letter, or a sign.",
+    "For brackets: call `parse_sum(words)` and keep its result. Then check that there is a next word and that it is `)`. Remove it, and return the result.",
+]
