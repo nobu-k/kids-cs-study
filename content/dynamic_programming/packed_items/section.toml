@@ -1,0 +1,8 @@
+title = "packed_items: which ones did we take?"
+summary = "Finding the packed items in the finished table."
+needs = ["best_values"]
+hints = [
+    "The last row of the table has the number `len(items)`, and it belongs to item number `len(items) - 1`. Go through the rows from the last one to row 1.",
+    "Start with the full capacity. For each row, compare `table[row][capacity]` with `table[row - 1][capacity]`. If they differ, item `row - 1` was packed, and you subtract its weight from the capacity.",
+    "You find the items in descending order. Turn the list around at the end.",
+]

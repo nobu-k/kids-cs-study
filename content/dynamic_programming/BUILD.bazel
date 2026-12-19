@@ -9,5 +9,6 @@ topic(
         "fewest_coins",
         "chosen_coins",
         "best_values",
+        "packed_items",
     ],
 )
