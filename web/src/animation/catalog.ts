@@ -2,6 +2,7 @@
 import { dynamicProgrammingAnimations } from "./dynamic_programming.js";
 import type { Animation } from "./scene.js";
 import { sortingAnimations } from "./sorting.js";
+import { trieAnimations } from "./trie.js";
 import { unionFindAnimations } from "./union_find.js";
 import { vectorAnimations } from "./vector.js";
 
@@ -10,4 +11,5 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...sortingAnimations,
   ...unionFindAnimations,
   ...dynamicProgrammingAnimations,
+  ...trieAnimations,
 };
