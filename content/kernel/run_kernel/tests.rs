@@ -16,7 +16,9 @@ fn check(programs: &[Vec<Instruction>], expected: &[i64]) {
         .map(|program| Process::new(program))
         .collect();
     let what = format!("run_kernel with {} programs", programs.len());
-    check_equal(&what, run_kernel(&mut processes), expected.to_vec());
+    let output = run_kernel(&mut processes);
+    println!("The programs have printed: {output:?}");
+    check_equal(&what, output, expected.to_vec());
 }
 
 fn test_one_program() {

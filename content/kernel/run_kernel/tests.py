@@ -8,7 +8,9 @@ def countdown(start):
 
 def check(programs, expected):
     processes = [Process(program) for program in programs]
-    check_equal(f"run_kernel with {len(programs)} programs", run_kernel(processes), expected)
+    output = run_kernel(processes)
+    print("The programs have printed:", *output)
+    check_equal(f"run_kernel with {len(programs)} programs", output, expected)
 
 
 def test_one_program():
