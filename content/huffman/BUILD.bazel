@@ -8,5 +8,6 @@ topic(
         "count_letters",
         "build_tree",
         "letter_codes",
+        "encode",
     ],
 )
