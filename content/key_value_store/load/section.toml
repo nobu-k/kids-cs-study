@@ -1,0 +1,16 @@
+title = "load: the log is the database"
+summary = "Never change anything, only add a line."
+hints = [
+    "Split a line at the spaces. The first word says what to do, and the second one is the key.",
+    "`set` stores the third word under the key, and `delete` removes the key.",
+]
+animation = "key_value_store/load"
+
+[[questions]]
+question = "Why is appending to a file safer than changing it?"
+choices = [
+    "A crash can damage only the last line",
+    "The file stays smaller",
+    "Nobody else can read it",
+]
+explanation = "The older lines are not touched. After a crash, only the end has to be checked."

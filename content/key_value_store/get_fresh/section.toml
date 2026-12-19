@@ -1,0 +1,7 @@
+title = "get_fresh: values that expire"
+summary = "A session should not live forever."
+hints = [
+    "`entries` maps a key to a pair: the value, and the time at which it expires.",
+    "The value is still good if `now` is **before** this time.",
+]
+animation = "key_value_store/get_fresh"

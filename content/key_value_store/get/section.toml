@@ -1,0 +1,16 @@
+title = "get: newest first"
+summary = "The same key in several tables."
+hints = [
+    "`tables` begins with the newest one. The first table that contains the key decides.",
+    "If the value there is `None`, the key has been deleted. Return `None` at once, and do not look further.",
+]
+animation = "key_value_store/get"
+
+[[questions]]
+question = "Which question is the slowest one for this store?"
+choices = [
+    "A key that does not exist",
+    "A key that was written a moment ago",
+    "A key with a tombstone",
+]
+explanation = "All tables have to be searched, only to find nothing. The Bloom filter will help."

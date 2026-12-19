@@ -1,0 +1,16 @@
+title = "sparse_index: a small index for a large table"
+summary = "You do not need every key."
+hints = [
+    "The rows that you need have the positions 0, `step`, 2 · `step`, and so on.",
+    "Each entry is a pair: the key of this row, and its position.",
+]
+animation = "key_value_store/sparse_index"
+
+[[questions]]
+question = "Why does this trick not work for a table that is not sorted?"
+choices = [
+    "A missing key could be anywhere",
+    "The index would be larger",
+    "Keys could be there twice",
+]
+explanation = "Between two neighbors of the index, a sorted table has only keys between them."

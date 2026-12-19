@@ -1,0 +1,16 @@
+title = "may_contain: no, or maybe"
+summary = "The second half of a Bloom filter."
+hints = [
+    "All three bits of the key must be set. If one is not, the key was never added.",
+    "`all(...)` in Python and `.all(...)` in Rust check that a condition holds for everything.",
+]
+animation = "key_value_store/may_contain"
+
+[[questions]]
+question = "A Bloom filter says \"maybe\". What can you do to make wrong answers rarer?"
+choices = [
+    "Use more bits per key",
+    "Ask twice",
+    "Sort the keys",
+]
+explanation = "With ten bits per key, about one answer of a hundred is wrong. With twenty, it is one of ten thousand."

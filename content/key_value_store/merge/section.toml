@@ -1,0 +1,7 @@
+title = "merge: two tables become one"
+summary = "Like merge sort, but the newer one wins."
+hints = [
+    "Compare the first keys of both tables, and take the smaller one, as in merge sort.",
+    "If both keys are equal, take the pair of the newer table, and move on in **both**.",
+]
+animation = "key_value_store/merge"

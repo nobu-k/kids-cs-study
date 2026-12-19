@@ -1,0 +1,7 @@
+title = "make_filter: a few bits per key"
+summary = "The first half of a Bloom filter."
+hints = [
+    "`positions_of(key, size)` returns the three positions of a key.",
+    "Set the bit at each of them to `True`. It does not matter if one is set already.",
+]
+animation = "key_value_store/make_filter"

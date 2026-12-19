@@ -1,0 +1,4 @@
+title = "Your own key-value store"
+summary = "A small database that only ever appends, and is fast because of it."
+part = "Databases"
+after = ["storage", "search_tree"]

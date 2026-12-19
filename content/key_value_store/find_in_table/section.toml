@@ -1,0 +1,7 @@
+title = "find_in_table: search with the index"
+summary = "Jump, and read a few rows."
+hints = [
+    "Go through the index. The last entry whose key is not greater than the wanted key says where to start.",
+    "Then look at the rows from `start` to `start + step`.",
+]
+animation = "key_value_store/find_in_table"

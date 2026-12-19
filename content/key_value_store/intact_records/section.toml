@@ -1,0 +1,7 @@
+title = "intact_records: after a crash"
+summary = "Which lines can be trusted?"
+hints = [
+    "Split a record at the first `:`. The number before it must be the length of the text after it.",
+    "Stop at the first damaged record. What comes later cannot be trusted either.",
+]
+animation = "key_value_store/intact_records"
