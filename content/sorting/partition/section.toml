@@ -1,0 +1,8 @@
+title = "partition: smaller, equal, larger"
+summary = "Arranging numbers in three groups, in a single pass."
+hints = [
+    "Begin with `start = low`, `i = low` and `end = high`. Then the first, second and last part are empty, and nothing has been looked at yet.",
+    "Nothing is left to look at when `i` has reached `end`. So the loop runs while `i < end`.",
+    "When the loop is finished, the equal numbers are at the positions from `start` up to, but not including, `end`. These are the two results.",
+]
+animation = "three-way-partition"
