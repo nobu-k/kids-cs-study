@@ -1,0 +1,8 @@
+title = "suggest: the best three"
+summary = "Sorting the similar words by two criteria."
+needs = ["next_row", "similar_words"]
+hints = [
+    "Get the similar words with `similar_words(word, root, 2)`. They are pairs of a distance and a word.",
+    "Sort by two things at once with a tuple: first the distance, then the rank. In Python, use `sorted` or `sort` with `key=...`. In Rust, use `sort_by_key`.",
+    "Take the first three, and return only the words, without the distances.",
+]

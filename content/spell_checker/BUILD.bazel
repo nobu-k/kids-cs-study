@@ -9,5 +9,6 @@ topic(
         "next_row",
         "distance",
         "similar_words",
+        "suggest",
     ],
 )
