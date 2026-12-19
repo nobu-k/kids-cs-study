@@ -18,8 +18,10 @@ What helps students:
 - **Step through** runs the student's own Python code line by line, with its variables and a
   picture of its lists, chains and trees.
 - Hints can be revealed one after the other, and then an answer.
-- Animations show how the elements move. Some sections measure the student's code and draw a
-  chart.
+- Animations show how the elements move. Some sections measure the student's code, draw a
+  chart, and estimate how long it would take with much more data.
+- Some programs are correct, but would run for thousands of years. Students watch them, see the
+  estimate, and then find the idea that saves them.
 - Some days after a section was solved, the start page asks questions about it. The pauses
   between them get longer.
 - Code and progress are stored in the browser. They can be saved to a file and loaded in another
@@ -148,7 +150,8 @@ def push(self, value):
 ```
 
 In an exercise about finding a bug, the wrong code stands between `bug` and `begin`. Students
-start with it instead of an empty function.
+start with it instead of an empty function. It can also be correct, but hopelessly slow (see
+[Programs that never finish](#programs-that-never-finish)).
 
 Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
 visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all. Parts that
@@ -165,8 +168,8 @@ several topics share are in `content/shared/`.
 - **Order of the topics:** `after` in `topic.toml` lists the topics that this one builds on. The page
   suggests to do them first, and the build fails if one of them comes later.
 - **Testing:** `bazel test //content/...` checks for every section and language that the
-  solution passes the tests, and that the code students start with runs but fails them. If
-  there are measurements, it checks that they work.
+  solution passes the tests, and that the code students start with runs but fails them, or never
+  finishes. If there are measurements, it checks that they work.
 
 A section without `begin` and `end` has no tests. Its code is shown completely, and an
 optional `expected_output.txt` says what it must print. Later sections do not contain it.
@@ -208,6 +211,26 @@ every shape to its place in the next frame, so a shape needs the same id in all 
 and up to three functions that get a size and return a time.
 `content/harness/measure.*` provides `measure`, `time_of` and `random_numbers`. List the
 sections whose functions are measured in `needs`.
+
+Below the chart, the page estimates the times for much larger sizes
+([forecast.ts](web/src/forecast.ts)). If there are none, e.g. because a board has a fixed size, print
+`@bounded` first.
+
+### Programs that never finish
+
+To let students experience why the cost matters, give them a correct but slow program, and end
+`tests.py` and `tests.rs` with `check_finishes` from `content/harness/`:
+
+```python
+def test_the_last_field_of_the_board():
+    check_finishes("fields", [16, 18, 20, 22, 64], grains, 9223372036854775808)
+```
+
+It calls the function for each size and checks the last result. The page shows the times in a table,
+counts the seconds for the last size, and estimates how long it would take. With the slow program,
+the first sizes should take between about 1 and 500 ms, so that the estimate is good and nobody
+waits for it. So they usually differ between Python and Rust. Rust programs are stopped after 10
+seconds, and their output appears at the end.
 
 ## Development
 
