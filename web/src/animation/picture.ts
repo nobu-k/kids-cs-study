@@ -20,6 +20,9 @@ interface DrawnLink {
   text: SVGTextElement;
 }
 
+/** Wide pictures can be scrolled instead of being too small to read. */
+const MIN_SCALE = 0.7;
+
 /** The arrowheads of each picture need an id of their own. */
 let pictures = 0;
 
@@ -30,6 +33,8 @@ export class Picture {
   private readonly shapeLayer = createSvg("g");
   private readonly arrowId: string;
   private request = 0;
+  /** The part of the plane that is visible, from the left to the right. */
+  private range = { left: 0, width: 1 };
   private readonly shapes = new Map<string, DrawnShape>();
   private readonly links = new Map<string, DrawnLink>();
 
@@ -51,11 +56,8 @@ export class Picture {
     this.element.append(defs, this.slotLayer, this.linkLayer, this.shapeLayer);
   }
 
-  /**
-   * Removes everything, and makes room for what `frames` show. The picture shrinks to
-   * the width of its parent, but not below the scale `minScale`.
-   */
-  prepare(frames: Frame[], minScale = 0): void {
+  /** Removes everything, and makes room for what `frames` show. */
+  prepare(frames: Frame[]): void {
     window.cancelAnimationFrame(this.request);
     for (const layer of [this.slotLayer, this.linkLayer, this.shapeLayer]) {
       layer.replaceChildren();
@@ -63,10 +65,12 @@ export class Picture {
     this.shapes.clear();
     this.links.clear();
     const box = bounds(frames);
+    this.range = { left: box.x, width: box.width };
     this.element.setAttribute("viewBox", [box.x, box.y, box.width, box.height].join(" "));
     // Do not enlarge small pictures.
     this.element.style.maxWidth = box.width * 1.15 + "px";
-    this.element.style.minWidth = box.width * minScale + "px";
+    this.element.style.minWidth = box.width * MIN_SCALE + "px";
+    this.element.parentElement?.scrollTo?.({ left: 0 });
   }
 
   /** Shows a frame. The shapes need `duration` milliseconds to move to their new places. */
@@ -85,6 +89,7 @@ export class Picture {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const moving = reduced ? 0 : duration;
+    this.follow(frame, moving > 0);
     const started = performance.now();
     window.cancelAnimationFrame(this.request);
     const draw = (now: number): void => {
@@ -96,6 +101,23 @@ export class Picture {
       }
     };
     draw(started);
+  }
+
+  /** Scrolls to what a frame is about, if the picture is wider than its parent. */
+  private follow(frame: Frame, smooth: boolean): void {
+    const parent = this.element.parentElement;
+    if (parent === null || parent.scrollWidth <= parent.clientWidth) {
+      return;
+    }
+    const withState = (...states: string[]): number[] =>
+      frame.shapes.filter((shape) => shape.state !== undefined && states.includes(shape.state)).map((shape) => shape.x);
+    const places = [withState("focus"), withState("compare", "wrong"), withState("done")].find((found) => found.length > 0);
+    if (places === undefined) {
+      return;
+    }
+    const middle = (Math.min(...places) + Math.max(...places)) / 2;
+    const scale = this.element.getBoundingClientRect().width / this.range.width;
+    parent.scrollTo({ left: (middle - this.range.left) * scale - parent.clientWidth / 2, behavior: smooth ? "smooth" : "auto" });
   }
 
   private updateShape(shape: Shape): void {
