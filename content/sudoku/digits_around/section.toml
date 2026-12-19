@@ -1,2 +1,7 @@
 title = "digits_around: what is taken?"
 summary = "The digits in the same row, column and box."
+hints = [
+    "Collect the digits in a set. Then it does not matter if a digit appears several times.",
+    "The first cell of the box is in row `row // 3 * 3` and column `column // 3 * 3`. Division by 3 and multiplication by 3 rounds down to a multiple of 3.",
+    "Do not forget to leave out the 0. It stands for an empty cell.",
+]

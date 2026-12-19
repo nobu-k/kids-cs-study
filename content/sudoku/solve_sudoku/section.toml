@@ -1,3 +1,8 @@
 title = "solve_sudoku: put it together"
 summary = "The complete solution, and a hard puzzle."
 needs = ["parse_sudoku", "digits_around", "candidates", "first_empty", "solve", "most_limited_cell"]
+hints = [
+    "There are three steps: `parse_sudoku`, `solve` with `most_limited_cell` as its second argument, and the translation back into text.",
+    "`solve` changes the grid itself and returns whether it was successful. A function can be passed like any other value, without brackets behind its name.",
+]
+animation = "backtracking"

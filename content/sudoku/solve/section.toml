@@ -1,3 +1,9 @@
 title = "solve: try, and take it back"
 summary = "Backtracking, the heart of the solution."
 needs = ["digits_around", "candidates", "first_empty"]
+hints = [
+    "If `choose_cell` returns None, there is nothing left to do: the puzzle is solved.",
+    "For each candidate: write it into the cell and call `solve`. If it returns True, return True at once, without changing anything.",
+    "If no candidate has worked, write 0 into the cell again and return False.",
+]
+animation = "backtracking"
