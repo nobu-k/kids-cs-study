@@ -1,0 +1,7 @@
+title = "find: who leads the group?"
+summary = "A forest in a list, and how to get to the root of a tree."
+hints = [
+    "The parent of an element is `parents[element]`. How do you notice that an element is a root?",
+    "As long as the element is not its own parent, go on to its parent.",
+]
+animation = "union-find-find"
