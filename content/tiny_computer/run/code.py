@@ -1,4 +1,4 @@
-def run(self, program, limit=1000):
+def run(self, program: list[Instruction], limit: int = 1000) -> bool:
     """Runs the program. Returns False if it has not stopped after `limit` steps."""
     #: begin
     for _ in range(limit):

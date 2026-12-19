@@ -1,4 +1,4 @@
-def add_numbers(a, b):
+def add_numbers(a: list[int], b: list[int]) -> list[int]:
     """Returns the bits of the sum of two numbers with the same number of bits."""
     #: begin
     result = []

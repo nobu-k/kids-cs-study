@@ -1,4 +1,4 @@
-def equal_program():
+def equal_program() -> list[Instruction]:
     """Returns a program that prints 1 if memory[0] == memory[1], and 0 otherwise."""
     #: begin
     return [

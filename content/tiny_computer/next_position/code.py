@@ -1,4 +1,4 @@
-def next_position(self, name, number):
+def next_position(self, name: str, number: int) -> int:
     """Returns the position of the instruction after this one."""
     #: begin
     if name == "jump":

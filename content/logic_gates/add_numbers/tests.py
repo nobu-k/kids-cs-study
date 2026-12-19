@@ -1,4 +1,4 @@
-def check(a, b, count, expected):
+def check(a: int, b: int, count: int, expected: int) -> None:
     result = add_numbers(to_bits(a, count), to_bits(b, count))
     check_equal(f"the bits of {a} + {b}", result, to_bits(expected, count))
 

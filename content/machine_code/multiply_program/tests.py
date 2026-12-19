@@ -1,4 +1,4 @@
-def check(a, b):
+def check(a: int, b: int) -> None:
     c = computer_with([a, b, 0, 1])
     stopped = c.run(multiply_program())
     check_equal(f"the program stops for {a} and {b}", stopped, True)

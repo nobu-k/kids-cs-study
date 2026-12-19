@@ -1,4 +1,4 @@
-def multiply_program():
+def multiply_program() -> list[Instruction]:
     """Returns a program that stores memory[0] * memory[1] at the address 2."""
     #: begin
     return [

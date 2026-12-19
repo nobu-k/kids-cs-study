@@ -1,4 +1,4 @@
-def calculate(self, name, number):
+def calculate(self, name: str, number: int) -> None:
     """Executes "add" and "subtract"."""
     #: begin
     if name == "add":

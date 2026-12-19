@@ -1,4 +1,4 @@
-def check(a, b, expected):
+def check(a: int, b: int, expected: int) -> None:
     c = computer_with([a, b])
     stopped = c.run(equal_program())
     check_equal(f"the program stops for {a} and {b}", stopped, True)

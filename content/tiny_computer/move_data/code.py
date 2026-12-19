@@ -1,4 +1,4 @@
-def move_data(self, name, number):
+def move_data(self, name: str, number: int) -> None:
     """Executes "set", "load", "store" and "print"."""
     #: begin
     if name == "set":

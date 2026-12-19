@@ -1,4 +1,4 @@
-def find_labels(lines):
+def find_labels(lines: list[str]) -> dict[str, int]:
     """Returns a dict with the position of each label."""
     #: begin
     labels = {}

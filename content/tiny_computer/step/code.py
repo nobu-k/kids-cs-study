@@ -1,4 +1,4 @@
-def step(self, program):
+def step(self, program: list[Instruction]) -> bool:
     """Executes the next instruction of the program. Returns False for "stop"."""
     #: begin
     name, number = program[self.position]

@@ -1,4 +1,4 @@
-def assemble(lines):
+def assemble(lines: list[str]) -> list[Instruction]:
     """Returns the program for the lines, as a list of pairs."""
     labels = find_labels(lines)
     #: begin

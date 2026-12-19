@@ -1,4 +1,4 @@
-def negate(bits):
+def negate(bits: list[int]) -> list[int]:
     """Returns the bits that stand for the negative number."""
     #: begin
     turned = [not_gate(bit) for bit in bits]

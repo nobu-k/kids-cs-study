@@ -1,4 +1,4 @@
-def check(value, position, name, number, expected):
+def check(value: int, position: int, name: str, number: int, expected: int) -> None:
     c = computer_with([0], value, position)
     what = f"next_position({name!r}, {number}) at position {position} with {value} in the register"
     check_equal(what, c.next_position(name, number), expected)

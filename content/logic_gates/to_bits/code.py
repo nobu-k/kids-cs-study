@@ -1,4 +1,4 @@
-def to_bits(number, count):
+def to_bits(number: int, count: int) -> list[int]:
     """Returns `count` bits of `number`, the last digit first."""
     #: begin
     bits = []

@@ -1,4 +1,4 @@
-def add_three(a, b, carry):
+def add_three(a: int, b: int, carry: int) -> tuple[int, int]:
     """Returns the digit and the new carry of a + b + carry."""
     #: begin
     digit, first = add_bits(a, b)
