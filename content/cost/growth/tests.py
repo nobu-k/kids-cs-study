@@ -1,4 +1,4 @@
-def check(steps, doubled, expected):
+def check(steps: int, doubled: int, expected: str) -> None:
     check_equal(f"growth({steps}, {doubled})", growth(steps, doubled), expected)
 
 

@@ -1,4 +1,4 @@
-def check(n, expected):
+def check(n: int, expected: int) -> None:
     check_equal(f"count_halvings({n})", count_halvings(n), expected)
 
 

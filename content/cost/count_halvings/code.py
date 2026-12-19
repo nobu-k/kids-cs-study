@@ -1,4 +1,4 @@
-def count_halvings(n):
+def count_halvings(n: int) -> int:
     """Returns how many times n can be halved, rounding down, until it is 1."""
     #: begin
     count = 0

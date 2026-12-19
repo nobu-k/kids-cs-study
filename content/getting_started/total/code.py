@@ -1,4 +1,4 @@
-def total(numbers):
+def total(numbers: list[int]) -> int:
     """Returns the sum of the numbers."""
     #: begin
     result = 0

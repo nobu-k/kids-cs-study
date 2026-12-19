@@ -1,4 +1,4 @@
-def check(numbers, expected):
+def check(numbers: list[int], expected: bool) -> None:
     check_equal(f"has_duplicates({numbers})", has_duplicates(numbers), expected)
 
 

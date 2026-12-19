@@ -1,4 +1,4 @@
-def check(field, expected):
+def check(field: int, expected: int) -> None:
     check_equal(f"grains({field})", grains(field), expected)
 
 

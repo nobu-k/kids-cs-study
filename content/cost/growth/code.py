@@ -1,4 +1,4 @@
-def growth(steps, doubled):
+def growth(steps: int, doubled: int) -> str:
     """Returns the cost of a program with these numbers of steps for n and for 2n elements."""
     #: begin
     if doubled == steps:

@@ -1,4 +1,4 @@
-def has_duplicates(numbers):
+def has_duplicates(numbers: list[int]) -> bool:
     """Returns whether a number occurs more than once."""
     #: begin
     for i in range(len(numbers)):
