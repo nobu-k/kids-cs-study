@@ -28,6 +28,9 @@ O(n), which is surprising for a loop that calls an O(log n) method. The reason: 
 are in the last level and do not sink at all, a quarter can sink by only one level, and so on. Only
 a few can sink far.
 
+Press **Measure** to compare both ways. The elements are in descending order there, the worst case
+for `push`.
+
 ### In standard libraries
 
 Rust `BinaryHeap::from` · C++ `std::make_heap` · Python `heapq.heapify`

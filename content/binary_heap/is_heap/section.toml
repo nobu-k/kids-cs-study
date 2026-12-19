@@ -1,3 +1,7 @@
 title = "is_heap: check the order"
 summary = "A tree that lives in an array."
 show_baseline = true
+hints = [
+    "The element at position 0 has no parent. So begin with position 1.",
+    "If one element is smaller than its parent, the answer is False at once. If you find none, it is True.",
+]

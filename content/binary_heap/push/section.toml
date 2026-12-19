@@ -1,2 +1,7 @@
 title = "push: let an element rise"
 summary = "Repairing the order from the bottom up."
+hints = [
+    "The parent of position 5 is position 2: (5 - 1) / 2, rounded down.",
+    "As long as the position is not 0: compare with the parent. If the parent is not greater, you are done. Otherwise swap both, and continue at the position of the parent.",
+]
+animation = "heap-push"

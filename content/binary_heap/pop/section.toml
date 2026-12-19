@@ -1,3 +1,8 @@
 title = "pop: remove the smallest element"
 summary = "Filling the gap at the top."
 needs = ["push", "sift_down"]
+hints = [
+    "Remove the last element from the array first. If the array is empty now, it was the only one, and it is the result.",
+    "Otherwise the result is at position 0. Put the last element there and let it sink with `sift_down`.",
+]
+animation = "heap-pop"

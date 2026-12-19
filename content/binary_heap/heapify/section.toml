@@ -1,3 +1,8 @@
 title = "heapify: turn a list into a heap"
 summary = "Building a heap faster than element by element."
 needs = ["sift_down"]
+hints = [
+    "Position i has a child if `2 * i + 1` is smaller than the length. For 7 elements, the last such position is 2.",
+    "The positions with children are 0 up to `length // 2 - 1`. Go through them from the last one to the first one, and call `sift_down` for each.",
+]
+animation = "heapify"

@@ -1,2 +1,8 @@
 title = "sift_down: let an element sink"
 summary = "Repairing the order from the top down."
+hints = [
+    "The left child is at `2 * position + 1`. If this is not a position in the array, there are no children, and you are done.",
+    "First find out which child is the smaller one. Only look at the right child if it exists.",
+    "Then compare the element with this child. If it is not greater, you are done. Otherwise swap both, and continue at the position of the child.",
+]
+animation = "heap-pop"

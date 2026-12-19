@@ -1,3 +1,7 @@
 title = "into_sorted: heapsort"
 summary = "Sorting by taking out the smallest element again and again."
 needs = ["push", "pop"]
+hints = [
+    "`pop` always returns the smallest element that is left. Repeat it until the heap is empty.",
+]
+animation = "heap-pop"
