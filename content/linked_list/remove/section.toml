@@ -1,2 +1,8 @@
 title = "remove: erase the element at a position"
 summary = "Leading a link past a node."
+hints = [
+    "The link before the node has to skip it: `before.next = before.next.next` in Python.",
+    "Position 0 is special in Python, because the head changes instead of a link of a node.",
+    "In Rust, when `link` is the link to the node: `let node = link.take()?` takes the node out, and `*link = node.next` closes the gap.",
+]
+animation = "list-remove"

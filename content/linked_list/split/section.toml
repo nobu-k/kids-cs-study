@@ -1,3 +1,9 @@
 title = "split: cut the list in half"
 summary = "Finding the middle of a list."
 needs = ["len"]
+hints = [
+    "Where is the cut for 5 elements, and where for 4? The first half has 3 elements in the first case and 2 in the second.",
+    "With two walkers: continue while `fast` can take two more steps. Then `slow` is at the last node of the first half.",
+    "With the length: the first half has `(length + 1) / 2` elements. Walk this many links, and take the rest with `take()`.",
+]
+animation = "list-split"

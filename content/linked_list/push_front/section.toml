@@ -1,3 +1,8 @@
 title = "push_front: add an element at the front"
 summary = "How nodes and links form a list."
 show_baseline = true
+hints = [
+    "A node is created with its value and its next node: `Node(value, next)` in Python, `Node { value, next }` in Rust. Which node comes after the new one?",
+    "The next node of the new one is the old head, even if this is None. Then the new node becomes the head.",
+]
+animation = "list-push-front"

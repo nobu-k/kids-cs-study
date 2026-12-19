@@ -1,2 +1,6 @@
 title = "push_back: add an element at the end"
 summary = "Changing the last link."
+hints = [
+    "In Python, walk while `last.next` is not None. Then `last` is the last node, and the new one becomes its next node.",
+    "In Rust, `while let Some(node) = link { link = &mut node.next; }` moves to the last link. Then replace it.",
+]

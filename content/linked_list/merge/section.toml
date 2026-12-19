@@ -1,2 +1,8 @@
 title = "merge: combine two sorted lists"
 summary = "Choosing the smaller head, again and again."
+hints = [
+    "As long as both lists have a node, compare their first values. The node with the smaller one moves to the end of the result.",
+    "If the values are equal, take the one from this list. So only take from the other list if its value is **really smaller**.",
+    "After the loop, one list is empty. Attach the rest of the other one with a single link.",
+]
+animation = "list-merge"

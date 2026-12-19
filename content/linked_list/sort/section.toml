@@ -1,3 +1,7 @@
 title = "sort: merge sort"
 summary = "Sorting by splitting and merging."
 needs = ["split", "merge"]
+hints = [
+    "A list with no element or a single one is sorted already.",
+    "Otherwise: split the list, sort both halves by calling `sort` on them, and merge them. These are four lines, because all the work is in the other methods.",
+]

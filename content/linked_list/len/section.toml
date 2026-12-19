@@ -1,2 +1,6 @@
 title = "len: count the elements"
 summary = "Walking along the list."
+hints = [
+    "Count in a loop: as long as there is a node, count it and go to the next one.",
+    "The loop ends when the variable is None, i.e. **after** the last node. Then an empty list needs no special case.",
+]

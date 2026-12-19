@@ -1,2 +1,7 @@
 title = "get: read the element at a position"
 summary = "Why there is no fast access in a list."
+hints = [
+    "It is the loop from `len` again. But this time it can stop earlier.",
+    "Count the nodes while you walk. When the count is equal to the position, return the value of the current node.",
+    "If the loop ends, the list is too short.",
+]

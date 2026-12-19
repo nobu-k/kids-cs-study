@@ -1,2 +1,8 @@
 title = "insert: add an element at any position"
 summary = "Putting a node between two others."
+hints = [
+    "To insert at position 3, you need the node at position 2. How many steps are necessary from the head to get there?",
+    "Create the new node with the rest of the list as its next node. Only then change the link before it.",
+    "If you arrive at the end too early, the position does not exist. But do not forget that a position equal to the length is fine.",
+]
+animation = "list-insert"

@@ -1,2 +1,8 @@
 title = "reverse: turn the links around"
 summary = "Rebuilding a list without creating nodes."
+hints = [
+    "Use three variables: the reversed list, the current node, and the rest after it.",
+    "In each round: remember the rest, let the node point to the reversed list, make the node the beginning of the reversed list, and continue with the rest.",
+    "When no node is left, the reversed list becomes the list.",
+]
+animation = "list-reverse"

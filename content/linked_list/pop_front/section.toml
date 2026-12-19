@@ -1,2 +1,6 @@
 title = "pop_front: remove the first element"
 summary = "Taking a node out of the chain."
+hints = [
+    "Read the value of the first node before you change the head.",
+    "The new head is the node after the first one. If there is none, it is None, and that is right, too: then the list is empty.",
+]
