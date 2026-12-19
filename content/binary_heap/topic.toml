@@ -1,3 +1,4 @@
 title = "Binary heap"
 summary = "Always knows the smallest element. The usual way to build a priority queue."
 part = "Data structures"
+after = ["vector"]

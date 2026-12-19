@@ -1,3 +1,4 @@
 title = "Dynamic programming"
 summary = "Solving a problem by filling in a table, one small answer after the other."
 part = "Algorithms"
+after = ["vector"]

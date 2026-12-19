@@ -1,3 +1,4 @@
 title = "Word ladder"
 summary = "Getting from one word to another, one letter at a time."
 part = "Puzzles"
+after = ["hash_map", "graph_search"]

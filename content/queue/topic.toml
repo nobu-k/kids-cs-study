@@ -1,3 +1,4 @@
 title = "Queue"
 summary = "The element added first leaves first. Built from an array whose end is joined to its start."
 part = "Data structures"
+after = ["vector"]

@@ -24,7 +24,7 @@ pub mod language;
 pub mod topic;
 
 /// Version of the `lessons.json` format (checked by the web UI).
-pub const FORMAT_VERSION: u32 = 3;
+pub const FORMAT_VERSION: u32 = 4;
 
 /// Input written by the Bazel rules.
 #[derive(Debug, Deserialize)]
@@ -79,6 +79,8 @@ pub struct BundledTopic {
     pub summary: String,
     /// The part of the course. The UI groups the topics by it.
     pub part: String,
+    /// The ids of the earlier topics that this one builds on.
+    pub after: Vec<String>,
     pub sections: Vec<BundledSection>,
 }
 
@@ -112,7 +114,15 @@ pub fn build_bundle(spec: &Spec) -> Result<Bundle> {
             "duplicate topic `{}`",
             topic_spec.id
         );
-        topics.push(bundle_topic(spec, &Topic::load(topic_spec)?)?);
+        let topic = Topic::load(topic_spec)?;
+        for earlier in &topic.meta.after {
+            ensure!(
+                earlier != &topic.id && seen.contains(earlier.as_str()),
+                "topic `{}` builds on `{earlier}`, which must come before it",
+                topic.id
+            );
+        }
+        topics.push(bundle_topic(spec, &topic)?);
     }
     Ok(Bundle {
         version: FORMAT_VERSION,
@@ -162,6 +172,7 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
         title: topic.meta.title.trim().to_owned(),
         summary: topic.meta.summary.trim().to_owned(),
         part: topic.meta.part.trim().to_owned(),
+        after: topic.meta.after.clone(),
         sections,
     })
 }
@@ -343,6 +354,22 @@ mod tests {
             format!("{error:#}").contains("duplicate topic"),
             "{error:#}"
         );
+    }
+
+    #[test]
+    fn topics_build_on_earlier_ones_only() {
+        let fixture = Fixture::vector();
+        for other in ["vector", "stack"] {
+            fixture.file(
+                "vector/topic.toml",
+                &format!("title = \"T\"\nsummary = \"\"\npart = \"P\"\nafter = [\"{other}\"]"),
+            );
+            let error = build_bundle(&fixture.spec(vec![fixture.topic(&["grow"])])).unwrap_err();
+            assert!(
+                error.to_string().contains("must come before it"),
+                "{error:#}"
+            );
+        }
     }
 
     #[test]

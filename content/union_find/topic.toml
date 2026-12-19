@@ -1,3 +1,4 @@
 title = "Union-find"
 summary = "Who belongs to the same group? A tiny data structure that also builds mazes."
 part = "Algorithms"
+after = ["graph"]

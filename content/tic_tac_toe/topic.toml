@@ -1,3 +1,4 @@
 title = "Tic-tac-toe"
 summary = "A computer player that never loses."
 part = "Puzzles"
+after = ["hash_map", "sudoku"]

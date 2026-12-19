@@ -1,3 +1,4 @@
 title = "Spell checker"
 summary = "Finding mistakes and suggesting the right word, with the edit distance and a trie."
 part = "Projects"
+after = ["trie", "dynamic_programming"]

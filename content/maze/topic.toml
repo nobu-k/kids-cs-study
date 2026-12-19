@@ -1,3 +1,4 @@
 title = "Maze"
 summary = "Finding the shortest way out of a maze."
 part = "Puzzles"
+after = ["graph_search"]

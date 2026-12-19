@@ -1,3 +1,4 @@
 title = "Tower of Hanoi"
 summary = "Solving a puzzle by solving a smaller one first."
 part = "Puzzles"
+after = ["stack"]

@@ -1,3 +1,4 @@
 title = "Graph"
 summary = "Things and the connections between them, such as cities and roads."
 part = "Algorithms"
+after = ["vector"]

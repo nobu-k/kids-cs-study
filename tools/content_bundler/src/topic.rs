@@ -3,7 +3,7 @@
 //! A topic is a directory with
 //!
 //! ```text
-//! topic.toml             title, summary, part, independent
+//! topic.toml             title, summary, part, after, independent
 //! base.py, base.rs       (optional) code shared by all sections, see `annotated`
 //! helpers.py, helpers.rs (optional) functions used by the tests of all sections
 //! <section>/
@@ -79,6 +79,9 @@ pub struct TopicMeta {
     pub summary: String,
     /// The part of the course, e.g. "Puzzles". The UI groups the topics by it.
     pub part: String,
+    /// The topics that this one builds on. The UI suggests to do them first.
+    #[serde(default)]
+    pub after: Vec<String>,
     /// Whether the sections do not build on each other. Then a program contains
     /// only the sections that its section `needs`.
     #[serde(default)]

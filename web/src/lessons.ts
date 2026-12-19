@@ -12,6 +12,8 @@ export interface Topic {
   summary: string;
   /** The part of the course, e.g. "Puzzles". */
   part: string;
+  /** The ids of the topics that this one builds on. */
+  after: string[];
   sections: Section[];
 }
 
@@ -50,7 +52,7 @@ export interface Segment {
 }
 
 /** The lessons.json format version this UI understands (see //tools/content_bundler). */
-const FORMAT_VERSION = 3;
+const FORMAT_VERSION = 4;
 
 export async function loadTopics(url: string): Promise<Topic[]> {
   const response = await fetch(url, { cache: "no-cache" });

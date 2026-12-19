@@ -1,3 +1,4 @@
 title = "File compression"
 summary = "Making a text smaller with a heap, a tree and a hash map: Huffman coding."
 part = "Projects"
+after = ["hash_map", "binary_heap", "search_tree"]

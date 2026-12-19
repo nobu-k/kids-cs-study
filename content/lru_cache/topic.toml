@@ -1,3 +1,4 @@
 title = "LRU cache"
 summary = "Remembering the results that are needed most, with a hash map and a list."
 part = "Projects"
+after = ["linked_list", "hash_map"]
