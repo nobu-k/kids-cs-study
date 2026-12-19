@@ -1,0 +1,7 @@
+title = "split: a node is too full"
+summary = "One node becomes two, and a key moves up."
+hints = [
+    "The middle key is at the position `len(node.keys) // 2`. The new node gets all keys behind it.",
+    "If the node has children, the new node gets those that belong to its keys: all from the position `middle + 1`.",
+    "The old node keeps the keys before the middle, and the children up to and including the position `middle`. The middle key itself is in none of the two.",
+]

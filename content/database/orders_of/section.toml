@@ -1,0 +1,6 @@
+title = "orders_of: ask a question"
+summary = "SELECT * FROM orders WHERE customer = 2"
+show_baseline = true
+hints = [
+    "Go through all rows, and keep those whose `customer` is the right one.",
+]

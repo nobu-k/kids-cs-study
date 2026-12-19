@@ -1,0 +1,16 @@
+title = "spread: gossip"
+summary = "How fast does a rumor reach everybody?"
+hints = [
+    "Everybody who knows the news calls one other computer: `calls[computer]`.",
+    "Be careful: who hears the news in this round does not pass it on before the next round. So build a new set, beginning with a copy of the old one.",
+]
+
+[[questions]]
+question = "The news reach 1,000 computers in about 15 rounds. How many rounds does it take for 1,000,000?"
+choices = [
+    "About 27",
+    "About 15,000",
+    "About 1,000",
+    "About 150",
+]
+explanation = "The number of those who know it doubles in each round at first. So it grows with the logarithm. Gossip is fast!"

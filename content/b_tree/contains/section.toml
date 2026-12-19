@@ -1,0 +1,19 @@
+title = "contains: which child?"
+summary = "A search tree whose nodes have many keys."
+show_baseline = true
+hints = [
+    "In each node, find the position of the first key that is at least `key`: `bisect_left(node.keys, key)` in Python, `node.keys.partition_point(|&other| other < key)` in Rust.",
+    "If the key at this position is the right one, you have found it. The position may also be behind the last key.",
+    "Otherwise, go on with the child at the **same** position. If the node has no children, the key does not exist.",
+]
+animation = "btree-contains"
+
+[[questions]]
+question = "Each node has 500 keys. How many nodes do you visit at most to find one of 100 million keys?"
+choices = [
+    "3",
+    "27",
+    "500",
+    "200,000",
+]
+explanation = "Each level multiplies the number by about 500: 500 · 500 · 500 is already 125 million."

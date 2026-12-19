@@ -1,0 +1,17 @@
+title = "majority: agree on something"
+summary = "More than half is the magic number."
+hints = [
+    "Count how often each value appears.",
+    "`votes` contains the votes that have arrived. But compare the count with the number of **all** computers: is it more than half of `computers`?",
+]
+animation = "distributed-majority"
+
+[[questions]]
+question = "Five computers decide by majority. How many may fail, so that the others can still decide?"
+choices = [
+    "2",
+    "1",
+    "3",
+    "4",
+]
+explanation = "Three of five are a majority. With four computers, only one may fail. So an odd number is the best choice."

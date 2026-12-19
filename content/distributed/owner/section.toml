@@ -1,0 +1,17 @@
+title = "owner: who stores what?"
+summary = "A ring that stays calm when computers come and go."
+hints = [
+    "Look for the first computer whose place is at least `place`. The list is sorted.",
+    "If there is none, go on at the beginning of the ring: it is the first computer.",
+]
+animation = "distributed-ring"
+
+[[questions]]
+question = "Simpler would be: `computer = place % number_of_computers`. What is the problem?"
+choices = [
+    "If a computer is added, almost everything has to move",
+    "Some computers would never get anything",
+    "The remainder takes too long to calculate",
+    "The places would no longer be unique",
+]
+explanation = "In the ring, only the data between the new computer and the one before it moves."

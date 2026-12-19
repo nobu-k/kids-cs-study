@@ -1,0 +1,6 @@
+title = "totals: one number for each group"
+summary = "SELECT customer, SUM(price) … GROUP BY customer"
+hints = [
+    "Keep the sum for each customer in a dictionary.",
+    "For each order, add its price to the sum of its customer. A new customer begins with 0.",
+]

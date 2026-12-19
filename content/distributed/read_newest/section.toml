@@ -1,0 +1,16 @@
+title = "read_newest: ask more than one"
+summary = "Some computers have not heard the news yet."
+hints = [
+    "Each answer is a pair of a version and a value. The newest one has the largest version.",
+    "Ask only if it makes sense: if `written + len(answers)` is not greater than `computers`, return `None`.",
+]
+
+[[questions]]
+question = "There are 5 computers, and you always write to 4 of them. How many do you have to ask to be sure to see the newest value?"
+choices = [
+    "2",
+    "1",
+    "3",
+    "5",
+]
+explanation = "4 + 2 is greater than 5, so at least one of the two has the newest value. Writing is slow then, but reading is fast."

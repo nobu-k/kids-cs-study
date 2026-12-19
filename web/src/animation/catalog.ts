@@ -7,6 +7,7 @@ import { languageAnimations } from "./language.js";
 import { automataAnimations } from "./automata.js";
 import { networkAnimations } from "./network.js";
 import { secretAnimations } from "./secrets.js";
+import { dataAnimations } from "./data.js";
 import { arrayTechniqueAnimations } from "./array_techniques.js";
 import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
@@ -60,6 +61,7 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...shortestPathsAnimations,
   ...mazeAnimations,
   ...puzzleAnimations,
+  ...dataAnimations,
   ...secretAnimations,
   ...networkAnimations,
   ...automataAnimations,

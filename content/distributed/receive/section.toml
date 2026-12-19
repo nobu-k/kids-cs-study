@@ -1,0 +1,17 @@
+title = "receive: what time is it?"
+summary = "A clock that counts events instead of seconds."
+hints = [
+    "The message was sent before it arrives. So your new time has to be later than the time in the message, and also later than your own last event.",
+    "Take the larger one of both, and add 1.",
+]
+animation = "distributed-clock"
+
+[[questions]]
+question = "Event A has the time 3, and event B on another computer has the time 5. What do you know?"
+choices = [
+    "B was not the cause of A",
+    "A happened two seconds earlier",
+    "A was the cause of B",
+    "Both happened on the same computer",
+]
+explanation = "The causes always have a smaller number. But a smaller number alone does not mean that it was a cause."

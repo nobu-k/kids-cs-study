@@ -1,0 +1,18 @@
+title = "roll_back: all or nothing"
+summary = "What happens if a transfer fails in the middle."
+hints = [
+    "`changes` contains the key and the old value for each change. Put the old values back.",
+    "If a key was changed twice, its very first value must win. So go through the list **backwards**.",
+    "If the old value is `None`, the key did not exist before: remove it.",
+]
+animation = "database-undo"
+
+[[questions]]
+question = "Why are the changes undone in reverse order?"
+choices = [
+    "If a value was changed twice, the oldest value must be restored last",
+    "It is faster to read a list from its end",
+    "The last change is the most important one",
+    "New keys would otherwise be lost",
+]
+explanation = "It is like getting dressed: you take off your shoes before your socks."

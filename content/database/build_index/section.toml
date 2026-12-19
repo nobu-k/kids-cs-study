@@ -1,0 +1,18 @@
+title = "build_index: do not read everything"
+summary = "Why a database answers in a millisecond."
+needs = ["orders_of"]
+hints = [
+    "Go through the rows with their positions: `enumerate(orders)` in Python, `orders.iter().enumerate()` in Rust.",
+    "Add each position to the list of its customer. If the customer is new, the list is empty at first.",
+]
+animation = "database-index"
+
+[[questions]]
+question = "An index makes searching faster. Why does a database not create one for every column?"
+choices = [
+    "Every new row must be added to all indexes",
+    "It may only have one index",
+    "The answers would be in the wrong order",
+    "The table would be deleted",
+]
+explanation = "An index costs memory, and time for every change. So somebody has to decide which ones are worth it."

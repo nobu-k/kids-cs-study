@@ -1,0 +1,17 @@
+title = "recover: after a power failure"
+summary = "The diary of the database."
+hints = [
+    "First find out which transactions were finished: collect the numbers of all `commit` entries.",
+    "Then go through the log again, from the beginning, and execute the `set` entries of these transactions. Ignore all others.",
+]
+animation = "database-log"
+
+[[questions]]
+question = "When may the database tell you that your payment is done?"
+choices = [
+    "When the commit has been written to the disk",
+    "When the new values are in the memory",
+    "When nobody else uses the database",
+    "When the log is empty",
+]
+explanation = "What is only in the memory is lost when the power fails. So the log comes first. It is called a *write-ahead log*."

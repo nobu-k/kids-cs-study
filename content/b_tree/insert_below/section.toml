@@ -1,0 +1,19 @@
+title = "insert_below: a tree that grows at the top"
+summary = "Always balanced, without a single rotation."
+needs = ["split", "contains"]
+hints = [
+    "Find the position in the same way as in `contains`. In a leaf, insert the key there.",
+    "Otherwise, call `insert_below` for the child at this position. If it returns something, the child was divided: insert the key into this node at the position, and the new node right behind the child, at `position + 1`.",
+    "At the end, the node itself may have too many keys. The last line takes care of that.",
+]
+animation = "btree-insert"
+
+[[questions]]
+question = "Why do all leaves of a B-tree always have the same depth?"
+choices = [
+    "The tree only grows at the root, so all paths get longer together",
+    "It is rotated after each insertion",
+    "New leaves are added at the shortest path",
+    "The keys are sorted before they are inserted",
+]
+explanation = "When the root is divided, a new root is created above it. That adds a level for all leaves at the same time."

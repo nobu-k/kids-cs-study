@@ -1,0 +1,18 @@
+title = "between: everything from 10 to 50"
+summary = "An index that is sorted can do more."
+hints = [
+    "In a sorted list, the matching prices stand side by side. So you only need the beginning and the end, and then a slice.",
+    "The beginning is the first position whose price is at least `low`. A binary search finds it: `bisect_left(prices, low)` in Python, `prices.partition_point(|&price| price < low)` in Rust.",
+    "The end is the first position whose price is greater than `high`. With whole numbers, this is the first one that is at least `high + 1`.",
+]
+animation = "database-range"
+
+[[questions]]
+question = "Which question can the index with the dictionary **not** answer quickly?"
+choices = [
+    "All customers whose id is greater than 100",
+    "All orders of customer 7",
+    "Whether customer 7 has ordered anything",
+    "The number of orders of customer 7",
+]
+explanation = "A dictionary knows no order. A sorted index, usually a B-tree, also finds ranges."

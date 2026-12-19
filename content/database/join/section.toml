@@ -1,0 +1,17 @@
+title = "join: two tables become one"
+summary = "The names are in one table, and the prices in another."
+hints = [
+    "First make a dictionary of the customers, from the id to the name. You read the first table only once for that.",
+    "Then go through the orders, and look up the name of each. If the customer does not exist, skip the order.",
+]
+animation = "database-join"
+
+[[questions]]
+question = "Why not simply compare each order with each customer?"
+choices = [
+    "With a million orders and customers, these would be a trillion comparisons",
+    "Some orders would be found twice",
+    "The tables could have different columns",
+    "The names would be sorted wrongly",
+]
+explanation = "The database chooses the way with the lowest cost. Often this is exactly the dictionary that you have built."

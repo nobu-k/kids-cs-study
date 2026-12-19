@@ -1,0 +1,4 @@
+title = "B-tree"
+summary = "The tree inside every database: few levels, and wide nodes."
+part = "Networks and data"
+after = ["balanced_tree", "database"]

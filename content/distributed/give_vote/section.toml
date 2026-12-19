@@ -1,0 +1,19 @@
+title = "give_vote: choose a leader"
+summary = "One vote for each election, and no second thoughts."
+needs = ["majority"]
+hints = [
+    "An old election (a smaller number than `self.election`) is over: return `False`.",
+    "If the election is newer, your old vote does not count anymore: store the new number, and forget the vote.",
+    "Now give the vote if you have none yet. If somebody asks again whom you have already voted for, the answer is still `True`.",
+]
+animation = "distributed-election"
+
+[[questions]]
+question = "Could two computers win the same election?"
+choices = [
+    "No, because each computer votes once, and there is only one majority",
+    "Yes, if both ask at the same time",
+    "Yes, if the network is slow",
+    "No, because only one computer may ask",
+]
+explanation = "But it can happen that nobody wins. Then a new election begins after a random pause."

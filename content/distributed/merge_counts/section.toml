@@ -1,0 +1,17 @@
+title = "merge_counts: likes from all over the world"
+summary = "Everybody counts alone, and in the end all have the same result."
+hints = [
+    "Each computer only increases its own number. So of two numbers at the same position, the larger one is always the newer one.",
+    "Go through both lists with `zip`, and take the larger number of each pair.",
+]
+animation = "distributed-merge"
+
+[[questions]]
+question = "A message with the same counts arrives twice. What happens?"
+choices = [
+    "Nothing changes, because the maximum stays the same",
+    "All likes are counted twice",
+    "The counts are reset",
+    "The second message must be thrown away first",
+]
+explanation = "And the order of the messages does not matter, either. That makes such data structures so robust. They are called *CRDTs*."

@@ -1,0 +1,16 @@
+title = "happened_before: cause or coincidence?"
+summary = "One counter for each computer tells you the whole truth."
+hints = [
+    "Compare the numbers at the same positions. If the first event happened before, none of its numbers is larger.",
+    "At least one of them has to be smaller. Otherwise it is the same event.",
+]
+
+[[questions]]
+question = "Two people change the same document, and neither of the two changes happened before the other. What does this mean?"
+choices = [
+    "They did not know of each other, so there is a conflict",
+    "The second change was lost",
+    "Both changes are the same",
+    "One of the clocks is wrong",
+]
+explanation = "Then the program has to merge both, or ask. This is exactly what happens with a merge conflict in Git."
