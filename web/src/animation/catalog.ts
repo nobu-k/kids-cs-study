@@ -1,7 +1,9 @@
 /** All animations. A section refers to one by its id, in section.toml. */
+import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
 import { calculatorAnimations } from "./calculator.js";
 import { dynamicProgrammingAnimations } from "./dynamic_programming.js";
+import { graphAnimations } from "./graph.js";
 import { hashMapAnimations } from "./hash_map.js";
 import { huffmanAnimations } from "./huffman.js";
 import { linkedListAnimations } from "./linked_list.js";
@@ -32,4 +34,6 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...hashMapAnimations,
   ...binaryHeapAnimations,
   ...searchTreeAnimations,
+  ...balancedTreeAnimations,
+  ...graphAnimations,
 };
