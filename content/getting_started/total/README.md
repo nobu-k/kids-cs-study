@@ -24,6 +24,27 @@ total of  4 8 1   =  13
 Your code is stored in this browser, so you can continue whenever you want. Some days after you have
 solved a section, the start page asks you a question about it. This helps you to remember.
 
+### Types in Python
+
+The first line of a Python function says which types its values have:
+
+```python
+def total(numbers: list[int]) -> int:
+```
+
+`numbers` is a list of whole numbers, and the function returns a whole number. You will also see:
+
+- `float`, `str` and `bool`: a number like 2.5, a text, and `True` or `False`
+- `dict[str, int]`: a dictionary that finds a whole number for a text
+- `tuple[int, str]`: a pair of a whole number and a text
+- `int | None`: a whole number, or `None` if there is none
+- `Callable[[int], bool]`: a function that gets a whole number, and returns `True` or `False`
+- `Any`: every value is fine
+- `type Maze = list[list[str]]`: a short name for a long type
+
+Python does not check them while your program runs. They are there for you, the reader, and you do not
+have to write any yourself.
+
 ### Keys in the editor
 
 | Key | What it does |
