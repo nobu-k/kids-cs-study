@@ -1,0 +1,18 @@
+title = "repeat: a new kind of loop for free"
+summary = "How languages grow without new parts in the interpreter."
+needs = ["evaluate", "execute", "run_if", "run_while", "call"]
+hints = [
+    "Write down the program without `repeat`, as text: a variable begins with the count, and a `while` makes it smaller by 1 in each round.",
+    "Return a list with two statements: a `Set` for the variable, and a `While`.",
+    "The body of the `While` consists of the given body, and one more `Set` at its end: `left = left - 1`.",
+]
+
+[[questions]]
+question = "Many languages turn `x += 1` into `x = x + 1` before they run the program. What is the advantage?"
+choices = [
+    "The rest of the language need not know about +=",
+    "The program prints more",
+    "The variable gets a new type",
+    "Mistakes are found earlier",
+]
+explanation = "Such shortcuts are called *syntactic sugar*: sweet for people, and unknown to the machine."

@@ -1,0 +1,8 @@
+title = "gcd_program: use your language"
+summary = "The oldest algorithm in the youngest language."
+needs = ["evaluate", "execute", "run_if", "run_while", "call"]
+hints = [
+    "You need a loop that runs as long as `b` is greater than 0.",
+    "In the loop, you need the remainder `a % b`, but also the old `b`. So store the remainder in a third variable.",
+    "Then `a` becomes the old `b`, and `b` becomes the remainder. After the loop, print `a`.",
+]

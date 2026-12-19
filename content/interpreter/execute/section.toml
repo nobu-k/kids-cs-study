@@ -1,0 +1,8 @@
+title = "execute: statements do something"
+summary = "The first programs of your language can run."
+needs = ["evaluate", "run_if", "run_while", "call"]
+hints = [
+    "`Set` has a `name` and a `value`. The value is an expression, so evaluate it first. Then store the result in `state.variables`.",
+    "`Print` also has a `value`. Evaluate it, and add the result to `state.output`.",
+]
+animation = "language-execute"

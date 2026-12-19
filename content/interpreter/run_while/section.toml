@@ -1,0 +1,8 @@
+title = "run_while: loops"
+summary = "With loops, your language can calculate everything."
+needs = ["evaluate", "execute", "run_if", "call"]
+hints = [
+    "Use a loop of Python or Rust for the loop of your language.",
+    "Evaluate the condition again before each round. The body has probably changed the variables.",
+]
+animation = "language-while"

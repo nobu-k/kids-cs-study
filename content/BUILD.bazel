@@ -42,6 +42,7 @@ course(
         "//content/machine_code",
         "//content/operating_system",
         "//content/concurrency",
+        "//content/interpreter",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

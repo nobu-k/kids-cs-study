@@ -3,6 +3,7 @@ import { circuitAnimations } from "./circuits.js";
 import { computerAnimations } from "./computer.js";
 import { operatingSystemAnimations } from "./operating_system.js";
 import { threadAnimations } from "./threads.js";
+import { languageAnimations } from "./language.js";
 import { arrayTechniqueAnimations } from "./array_techniques.js";
 import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
@@ -56,6 +57,7 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...shortestPathsAnimations,
   ...mazeAnimations,
   ...puzzleAnimations,
+  ...languageAnimations,
   ...threadAnimations,
   ...operatingSystemAnimations,
   ...computerAnimations,

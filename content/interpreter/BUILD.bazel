@@ -1,0 +1,17 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "interpreter",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "evaluate",
+        "execute",
+        "run_if",
+        "run_while",
+        "gcd_program",
+        "call",
+        "repeat",
+        "power_program",
+    ],
+)

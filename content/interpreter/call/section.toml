@@ -1,0 +1,19 @@
+title = "call: functions have their own variables"
+summary = "What really happens when a function is called."
+needs = ["evaluate", "execute", "run_if", "run_while"]
+hints = [
+    "The values of the arguments are already in `values`. Put each one into a new dictionary (in Rust, a `HashMap`) under the name of its parameter.",
+    "Keep the old variables in a local variable, and let `state.variables` be the new ones. Then run the body.",
+    "Take the value of `result` out of the new variables. Then put the old variables back, and return the result.",
+]
+animation = "language-call"
+
+[[questions]]
+question = "Why does each call of a function get its own variables?"
+choices = [
+    "So that a function cannot change the variables of its caller by accident",
+    "So that the function runs faster",
+    "So that the parameters can have any name",
+    "So that the result can be printed",
+]
+explanation = "And recursion would not work without it: each call has its own `n`."

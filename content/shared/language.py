@@ -1,0 +1,189 @@
+#: baseline The tree of a program: Number, Name, Operation, Call, Set, Print, If, While, Function
+import re
+from collections import deque
+from dataclasses import dataclass
+
+
+# Expressions, which have a value
+
+
+@dataclass
+class Number:
+    """12"""
+
+    value: int
+
+
+@dataclass
+class Name:
+    """x"""
+
+    name: str
+
+
+@dataclass
+class Operation:
+    """x + 1, with the operators + - * / % < > =="""
+
+    left: object
+    operator: str
+    right: object
+
+
+@dataclass
+class Call:
+    """square(x)"""
+
+    name: str
+    arguments: list
+
+
+# Statements, which do something. A block is a list of them.
+
+
+@dataclass
+class Set:
+    """x = 12"""
+
+    name: str
+    value: object
+
+
+@dataclass
+class Print:
+    """print x"""
+
+    value: object
+
+
+@dataclass
+class If:
+    """if x > 0 { ... } else { ... }"""
+
+    condition: object
+    then: list
+    otherwise: list
+
+
+@dataclass
+class While:
+    """while x > 0 { ... }"""
+
+    condition: object
+    body: list
+
+
+@dataclass
+class Function:
+    """function square(x) { result = x * x }"""
+
+    name: str
+    parameters: list
+    body: list
+
+
+#: provided apply(operator, left, right), which calculates 2 + 3 or 2 < 3 (1 is true, 0 is false)
+def apply(operator, left, right):
+    if operator == "+":
+        return left + right
+    if operator == "-":
+        return left - right
+    if operator == "*":
+        return left * right
+    if operator == "/":
+        return left // right
+    if operator == "%":
+        return left % right
+    if operator == "<":
+        return int(left < right)
+    if operator == ">":
+        return int(left > right)
+    return int(left == right)
+
+
+#: provided parse(text), which turns a program into its tree, like in the calculator
+OPERATORS = [["<", ">", "=="], ["+", "-"], ["*", "/", "%"]]
+
+
+def parse(text):
+    """Returns the statements of a program."""
+    return parse_block(deque(re.findall(r"\w+|==|\S", text)))
+
+
+def parse_block(words):
+    result = []
+    while words and words[0] != "}":
+        result.append(parse_statement(words))
+    if words:
+        words.popleft()
+    return result
+
+
+def parse_statement(words):
+    first = words.popleft()
+    if first == "print":
+        return Print(parse_expression(words))
+    if first == "if":
+        condition = parse_expression(words)
+        expect(words, "{")
+        then = parse_block(words)
+        otherwise = []
+        if words and words[0] == "else":
+            words.popleft()
+            expect(words, "{")
+            otherwise = parse_block(words)
+        return If(condition, then, otherwise)
+    if first == "while":
+        condition = parse_expression(words)
+        expect(words, "{")
+        return While(condition, parse_block(words))
+    if first == "function":
+        name = words.popleft()
+        expect(words, "(")
+        parameters = []
+        while words[0] != ")":
+            parameters.append(words.popleft())
+            if words[0] == ",":
+                words.popleft()
+        words.popleft()
+        expect(words, "{")
+        return Function(name, parameters, parse_block(words))
+    expect(words, "=")
+    return Set(first, parse_expression(words))
+
+
+def parse_expression(words, level=0):
+    if level == len(OPERATORS):
+        return parse_value(words)
+    result = parse_expression(words, level + 1)
+    while words and words[0] in OPERATORS[level]:
+        result = Operation(result, words.popleft(), parse_expression(words, level + 1))
+    return result
+
+
+def parse_value(words):
+    word = words.popleft()
+    if word == "(":
+        result = parse_expression(words)
+        expect(words, ")")
+        return result
+    if word.isdigit():
+        return Number(int(word))
+    if not words or words[0] != "(":
+        return Name(word)
+    words.popleft()
+    arguments = []
+    while words[0] != ")":
+        arguments.append(parse_expression(words))
+        if words[0] == ",":
+            words.popleft()
+    words.popleft()
+    return Call(word, arguments)
+
+
+def expect(words, expected):
+    word = words.popleft() if words else "the end"
+    if word != expected:
+        raise SyntaxError(f"{expected} is missing before {word}")
+
+

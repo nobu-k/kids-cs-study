@@ -1,0 +1,17 @@
+title = "run_if: decisions"
+summary = "Two blocks, but only one of them runs."
+needs = ["evaluate", "execute", "run_while", "call"]
+hints = [
+    "The condition is an expression. Evaluate it: 0 means false, and every other number means true.",
+    "Then call `run_block` with the right block.",
+]
+
+[[questions]]
+question = "Why must an interpreter not execute both blocks and then pick the right result?"
+choices = [
+    "The wrong block could print something or change variables",
+    "It would need a second stack",
+    "The condition would be evaluated twice",
+    "Both blocks have the same names",
+]
+explanation = "Statements have effects. You cannot take back what has been printed."

@@ -1,0 +1,8 @@
+title = "power_program: recursion in your language"
+summary = "Your language can do what a real one can."
+needs = ["evaluate", "execute", "run_if", "run_while", "call"]
+hints = [
+    "If `n` is 0, the result is 1. Otherwise, calculate the power for `n / 2` first, and store it in a variable.",
+    "The square of this half is the result if `n` is even. If `n` is odd, multiply it once more by `base`.",
+    "The division throws the remainder away, so `7 / 2` is 3. Use `n % 2 == 1` to find out whether `n` is odd.",
+]

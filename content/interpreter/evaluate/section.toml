@@ -1,0 +1,20 @@
+title = "evaluate: the value of an expression"
+summary = "A tree of numbers, names and operators."
+needs = ["execute", "run_if", "run_while", "call"]
+show_baseline = true
+hints = [
+    "There are three kinds of expressions left: a `Number`, a `Name` and an `Operation`.",
+    "The value of a `Number` is in it. The value of a `Name` is in `state.variables`.",
+    "For an `Operation`, evaluate the left side and the right side first, with two recursive calls. Then call `apply(operator, left, right)`.",
+]
+animation = "language-evaluate"
+
+[[questions]]
+question = "In which order does `evaluate` calculate the tree of `(1 + 2) * (3 + 4)`?"
+choices = [
+    "1 + 2, then 3 + 4, and at last the product",
+    "First the product, then both sums",
+    "3 + 4, then the product, then 1 + 2",
+    "All three at the same time",
+]
+explanation = "The operation at the top needs both results below it. So it is the last one."
