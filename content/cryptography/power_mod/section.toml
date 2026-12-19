@@ -1,0 +1,7 @@
+title = "power_mod: huge powers, small numbers"
+summary = "The calculation behind every secure web page."
+hints = [
+    "If the exponent is odd, multiply the result by the base. Then square the base, and halve the exponent. Repeat until the exponent is 0.",
+    "Take the remainder after **every** multiplication. Then the numbers never become large.",
+]
+animation = "secrets-power"

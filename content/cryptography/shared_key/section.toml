@@ -1,0 +1,18 @@
+title = "shared_key: agree on a secret in public"
+summary = "Everybody listens, and still nobody knows the key."
+needs = ["power_mod"]
+hints = [
+    "Alice receives `B = G^b`. If she raises it to the power of her own secret `a`, she gets `G^(b·a)`.",
+    "So it is a single call of `power_mod`, with the number from the other one, your own secret, and `P`.",
+]
+animation = "secrets-exchange"
+
+[[questions]]
+question = "Somebody hears P, G, A and B. Why can they not calculate the key?"
+choices = [
+    "They would have to find a from G^a, and nobody knows a fast way",
+    "They do not know the formula",
+    "The numbers are encrypted",
+    "The key changes every second",
+]
+explanation = "Trying out all secrets works only for small numbers like in this section. Real ones have hundreds of digits."

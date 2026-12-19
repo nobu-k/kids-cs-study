@@ -1,0 +1,4 @@
+title = "Secrets"
+summary = "Encrypt messages, agree on a key in public, and build a chain that nobody can change."
+part = "Networks and data"
+after = ["recursion", "hash_map"]

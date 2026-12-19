@@ -1,0 +1,17 @@
+title = "encrypt: a secret picture"
+summary = "The only secret writing that nobody can ever break."
+hints = [
+    "The operator is `^` in both languages. It is 1 if the bits are different.",
+    "Go through both lists at the same time with `zip`.",
+]
+animation = "secrets-xor"
+
+[[questions]]
+question = "What happens if you use the same key for two pictures?"
+choices = [
+    "Both encrypted pictures together show both pictures",
+    "The second picture can no longer be decrypted",
+    "The key is used up and disappears",
+    "Nothing, the key can be used as often as you like",
+]
+explanation = "`(a ^ k) ^ (b ^ k)` is `a ^ b`: the key cancels itself out. The last test shows it."

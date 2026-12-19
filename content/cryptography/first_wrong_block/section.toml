@@ -1,0 +1,19 @@
+title = "first_wrong_block: a chain that nobody can change"
+summary = "What is behind the word blockchain."
+needs = ["find_password"]
+hints = [
+    "Keep the fingerprint of the block before in a variable. For the first block, it is 0.",
+    "For each block, calculate `link(before, text)` and compare it with the stored fingerprint. If it is different, return the position of the block.",
+    "Otherwise, this fingerprint is the one before the next block.",
+]
+animation = "secrets-chain"
+
+[[questions]]
+question = "Somebody changes an old block, and also calculates its fingerprint again. Is the chain valid?"
+choices = [
+    "No, now the next block does not fit anymore",
+    "Yes, because the fingerprint is right",
+    "Yes, if the text has the same length",
+    "No, because the first block is 0",
+]
+explanation = "They would have to calculate all later blocks again. If others keep a copy of the last fingerprint, they notice even that."

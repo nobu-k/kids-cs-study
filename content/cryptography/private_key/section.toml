@@ -1,0 +1,17 @@
+title = "private_key: a lock that everybody may close"
+summary = "RSA: two keys instead of one."
+needs = ["power_mod"]
+hints = [
+    "`n` is the product of both primes, and `m` is `(p - 1) * (q - 1)`.",
+    "Try `d = 1, 2, 3, …` until `E * d % m` is 1.",
+]
+
+[[questions]]
+question = "What would somebody need to know to calculate the private key of somebody else?"
+choices = [
+    "The two primes whose product is n",
+    "The message",
+    "The time when the key was made",
+    "The public key twice",
+]
+explanation = "For a product with 600 digits, nobody can find them, not even with all computers of the world. A large quantum computer could."

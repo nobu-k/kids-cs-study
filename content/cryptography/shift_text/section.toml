@@ -1,0 +1,18 @@
+title = "shift_text: Caesar's secret"
+summary = "The oldest trick: move every letter."
+hints = [
+    "Turn each letter into a number from 0 to 25: `ord(letter) - ord(\"a\")` in Python, `letter as u8 - b'a'` in Rust.",
+    "Add the shift, and take the remainder of the division by 26, so that Z is followed by A again. Then turn the number back into a letter.",
+    "Everything that is not a letter from a to z stays as it is.",
+]
+animation = "secrets-shift"
+
+[[questions]]
+question = "Why is this not a secure way to keep a secret?"
+choices = [
+    "There are only 25 shifts, so everybody can try them all",
+    "The letters are still in the same order",
+    "Spaces are not encrypted",
+    "It takes too long for long texts",
+]
+explanation = "Trying out 25 keys takes no time, not even by hand."

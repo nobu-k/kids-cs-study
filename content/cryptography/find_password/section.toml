@@ -1,0 +1,16 @@
+title = "find_password: why passwords are stolen"
+summary = "A fingerprint is safe, unless you can guess what it belongs to."
+hints = [
+    "You cannot calculate backwards from a fingerprint to the password. But you can calculate the fingerprint of each word in the list.",
+    "If a fingerprint is the stolen one, you have found the password. If no word fits, return `None`.",
+]
+
+[[questions]]
+question = "A website stores fingerprints of “user name + password” instead of only the password. What does this change?"
+choices = [
+    "Two users with the same password have different fingerprints",
+    "The passwords can no longer be guessed",
+    "The passwords become longer",
+    "The website can show you your password",
+]
+explanation = "So a thief has to try the whole list again for each single user. Such an addition is called *salt*."

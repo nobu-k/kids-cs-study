@@ -48,6 +48,7 @@ course(
         "//content/automata",
         "//content/cellular_automata",
         "//content/network",
+        "//content/cryptography",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

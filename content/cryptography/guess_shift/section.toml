@@ -1,0 +1,18 @@
+title = "guess_shift: break the code"
+summary = "The letter e gives it away."
+needs = ["shift_text"]
+hints = [
+    "Count all letters from a to z, and find the most frequent one. Be careful: the space is even more frequent.",
+    "It probably was an `e` before. How far is it from `e` to this letter? If the difference is negative, add 26.",
+]
+animation = "secrets-guess"
+
+[[questions]]
+question = "Which text is hardest to break with this method?"
+choices = [
+    "A very short one",
+    "A long novel",
+    "A text without spaces",
+    "A text in German",
+]
+explanation = "In a short text, the most frequent letter is often another one. In German, the e is even more frequent than in English."

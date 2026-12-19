@@ -1,0 +1,17 @@
+title = "mine: proof of work"
+summary = "Why some people burn so much electricity for a number."
+needs = ["first_wrong_block"]
+hints = [
+    "Try the numbers 0, 1, 2, … one after the other. The text of the block is `f\"{text} {number}\"` in Python.",
+    "The fingerprint has to be divisible by `difficulty`: the remainder is 0.",
+]
+
+[[questions]]
+question = "The difficulty becomes 1000 times greater. What changes for the others who check the number?"
+choices = [
+    "Nothing, a single calculation is still enough",
+    "It takes 1000 times longer",
+    "They need the same computers",
+    "They can no longer check it",
+]
+explanation = "Hard to find, but easy to check: this is the whole idea."
