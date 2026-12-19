@@ -1,0 +1,7 @@
+title = "inherit: rescue on Mars"
+summary = "An important task waits for an unimportant one."
+hints = [
+    "Begin with the own priority. If anybody waits for a lock of this task, it counts as at least as important as the one who waits.",
+    "A chain is possible: 0 waits for 1, and 1 waits for 2. So repeat this as many times as there are tasks.",
+]
+animation = "scheduling/inherit"

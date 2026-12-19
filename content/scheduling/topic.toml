@@ -1,0 +1,4 @@
+title = "Scheduling"
+summary = "Who may use the processor next? Six answers, from washing machines to spacecraft."
+part = "How computers work"
+after = ["operating_system"]

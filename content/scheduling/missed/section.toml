@@ -1,0 +1,16 @@
+title = "missed: too late is wrong"
+summary = "Airbags cannot wait."
+hints = [
+    "Sort the tasks by their deadline. Each one begins when the one before has finished.",
+    "Add up the time, and count how often it is greater than the deadline.",
+]
+animation = "scheduling/missed"
+
+[[questions]]
+question = "A computer for an airbag is 10 times faster than necessary, but once a year, it pauses for a second. Is it good?"
+choices = [
+    "No, the worst case counts",
+    "Yes, it is fast on average",
+    "Yes, once a year does not matter",
+]
+explanation = "For real-time systems, it matters how long something takes at most. That is why they avoid, for example, garbage collection."

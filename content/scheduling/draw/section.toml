@@ -1,0 +1,7 @@
+title = "draw: the lottery"
+summary = "Fair by chance."
+hints = [
+    "Go through the tasks, and subtract their tickets from the number, as long as the number is not smaller.",
+    "The task at which the number is smaller than its tickets has won.",
+]
+animation = "scheduling/draw"

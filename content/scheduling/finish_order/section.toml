@@ -1,0 +1,7 @@
+title = "finish_order: who uses everything up goes down"
+summary = "Find out what kind of program it is."
+hints = [
+    "Take the first task of the highest level that has one: level 0 is the highest.",
+    "If it needs more than the time slice of its level, reduce its time, and put it at the end of the next lower level. The lowest level is 2.",
+]
+animation = "scheduling/finish_order"

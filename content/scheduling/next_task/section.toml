@@ -1,0 +1,16 @@
+title = "next_task: important, but fair"
+summary = "Who waits for a long time gets older, and more important."
+hints = [
+    "The value of a task is `priority + waiting // 10`.",
+    "Compare with `>`, so that the first one of several equal tasks stays the best.",
+]
+animation = "scheduling/next_task"
+
+[[questions]]
+question = "What happens without aging, if there are always important tasks?"
+choices = [
+    "Unimportant tasks never run",
+    "All tasks become slower",
+    "The computer stops",
+]
+explanation = "It is said that a task from 1967 was found in a computer that was shut down in 1973. It had never run."

@@ -1,0 +1,7 @@
+title = "fair_turns: who had the least?"
+summary = "The idea of the scheduler in Linux."
+hints = [
+    "Choose the task with the smallest value in `used`. If several are equal, the first one.",
+    "After its turn, its value grows by `12 // weight`: for somebody with a greater weight, the time runs slower.",
+]
+animation = "scheduling/fair_turns"
