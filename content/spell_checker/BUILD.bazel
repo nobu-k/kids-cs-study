@@ -10,5 +10,6 @@ topic(
         "distance",
         "similar_words",
         "suggest",
+        "spell_checker",
     ],
 )

@@ -1,0 +1,3 @@
+title = "Check your own texts"
+summary = "The finished spell checker."
+needs = ["unknown_words", "next_row", "similar_words", "suggest"]
