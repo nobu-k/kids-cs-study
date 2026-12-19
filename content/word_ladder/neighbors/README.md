@@ -22,3 +22,5 @@ The word does not have to be in the list from which the index was built, so a dr
 ### Cost
 
 It depends only on the number of letters and of neighbors, and not on the number of all words.
+
+Press **Measure** to compare it with `is_one_step` for every word of the list.

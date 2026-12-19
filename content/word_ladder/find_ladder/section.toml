@@ -1,3 +1,8 @@
 title = "find_ladder: put it together"
 summary = "The complete solution: follow the numbers to the goal."
 needs = ["patterns", "build_index", "neighbors", "steps_to"]
+hints = [
+    "Build the index, and calculate the steps. If the start has no number, there is no ladder.",
+    "Then walk from the start: look for a neighbor with a smaller number, add it to the ladder, and continue from there until you are at the goal.",
+]
+animation = "word-ladder"

@@ -1,3 +1,8 @@
 title = "steps_to: search backwards"
 summary = "How many steps is each word away from the goal?"
 needs = ["patterns", "neighbors"]
+hints = [
+    "It is the breadth-first search that calculates distances. The only difference is that it begins at the goal, and that the nodes are words.",
+    "A word has been found if it is a key of the map. A new neighbor gets the number of the current word plus 1.",
+]
+animation = "word-ladder"

@@ -1,3 +1,7 @@
 title = "build_index: sort the words into drawers"
 summary = "A hash map from patterns to words."
 needs = ["patterns"]
+hints = [
+    "You need two loops: one for the words, and in it one for the patterns of the word.",
+    "If the pattern is not in the map yet, create an empty list for it. Then add the word. In Rust, `entry(pattern).or_default()` does both.",
+]

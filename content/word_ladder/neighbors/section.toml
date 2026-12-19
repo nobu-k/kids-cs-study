@@ -1,3 +1,7 @@
 title = "neighbors: open the right drawers"
 summary = "The edges of the graph, found quickly."
 needs = ["patterns"]
+hints = [
+    "Go through the patterns of the word, and through the words in the drawer of each pattern.",
+    "Leave out the word itself. If a drawer does not exist, use an empty list: `index.get(pattern, [])` in Python.",
+]
