@@ -32,3 +32,6 @@ addition:
 
 Each board is calculated only once. The first test asks for the outcome of the empty board. The
 answer is 0: if nobody makes a mistake, tic-tac-toe always ends with a draw.
+
+Press **Measure** to compare both functions. Each additional empty cell makes a big difference
+without the memory.

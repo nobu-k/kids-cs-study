@@ -1,3 +1,8 @@
 title = "best_move: a player that never loses"
 summary = "The complete solution, and a game against itself."
 needs = ["winner", "next_player", "next_boards", "outcome_with_memory"]
+hints = [
+    "Calculate the outcome of each next board, and remember the best board so far.",
+    "X looks for the greatest number and O for the smallest one. If you turn the sign of the number around for O, both look for the greatest one.",
+]
+animation = "minimax"

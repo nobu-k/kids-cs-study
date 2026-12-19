@@ -1,3 +1,8 @@
 title = "outcome: who wins in the end?"
 summary = "Minimax, the heart of the solution."
 needs = ["winner", "next_player", "next_boards"]
+hints = [
+    "Begin with the boards on which the game is over: X has won, O has won, or no cell is empty.",
+    "For all others, call `outcome` for each next board and collect the results. If it is X's turn, return the greatest one, otherwise the smallest one.",
+]
+animation = "minimax"

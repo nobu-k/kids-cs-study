@@ -1,2 +1,5 @@
 title = "next_player: whose turn is it?"
 summary = "Something that does not have to be stored."
+hints = [
+    "Count the signs. If both appear equally often, it is X's turn, otherwise O's.",
+]

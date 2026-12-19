@@ -1,3 +1,7 @@
 title = "winner: three in a row"
 summary = "Planning the solution, and reading the board."
 show_baseline = true
+hints = [
+    "For each line of `LINES`, compare its three cells. If they are equal and not empty, return the sign.",
+    "Only after all lines have been checked, the answer is None.",
+]
