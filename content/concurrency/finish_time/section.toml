@@ -1,0 +1,18 @@
+title = "finish_time: share the work"
+summary = "Four workers are faster than one, but how much?"
+hints = [
+    "Remember for each worker until when it is busy. All of them begin with 0.",
+    "Give each task to the worker that is free first: the one with the smallest number. Then add the duration of the task to it.",
+    "The work is done when the last worker is done: return the largest number.",
+]
+animation = "threads-workers"
+
+[[questions]]
+question = "Nine tasks take 1 second each, and a tenth takes 10 seconds. How fast can four workers finish, if a task cannot be divided?"
+choices = [
+    "In 10 seconds",
+    "In about 5 seconds",
+    "In 2.5 seconds",
+    "In 19 seconds",
+]
+explanation = "The longest task is a limit, however many workers you hire."

@@ -1,0 +1,17 @@
+title = "count_waits: a producer and a consumer"
+summary = "A buffer between two threads."
+hints = [
+    "Keep the number of elements in the buffer in a variable.",
+    "The producer can work if the buffer is not full, and the consumer if it is not empty. In all other cases, the thread waits: add 1 to `waits[thread]`.",
+]
+animation = "threads-buffer"
+
+[[questions]]
+question = "A producer and a consumer are equally fast on average, but not at every moment. What does a larger buffer change?"
+choices = [
+    "Both have to wait less often",
+    "The consumer becomes faster",
+    "The elements arrive in another order",
+    "The producer needs no lock anymore",
+]
+explanation = "The buffer balances small differences. If one of them is always slower, no buffer is large enough."

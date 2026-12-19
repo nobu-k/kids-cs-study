@@ -1,0 +1,9 @@
+title = "has_deadlock: two locks are one too many"
+summary = "Both threads wait, and nothing happens anymore."
+needs = ["try_lock"]
+hints = [
+    "Repeat as long as at least one thread has steps left: let the threads take turns according to `order`.",
+    "In each turn, take the first of the steps that are left, and call `try_step`. If it returns `True`, remove this step.",
+    "Remember in a variable whether any thread has made a step in this round. If nobody has, nobody ever will: return `True`.",
+]
+animation = "threads-deadlock"

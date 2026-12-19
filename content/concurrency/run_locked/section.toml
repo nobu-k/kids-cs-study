@@ -1,0 +1,19 @@
+title = "run_locked: always right"
+summary = "The same threads, but now with a lock."
+needs = ["try_lock", "all_orders"]
+hints = [
+    "Only two steps need your attention: `lock` and `unlock`.",
+    "If the step is `lock` and `try_lock` returns `False`, the thread has to wait. `continue` goes on with the next turn, and the thread stays at its position.",
+    "If the step is `unlock`, call `lock.unlock(thread)`.",
+]
+animation = "threads-lock"
+
+[[questions]]
+question = "What is the price of a lock?"
+choices = [
+    "The threads have to wait for each other",
+    "The result is sometimes wrong",
+    "The threads need more memory for their data",
+    "Only two threads can use it",
+]
+explanation = "If all threads wait for the same lock most of the time, they are not faster than a single one."

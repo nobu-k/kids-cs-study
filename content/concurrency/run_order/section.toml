@@ -1,0 +1,18 @@
+title = "run_order: a lost update"
+summary = "1 + 1 is 1, if you are unlucky."
+show_baseline = true
+hints = [
+    "There are three cases, one for each step. Use the register of the thread that has its turn: `register[thread]`.",
+    "`read` copies the counter into the register, `add` adds 1 to the register, and `write` copies the register to the counter.",
+]
+animation = "threads-lost-update"
+
+[[questions]]
+question = "Two threads execute `counter += 1` at the same time. Why can the result be too small?"
+choices = [
+    "Both read the old value before one of them writes",
+    "The processor forgets one of the instructions",
+    "The second thread is slower than the first one",
+    "The counter is stored twice in the memory",
+]
+explanation = "Then both write the same new value. One of the updates is lost."

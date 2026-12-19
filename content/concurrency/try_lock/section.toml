@@ -1,0 +1,16 @@
+title = "try_lock: one at a time"
+summary = "A door with a single key."
+hints = [
+    "`holder` is `None` as long as the lock is free.",
+    "If somebody has it already, return `False` and change nothing. Otherwise write down the thread, and return `True`.",
+]
+
+[[questions]]
+question = "Two processors call a real `try_lock` at exactly the same moment. Why does only one of them get the lock?"
+choices = [
+    "The processors have one instruction that checks and sets it without interruption",
+    "The operating system always prefers the first processor",
+    "The lock is copied for each processor",
+    "Both get it, but this is so rare that nobody cares",
+]
+explanation = "Otherwise, the lock would have the same problem as our counter: check, and then write."

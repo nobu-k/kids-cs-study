@@ -1,0 +1,16 @@
+title = "speedup: the part that cannot be shared"
+summary = "Why a thousand processors do not help much."
+hints = [
+    "One worker needs `serial + parallel`.",
+    "With many workers, only the second part becomes shorter: `serial + parallel / workers`. Divide the first time by the second one.",
+]
+
+[[questions]]
+question = "A tenth of a program cannot be shared. How much faster can it become at most?"
+choices = [
+    "10 times",
+    "90 times",
+    "100 times",
+    "There is no limit",
+]
+explanation = "Even if the other nine tenths take no time at all, this tenth remains. This is *Amdahl's law*."

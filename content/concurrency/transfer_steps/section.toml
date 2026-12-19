@@ -1,0 +1,17 @@
+title = "transfer_steps: no more deadlocks"
+summary = "One simple rule is enough."
+needs = ["has_deadlock", "all_orders"]
+hints = [
+    "Find the smaller and the larger one of the two numbers.",
+    "Lock the smaller one first, whatever the direction of the transfer. Unlock them in the opposite order.",
+]
+
+[[questions]]
+question = "Why is there no deadlock if all threads take the locks in the same order?"
+choices = [
+    "A circle of threads that wait for each other cannot arise",
+    "The threads need fewer locks",
+    "Every thread gets its locks at the same time",
+    "The locks are released more quickly",
+]
+explanation = "The thread with the largest lock never waits for another one, so it will finish and release it."

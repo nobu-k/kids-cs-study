@@ -1,0 +1,18 @@
+title = "all_orders: everything that can happen"
+summary = "One lucky run proves nothing."
+hints = [
+    "The first step is made by thread 0 or by thread 1. What is left after that is the same problem, with one step less.",
+    "If `a` is greater than 0: take all orders for `a - 1` and `b`, and put a 0 in front of each. Do the same for thread 1.",
+    "If no steps are left, there is exactly one order: the empty one. The result is a list that contains an empty list.",
+]
+animation = "threads-all-orders"
+
+[[questions]]
+question = "You run a program with threads 100 times, and the result is always right. What do you know?"
+choices = [
+    "Not much: a rare order can still be wrong",
+    "The program is correct",
+    "The threads do not share any data",
+    "The program runs on a single processor",
+]
+explanation = "Such bugs like to appear for the first time on the computer of an important customer."

@@ -1,0 +1,4 @@
+title = "Threads"
+summary = "What goes wrong when several threads work with the same data, and how to prevent it."
+part = "How computers work"
+after = ["operating_system", "recursion"]
