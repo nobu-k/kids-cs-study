@@ -419,7 +419,8 @@ class App {
       return;
     }
     const next = this.places[this.places.indexOf(place) + 1];
-    const message = create("span", "", "✓ Solved!");
+    const isExercise = this.language in place.section.answer;
+    const message = create("span", "", isExercise ? "✓ Solved!" : "✓ Done!");
     this.ui.solved.replaceChildren(message);
     if (next !== undefined) {
       const link = create("a", "", "Next: " + (next.topic === place.topic ? "" : next.topic.title + ", ") + next.section.title);
