@@ -1,0 +1,18 @@
+title = "prefix_sums: add up once"
+summary = "The sums of all beginnings of an array."
+animation = "array-prefix-sums"
+hints = [
+    "Each sum is the one before plus a single number. So how many additions do you need in total?",
+    "Begin with a list that contains only 0. Then go through the numbers, and append the last sum plus the number.",
+    "The result has one element more than `numbers`: `result = [0]`, and for each number `result.append(result[-1] + number)`. In Rust, keep the last sum in a variable of its own.",
+]
+
+[[questions]]
+question = "The prefix sums of 5 numbers are stored, beginning with the sum of nothing. How many sums are that?"
+choices = [
+    "6",
+    "5",
+    "4",
+    "25",
+]
+explanation = "The sums of the first 0, 1, 2, 3, 4 and 5 numbers. The 0 at the beginning saves you a special case later."

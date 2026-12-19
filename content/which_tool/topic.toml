@@ -1,5 +1,5 @@
 title = "Which tool?"
 summary = "Problems without a label: you decide which data structure or algorithm fits."
 part = "Practice"
-after = ["hash_map", "binary_heap", "graph_search", "dynamic_programming"]
+after = ["array_techniques", "hash_map", "binary_heap", "graph_search", "dynamic_programming"]
 independent = true

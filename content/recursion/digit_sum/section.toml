@@ -11,7 +11,7 @@ hints = [
 question = "What does every recursive function need, so that it does not call itself forever?"
 choices = [
     "A case that it can answer without calling itself",
-    "A loop that counts the calls",
+    "A loop that counts how often the function has called itself",
     "Two different recursive calls",
     "A variable outside of the function",
 ]

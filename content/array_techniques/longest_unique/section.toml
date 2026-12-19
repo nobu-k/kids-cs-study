@@ -1,0 +1,18 @@
+title = "longest_unique: a window that moves"
+summary = "It grows at one end and shrinks at the other."
+animation = "array-window"
+hints = [
+    "Imagine a window around a part without repetitions. The next song comes in on the right. What has to happen if the window contains this song already?",
+    "Then songs have to leave on the left, one after the other, until the repeated one is gone. After that, the new song fits in.",
+    "Store the songs of the window in a set, and the position at which the window starts. For each `end`: while the song is in the set, remove `songs[start]` from it and move `start`. Then add the new song, and compare `end - start + 1` with the longest window so far.",
+]
+
+[[questions]]
+question = "A window moves over an array. There is a loop inside of the loop: for each new element at the right end, several may leave at the left end. Why is it still O(n)?"
+choices = [
+    "Each element enters once and leaves at most once",
+    "The inner loop never runs more than twice for one element",
+    "The window has always the same length",
+    "The elements in the window are sorted",
+]
+explanation = "Count what happens to one element, not what happens in one round. All rounds of the inner loop together are at most n."

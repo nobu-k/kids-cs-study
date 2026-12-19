@@ -1,0 +1,17 @@
+title = "days_needed: is this truck large enough?"
+summary = "The easy question before the hard one."
+hints = [
+    "Load the packages one after the other. When does a new day begin?",
+    "Keep the weight that is in the truck today. If the next package does not fit in any more, the truck leaves, and the package is the first one on the next day.",
+    "Begin with `days = 0` and `loaded = capacity`, as if a full truck had just left. Then the first package begins the first day without a special case.",
+]
+
+[[questions]]
+question = "Packages have to be delivered in a fixed order, in as few days as possible. Why is it right to load the truck as full as possible each day?"
+choices = [
+    "Waiting never helps: the next day would only have more to deliver",
+    "A full truck needs less fuel",
+    "The packages are sorted by their weight",
+    "It is not right: all ways to spread the packages have to be compared",
+]
+explanation = "If a package could go today and you leave it for tomorrow, tomorrow's truck has to carry it in addition. An algorithm that always takes the next best step is called *greedy*."

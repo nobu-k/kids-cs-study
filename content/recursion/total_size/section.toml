@@ -12,7 +12,7 @@ question = "Why is a loop alone not enough to add up the sizes of all files in a
 choices = [
     "Nobody knows how deep the folders are inside each other",
     "A loop is always slower than recursion",
-    "A loop cannot add up numbers of different files",
+    "A loop cannot add up numbers that come from different files",
     "A loop would visit the files in the wrong order",
 ]
 explanation = "Each level would need another loop inside. Recursion goes as deep as the data does. Without it, you need a stack of folders that still have to be visited."

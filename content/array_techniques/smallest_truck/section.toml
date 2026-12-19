@@ -1,0 +1,19 @@
+title = "smallest_truck: search for the answer"
+summary = "Binary search without an array."
+animation = "array-truck"
+needs = ["days_needed"]
+hints = [
+    "What is the smallest truck that can work at all? And which one certainly needs only one day? The answer is between them.",
+    "Try the one in the middle. If it is fast enough, what do you know about all the larger ones? If it is too slow, what do you know about all the smaller ones?",
+    "`low` begins with the heaviest package and `high` with the weight of all packages. While `low < high`: if the middle is fast enough, it may be the answer, so `high = middle`. Otherwise, `low = middle + 1`.",
+]
+
+[[questions]]
+question = "You can check quickly whether a number is large enough, and if it is, all larger ones are, too. How do you find the smallest one that is?"
+choices = [
+    "With a binary search over the possible answers",
+    "By trying all numbers from below until one is enough",
+    "By sorting the numbers that you have tried",
+    "With a hash map of all answers",
+]
+explanation = "Each check rules out half of the remaining numbers. No array is needed, only the rule that the answers change from no to yes a single time."

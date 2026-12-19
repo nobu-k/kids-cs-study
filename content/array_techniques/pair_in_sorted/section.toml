@@ -1,0 +1,18 @@
+title = "pair_in_sorted: from both ends"
+summary = "Two positions that walk towards each other."
+animation = "array-pair"
+hints = [
+    "Add the smallest and the largest number. If the sum is too small, what do you know about the smallest number?",
+    "If the sum is too small, the smallest number is too small for **every** partner, because it already has the largest one. So it can be ignored from now on. If the sum is too large, the same is true for the largest number.",
+    "Use two positions, `low` at the beginning and `high` at the end. As long as `low < high`, compare the sum with the target: equal, then return both. Too small, then `low += 1`. Too large, then `high -= 1`.",
+]
+
+[[questions]]
+question = "Two positions walk towards each other in a **sorted** array and look for two numbers with a given sum. The sum is too small. What can be ruled out now?"
+choices = [
+    "The smaller number, with every possible partner",
+    "Only this one pair",
+    "The larger number, with every possible partner",
+    "Both numbers",
+]
+explanation = "The smaller number already has the largest partner that is left, and it is still not enough."

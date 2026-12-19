@@ -1,0 +1,15 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "array_techniques",
+    # Students work on the sections in this order.
+    sections = [
+        "pair_in_sorted",
+        "longest_unique",
+        "prefix_sums",
+        "range_sum",
+        "largest_sum",
+        "days_needed",
+        "smallest_truck",
+    ],
+)

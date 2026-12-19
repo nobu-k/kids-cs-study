@@ -20,6 +20,7 @@ course(
         "//content/balanced_tree",
         "//content/trie",
         "//content/sorting",
+        "//content/array_techniques",
         "//content/graph",
         "//content/graph_search",
         "//content/shortest_paths",

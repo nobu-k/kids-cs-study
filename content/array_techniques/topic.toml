@@ -1,0 +1,5 @@
+title = "Array techniques"
+summary = "Two pointers, sliding windows, prefix sums: ideas that turn two loops into one."
+part = "Algorithms"
+after = ["vector", "hash_map"]
+independent = true

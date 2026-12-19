@@ -230,7 +230,9 @@ impl Topic {
                 .map(|text| parse_base(language, &resolve_includes(language, &text, &spec.dir)?))
                 .transpose()
                 .with_context(|| format!("invalid {}", base_path.display()))?;
-            let helpers = read_optional(&spec.dir.join(format!("helpers.{}", language.extension)))?;
+            let helpers = read_optional(&spec.dir.join(format!("helpers.{}", language.extension)))?
+                .map(|text| resolve_includes(language, &text, &spec.dir))
+                .transpose()?;
             code.insert(language.id, TopicCode { base, helpers });
         }
         Ok(Self {

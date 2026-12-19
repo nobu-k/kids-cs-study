@@ -10,7 +10,7 @@ hints = [
 question = "What does it mean that something takes O(1), or constant time?"
 choices = [
     "The time does not depend on the amount of data",
-    "It takes exactly one step",
+    "It takes exactly one step, and never two or more",
     "It takes less than one second",
     "It is the fastest possible way",
 ]

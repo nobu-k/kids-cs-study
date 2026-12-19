@@ -1,0 +1,19 @@
+title = "largest_sum: drop a bad beginning"
+summary = "The best part of an array, in a single pass."
+animation = "array-largest-sum"
+hints = [
+    "Go from day to day, and ask: what is the best period that **ends today**? How can you get it from the best one that ended yesterday?",
+    "There are two possibilities: the period consists of today only, or it continues the best one that ended yesterday. When is it better not to continue?",
+    "If yesterday's best sum is negative, it only does harm, so begin again: `current = max(number, current + number)`. The answer is the largest `current` of all days.",
+    "Do not begin with 0 as the largest sum. If all numbers are negative, the answer is the one closest to 0. So begin with the first number.",
+]
+
+[[questions]]
+question = "You look for the contiguous part with the largest sum and go from left to right. When should you drop everything so far and begin again?"
+choices = [
+    "When the sum so far is negative",
+    "When the next number is negative",
+    "When the next number is larger than the last one",
+    "When the sum has become smaller",
+]
+explanation = "A negative beginning makes every continuation worse. But a single negative number is fine, as long as the sum stays positive."

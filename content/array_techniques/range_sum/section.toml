@@ -1,0 +1,19 @@
+title = "range_sum: any sum in one step"
+summary = "What prefix sums are good for."
+animation = "array-range-sum"
+needs = ["prefix_sums"]
+hints = [
+    "You know the sum of the first 5 numbers, and the sum of the first 2 numbers. What is left if you subtract them?",
+    "The numbers from position `low` up to `high` are the first `high` numbers **without** the first `low` numbers.",
+    "`prefix[high] - prefix[low]` is the whole answer. It also works for `low = 0`, because the list begins with 0.",
+]
+
+[[questions]]
+question = "A shop has a million sales and wants the sum of any period again and again. What is the best preparation?"
+choices = [
+    "Store the sums of all beginnings, and subtract two of them",
+    "Store the sums of all possible periods in a very large hash map",
+    "Sort the sales by their amount",
+    "Put the sales into a hash map",
+]
+explanation = "The sums of the beginnings are only a million numbers, and each period needs one subtraction. The sums of all periods would be 500 billion numbers."

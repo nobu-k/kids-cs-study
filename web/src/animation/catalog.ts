@@ -1,4 +1,5 @@
 /** All animations. A section refers to one by its id, in section.toml. */
+import { arrayTechniqueAnimations } from "./array_techniques.js";
 import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
 import { calculatorAnimations } from "./calculator.js";
@@ -26,6 +27,7 @@ import { vectorAnimations } from "./vector.js";
 export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...vectorAnimations,
   ...sortingAnimations,
+  ...arrayTechniqueAnimations,
   ...unionFindAnimations,
   ...dynamicProgrammingAnimations,
   ...trieAnimations,

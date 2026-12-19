@@ -125,7 +125,7 @@ topic(
 |---|---|
 | `topic.toml` | `title`, `summary` and `part` of the topic, and optionally `after` and `independent` |
 | `base.py`, `base.rs` | Code that all sections build on, e.g. the type and its constructor |
-| `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections |
+| `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections, e.g. `check_fast` from `content/shared/` |
 | `<section>/section.toml` | `title`, `summary`, `hints`, and optionally `animation`, `needs`, `show_baseline` and `questions` |
 | `<section>/README.md` | The explanation shown above the code |
 | `<section>/code.py`, `code.rs` | The section's code, including the solution |
