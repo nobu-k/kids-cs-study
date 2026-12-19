@@ -31,6 +31,7 @@ course(
         "//content/tic_tac_toe",
         "//content/lru_cache",
         "//content/huffman",
+        "//content/calculator",
     ],
     visibility = ["//visibility:public"],
 )
