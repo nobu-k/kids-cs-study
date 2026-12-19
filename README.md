@@ -1,8 +1,8 @@
 # cs-study
 
 A course on computer science in which students write everything themselves: data structures and
-algorithms, and then small versions of a computer, a programming language, a database, a neuron
-and more. They edit and run code right in the page. Each topic is split into sections that teach
+algorithms, and then small versions of a computer, an operating system, a programming language, a
+database, a neuron and more. They edit and run code right in the page. Each topic is split into sections that teach
 one thing each, e.g. one method. In a section, students write one small piece of a
 program; the code it builds on and the tests are provided, but folded.
 
@@ -10,11 +10,15 @@ program; the code it builds on and the tests are provided, but folded.
 - **Data structures** and **algorithms**, from the vector to dynamic programming.
 - **Puzzles**, e.g. a maze, and **projects**, e.g. a spell checker. They lead from the model
   and the data structure to the algorithm. At the end, there is a complete program.
-- **How computers work:** from a single logic gate to a computer that runs programs, the
-  operating system, and threads.
+- **How computers work:** from a single logic gate to a computer that runs programs.
+- **Operating systems:** processes and a shell, scheduling, virtual memory, a file system, disks,
+  threads and locks, permissions, containers, and at the end a small kernel. Computers, threads and
+  networks are simulated, so that each run is the same.
 - **Languages:** an interpreter, a compiler, a garbage collector, and what no program can do.
-- **Networks and data:** packets and routers, encryption, databases, and many computers that have
-  to agree. Computers, threads and networks are simulated, so that each run is the same.
+- **Databases:** five chapters of real SQL, from the first `SELECT` to indexes, and a mystery to
+  solve with queries. Then the inside: pages on the disk, B-trees, a key-value store, a query
+  planner, transactions, full-text search, and a small SQL database that students write themselves.
+- **Networks:** packets and routers, encryption, and many computers that have to agree.
 - **Pictures and learning:** computer graphics up to a shaded ball, machine learning, and a tiny
   language model. The students' code draws the pictures.
 - **Practice:** wrong programs in which students find the bug, and problems for which they
@@ -42,6 +46,7 @@ The course comes in two versions with the same web UI:
 |---|---|---|
 | What it is | Static files (any static host) | A Docker container the student runs on their own computer |
 | Python | In the browser ([Pyodide](https://pyodide.org): CPython compiled to WebAssembly) | In the browser (same as the web version) |
+| SQL | In the browser (SQLite, which is part of Pyodide) | In the browser (same as the web version) |
 | Rust | Code can be read and edited, not run | Compiled with `rustc` and run by the local server |
 | Server needed | No | Only `localhost` |
 
@@ -106,6 +111,9 @@ Pass server options as environment variables or as arguments after the image nam
   local server, it adds runners for the server's languages.
 - Python runs in a Web Worker with Pyodide in both versions. Pyodide is served from
   the site itself (`pyodide/`), not from a CDN, so the local version works offline.
+- SQL is run by the same worker. [sql_program.ts](web/src/sql_program.ts) wraps the program into a
+  Python program that uses SQLite in memory, runs the query and the tests, and prints the tables that
+  the page shows.
 - "Step through" runs a single test with a trace function ([tracer.ts](web/src/steps/tracer.ts))
   that records the variables and the objects they lead to. Then
   [drawing.ts](web/src/steps/drawing.ts) turns each step into a frame, like those of the
@@ -198,6 +206,33 @@ shows a field for it.
 A section without `begin` and `end` has no tests. Its code is shown completely, and an
 optional `expected_output.txt` says what it must print. Later sections do not contain it.
 
+### SQL topics
+
+A topic can be in SQL instead of Python and Rust. Then it has `base.sql`, and its sections have
+`code.sql` and `tests.sql`, with `--:` in front of `begin`, `end` and the others. `base.sql` contains the
+tables, e.g. those of the library in `content/shared/library.sql`, and then the line `-- @query`. Such topics set `independent = true`,
+and have no measurements and no "Step through". A section that was solved in SQL counts for every language.
+
+Each test begins with a new database: the tables, then optional statements that change the data, and
+then the student's SQL. It compares the rows of the last query with those in the comment:
+
+```sql
+-- @test a new book
+INSERT INTO book VALUES (13, 'Dracula', NULL, 'novel', 1897, 418);
+-- @expect
+-- title   | pages
+-- Dracula | 418
+```
+
+| Line | Meaning |
+|---|---|
+| `-- @expect` | The rows that the student's query returns. `in order` after it: their order matters. `named`: the names of the columns matter, too |
+| `-- @check SELECT …` | Runs this query after the student's SQL. The rows that follow are its result |
+| `-- @then INSERT …` | Runs this after the student's SQL, e.g. to try a new table or a trigger |
+| `-- @refuse INSERT …` | The database must refuse this, e.g. because of a foreign key |
+| `-- @plan SELECT …` | The rows that follow are the query plan, e.g. to see that an index is used |
+| `-- @steps 8000` | The student's SQL may not need more steps than this |
+
 ### Hints
 
 Every exercise needs `hints`, a list of Markdown texts in `section.toml`. Students reveal them
@@ -240,6 +275,8 @@ story(
 );
 ```
 
+[table_stories.ts](web/src/animation/table_stories.ts) does the same for tables and queries.
+
 `//web:animation_test` checks the frames of all animations.
 
 ### Measurements
@@ -260,6 +297,9 @@ colored cell: the digits `0` to `9` are gray, from black to white, and `r`, `g`,
 `c`, `m` and `#` are colors. Several pictures in a test become an animation that the page plays.
 So students see what their own code does. Call it before the checks, so that they also see wrong
 pictures.
+
+A line `@table`, a tab, a caption, a tab, and `{"columns": [...], "rows": [[...]]}` becomes a table.
+`content/sql_engine/helpers.*` has a function for it.
 
 ### Programs that never finish
 
