@@ -1,0 +1,7 @@
+title = "get: looking is using"
+summary = "Finding a value, and remembering that it was needed."
+needs = ["unlink", "link_first"]
+hints = [
+    "In Python, `self._entries.get(key)` returns the entry or `None`. In Rust, `*self.indexes.get(key)?` is the index of the entry.",
+    "Moving to the beginning takes two steps that you have written already.",
+]
