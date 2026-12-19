@@ -1,0 +1,6 @@
+title = "count_letters: which ones are frequent?"
+summary = "The idea of compression, and a hash map that counts."
+hints = [
+    "Go through the text. For each letter, increase its number in the dictionary by 1.",
+    "What if a letter is not in the dictionary yet? In Python, `counts.get(letter, 0)` returns 0 in this case. In Rust, `*counts.entry(letter).or_insert(0) += 1` does everything in one line.",
+]

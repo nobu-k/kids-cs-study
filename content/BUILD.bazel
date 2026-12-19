@@ -30,6 +30,7 @@ course(
         "//content/sudoku",
         "//content/tic_tac_toe",
         "//content/lru_cache",
+        "//content/huffman",
     ],
     visibility = ["//visibility:public"],
 )
