@@ -1,4 +1,4 @@
-def check(votes, computers, expected):
+def check(votes: list[str], computers: int, expected: str | None) -> None:
     check_equal(f"majority({votes}, {computers})", majority(votes, computers), expected)
 
 

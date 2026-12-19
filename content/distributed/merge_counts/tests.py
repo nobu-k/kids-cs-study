@@ -1,4 +1,4 @@
-def check(first, second, expected):
+def check(first: list[int], second: list[int], expected: list[int]) -> None:
     check_equal(f"merge_counts({first}, {second})", merge_counts(first, second), expected)
 
 

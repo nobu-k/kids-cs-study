@@ -1,4 +1,4 @@
-def check(own, message, expected):
+def check(own: int, message: int, expected: int) -> None:
     check_equal(f"receive({own}, {message})", receive(own, message), expected)
 
 

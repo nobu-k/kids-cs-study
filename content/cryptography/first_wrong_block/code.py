@@ -1,9 +1,9 @@
-def link(before, text):
+def link(before: int, text: str) -> int:
     """Returns the fingerprint of a text and the fingerprint before it."""
     return fingerprint(f"{before} {text}")
 
 
-def first_wrong_block(blocks):
+def first_wrong_block(blocks: list[tuple[str, int]]) -> int | None:
     """Returns the position of the first block with a wrong fingerprint, or None."""
     #: begin
     before = 0

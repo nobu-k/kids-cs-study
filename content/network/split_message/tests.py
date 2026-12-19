@@ -1,4 +1,4 @@
-def check(text, size, expected):
+def check(text: str, size: int, expected: list[tuple[int, str]]) -> None:
     check_equal(f"split_message({text!r}, {size})", split_message(text, size), expected)
 
 

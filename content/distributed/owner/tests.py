@@ -1,4 +1,4 @@
-def check(place, expected):
+def check(place: int, expected: int) -> None:
     check_equal(f"owner([10, 35, 70], {place})", owner([10, 35, 70], place), expected)
 
 

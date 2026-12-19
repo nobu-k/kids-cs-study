@@ -1,7 +1,7 @@
 E = 17
 
 
-def private_key(p, q):
+def private_key(p: int, q: int) -> int:
     """Returns the private number d for the primes p and q."""
     #: begin
     m = (p - 1) * (q - 1)

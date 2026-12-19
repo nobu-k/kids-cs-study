@@ -1,4 +1,4 @@
-def check(first, second, expected):
+def check(first: list[int], second: list[int], expected: bool) -> None:
     check_equal(f"happened_before({first}, {second})", happened_before(first, second), expected)
 
 

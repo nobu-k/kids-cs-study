@@ -1,4 +1,6 @@
-def check(answers, written, computers, expected):
+def check(
+    answers: list[tuple[int, str]], written: int, computers: int, expected: str | None
+) -> None:
     result = read_newest(answers, written, computers)
     check_equal(f"read_newest({answers}, {written}, {computers})", result, expected)
 

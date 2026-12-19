@@ -1,4 +1,4 @@
-def shift_text(text, shift):
+def shift_text(text: str, shift: int) -> str:
     """Moves all letters from a to z by `shift` places in the alphabet."""
     #: begin
     result = ""

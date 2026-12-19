@@ -1,4 +1,4 @@
-def learn_routes(known, heard, cost):
+def learn_routes(known: dict[str, int], heard: dict[str, int], cost: int) -> bool:
     """Improves `known` with the distances of a neighbor. Returns whether it has changed."""
     #: begin
     changed = False

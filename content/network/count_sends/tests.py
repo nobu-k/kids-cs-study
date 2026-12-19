@@ -1,8 +1,8 @@
-def check(arrives, expected):
+def check(arrives: list[bool], expected: int) -> None:
     events = iter(arrives)
     used = []
 
-    def wire():
+    def wire() -> bool:
         used.append(next(events, None))
         if used[-1] is None:
             raise RuntimeError("the wire was used too often")

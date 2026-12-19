@@ -1,4 +1,4 @@
-def check(packets, count, expected):
+def check(packets: list[tuple[int, str]], count: int, expected: str | None) -> None:
     check_equal(f"join_packets({packets}, {count})", join_packets(packets, count), expected)
 
 

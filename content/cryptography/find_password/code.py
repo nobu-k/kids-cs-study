@@ -1,4 +1,4 @@
-def fingerprint(text):
+def fingerprint(text: str) -> int:
     """Returns a number that depends on every character. (Only a toy!)"""
     number = 14695981039346656037
     for byte in text.encode():
@@ -7,7 +7,7 @@ def fingerprint(text):
     return number
 
 
-def find_password(stolen, words):
+def find_password(stolen: int, words: list[str]) -> str | None:
     """Returns the word with this fingerprint, or None."""
     #: begin
     for word in words:

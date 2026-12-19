@@ -1,4 +1,4 @@
-def join_packets(packets, count):
+def join_packets(packets: list[tuple[int, str]], count: int) -> str | None:
     """Returns the message, or None if a packet is missing."""
     #: begin
     parts = dict(packets)

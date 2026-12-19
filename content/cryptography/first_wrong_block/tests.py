@@ -1,4 +1,4 @@
-def chain():
+def chain() -> list[tuple[str, int]]:
     """Creates three blocks that are in order."""
     blocks, before = [], 0
     for text in ("Ana pays Ben 5", "Ben pays Cem 2", "Cem pays Ana 1"):

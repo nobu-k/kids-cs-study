@@ -1,4 +1,4 @@
-def check(confirmed, size, count, expected):
+def check(confirmed: list[int], size: int, count: int, expected: list[int]) -> None:
     check_equal(f"window({confirmed}, {size}, {count})", window(confirmed, size, count), expected)
 
 

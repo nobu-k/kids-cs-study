@@ -1,4 +1,4 @@
-def power_mod(base, exponent, modulus):
+def power_mod(base: int, exponent: int, modulus: int) -> int:
     """Returns the remainder of base^exponent divided by modulus."""
     #: begin
     result = 1

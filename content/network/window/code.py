@@ -1,4 +1,4 @@
-def window(confirmed, size, count):
+def window(confirmed: list[int], size: int, count: int) -> list[int]:
     """Returns the packets that may be on their way now."""
     #: begin
     start = 0

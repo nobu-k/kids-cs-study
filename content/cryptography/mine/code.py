@@ -1,4 +1,4 @@
-def mine(before, text, difficulty):
+def mine(before: int, text: str, difficulty: int) -> int:
     """Returns the smallest number that makes the fingerprint divisible by `difficulty`."""
     #: begin
     number = 0

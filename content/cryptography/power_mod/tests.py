@@ -1,4 +1,4 @@
-def check(base, exponent, modulus, expected):
+def check(base: int, exponent: int, modulus: int, expected: int) -> None:
     check_equal(f"power_mod({base}, {exponent}, {modulus})", power_mod(base, exponent, modulus), expected)
 
 

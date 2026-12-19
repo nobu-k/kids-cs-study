@@ -1,4 +1,4 @@
-def check(difficulty):
+def check(difficulty: int) -> None:
     number = mine(0, "Ana pays Ben 5", difficulty)
     print(f"      difficulty {difficulty}: found after {number + 1} attempts")
     rest = link(0, f"Ana pays Ben 5 {number}") % difficulty

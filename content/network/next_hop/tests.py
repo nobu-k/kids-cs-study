@@ -1,7 +1,7 @@
 TABLE = [("10.7.", "Hamburg"), ("", "Paris"), ("10.", "Berlin")]
 
 
-def check(address, expected):
+def check(address: str, expected: str) -> None:
     check_equal(f"next_hop({TABLE}, {address!r})", next_hop(TABLE, address), expected)
 
 

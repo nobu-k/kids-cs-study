@@ -1,4 +1,4 @@
-def majority(votes, computers):
+def majority(votes: list[str], computers: int) -> str | None:
     """Returns the value that more than half of all computers have voted for, or None."""
     #: begin
     for value in votes:

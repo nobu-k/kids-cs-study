@@ -1,12 +1,12 @@
 class Computer:
     """Takes part in elections."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.election = 0
         # Who has got the vote of this computer in this election, or None.
-        self.vote = None
+        self.vote: str | None = None
 
-    def give_vote(self, election, candidate):
+    def give_vote(self, election: int, candidate: str) -> bool:
         """Returns whether the candidate gets the vote."""
         #: begin
         if election < self.election:

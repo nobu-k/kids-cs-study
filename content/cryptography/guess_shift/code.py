@@ -1,4 +1,4 @@
-def guess_shift(secret):
+def guess_shift(secret: str) -> int:
     """Returns the shift that was probably used for this English text."""
     #: begin
     alphabet = "abcdefghijklmnopqrstuvwxyz"

@@ -1,4 +1,4 @@
-def check(message, expected):
+def check(message: bytes, expected: int) -> None:
     check_equal(f"checksum({list(message)})", checksum(message), expected)
 
 

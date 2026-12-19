@@ -1,7 +1,7 @@
 POPULAR = ["123456", "password", "qwerty", "dragon", "letmein", "football", "monkey"]
 
 
-def check(password, expected):
+def check(password: str, expected: str | None) -> None:
     result = find_password(fingerprint(password), POPULAR)
     check_equal(f"find_password(the fingerprint of {password!r}, popular_words)", result, expected)
 

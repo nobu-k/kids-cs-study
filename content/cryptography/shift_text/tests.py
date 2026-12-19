@@ -1,4 +1,4 @@
-def check(text, shift, expected):
+def check(text: str, shift: int, expected: str) -> None:
     check_equal(f"shift_text({text!r}, {shift})", shift_text(text, shift), expected)
 
 
