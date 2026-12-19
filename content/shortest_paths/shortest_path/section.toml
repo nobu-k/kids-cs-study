@@ -2,7 +2,7 @@ title = "shortest_path: find the way"
 summary = "Remembering where each distance came from."
 needs = ["relax", "dijkstra"]
 hints = [
-    "Copy your `dijkstra` and add a second list, in which every node has None at first.",
-    "A node gets a new previous node exactly when `relax` returns True. This is a single additional line.",
+    "A node gets a new previous node exactly when its distance gets better. Which line finds out about that?",
+    "When `relax` returns True, the target of the edge was reached from `node`. So set the entry of `edge.target` to `node`.",
 ]
 animation = "dijkstra"

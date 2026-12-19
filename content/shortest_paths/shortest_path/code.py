@@ -17,6 +17,21 @@ def _previous_nodes(self, start):
 
     It is None for `start` and for nodes that cannot be reached.
     """
+    #: bug
+    # TODO: this is Dijkstra's algorithm. Fill in `previous`, too.
+    previous = [None] * len(self)
+    distances = [None] * len(self)
+    distances[start] = 0
+    heap = MinHeap()
+    heap.push((0, start))
+    while len(heap) > 0:
+        distance, node = heap.pop()
+        if distance > distances[node]:
+            continue
+        for edge in self._edges[node]:
+            if self._relax(distances, node, edge):
+                heap.push((distances[edge.target], edge.target))
+    return previous
     #: begin
     previous = [None] * len(self)
     distances = [None] * len(self)

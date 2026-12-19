@@ -9,6 +9,7 @@ topic(
         "relax",
         "dijkstra",
         "shortest_path",
+        "distance_to",
         "a_star",
         "bellman_ford",
         "has_negative_cycle",

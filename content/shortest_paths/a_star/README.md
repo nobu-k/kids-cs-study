@@ -24,26 +24,13 @@ same. A step in the wrong direction makes the sum greater by 2, and this node ha
 
 ### Your task
 
-Write `a_star`. It returns two things: the distance from the start to the goal (or `None`), and the
-nodes it has visited, in this order. Each node is visited once at most.
-
-It is Dijkstra's algorithm with three changes:
-
-1. The numbers in the heap are the distance *plus the estimate* of the node.
-2. Stop when the goal is taken from the heap. Its distance is final then.
-3. The numbers in the heap are no distances anymore, so remember in a second list which nodes have
-   been visited. Ignore a node that is taken again.
+`a_star` begins as a copy of `distance_to`. Change the numbers in the heap: they should be the distance
+*plus the estimate* of the node. The distances themselves stay as they are.
 
 ### When is the result right?
 
-The estimate must never be too high, or the search might avoid the best way. To be exact, for every
-edge, the estimate may not go down by more than the weight of the edge. This is true for distances
-on a map. If all estimates are 0, A\* does the same as Dijkstra's algorithm.
-
-### Cost
-
-O(e * log e) for e edges at worst. But with good estimates, only a small part of the graph is
-visited.
+The estimate must never be too high, or the search might avoid the best way. If all estimates are 0, A\*
+does the same as Dijkstra's algorithm.
 
 ### Where it is used
 

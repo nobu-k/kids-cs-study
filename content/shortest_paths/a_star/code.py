@@ -5,6 +5,26 @@ def a_star(self, start, goal, estimates):
     `estimates` has for each node a number that is not greater than its distance
     from the goal. No weight may be negative.
     """
+    #: bug
+    # TODO: this is `distance_to`. Use the estimates in the heap.
+    distances = [None] * len(self)
+    distances[start] = 0
+    visited = []
+    is_visited = [False] * len(self)
+    heap = MinHeap()
+    heap.push((0, start))
+    while len(heap) > 0:
+        _, node = heap.pop()
+        if is_visited[node]:
+            continue
+        is_visited[node] = True
+        visited.append(node)
+        if node == goal:
+            return distances[goal], visited
+        for edge in self._edges[node]:
+            if self._relax(distances, node, edge):
+                heap.push((distances[edge.target], edge.target))
+    return None, visited
     #: begin
     distances = [None] * len(self)
     distances[start] = 0
@@ -22,7 +42,6 @@ def a_star(self, start, goal, estimates):
             return distances[goal], visited
         for edge in self._edges[node]:
             if self._relax(distances, node, edge):
-                total = distances[edge.target] + estimates[edge.target]
-                heap.push((total, edge.target))
+                heap.push((distances[edge.target] + estimates[edge.target], edge.target))
     return None, visited
     #: end

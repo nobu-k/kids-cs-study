@@ -3,11 +3,11 @@ def dijkstra(self, start):
 
     It is None for nodes that cannot be reached. No weight may be negative.
     """
-    #: begin
     distances = [None] * len(self)
     distances[start] = 0
     heap = MinHeap()
     heap.push((0, start))
+    #: begin
     while len(heap) > 0:
         distance, node = heap.pop()
         if distance > distances[node]:

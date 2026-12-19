@@ -23,8 +23,8 @@ be shorter, so its previous node had to change, too.
 search. The method to write is `previous_nodes` (`_previous_nodes` in Python), which returns the
 list of the previous nodes.
 
-It is the algorithm of the last section with a small addition. You can begin with your own
-`dijkstra`. Where exactly does a node get a new previous one?
+The algorithm of the last section is there already, with a list `previous` that is never filled in. A
+single line is missing. Where exactly does a node get a new previous one?
 
 ### Cost
 

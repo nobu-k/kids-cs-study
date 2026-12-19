@@ -1,0 +1,19 @@
+title = "distance_to: stop at the goal"
+summary = "When only one distance is needed."
+needs = ["relax", "dijkstra"]
+animation = "dijkstra"
+hints = [
+    "When is a distance final: when the node is found, or when it is taken from the heap?",
+    "It is final when the node is taken. At this moment, the node has also been added to the visited ones.",
+    "Directly after that, compare `node` with `goal`. If they are equal, return `distances[goal]` and `visited`.",
+]
+
+[[questions]]
+question = "Dijkstra's algorithm looks for the way to a single goal. When may it stop?"
+choices = [
+    "When the goal is taken from the heap",
+    "When the goal is found for the first time",
+    "When all neighbors of the start have been visited",
+    "Only when the heap is empty",
+]
+explanation = "When a node is found, a better way to it can still turn up. When it is taken from the heap, its distance is final."

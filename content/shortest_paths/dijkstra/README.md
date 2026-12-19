@@ -24,9 +24,10 @@ is **negative**.
 ### Your task
 
 Write `dijkstra`. It returns a list with the distance of each node from the start, or `None` for
-nodes that cannot be reached.
+nodes that cannot be reached. The beginning is provided: only the start has a distance, and it waits in
+the heap.
 
-`MinHeap` is the heap from the topic about binary heaps. Put pairs of distance and node into it,
+`MinHeap` is the heap from the topic about binary heaps. It contains pairs of distance and node,
 with the distance first: pairs are compared by their first part. `relax` (`_relax` in Python) tells
 you whether the distance has improved.
 
