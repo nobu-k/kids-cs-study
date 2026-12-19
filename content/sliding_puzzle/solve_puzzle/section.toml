@@ -1,3 +1,8 @@
 title = "solve_puzzle: put it together"
 summary = "The complete solution, move by move."
 needs = ["swapped", "next_boards", "can_be_solved", "estimate", "explore"]
+hints = [
+    "First ask `can_be_solved`. Without this, the search would go through all boards.",
+    "Then call `explore`, and walk from the solved board back to the start, as in the maze. Turn the list around.",
+]
+animation = "sliding-puzzle"

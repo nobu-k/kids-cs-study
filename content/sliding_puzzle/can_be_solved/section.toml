@@ -1,2 +1,7 @@
 title = "can_be_solved: avoid a hopeless search"
 summary = "Recognizing boards that have no solution."
+hints = [
+    "Use two loops to look at each pair of positions once.",
+    "A pair is an inversion if the tile that comes first is larger. Leave out all pairs with the gap.",
+    "The number is even if the remainder of the division by 2 is 0.",
+]

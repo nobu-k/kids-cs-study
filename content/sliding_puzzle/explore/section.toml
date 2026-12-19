@@ -1,3 +1,9 @@
 title = "explore: search with A*"
 summary = "Looking at the promising boards first."
 needs = ["swapped", "next_boards", "estimate"]
+hints = [
+    "Begin with the start in both maps and in the heap. Its sum is 0 moves plus its estimate.",
+    "For each next board, the number of moves is the one of the current board plus 1. Is the board new, or is this number smaller than the old one?",
+    "If so, store the number and the previous board, and push the pair of the sum and the board.",
+]
+animation = "sliding-puzzle"

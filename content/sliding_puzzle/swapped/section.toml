@@ -1,3 +1,6 @@
 title = "swapped: exchange two cells"
 summary = "Planning the solution, and choosing how to store the board."
 show_baseline = true
+hints = [
+    "In Python, a tuple cannot be changed. Turn it into a list, exchange the two places, and turn it into a tuple again. In Rust, the array is copied already when it is passed to the function, and arrays have the method `swap`.",
+]
