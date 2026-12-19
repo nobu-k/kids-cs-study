@@ -10,5 +10,6 @@ topic(
         "get",
         "drop_oldest",
         "put",
+        "get_or_load",
     ],
 )

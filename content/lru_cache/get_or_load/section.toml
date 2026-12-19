@@ -1,0 +1,7 @@
+title = "get_or_load: never do it twice"
+summary = "Using the cache to avoid slow work."
+needs = ["unlink", "link_first", "drop_oldest", "get", "put"]
+hints = [
+    "First try `get`. It returns `None` if the key is unknown.",
+    "If it is unknown, call `load(key)`, store the result with `put`, and return it.",
+]
