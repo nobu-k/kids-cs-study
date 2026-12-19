@@ -136,6 +136,8 @@ class App {
   private running: Runner | null = null;
   /** Status line text describing the Python runtime (loading / ready / failed). */
   private pythonStatus = "";
+  /** Whether the browser can keep a copy of the site, which has not happened yet. */
+  private canWorkOffline = false;
   /** Whether the status line shows the result of a run (kept until the next change). */
   private showingResult = false;
 
@@ -202,6 +204,7 @@ class App {
         break;
       case "web":
         badge.textContent = "Web version: Python runs in your browser";
+        this.canWorkOffline = "serviceWorker" in navigator;
         break;
     }
   }
@@ -605,6 +608,7 @@ class App {
         break;
       case "ready":
         this.pythonStatus = detail + " ready";
+        this.prepareOfflineUse();
         break;
       case "failed":
         this.pythonStatus = "Python failed to load: " + detail;
@@ -613,6 +617,21 @@ class App {
     if (this.language === "python" && this.running === null && !this.showingResult) {
       this.setStatus(this.pythonStatus, state === "failed" ? "error" : "");
     }
+  }
+
+  /**
+   * Keeps a copy of the site for the next time, see service_worker.ts. That happens
+   * after Python was loaded, so nothing has to be loaded twice.
+   */
+  private prepareOfflineUse(): void {
+    if (!this.canWorkOffline) {
+      return;
+    }
+    this.canWorkOffline = false;
+    navigator.serviceWorker.register("service_worker.js").then(
+      () => (this.ui.mode.title = "It also works without an internet connection now."),
+      () => undefined,
+    );
   }
 
   private setStatus(text: string, kind: "" | "ok" | "error"): void {

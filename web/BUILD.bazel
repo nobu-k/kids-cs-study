@@ -26,6 +26,7 @@ esbuild(
     srcs = SRCS,
     entry_point = "src/main.ts",
     format = "esm",
+    minify = True,
     output = "app/main.js",
     platform = "browser",
     target = "es2022",
@@ -36,7 +37,20 @@ esbuild(
     srcs = SRCS,
     entry_point = "src/python_worker.ts",
     format = "esm",
+    minify = True,
     output = "app/python_worker.js",
+    platform = "browser",
+    target = "es2022",
+)
+
+# It is in the top directory, because it is only responsible for the files below its own.
+esbuild(
+    name = "service_worker_js",
+    srcs = SRCS,
+    entry_point = "src/service_worker.ts",
+    format = "iife",
+    minify = True,
+    output = "service_worker.js",
     platform = "browser",
     target = "es2022",
 )
@@ -67,6 +81,7 @@ copy_to_directory(
         ":main_js",
         ":pyodide",
         ":python_worker_js",
+        ":service_worker_js",
         "//content:lessons",
     ],
     root_paths = [
@@ -204,6 +219,18 @@ js_test(
         "//:package_json",
     ],
     entry_point = "testing/review_test.mjs",
+)
+
+# Tests that the list of files that work offline is complete.
+js_test(
+    name = "site_files_test",
+    data = [
+        ":site",
+        ":ts",
+        "//:package_json",
+    ],
+    entry_point = "testing/site_files_test.mjs",
+    env = {"SITE": "$(rootpath :site)"},
 )
 
 # Tests how the output of measurements is read.
