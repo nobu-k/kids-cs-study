@@ -1,0 +1,7 @@
+title = "read_rows: bytes become rows again"
+summary = "Walk through the bytes without getting lost."
+hints = [
+    "Keep a variable with the current position. At the end of each round, it moves to the next row.",
+    "The length is at `position + 4`, and the name from `position + 5` to `position + 5 + length`.",
+]
+animation = "storage/read_rows"

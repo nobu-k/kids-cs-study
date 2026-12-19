@@ -1,0 +1,16 @@
+title = "to_columns: turn the table"
+summary = "Read only what the question needs."
+hints = [
+    "Begin with one empty list for each column.",
+    "Each value of a row goes to the list with the same index.",
+]
+animation = "storage/to_columns"
+
+[[questions]]
+question = "Which question is answered much faster by a column store?"
+choices = [
+    "The total of all sales in a year",
+    "Everything about the order 4711",
+    "Who has the phone number 555-01?",
+]
+explanation = "It needs one or two columns, but of all rows."

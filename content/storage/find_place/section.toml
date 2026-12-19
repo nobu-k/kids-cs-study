@@ -1,0 +1,7 @@
+title = "find_place: rows on a page"
+summary = "Two piles that grow towards each other."
+hints = [
+    "The rows are packed from the end. So a new row ends where the last one starts, which is the smallest start of all. On an empty page, it ends at `page_size`.",
+    "There is one more slot now: `4 * (len(slots) + 1)` bytes. The row must not start before this position.",
+]
+animation = "storage/find_place"

@@ -1,0 +1,7 @@
+title = "blocks_to_read: skip what cannot fit"
+summary = "Two numbers save most of the work."
+hints = [
+    "A block is useless if even its largest value is too small, or if even its smallest value is too large.",
+    "So read it if `smallest <= high` and `largest >= low`.",
+]
+animation = "storage/blocks_to_read"

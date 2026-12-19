@@ -1,0 +1,16 @@
+title = "compact: close the holes"
+summary = "Rows move, but their numbers stay."
+hints = [
+    "Go through the slots with a variable `end`, which begins at `page_size`. A row starts at `end - length`, and then this is the new `end`.",
+    "An empty slot stays `None`. It must not disappear, or all later slots would get other numbers.",
+]
+animation = "storage/compact"
+
+[[questions]]
+question = "Why does an index store the slot and not the position of the row?"
+choices = [
+    "So that rows can move on the page without changing the index",
+    "Because the position is a secret",
+    "Because slots are sorted by the key",
+]
+explanation = "One more step when reading saves a lot of work when a row moves."

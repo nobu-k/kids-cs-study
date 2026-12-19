@@ -1,0 +1,7 @@
+title = "use_dictionary: numbers instead of texts"
+summary = "A short name for each long value."
+hints = [
+    "`words` contains each value once. The code of a value is its index in this list.",
+    "If the value is not in `words`, append it first.",
+]
+animation = "storage/use_dictionary"

@@ -1,0 +1,16 @@
+title = "write_row: a row becomes bytes"
+summary = "A disk knows only numbers from 0 to 255."
+hints = [
+    "`number.to_bytes(4, \"big\")` in Python and `number.to_be_bytes()` in Rust split a number into four bytes.",
+    "First the four bytes of the number, then the length of the name, then the bytes of the name.",
+]
+animation = "storage/write_row"
+
+[[questions]]
+question = "Why does the length stand in front of the name?"
+choices = [
+    "So that the reader knows where the name ends",
+    "So that names can be sorted",
+    "So that the name takes less room",
+]
+explanation = "Another way is a special byte at the end. Then this byte must never be part of a name."

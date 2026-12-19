@@ -1,0 +1,7 @@
+title = "count_loads: the newest page has to go"
+summary = "When the usual rule is the worst one."
+hints = [
+    "If the page is in `kept`, nothing happens.",
+    "Otherwise, count it. If the memory is full, remove the **last** page of the list, then append the new one.",
+]
+animation = "storage/count_loads"

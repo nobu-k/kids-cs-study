@@ -1,0 +1,4 @@
+title = "Storage"
+summary = "How rows become bytes, find their place on a page, and take less room."
+part = "Databases"
+after = ["database"]

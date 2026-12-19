@@ -1,0 +1,17 @@
+title = "pack_number: small numbers need less room"
+summary = "Seven bits for the number, one bit for \"there is more\"."
+hints = [
+    "While the number is 128 or more, write its last seven bits plus 128: `number % 128 + 128`. Then go on with `number // 128`.",
+    "The last byte is the rest of the number, without the 128.",
+]
+animation = "storage/pack_number"
+
+[[questions]]
+question = "Which number does `[129, 1]` stand for?"
+choices = [
+    "129",
+    "130",
+    "257",
+    "1291",
+]
+explanation = "129 - 128 = 1 from the first byte, plus 1 · 128 from the second one."

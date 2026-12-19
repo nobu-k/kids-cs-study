@@ -1,0 +1,19 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "storage",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "write_row",
+        "read_rows",
+        "find_place",
+        "compact",
+        "count_loads",
+        "to_columns",
+        "run_lengths",
+        "use_dictionary",
+        "pack_number",
+        "blocks_to_read",
+    ],
+)

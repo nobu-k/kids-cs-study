@@ -1,0 +1,7 @@
+title = "run_lengths: say it once"
+summary = "Equal values stand next to each other."
+hints = [
+    "Look at the last pair of the result. Is its value the same as the current one?",
+    "If so, its number grows by 1. Otherwise, a new pair with the number 1 begins.",
+]
+animation = "storage/run_lengths"
