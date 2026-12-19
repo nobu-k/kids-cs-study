@@ -15,8 +15,8 @@ program; the code it builds on and the tests are provided, but folded.
   threads and locks, permissions, containers, and at the end a small kernel. Computers, threads and
   networks are simulated, so that each run is the same.
 - **Languages:** an interpreter, a compiler, a garbage collector, and what no program can do.
-- **Databases:** five chapters of real SQL, from the first `SELECT` to indexes, and a mystery to
-  solve with queries. Then the inside: pages on the disk, B-trees, a key-value store, a query
+- **Databases:** real SQL, from the first `SELECT` to indexes, with wrong queries to repair and a
+  mystery to solve. Then the inside: pages on the disk, B-trees, a key-value store, a query
   planner, transactions, full-text search, and a small SQL database that students write themselves.
 - **Networks:** packets and routers, encryption, and many computers that have to agree.
 - **Pictures and learning:** computer graphics up to a shaded ball, machine learning, and a tiny
