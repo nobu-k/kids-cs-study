@@ -1,6 +1,6 @@
 title = "bellman_ford: deal with negative weights"
 summary = "Relaxing all edges, again and again."
-needs = ["relax"]
+needs = ["relax", "dijkstra"]
 hints = [
     "One round is a loop over all nodes, and in it a loop over the edges of this node. Call `relax` for each of them.",
     "Put a loop around it that repeats this round n - 1 times.",

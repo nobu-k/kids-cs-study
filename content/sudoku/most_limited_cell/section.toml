@@ -1,6 +1,6 @@
 title = "most_limited_cell: decide the easy things first"
 summary = "A small change that makes the search much faster."
-needs = ["digits_around", "candidates"]
+needs = ["digits_around", "candidates", "parse_sudoku", "first_empty", "solve"]
 hints = [
     "Look at all empty cells, and remember the best one so far together with its number of candidates.",
     "Begin with a number that is greater than 9. Then the first empty cell is always better.",

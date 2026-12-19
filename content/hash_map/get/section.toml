@@ -1,6 +1,6 @@
 title = "get: look up a key"
 summary = "The method that hash maps exist for."
-needs = ["hash"]
+needs = ["hash", "insert"]
 hints = [
     "`bucket_index(key)` tells you the only bucket in which the key can be. Go through its entries.",
     "Return the value as soon as a key is equal. If the loop ends, the key is not in the map.",

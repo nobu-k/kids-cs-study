@@ -1,6 +1,6 @@
 title = "binary_search: find an element in a sorted vector"
 summary = "Halving the part to search with every step."
-needs = ["push"]
+needs = ["push", "index_of"]
 hints = [
     "Remember which part is still left with two variables: it goes from `low` up to, but not including, `high`. At first, this is the whole vector.",
     "Calculate the middle: `(low + high) // 2`. If the element there is too small, continue with `low = middle + 1`. If it is too large, continue with `high = middle`.",
