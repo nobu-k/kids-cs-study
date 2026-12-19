@@ -394,7 +394,7 @@ class App {
     this.program.show(program, code, id, "Your " + languageName(id) + " code");
     // Most tests do not read any input.
     const tests = program.find((segment) => segment.kind === "tests");
-    (this.ui.stdin.closest("details") as HTMLElement).hidden = tests !== undefined && !tests.code.includes("stdin");
+    (this.ui.stdin.closest("details") as HTMLElement).hidden = this.language === "sql" || (tests !== undefined && !tests.code.includes("stdin"));
     this.help.setAnswer(this.place.section.answer[id], id);
     this.clearResults();
     this.forgetDiscarded();

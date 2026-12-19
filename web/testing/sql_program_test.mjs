@@ -62,7 +62,10 @@ test("without tests, all results are shown", () => {
   const write = (text) => (output += text);
   const run = (query) => runPython(pyodide, { code: sqlProgram(TABLES + query), stdin: "", onStdout: write, onStderr: write });
   assert.equal(run("-- All pets.\nSELECT name FROM pet;\nDELETE FROM pet;\nSELECT COUNT(*) FROM pet"), 0);
-  assert.deepEqual(output.trim().split("\n").map((line) => line.split("\t")[1] ?? line), ["SELECT name FROM pet;", "DELETE FROM pet;", "SELECT COUNT(*) FROM pet"]);
+  const tables = output.trim().split("\n").map((line) => line.split("\t"));
+  assert.deepEqual(tables.map((table) => table[1]), ["SELECT name FROM pet;", "DELETE FROM pet;", "SELECT COUNT(*) FROM pet"]);
+  assert.equal(JSON.parse(tables[1][2]).columns[0], "changed rows");
+  assert.deepEqual(JSON.parse(tables[2][2]).rows, [["0"]]);
   output = "";
   assert.equal(run("SELECT name FROM pet;\nSELECT nme FROM pet;"), 1);
   assert.match(output, /FAIL  your SQL\n {6}no such column: nme\n {8}line 6/);

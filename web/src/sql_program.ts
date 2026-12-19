@@ -200,6 +200,7 @@ def explore(tables, query, first_line):
     database = open_database(tables)
     for start, statement in statements(query):
         line = first_line + query[:start].count("\n")
+        changes = database.total_changes
         try:
             result = execute(database, statement, line)
         except Failure as failure:
@@ -208,10 +209,8 @@ def explore(tables, query, first_line):
                 print(f"      {text}")
             sys.exit(1)
         words = " ".join(re.sub(r"--[^\n]*", "", statement).split())
-        if result:
-            show(words if len(words) < 80 else words[:77] + "...", *result)
-        else:
-            print(words)
+        columns, rows = result or (["changed rows"], [(str(database.total_changes - changes),)])
+        show(words if len(words) < 80 else words[:77] + "...", columns, rows)
 
 
 def run_sql(program):
