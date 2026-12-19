@@ -6,7 +6,7 @@ use std::sync::Mutex;
 #[track_caller]
 fn check_equal<T: PartialEq + Debug>(what: &str, actual: T, expected: T) {
     if actual != expected {
-        panic!("{what}: expected {expected:?}, got {actual:?}");
+        panic!("{what}:\n  expected {expected:?}\n  got      {actual:?}");
     }
 }
 

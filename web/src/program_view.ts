@@ -5,6 +5,7 @@
  * Lines are numbered as in the complete program, because that is what error
  * messages refer to.
  */
+import { create } from "./dom.js";
 import { colorEditor, enhanceEditor } from "./editor.js";
 import { highlighted } from "./highlight.js";
 import type { Segment } from "./lessons.js";
@@ -17,6 +18,10 @@ interface Row {
   kind: Segment["kind"];
   element: HTMLElement;
   gutter: HTMLElement;
+  /** Contains the lines, and the marks on them. */
+  lines: HTMLElement;
+  /** The number of the row's first line. */
+  first: number;
   /** Shows which lines a folded segment has. */
   range: HTMLElement | null;
   /** The row's code: complete lines. */
@@ -36,6 +41,7 @@ export class ProgramView {
   private rows: Row[] = [];
   private editor: HTMLTextAreaElement | null = null;
   private updateColors: () => void = () => undefined;
+  private marks: HTMLElement[] = [];
 
   constructor(root: HTMLElement, handlers: ProgramViewHandlers) {
     this.root = root;
@@ -75,6 +81,47 @@ export class ProgramView {
     }
   }
 
+  /** Marks those of the lines that are in the exercise, because error messages refer to them. */
+  markErrors(lines: number[]): void {
+    this.marks.forEach((mark) => mark.remove());
+    this.marks = [];
+    for (const line of lines) {
+      const row = this.rowOf(line);
+      if (row?.kind === "exercise") {
+        this.mark(row, line, "error");
+      }
+    }
+  }
+
+  /** Shows a line to the user, also if it is in a folded part. */
+  showLine(line: number): void {
+    const row = this.rowOf(line);
+    if (row === undefined) {
+      return;
+    }
+    row.element.setAttribute("open", "");
+    if (row.kind === "exercise" && this.editor !== null) {
+      const before = this.editor.value.split("\n").slice(0, line - row.first);
+      const start = before.reduce((sum, text) => sum + text.length + 1, 0);
+      this.editor.focus({ preventScroll: true });
+      this.editor.setSelectionRange(start, start);
+    }
+    this.root.querySelector(".line-mark.shown")?.remove();
+    this.mark(row, line, "shown").scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  private rowOf(line: number): Row | undefined {
+    return this.rows.find((row) => line >= row.first && line < row.first + lineCount(row.code()));
+  }
+
+  private mark(row: Row, line: number, kind: "error" | "shown"): HTMLElement {
+    const mark = create("div", "line-mark " + kind);
+    mark.style.setProperty("--line", String(line - row.first));
+    row.lines.append(mark);
+    this.marks.push(mark);
+    return mark;
+  }
+
   private editorRow(exercise: string, language: string, label: string): Row {
     const editor = document.createElement("textarea");
     editor.id = "editor";
@@ -85,6 +132,7 @@ export class ProgramView {
     editor.setAttribute("aria-label", label);
     editor.value = exercise.replace(/\n$/, "");
     editor.addEventListener("input", () => {
+      this.markErrors([]);
       this.renumber();
       this.handlers.onEdit();
     });
@@ -97,7 +145,7 @@ export class ProgramView {
     const element = document.createElement("div");
     element.className = "segment code exercise";
     element.append(gutter, area);
-    return { kind: "exercise", element, gutter, range: null, code: () => this.exercise };
+    return { kind: "exercise", element, gutter, lines: element, first: 1, range: null, code: () => this.exercise };
   }
 
   /** Updates the line numbers and the editor's height. */
@@ -105,6 +153,7 @@ export class ProgramView {
     let first = 1;
     for (const row of this.rows) {
       const count = lineCount(row.code());
+      row.first = first;
       row.gutter.textContent = lineNumbers(first, count);
       if (row.range !== null) {
         row.range.textContent = "lines " + first + "–" + (first + count - 1);
@@ -127,7 +176,7 @@ function readOnlyRow(segment: Segment, language: string): Row {
   code.append(gutter, text);
   if (segment.label === "") {
     code.classList.add("segment");
-    return { kind: segment.kind, element: code, gutter, range: null, code: () => segment.code };
+    return { kind: segment.kind, element: code, gutter, lines: code, first: 1, range: null, code: () => segment.code };
   }
 
   const label = document.createElement("span");
@@ -140,7 +189,7 @@ function readOnlyRow(segment: Segment, language: string): Row {
   details.className = "segment " + segment.kind;
   details.open = !segment.collapsed;
   details.append(summary, code);
-  return { kind: segment.kind, element: details, gutter, range, code: () => segment.code };
+  return { kind: segment.kind, element: details, gutter, lines: code, first: 1, range, code: () => segment.code };
 }
 
 function createGutter(): HTMLElement {

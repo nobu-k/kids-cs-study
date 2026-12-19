@@ -14,9 +14,10 @@ import { HelpView } from "./help.js";
 import { loadTopics, starterCode, type Section, type Segment, type Topic } from "./lessons.js";
 import { MeasurementSink } from "./measurements.js";
 import { Navigation, placesOf, progress, type Place } from "./navigation.js";
+import { OutputView } from "./output.js";
 import { ProgramView } from "./program_view.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
-import type { OutputSink, OutputStream, Runner } from "./runner.js";
+import type { OutputSink, RunResult, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
 import { storage } from "./storage.js";
 
@@ -26,8 +27,8 @@ const LANGUAGE_NAMES: ReadonlyArray<readonly [id: string, name: string]> = [
   ["rust", "Rust"],
 ];
 
-/** The output panel keeps at most this many characters. */
-const MAX_OUTPUT_CHARS = 200_000;
+/** After this time, the status line tells what to do if the program never ends. */
+const LONG_RUN_MS = 5_000;
 
 interface Elements {
   mode: HTMLElement;
@@ -97,53 +98,6 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-/** The output panel. Consecutive text of the same stream shares one <span>. */
-class OutputView implements OutputSink {
-  private readonly root: HTMLElement;
-  private length = 0;
-  private full = false;
-  private lastStream: OutputStream | null = null;
-  private lastSpan: HTMLSpanElement | null = null;
-
-  constructor(root: HTMLElement) {
-    this.root = root;
-  }
-
-  clear(): void {
-    this.root.replaceChildren();
-    this.length = 0;
-    this.full = false;
-    this.lastStream = null;
-    this.lastSpan = null;
-  }
-
-  write(stream: OutputStream, text: string): void {
-    if (text === "" || this.full) {
-      return;
-    }
-    const room = MAX_OUTPUT_CHARS - this.length;
-    if (text.length > room) {
-      this.append(stream, text.slice(0, room));
-      this.append("info", "\n[output truncated]\n");
-      this.full = true;
-      return;
-    }
-    this.append(stream, text);
-    this.length += text.length;
-  }
-
-  private append(stream: OutputStream, text: string): void {
-    if (this.lastSpan === null || this.lastStream !== stream) {
-      this.lastSpan = document.createElement("span");
-      this.lastSpan.className = "stream-" + stream;
-      this.lastStream = stream;
-      this.root.append(this.lastSpan);
-    }
-    this.lastSpan.append(text);
-    this.root.scrollTop = this.root.scrollHeight;
-  }
-}
-
 class App {
   private readonly ui: Elements;
   private readonly places: Place[];
@@ -169,7 +123,7 @@ class App {
     this.animation = new AnimationPlayer(ui.animation);
     this.help = new HelpView(ui.help);
     this.chart = new ChartView(ui.chart);
-    this.output = new OutputView(ui.output);
+    this.output = new OutputView(ui.output, (line) => this.program.showLine(line));
     this.program = new ProgramView(ui.program, {
       onEdit: () => storage.set(this.codeKey(), this.program.exercise),
       onRun: () => void this.run(),
@@ -357,6 +311,7 @@ class App {
 
   private clearResults(): void {
     this.output.clear();
+    this.program.markErrors([]);
     this.chart.clear();
     this.ui.solved.hidden = true;
   }
@@ -397,21 +352,35 @@ class App {
     this.clearResults();
     this.showingResult = true;
     this.setStatus("Running...", "");
+    const hint = window.setTimeout(() => {
+      this.setStatus("Still running. If a loop never ends, press Stop.", "");
+    }, LONG_RUN_MS);
     try {
       const result = await runner.run({ code, stdin: this.ui.stdin.value }, sink);
-      this.setStatus(result.summary + " (" + formatDuration(result.durationMs) + ")", result.ok ? "ok" : "error");
+      this.setStatus(this.summary(result) + " (" + formatDuration(result.durationMs) + ")", result.ok ? "ok" : "error");
       return result.ok;
     } catch (error) {
       this.output.write("stderr", errorMessage(error) + "\n");
       this.setStatus("error", "error");
       return false;
     } finally {
+      window.clearTimeout(hint);
       this.running = null;
       this.updateButtons();
+      this.program.markErrors(this.output.errorLines);
+      this.output.finish();
       this.ui.output.scrollIntoView({ block: "nearest" });
       // After "Stop" the Python worker is restarted; get it ready again.
       runner.warmUp();
     }
+  }
+
+  private summary(result: RunResult): string {
+    const tests = this.output.testCounts;
+    if (tests === null || result.exitCode === null) {
+      return result.summary;
+    }
+    return (tests.passed === tests.all ? "all " : tests.passed + " of ") + tests.all + " tests passed";
   }
 
   private showSolved(place: Place): void {

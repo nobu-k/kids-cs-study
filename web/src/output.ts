@@ -1,0 +1,261 @@
+/**
+ * The output panel. Shows the report of the tests (see //content/harness) as a
+ * list with marks, and turns line numbers into links to the program.
+ */
+import { comparison } from "./comparison.js";
+import { create } from "./dom.js";
+import { explain } from "./explanations.js";
+import type { OutputSink, OutputStream } from "./runner.js";
+
+/** The output panel keeps at most this many characters. */
+const MAX_OUTPUT_CHARS = 200_000;
+
+/** The harness indents what it says about a failed test. */
+const DETAIL_INDENT = "      ";
+
+export interface TestCounts {
+  passed: number;
+  all: number;
+}
+
+export class OutputView implements OutputSink {
+  private readonly root: HTMLElement;
+  private readonly onLine: (line: number) => void;
+  private length = 0;
+  private full = false;
+  private last: { stream: OutputStream; element: HTMLElement } | null = null;
+  /** A line whose end is still missing. It is visible already. */
+  private partial: { stream: OutputStream; text: string; element: HTMLElement } | null = null;
+  /** The test to which the next lines belong. */
+  private test: { element: HTMLElement; failed: boolean } | null = null;
+  /** The value of an "expected" line, which belongs to the line after it. */
+  private expected: string | null = null;
+  /** Whether the current message is an error and not, for example, a warning. */
+  private isError = true;
+  /** The beginning of the compiler's first error. */
+  private firstError: HTMLElement | null = null;
+  /** The explanations that are visible already. */
+  private readonly explained = new Set<string>();
+  private readonly errors = new Set<number>();
+  private tests: TestCounts | null = null;
+
+  /** `onLine` is called when the user clicks on the number of a line of the program. */
+  constructor(root: HTMLElement, onLine: (line: number) => void) {
+    this.root = root;
+    this.onLine = onLine;
+  }
+
+  /** The lines of the program that error messages refer to. */
+  get errorLines(): number[] {
+    return [...this.errors];
+  }
+
+  /** How many tests have passed, if the program has run all tests. */
+  get testCounts(): TestCounts | null {
+    return this.tests;
+  }
+
+  clear(): void {
+    this.root.replaceChildren();
+    this.length = 0;
+    this.full = false;
+    this.last = null;
+    this.partial = null;
+    this.test = null;
+    this.expected = null;
+    this.isError = true;
+    this.firstError = null;
+    this.errors.clear();
+    this.explained.clear();
+    this.tests = null;
+  }
+
+  write(stream: OutputStream, text: string): void {
+    if (text === "" || this.full) {
+      return;
+    }
+    const room = MAX_OUTPUT_CHARS - this.length;
+    if (text.length > room) {
+      this.writeLines(stream, text.slice(0, room));
+      this.writeLines("info", "\n[output truncated]\n");
+      this.full = true;
+    } else {
+      this.writeLines(stream, text);
+      this.length += text.length;
+    }
+    this.root.scrollTop = this.root.scrollHeight;
+  }
+
+  /** Is called when the program has ended. */
+  finish(): void {
+    // Students should look at the first problem first.
+    const first = this.root.querySelector<HTMLElement>(".test.failed") ?? this.firstError;
+    if (first !== null) {
+      this.root.scrollTop += first.getBoundingClientRect().top - this.root.getBoundingClientRect().top - 12;
+    }
+  }
+
+  private writeLines(stream: OutputStream, text: string): void {
+    let beginning = "";
+    if (this.partial !== null) {
+      this.partial.element.remove();
+      if (this.partial.stream === stream) {
+        beginning = this.partial.text;
+      } else {
+        this.append(this.partial.stream, this.partial.text);
+      }
+      this.partial = null;
+    }
+    const lines = (beginning + text).split("\n");
+    const rest = lines.pop() ?? "";
+    let plain = "";
+    for (const line of lines) {
+      const special = stream === "stdout" ? this.reportLine(line) : stream === "stderr" ? this.messageLine(line) : null;
+      if (special === null) {
+        plain += line + "\n";
+      } else {
+        this.append(stream, plain);
+        plain = "";
+        special();
+      }
+    }
+    this.append(stream, plain);
+    if (rest !== "") {
+      const element = create("span", "stream-" + stream, rest);
+      this.root.append(element);
+      this.partial = { stream, text: rest, element };
+    }
+  }
+
+  /** Appends normal text. Consecutive text of the same stream shares one element. */
+  private append(stream: OutputStream, text: string): void {
+    if (text === "") {
+      return;
+    }
+    if (this.last === null || this.last.stream !== stream || this.last.element !== this.root.lastElementChild) {
+      const element = create("span", "stream-" + stream);
+      this.root.append(element);
+      this.last = { stream, element };
+    }
+    this.last.element.append(text);
+    this.test = null;
+  }
+
+  /** Returns how to show a line of the tests' report, or null if it is another line. */
+  private reportLine(line: string): (() => void) | null {
+    const test = /^(ok {4}|FAIL {2})(.+)$/.exec(line);
+    if (test !== null) {
+      const failed = test[1] === "FAIL  ";
+      return () => this.addTest(test[2] as string, failed);
+    }
+    const counts = /^(?:(\d+) of |All )(\d+) tests? passed\.$/.exec(line);
+    if (counts !== null) {
+      return () => {
+        const all = Number(counts[2]);
+        this.tests = { passed: counts[1] === undefined ? all : Number(counts[1]), all };
+        this.root.append(create("div", "test-summary " + (this.tests.passed === all ? "ok" : "failed"), line));
+      };
+    }
+    if (this.test !== null && line === "") {
+      // The empty line at the end of the report.
+      return () => undefined;
+    }
+    if (this.test?.failed && line.startsWith(DETAIL_INDENT)) {
+      return () => this.addDetail(line.slice(DETAIL_INDENT.length));
+    }
+    return null;
+  }
+
+  private addTest(name: string, failed: boolean): void {
+    // Only the first failed test is unfolded.
+    const isFirst = this.root.querySelector(".test.failed") === null;
+    const element = create(failed ? "details" : "div", "test " + (failed ? "failed" : "ok"));
+    element.toggleAttribute("open", failed && isFirst);
+    const mark = create("span", "test-mark", failed ? "✗" : "✓");
+    mark.setAttribute("role", "img");
+    mark.setAttribute("aria-label", failed ? "failed:" : "passed:");
+    const heading = failed ? create("summary") : element;
+    heading.append(mark, create("span", "test-name", name));
+    if (failed) {
+      element.append(heading);
+    }
+    this.root.append(element);
+    this.test = { element, failed };
+    this.expected = null;
+  }
+
+  private addDetail(line: string): void {
+    const parent = this.test?.element as HTMLElement;
+    const value = /^ {2}(expected|got) +(.*)$/.exec(line);
+    if (value?.[1] === "expected") {
+      this.expected = value[2] as string;
+      return;
+    }
+    if (value !== null && this.expected !== null) {
+      parent.append(comparison(this.expected, value[2] as string));
+      this.expected = null;
+      return;
+    }
+    const detail = create("div", "test-detail");
+    detail.append(...this.withLinks(line.trimStart(), /^line (\d+)/));
+    parent.append(detail);
+    const explanation = explain(line);
+    if (explanation !== null) {
+      parent.append(explanationView(explanation));
+    }
+  }
+
+  /** Returns how to show a line of an error message that refers to the program, or null. */
+  private messageLine(line: string): (() => void) | null {
+    const heading = /^(error|warning|help|note)\b/.exec(line);
+    if (heading !== null) {
+      this.isError = heading[1] === "error";
+    }
+    const place = /main\.(?:py", line |rs:)(\d+)/;
+    const explanation = explain(line);
+    const isNew = explanation !== null && !this.explained.has(explanation);
+    const isFirstError = heading?.[1] === "error" && this.firstError === null;
+    if (!place.test(line) && !isNew && !isFirstError) {
+      return null;
+    }
+    return () => {
+      const element = create("span", "stream-stderr");
+      element.append(...this.withLinks(line, place), "\n");
+      this.root.append(element);
+      if (isFirstError) {
+        this.firstError = element;
+      }
+      if (isNew) {
+        this.explained.add(explanation);
+        this.root.append(explanationView(explanation));
+      }
+    };
+  }
+
+  /** The text as nodes. The number that `pattern` finds becomes a link. */
+  private withLinks(text: string, pattern: RegExp): Node[] {
+    const match = pattern.exec(text);
+    if (match === null) {
+      return [document.createTextNode(text)];
+    }
+    const line = Number(match[1]);
+    if (this.isError) {
+      this.errors.add(line);
+    }
+    const end = match.index + match[0].length;
+    const start = /line \d+$/.test(match[0]) ? end - ("line " + match[1]).length : match.index;
+    const link = create("button", "line-link", text.slice(start, end));
+    link.type = "button";
+    link.title = "Show this line";
+    link.addEventListener("click", () => this.onLine(line));
+    return [document.createTextNode(text.slice(0, start)), link, document.createTextNode(text.slice(end))];
+  }
+}
+
+function explanationView(explanation: string): HTMLElement {
+  const element = create("div", "explanation");
+  explanation.split("`").forEach((text, index) => {
+    element.append(index % 2 === 0 ? text : create("code", "", text));
+  });
+  return element;
+}

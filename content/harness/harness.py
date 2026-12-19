@@ -9,7 +9,7 @@ class CheckFailed(Exception):
 
 def check_equal(what, actual, expected):
     if actual != expected:
-        raise CheckFailed(f"{what}: expected {expected!r}, got {actual!r}")
+        raise CheckFailed(f"{what}:\n  expected {expected!r}\n  got      {actual!r}")
 
 
 def check_raises(what, error, action):
@@ -24,11 +24,10 @@ def describe_failure(error):
     # Skip the frame of run_tests. The next one is the test.
     frames = traceback.extract_tb(error.__traceback__)[1:]
     if isinstance(error, CheckFailed):
-        return [str(error), f"  line {frames[0].lineno}"]
-    # Show the innermost calls.
-    lines = [f"{type(error).__name__}: {error}"]
-    lines += [f"  line {frame.lineno}, in {frame.name}" for frame in frames[-5:]]
-    return lines
+        return str(error).split("\n") + [f"  line {frames[0].lineno}"]
+    # Show the innermost calls, but a line that calls itself only once.
+    calls = dict.fromkeys(f"  line {frame.lineno}, in {frame.name}" for frame in frames[-5:])
+    return [f"{type(error).__name__}: {error}", *calls]
 
 
 def run_tests(tests):

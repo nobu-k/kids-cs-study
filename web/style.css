@@ -388,6 +388,33 @@ textarea {
   display: flex;
 }
 
+.code {
+  position: relative;
+}
+
+.line-mark {
+  position: absolute;
+  top: calc(var(--line) * 1.45em);
+  right: 0;
+  left: 0;
+  height: 1.45em;
+  pointer-events: none;
+}
+
+.exercise .line-mark {
+  top: calc(0.5rem + var(--line) * 1.45em);
+}
+
+.line-mark.error {
+  border-left: 3px solid var(--error);
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+}
+
+.line-mark.shown {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 .code pre {
   margin: 0;
   font: inherit;
@@ -527,6 +554,200 @@ textarea {
   font-size: 0.9rem;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.test {
+  padding: 0.1rem 0;
+}
+
+.test-mark {
+  display: inline-block;
+  width: 1.5rem;
+  font-weight: 600;
+}
+
+.test.ok .test-mark,
+.test-summary.ok {
+  color: var(--ok);
+}
+
+.test.failed .test-mark,
+.test-summary.failed {
+  color: var(--error);
+}
+
+.test summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.test summary::-webkit-details-marker {
+  display: none;
+}
+
+.test summary::after {
+  content: " ▸";
+  color: var(--muted);
+}
+
+.test[open] summary::after {
+  content: " ▾";
+}
+
+.test.failed .test-name {
+  font-weight: 600;
+}
+
+.test-detail,
+.comparison {
+  margin-left: 1.5rem;
+}
+
+.explanation {
+  width: fit-content;
+  margin: 0.3rem 0;
+  padding: 0.4rem 0.75rem;
+  border-left: 3px solid var(--warning);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  white-space: normal;
+}
+
+.test .explanation {
+  margin-left: 1.5rem;
+}
+
+.explanation code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.test-summary {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.line-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+}
+
+.comparison {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  white-space: normal;
+}
+
+.comparison .scroll {
+  overflow-x: auto;
+}
+
+.comparison table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.comparison th {
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: normal;
+  text-align: center;
+}
+
+.comparison th[scope="row"] {
+  padding-right: 0.5rem;
+  text-align: right;
+}
+
+.comparison td {
+  min-width: 2.2em;
+  height: 2em;
+  padding: 0 0.4em;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  text-align: center;
+  white-space: pre;
+}
+
+.comparison td.wrong,
+.comparison mark.wrong {
+  border-color: var(--error);
+  background: color-mix(in srgb, var(--error) 18%, var(--bg));
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.comparison td.missing {
+  border-style: dashed;
+  background: none;
+}
+
+.comparison td.more {
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.comparison .texts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.1rem 0.75rem;
+}
+
+.comparison .name,
+.comparison figcaption {
+  color: var(--muted);
+}
+
+.comparison .value {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comparison mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ok) 18%, var(--bg));
+  color: var(--fg);
+}
+
+.side-by-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+}
+
+.side-by-side figure {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.side-by-side p {
+  margin: 0.5rem 0;
+}
+
+.comparison svg {
+  display: block;
+  width: 24rem;
+  max-width: 100%;
+}
+
+.comparison summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.comparison details pre {
+  overflow-x: auto;
+  margin: 0.25rem 0;
 }
 
 .stream-stderr {

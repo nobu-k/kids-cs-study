@@ -171,6 +171,17 @@ js_test(
     env = {"LESSONS": "$(rootpath //content:lessons)"},
 )
 
+# Tests how the output of programs is shown.
+js_test(
+    name = "output_test",
+    data = [
+        ":ts",
+        "//:node_modules/jsdom",
+        "//:package_json",
+    ],
+    entry_point = "testing/output_test.mjs",
+)
+
 # Tests how the output of measurements is read.
 js_test(
     name = "measurements_test",

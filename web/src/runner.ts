@@ -51,7 +51,7 @@ export interface Runner {
 }
 
 export function exitSummary(exitCode: number | null): string {
-  return exitCode === null ? "terminated" : "exit code " + exitCode;
+  return exitCode === null ? "terminated" : exitCode === 0 ? "finished" : "ended with exit code " + exitCode;
 }
 
 export function stoppedResult(durationMs: number): RunResult {

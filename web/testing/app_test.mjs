@@ -9,7 +9,9 @@ test("a student solves a section", async () => {
   assert.ok(page.text("#lesson-title").startsWith("push"));
   assert.ok(page.isVisible("#animation"));
 
-  assert.match(await page.run(), /FAIL {2}/);
+  assert.match(await page.run(), /0 of \d+ tests passed/);
+  assert.match(page.text("#status"), /^0 of \d+ tests passed/);
+  assert.equal(page.all("#output .test.failed").length, page.all("#output .test").length);
   assert.equal(page.isVisible("#solved"), false);
   assert.equal(page.all("nav a.solved").length, 0);
 
@@ -18,6 +20,33 @@ test("a student solves a section", async () => {
   assert.match(page.text("#solved"), /Solved!.*Next: pop/);
   assert.equal(page.all("nav a.solved").length, 1);
   assert.match(page.text("#progress"), /^1 of /);
+});
+
+test("a failed test shows the difference and leads to its lines", async () => {
+  const page = await openPage("#section=vector/push");
+  const marks = () => page.all("#program .line-mark.error").length;
+  const code = sectionOf("vector/push").answer.python;
+
+  page.enter("#editor", code.replace("= value", "= 5"));
+  await page.run();
+  const wrong = page.all("#output .comparison td.wrong").map((cell) => cell.textContent);
+  assert.ok(wrong.length > 0 && wrong.every((text) => text === "5"), String(wrong));
+  assert.equal(marks(), 0);
+  const tests = page.find("#program details.tests");
+  assert.equal(tests.open, false);
+  page.click("#output .test.failed .line-link");
+  assert.equal(tests.open, true);
+  assert.equal(page.all("#program .tests .line-mark.shown").length, 1);
+
+  page.enter("#editor", code.replace("= value", "= valeu"));
+  assert.match(await page.run(), /NameError: name 'valeu' is not defined/);
+  assert.equal(marks(), 1);
+  page.enter("#editor", code);
+  assert.equal(marks(), 0);
+
+  page.enter("#editor", code.replace("= value", "= = value"));
+  assert.match(await page.run(), /SyntaxError/);
+  assert.equal(marks(), 1);
 });
 
 test("code and progress are there again after a reload", async () => {
