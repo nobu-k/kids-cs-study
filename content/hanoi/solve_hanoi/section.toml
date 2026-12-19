@@ -1,3 +1,8 @@
 title = "solve_hanoi: watch the solution"
 summary = "The complete solution, step by step."
 needs = ["new_towers", "can_move", "move_disk", "find_moves"]
+hints = [
+    "Create the towers, and get the moves from `find_moves`, from peg 0 to peg 2 with peg 1 as the spare one.",
+    "Store a **copy** of the towers at the beginning and after each move. Without a copy, all entries would be the same towers, and show the last situation.",
+]
+animation = "hanoi"

@@ -1,2 +1,8 @@
 title = "find_moves: let recursion do the work"
 summary = "Finding the moves themselves."
+hints = [
+    "For 0 disks, return an empty list. Otherwise the result consists of three parts, one after the other.",
+    "The middle part is a single move: (source, target). The other two parts are the results of recursive calls with `count - 1`.",
+    "In the first call, the smaller tower goes from the source to the spare peg. In the second one, it goes from the spare peg to the target. The table shows the arguments.",
+]
+animation = "hanoi"

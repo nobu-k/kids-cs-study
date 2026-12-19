@@ -1,2 +1,6 @@
 title = "can_move: the rules"
 summary = "Checking whether a move is allowed."
+hints = [
+    "There are three cases: the source is empty, the target is empty, or both have a disk on top.",
+    "The top of a stack is its last element. In the third case, the disk that moves must be smaller than the one on the target.",
+]

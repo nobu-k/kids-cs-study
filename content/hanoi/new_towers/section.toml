@@ -1,2 +1,5 @@
 title = "new_towers: set up the puzzle"
 summary = "Planning the solution, and choosing a data structure."
+hints = [
+    "The first stack contains the numbers from `count` down to 1. The other two are empty.",
+]

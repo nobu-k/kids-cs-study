@@ -1,2 +1,7 @@
 title = "count_moves: think before you move"
 summary = "How many moves does a tower with n disks need?"
+hints = [
+    "For 0 disks, the answer is 0. This is the case in which the recursion stops.",
+    "For n disks: the smaller tower moves twice, and the largest disk once. So the number is twice the number for n - 1 disks, plus 1.",
+]
+animation = "hanoi"
