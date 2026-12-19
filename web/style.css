@@ -1063,6 +1063,10 @@ textarea {
   overflow-wrap: anywhere;
 }
 
+.steps-picture {
+  overflow-x: auto;
+}
+
 .steps-picture svg {
   display: block;
   width: 100%;

@@ -7,6 +7,9 @@ import { testTitle } from "../lessons.js";
 import { drawStep } from "./drawing.js";
 import type { Step, Trace, Value } from "./trace.js";
 
+/** Wide pictures can be scrolled instead of being too small to read. */
+const MIN_SCALE = 0.6;
+
 export interface StepViewHandlers {
   /** Called with the line that comes next, or null when the steps are closed. */
   onLine(line: number | null): void;
@@ -65,7 +68,8 @@ export class StepView {
     this.frames = trace.steps.map((step, index) => drawStep(step, trace.steps[index - 1] ?? null));
     this.pictureBox.hidden = this.frames.every((frame) => frame.shapes.length === 0);
     if (!this.pictureBox.hidden) {
-      this.picture.prepare(this.frames.filter((frame) => frame.shapes.length > 0));
+      const frames = this.frames.filter((frame) => frame.shapes.length > 0);
+      this.picture.prepare(frames, MIN_SCALE);
     }
     this.root.hidden = false;
     this.controls.load(Math.max(1, trace.steps.length));

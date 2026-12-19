@@ -51,8 +51,11 @@ export class Picture {
     this.element.append(defs, this.slotLayer, this.linkLayer, this.shapeLayer);
   }
 
-  /** Removes everything, and makes room for what `frames` show. */
-  prepare(frames: Frame[]): void {
+  /**
+   * Removes everything, and makes room for what `frames` show. The picture shrinks to
+   * the width of its parent, but not below the scale `minScale`.
+   */
+  prepare(frames: Frame[], minScale = 0): void {
     window.cancelAnimationFrame(this.request);
     for (const layer of [this.slotLayer, this.linkLayer, this.shapeLayer]) {
       layer.replaceChildren();
@@ -63,6 +66,7 @@ export class Picture {
     this.element.setAttribute("viewBox", [box.x, box.y, box.width, box.height].join(" "));
     // Do not enlarge small pictures.
     this.element.style.maxWidth = box.width * 1.15 + "px";
+    this.element.style.minWidth = box.width * minScale + "px";
   }
 
   /** Shows a frame. The shapes need `duration` milliseconds to move to their new places. */
