@@ -1,0 +1,6 @@
+title = "escape_time: an endless picture"
+summary = "One line of mathematics, and a whole world inside."
+hints = [
+    "Begin with `a = 0` and `b = 0`. In each round, calculate both new numbers from the old ones.",
+    "If `a·a + b·b` is greater than 4 after round `i`, the point has escaped: return `i`. If it has not after `limit` rounds, return `limit`.",
+]

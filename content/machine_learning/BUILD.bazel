@@ -1,0 +1,20 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "machine_learning",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "nearest",
+        "vote",
+        "share_correct",
+        "recognize",
+        "nearest_center",
+        "move_centers",
+        "mean_error",
+        "improve",
+        "fires",
+        "learn",
+        "exactly_one",
+    ],
+)

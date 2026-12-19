@@ -1,0 +1,8 @@
+title = "rotate: turn around"
+summary = "Sine and cosine, finally good for something."
+needs = ["draw_line"]
+hints = [
+    "Copy the two formulas, with `math.cos(angle)` and `math.sin(angle)` in Python, and `angle.cos()` and `angle.sin()` in Rust.",
+    "Use the **old** `x` and `y` in both formulas. If you change `x` first, the second one is wrong.",
+]
+animation = "graphics-rotate"

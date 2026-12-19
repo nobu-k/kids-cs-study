@@ -1,0 +1,19 @@
+title = "fill_area: the paint bucket"
+summary = "A search in a graph, with paint."
+needs = ["draw_disk"]
+hints = [
+    "Remember the old color of the first cell. Only cells with this color are painted. If it is the new color already, there is nothing to do.",
+    "Keep a stack with positions, beginning with the first one. Take one away. If it is outside the canvas or has another color, skip it.",
+    "Otherwise paint it, and put its four neighbors on the stack.",
+]
+animation = "graphics-fill"
+
+[[questions]]
+question = "Why does the bucket need no set for the visited cells, unlike the search in a graph?"
+choices = [
+    "A visited cell has the new color, so it is recognized",
+    "Every cell is visited several times",
+    "The stack removes cells that appear twice",
+    "There are no circles in a picture",
+]
+explanation = "The color itself is the mark. That is why you must stop at once if both colors are the same."

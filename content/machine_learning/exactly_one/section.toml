@@ -1,0 +1,18 @@
+title = "exactly_one: why networks have layers"
+summary = "What one neuron cannot do, three can."
+needs = ["fires"]
+hints = [
+    "One neuron can answer “at least one of both”: the weights 1 and 1, and a bias that lets it fire from a sum of 1, such as -0.5.",
+    "Another one can answer “both”: the same weights, but a bias such as -1.5.",
+    "The third neuron gets these two answers as its inputs. It should fire if the first one is 1 and the second one is 0: use the weights 1 and -1, and the bias -0.5.",
+]
+
+[[questions]]
+question = "What makes large networks so powerful?"
+choices = [
+    "Each layer works with what the layer before it has found out",
+    "They have no bias",
+    "They store all examples",
+    "Each neuron can draw curved borders",
+]
+explanation = "The first layers of a network for pictures find edges, the next ones eyes and ears, and the last ones a cat."

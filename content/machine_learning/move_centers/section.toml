@@ -1,0 +1,19 @@
+title = "move_centers: find the groups"
+summary = "Two simple steps, again and again."
+needs = ["nearest_center"]
+hints = [
+    "For each center: collect the points that belong to it, with `nearest_center`. Always use the **old** centers for this.",
+    "The new center is the average of the x values and the average of the y values of these points.",
+    "If a center has no points, it stays where it is. Otherwise you would divide by zero.",
+]
+animation = "learning-centers"
+
+[[questions]]
+question = "When is this method finished?"
+choices = [
+    "When the centers do not move anymore",
+    "After as many rounds as there are points",
+    "When every point has its own center",
+    "When all centers are at the same place",
+]
+explanation = "The result depends on the first guess. So people often try it several times and take the best one. The method is called *k-means*."

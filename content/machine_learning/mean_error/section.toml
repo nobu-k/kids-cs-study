@@ -1,0 +1,17 @@
+title = "mean_error: how wrong is a line?"
+summary = "Before you can improve something, you have to measure it."
+hints = [
+    "For a point `(x, y)`, the line says `a * x + b`. The error is the difference to `y`.",
+    "Square each error, add them all up, and divide by the number of points.",
+]
+animation = "learning-error"
+
+[[questions]]
+question = "Why is the error squared?"
+choices = [
+    "So that errors in both directions count, and large ones count more",
+    "So that the result is a whole number",
+    "So that the line becomes curved",
+    "So that the calculation is faster",
+]
+explanation = "Without the square, an error of +5 and one of -5 would add up to 0, as if nothing were wrong."

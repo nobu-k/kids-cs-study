@@ -1,0 +1,7 @@
+title = "fires: a single neuron"
+summary = "The building block of every neural network."
+hints = [
+    "Multiply each input by its weight, and add everything up. Do not forget the bias.",
+    "Return 1 if the sum is greater than 0, and 0 otherwise.",
+]
+animation = "learning-neuron"

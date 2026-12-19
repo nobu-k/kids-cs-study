@@ -1,0 +1,6 @@
+title = "nearest_center: groups without names"
+summary = "Learning without a teacher begins with a guess."
+hints = [
+    "Go through the positions of the centers, and find the one with the smallest distance to the point.",
+    "Return its **position** in the list, not the center itself.",
+]

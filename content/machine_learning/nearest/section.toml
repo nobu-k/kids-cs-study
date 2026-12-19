@@ -1,0 +1,18 @@
+title = "nearest: ask the most similar example"
+summary = "The simplest program that learns."
+show_baseline = true
+hints = [
+    "The square of the distance between two points is `(x1 - x2)² + (y1 - y2)²`. You need no root to compare distances.",
+    "Find the example with the smallest one. In Python, `min` has a parameter `key`. In Rust, compare with `min_by` and `total_cmp`.",
+]
+animation = "learning-nearest"
+
+[[questions]]
+question = "What does this program do while it is learning?"
+choices = [
+    "It only stores the examples",
+    "It calculates the average of the examples",
+    "It writes rules about the examples",
+    "It removes wrong examples",
+]
+explanation = "All the work happens when somebody asks. Later, you will meet programs that work hard while they learn, and then answer quickly."

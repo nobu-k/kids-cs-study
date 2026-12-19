@@ -1,0 +1,18 @@
+title = "brightness: light and shadow"
+summary = "A disk becomes a ball."
+needs = ["hit_ball", "rotate"]
+hints = [
+    "Multiply the components with the same name, and add up the three products. This is called the *dot product*.",
+    "If the sum is negative, the light comes from behind: the point is in the shadow, so return 0.",
+]
+animation = "graphics-light"
+
+[[questions]]
+question = "A surface faces the sun directly, and another one only at an angle of 60 degrees. How bright is the second one?"
+choices = [
+    "Half as bright, because cos(60°) is 0.5",
+    "A third as bright, because 60 is a third of 180",
+    "Just as bright",
+    "Completely dark",
+]
+explanation = "The same light is spread over twice the area. For the same reason, it is colder in winter."

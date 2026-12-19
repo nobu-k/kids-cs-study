@@ -1,0 +1,19 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "graphics",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "fill_rectangle",
+        "draw_line",
+        "draw_disk",
+        "fill_area",
+        "mix",
+        "rotate",
+        "project",
+        "hit_ball",
+        "brightness",
+        "escape_time",
+    ],
+)

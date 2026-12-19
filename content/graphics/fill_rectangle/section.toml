@@ -1,0 +1,18 @@
+title = "fill_rectangle: the first picture"
+summary = "A screen is nothing but a table of colors."
+show_baseline = true
+hints = [
+    "Use two loops: one for the rows from `top` to `top + height - 1`, and one for the columns from `left` to `left + width - 1`.",
+    "The cell is `canvas[y][x]`: first the row, then the column.",
+]
+animation = "graphics-rectangle"
+
+[[questions]]
+question = "A screen has 1920 times 1080 dots, and shows 60 pictures per second. How many dots have to be calculated in a second?"
+choices = [
+    "About 124 million",
+    "About 2 million",
+    "About 180,000",
+    "About 1 billion",
+]
+explanation = "That is why computers have a special processor for it, with thousands of small cores: the graphics card."

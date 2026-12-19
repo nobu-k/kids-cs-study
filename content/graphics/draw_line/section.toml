@@ -1,0 +1,18 @@
+title = "draw_line: from here to there"
+summary = "Which dots are on a line?"
+hints = [
+    "How many steps do you need? The larger one of the two distances: `steps = max(abs(x1 - x0), abs(y1 - y0))`. So the line has no gaps.",
+    "After `i` steps, the position is `x0 + (x1 - x0) * i / steps`, and the same for y.",
+    "The result is usually not a whole number. Round it to find the cell. Be careful: if both ends are the same, `steps` is 0. Use at least 1.",
+]
+animation = "graphics-line"
+
+[[questions]]
+question = "Why must the number of steps be the **larger** one of the two distances?"
+choices = [
+    "Otherwise, the line would have gaps",
+    "Otherwise, the line would be too long",
+    "Otherwise, the line would be crooked",
+    "Otherwise, the program would never stop",
+]
+explanation = "With 10 columns and 3 rows, three steps would draw only 4 dots."

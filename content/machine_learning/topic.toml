@@ -1,0 +1,4 @@
+title = "Machine learning"
+summary = "Programs that learn from examples instead of rules."
+part = "Pictures and learning"
+after = ["graphics"]

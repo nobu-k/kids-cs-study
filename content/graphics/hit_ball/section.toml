@@ -1,0 +1,8 @@
+title = "hit_ball: look along a ray"
+summary = "How films calculate their pictures."
+hints = [
+    "Calculate `b` and `c` as in the text: products of the same components, added up.",
+    "If `b·b - c` is negative, the ray misses the ball: return `None`.",
+    "Otherwise, the first point where it enters the ball is at `b - sqrt(b·b - c)`.",
+]
+animation = "graphics-ray"

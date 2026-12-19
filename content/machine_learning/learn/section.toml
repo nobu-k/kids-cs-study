@@ -1,0 +1,17 @@
+title = "learn: from its mistakes"
+summary = "The neuron finds its weights on its own."
+needs = ["fires"]
+hints = [
+    "The error is `target - fires(weights, bias, inputs)`. It is 1, 0 or -1.",
+    "Add `error * input` to each weight, and the error to the bias. If the answer was right, the error is 0 and nothing changes.",
+]
+
+[[questions]]
+question = "The neuron answers 1, but the right answer is 0. One of the inputs is 3. What happens to its weight?"
+choices = [
+    "It becomes smaller by 3",
+    "It becomes larger by 3",
+    "It becomes 0",
+    "It does not change",
+]
+explanation = "The error is -1. So the next time, this input will excite the neuron less."

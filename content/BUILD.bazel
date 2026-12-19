@@ -52,6 +52,8 @@ course(
         "//content/database",
         "//content/b_tree",
         "//content/distributed",
+        "//content/graphics",
+        "//content/machine_learning",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

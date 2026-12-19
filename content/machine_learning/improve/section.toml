@@ -1,0 +1,19 @@
+title = "improve: always downhill"
+summary = "How nearly all of today's artificial intelligence learns."
+needs = ["mean_error"]
+hints = [
+    "For each point, calculate the error `a * x + b - y`. Add `error * x` to `slope_a`, and `error` to `slope_b`.",
+    "Divide both by the number of points, and multiply by 2.",
+    "Then go a small step in the opposite direction: the new `a` is `a - rate * slope_a`, and the same for `b`.",
+]
+animation = "learning-descent"
+
+[[questions]]
+question = "What happens if the steps (the rate) are far too large?"
+choices = [
+    "It jumps over the lowest place, and the error becomes larger and larger",
+    "It finds the best line at once",
+    "The line no longer changes",
+    "The points move",
+]
+explanation = "Try it: change the rate in the test. With tiny steps, on the other hand, it takes forever."

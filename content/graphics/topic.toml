@@ -1,0 +1,4 @@
+title = "Computer graphics"
+summary = "From a single dot to a ball in the light. All pictures are drawn by your code."
+part = "Pictures and learning"
+after = ["queue"]

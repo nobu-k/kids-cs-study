@@ -1,0 +1,16 @@
+title = "mix: a little bit of both"
+summary = "The most useful formula of computer graphics."
+hints = [
+    "If `part` is 0, the result is `first`. If it is 1, the result is `second`. For 0.5, it is in the middle.",
+    "Begin with `first`, and add a part of the way to `second`: the whole way is `second - first`.",
+]
+
+[[questions]]
+question = "An animation moves a window from x = 100 to x = 500. Where is it after a quarter of the time?"
+choices = [
+    "200",
+    "125",
+    "300",
+    "225",
+]
+explanation = "`mix(100, 500, 0.25)` is 100 + 400 · 0.25. With the same formula, colors, sizes and positions change smoothly."

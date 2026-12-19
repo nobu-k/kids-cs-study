@@ -1,0 +1,18 @@
+title = "project: the third dimension"
+summary = "What is far away looks smaller. That is all."
+needs = ["rotate", "draw_line"]
+hints = [
+    "Divide `x` and `y` by `z`, and multiply them by `zoom`.",
+    "A point that is twice as far away appears only half as far from the middle.",
+]
+animation = "graphics-project"
+
+[[questions]]
+question = "Two rails run away from you, always 1.5 m apart. Why do they meet at the horizon in a picture?"
+choices = [
+    "Their distance is divided by a larger and larger z",
+    "The rails really come closer",
+    "The picture is too small for them",
+    "The earth is round",
+]
+explanation = "In the picture, the distance is `1.5 · zoom / z`. For a very large z, it is nearly 0."
