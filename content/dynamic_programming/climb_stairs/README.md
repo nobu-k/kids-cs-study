@@ -1,34 +1,40 @@
-You climb a staircase, and with each stride you take either one or two steps. In how many different
-ways can you reach the top?
+With the memo, the question for 5 steps has to wait for those for 4 and 3, and these wait for smaller ones.
+The **first answers** that get finished are always the smallest ones.
 
-```text
-3 steps:   1 + 1 + 1     1 + 2     2 + 1          3 ways
-```
-
-Think about your **last** stride. If it was a single step, you came from step n - 1. If it was a
-double step, you came from step n - 2. There is no other possibility, so
-
-```text
-ways(n) = ways(n - 1) + ways(n - 2)
-```
-
-### Why recursion is a bad idea here
-
-A function that calls itself twice would be right, but for 50 steps you would wait for a very long
-time: it solves the same small problems again and again.
-
-### Algorithm
-
-Go the other way round: begin with the smallest staircase and work your way up. This idea is called
-**dynamic programming**: fill in a table, so that each answer follows from earlier ones, and
-calculate each of them only once.
+So you can also go the other way round, without recursion: begin with the smallest staircase and work your
+way up. Write the answers into a **table**. When you get to a number, the two answers that it needs are
+there already.
 
 ```text
 steps   0   1   2   3   4   5
 ways    1   1   2   3   5   8
+                    ^   ^   ^
+                    3 + 5 = 8
 ```
+
+To solve each small problem only once and to use its answer again is called **dynamic programming**,
+with a memo or with a table.
 
 ### Your task
 
-Write `climb_stairs`. For 0 steps there is one way: do nothing. Press **Measure** when your code
-passes the tests, and compare it with the recursive function.
+Write `climb_stairs` with a loop. Let the table grow from the answers for 0 and 1 steps up to the
+one for `steps`.
+
+Press **Measure** when your code passes the tests, and compare all three functions.
+
+### Memo or table?
+
+| | Recursion with a memo | Loop with a table |
+|---|---|---|
+| Direction | from the top down | from the bottom up |
+| Order of the answers | comes by itself | you have to find it |
+| Calculates | only what is needed | every entry |
+| Large inputs | many calls wait for each other | no problem |
+
+Many people find the rule first and write it as recursion with a memo. If it has to be faster, they turn it
+into a loop.
+
+### Cost
+
+Both take O(n). But the loop can do with less memory: it never needs more than the last two answers. Can
+you write it without a list?

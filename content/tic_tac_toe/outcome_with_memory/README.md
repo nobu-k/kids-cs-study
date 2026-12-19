@@ -14,7 +14,7 @@ The function of the last section does the whole work again each time. From the e
 
 Write every result down: a **hash map** with the board as the key and its outcome as the value.
 Before you calculate something, look whether you know it already. This method is called
-**memoization**, and it is the basis of *dynamic programming*.
+**memoization**, as in [climb_with_memo](dynamic_programming/climb_with_memo/).
 
 It works here because the result depends on nothing but the board.
 

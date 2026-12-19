@@ -1,0 +1,19 @@
+title = "fewest_with_memo: coins from the top down"
+summary = "Recursion with a memo, all on your own."
+needs = ["fewest_for"]
+hints = [
+    "First the memo: if it has an answer for `amount`, return it. This is also the easy case, because the memo knows the amount 0 from the beginning.",
+    "Then do the same as in `fewest_for`: try each coin that is not too large as the last one. But ask for the rest with a call: `fewest_with_memo(coins, amount - coin, memo)`.",
+    "At the end, store the best number in the memo, and return it. Store it also if it is `None`. Otherwise impossible amounts are calculated again and again.",
+]
+animation = "dynamic_programming/fewest_with_memo"
+
+[[questions]]
+question = "Some amounts cannot be paid, and the answer is `None`. Should the memo store that, too?"
+choices = [
+    "Yes, otherwise it is calculated again each time",
+    "No, because there is no answer to store",
+    "No, because it would overwrite a better answer",
+    "Yes, but only for the largest amount",
+]
+explanation = "“It is impossible” is an answer like any other, and it can take just as long to find out."

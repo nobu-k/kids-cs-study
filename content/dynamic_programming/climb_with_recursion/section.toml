@@ -1,0 +1,17 @@
+title = "climb_with_recursion: think about the last stride"
+summary = "Counting the ways up a staircase with a rule that is easy to find."
+hints = [
+    "The rule says what to do: two calls, and the sum of their results. But for 1 step, the second call would ask for -1 steps. So which cases must be answered without a call?",
+    "For 0 steps and for 1 step, the answer is 1.",
+]
+animation = "dynamic_programming/climb_with_recursion"
+
+[[questions]]
+question = "A recursive function for the ways up a staircase calls itself for the last one or two steps. Why is it so slow?"
+choices = [
+    "It calculates the same results again and again",
+    "Recursion needs a lot of memory",
+    "The numbers get too large",
+    "It also tries many ways that do not end at the top",
+]
+explanation = "There are only n different questions. If you remember their answers, each one is calculated only once."

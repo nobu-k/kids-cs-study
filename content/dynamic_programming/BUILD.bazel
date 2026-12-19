@@ -5,11 +5,15 @@ topic(
     # Students work on the sections in this order. Change it freely: the code that
     # a section builds on is provided even if its own section comes later.
     sections = [
+        "climb_with_recursion",
+        "climb_with_memo",
         "climb_stairs",
         "fewest_for",
+        "fewest_with_memo",
         "fewest_coins",
         "chosen_coins",
         "best_with_item",
+        "best_with_memo",
         "best_values",
         "packed_items",
         "fewest_changes",

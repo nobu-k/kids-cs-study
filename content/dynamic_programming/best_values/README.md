@@ -1,5 +1,6 @@
-`best_with_item` decides about one item, if it knows the best values without it. Those come from the items
-before. So add the items **one after the other**, and write a row for each of them:
+With the memo, you began with all items. Now go from the bottom up, with **loops**: begin without items, add
+them **one after the other**, and write a row for each of them. So the best values without an item are
+always there when `best_with_item` needs them.
 
 ```text
 capacity          0   1   2   3   4   5

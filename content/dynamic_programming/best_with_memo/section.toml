@@ -1,0 +1,19 @@
+title = "best_with_memo: a question with two numbers"
+summary = "The knapsack with recursion, and a memo with pairs as keys."
+hints = [
+    "Without items, the value is 0. That is the easy case. Then look into the memo. The key is the pair `(count, capacity)`.",
+    "The item to decide about is `items[count - 1]`. If you leave it, the answer is `best_with_memo(items, count - 1, capacity, memo)`.",
+    "If it is not too heavy, you can also take it. You get its value, and the best value of the other items with the capacity `capacity - weight`.",
+    "The larger number is the answer. Store it in the memo with the same key, and return it.",
+]
+animation = "dynamic_programming/best_with_memo"
+
+[[questions]]
+question = "A recursive function has three parameters: a list that is always the same, and two numbers that change. What is the key of its memo?"
+choices = [
+    "The pair of the two numbers",
+    "The first number, because it changes more often",
+    "The sum of the two numbers",
+    "The list",
+]
+explanation = "The key must contain everything that the answer depends on. With the sum, different questions would get the same answer."

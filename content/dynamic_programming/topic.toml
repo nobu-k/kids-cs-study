@@ -1,4 +1,4 @@
 title = "Dynamic programming"
-summary = "Solving a problem by filling in a table, one small answer after the other."
+summary = "Solving each small problem only once: with recursion and a memo, or with a loop and a table."
 part = "Algorithms"
-after = ["vector"]
+after = ["recursion", "vector", "hash_map"]

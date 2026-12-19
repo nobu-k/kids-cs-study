@@ -1,0 +1,18 @@
+title = "climb_with_memo: write the answers down"
+summary = "Memoization: two small additions that save centuries."
+hints = [
+    "The program asks the same questions again and again. If you had all answers on a sheet of paper, when would you look at it, and when would you write on it?",
+    "Before you calculate: if `steps` is in the memo, return the answer from there. In Python, `steps in memo` asks for it. In Rust, `memo.get(&steps)` returns `Some` with a reference to the answer.",
+    "After you have calculated: put the sum into a variable, store it with `memo[steps] = ways` (Rust: `memo.insert(steps, ways)`), and then return it.",
+]
+animation = "dynamic_programming/climb_with_memo"
+
+[[questions]]
+question = "Memoization stores the results of a function. For which functions is that right?"
+choices = [
+    "The same input always gives the same result",
+    "The function calls itself at least twice",
+    "The result is a small number",
+    "The function is never called twice with the same input",
+]
+explanation = "The function may not depend on anything else, such as the time, a random number, or a variable that changes. And it only helps if the same inputs come again."

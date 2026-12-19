@@ -1,9 +1,6 @@
-`fewest_for` finds the answer for an amount if it knows the answers for **all smaller ones**. Where do
-they come from?
-
-You could ask for them with recursion. But then the same amounts would be calculated again and again, as
-for the stairs. So go the other way around: begin with the smallest amount, and write
-each answer into a **table**. When you get to an amount, all smaller ones are there already.
+With the memo, you began with the whole amount and asked for smaller ones. Now go the other way around, with
+a **loop**: begin with the smallest amount, and write each answer into a **table**. When you get to an amount,
+all smaller ones are there already, just as `fewest_for` needs them.
 
 ```text
 amount   0   1   2   3   4   5   6

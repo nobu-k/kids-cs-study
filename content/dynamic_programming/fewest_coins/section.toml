@@ -1,5 +1,5 @@
 title = "fewest_coins: fill in the table"
-summary = "From the smallest amount to the largest one."
+summary = "The coins once more, from the bottom up."
 needs = ["fewest_for"]
 hints = [
     "The table begins with `[0]`, because the amount 0 needs no coins.",

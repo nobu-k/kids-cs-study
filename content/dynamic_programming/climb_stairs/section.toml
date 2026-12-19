@@ -1,5 +1,6 @@
-title = "climb_stairs: use what you know already"
-summary = "Counting the ways up a staircase, without counting anything twice."
+title = "climb_stairs: from the bottom up"
+summary = "The same answers, with a loop and a table."
+needs = ["climb_with_recursion", "climb_with_memo"]
 hints = [
     "Create a list with the answers for 0 and 1 steps, which are both 1. Then append the answer for 2, 3 and so on, up to `steps`.",
     "Each new answer is the sum of the last two in the list. The result is the entry at index `steps`. Make sure that it is also right for 0 steps.",
@@ -7,11 +8,11 @@ hints = [
 animation = "climb-stairs"
 
 [[questions]]
-question = "A recursive function for the ways up a staircase calls itself for the last one or two steps. Why is it so slow?"
+question = "Both are dynamic programming: recursion with a memo, and a loop with a table. What is an advantage of the loop?"
 choices = [
-    "It calculates the same results again and again",
-    "Recursion needs a lot of memory",
-    "The numbers get too large",
-    "It also tries many ways that do not end at the top",
+    "No calls wait for each other, so a large input is no problem",
+    "It calculates fewer answers",
+    "You need not think about the order of the answers",
+    "It also works if the rule is wrong for small inputs",
 ]
-explanation = "There are only n different questions. If you remember their answers, each one is calculated only once."
+explanation = "Python stops a program with more than about 1000 calls inside each other. The advantage of the memo: the order comes by itself, and only answers that are needed are calculated."

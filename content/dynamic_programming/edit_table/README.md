@@ -25,3 +25,9 @@ Write `edit_table`. It returns the table as a list of rows.
 ### Cost
 
 For words with m and n letters, the table has (m + 1) · (n + 1) entries, so the cost is O(m · n).
+
+### With a memo
+
+This works with recursion and a memo, too. What would be the key? A question is "how far are the first i
+letters of `a` from the first j letters of `b`", so it is the pair `(i, j)`. The loop is the better choice
+here: nearly all entries are needed, and for long texts, too many calls would wait for each other.
