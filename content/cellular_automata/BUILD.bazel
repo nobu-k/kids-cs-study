@@ -1,0 +1,14 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "cellular_automata",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "next_cell",
+        "next_row",
+        "count_neighbors",
+        "next_generation",
+        "small_start",
+    ],
+)

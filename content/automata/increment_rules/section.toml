@@ -1,0 +1,8 @@
+title = "increment_rules: program a Turing machine"
+summary = "Adding 1 with nothing but a tape."
+needs = ["step"]
+hints = [
+    "Think of adding 1 to 1011 by hand: you begin on the right, and as long as there is a 1, it becomes a 0 and you carry 1 to the left.",
+    "State `\"a\"`: move to the right over all digits. When you find the empty cell, go one step back to the left, and change to the state `\"b\"`. That makes three rules.",
+    "State `\"b\"`: a 1 becomes a 0, and you move on to the left in the same state. A 0 or an empty cell becomes a 1, and the work is done: change to a state without rules, like `\"end\"` (in Rust `'e'`).",
+]

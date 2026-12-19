@@ -1,0 +1,7 @@
+title = "next_cell: eight cases"
+summary = "A whole world that fits into one number."
+hints = [
+    "The three cells are the digits of a binary number: `4 · left + 2 · middle + right`. The result is between 0 and 7.",
+    "Now you need the digit of `rule` at this position: shift it to the right with `>>`, and look at the last bit with `& 1`. (Or divide by a power of 2, and take the remainder.)",
+]
+animation = "cells-rule"

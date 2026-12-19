@@ -1,0 +1,8 @@
+title = "small_start: five cells conquer the world"
+summary = "A riddle: find a tiny pattern that grows."
+needs = ["next_generation"]
+hints = [
+    "Just try some patterns, and watch what happens. You will not find it by thinking alone. Nobody can predict this game without playing it.",
+    "Five cells in a row, a cross or an L are not enough. Try patterns that fit into a square of 3 by 3 cells, and are not symmetric.",
+    "The famous one is called *R-pentomino*. Its rows are `.##`, `##.` and `.#.`.",
+]

@@ -1,0 +1,17 @@
+title = "next_row: pictures out of nothing"
+summary = "Order and chaos from the same eight bits."
+needs = ["next_cell"]
+hints = [
+    "Call `next_cell` for each position `i`, with the cells at `i - 1`, `i` and `i + 1`.",
+    "The row is a ring: the left neighbor of the first cell is the last one, and the other way around. The remainder `% len(row)` helps. In Rust, write `i + n - 1`, because the numbers must not become negative.",
+]
+
+[[questions]]
+question = "Rule 110 is very famous. What was proved about it?"
+choices = [
+    "It can calculate everything that a computer can",
+    "It never repeats itself",
+    "It always ends with an empty row",
+    "It is the fastest of all rules",
+]
+explanation = "Eight bits are enough for a computer. It would be a very slow one, though."

@@ -1,0 +1,18 @@
+title = "step: the Turing machine"
+summary = "One more part, and the machine can do everything."
+hints = [
+    "Read the symbol at the current position: `tape.get(position, \"_\")`. Empty cells are not in the dictionary.",
+    "Look up the pair of the state and the symbol in the rules. If there is no rule, return `False`.",
+    "Otherwise write the new symbol to the same position. Then move, and change the state.",
+]
+animation = "automata-turing"
+
+[[questions]]
+question = "Your laptop can do more than a Turing machine, can it not?"
+choices = [
+    "No, it is only much faster",
+    "Yes, because it has more memory",
+    "Yes, because it has several processors",
+    "No, but only because it has no tape",
+]
+explanation = "Every program of every known computer can also run on a Turing machine. Its tape is even better: it never ends."

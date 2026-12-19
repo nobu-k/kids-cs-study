@@ -1,0 +1,17 @@
+title = "next_states: in several states at once"
+summary = "Trying everything, without going back."
+hints = [
+    "Begin with an empty set for the result.",
+    "For each of the current states, look up where the character leads. This is a list of states, and it may be missing: then there is no way. Add all of them to the result.",
+]
+animation = "automata-next-states"
+
+[[questions]]
+question = "Why is this faster than trying the possibilities one after the other?"
+choices = [
+    "Equal situations are merged, because a state is in the set only once",
+    "The text is read several times",
+    "It only follows the best possibility",
+    "The states are sorted",
+]
+explanation = "With n characters and s states, there are at most n · s situations. Going back and trying again can need exponentially many steps."

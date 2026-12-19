@@ -1,0 +1,19 @@
+title = "matches: as often as you like"
+summary = "The star: zero, one or many times."
+hints = [
+    "Is the second character of the pattern a star? Then there are two possibilities, and one of them has to work.",
+    "First possibility: the star stands for nothing. Skip both characters of the pattern, and keep the text.",
+    "Second possibility: the first character of the text fits. Take it away, but keep the whole pattern, because the star can match even more.",
+    "Without a star, it is the same as in the last section.",
+]
+animation = "automata-matches"
+
+[[questions]]
+question = "Which of these texts does `ab*c` match?"
+choices = [
+    "ac",
+    "abab",
+    "abcc",
+    "bc",
+]
+explanation = "The star belongs only to the `b` before it, and it also allows zero of them."

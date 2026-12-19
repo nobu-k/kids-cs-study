@@ -1,0 +1,4 @@
+title = "Life in a grid"
+summary = "Tiny rules for single cells, and surprising pictures."
+part = "Pictures and learning"
+after = ["maze"]

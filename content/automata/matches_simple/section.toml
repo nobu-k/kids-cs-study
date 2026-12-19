@@ -1,0 +1,7 @@
+title = "matches_simple: patterns"
+summary = "The first half of a search with patterns."
+hints = [
+    "If the pattern is empty, only the empty text matches. If the text is empty but the pattern is not, it does not match.",
+    "Compare the first character of both. A dot in the pattern matches every character.",
+    "If the first ones match, the rest of the pattern has to match the rest of the text: call the function again.",
+]

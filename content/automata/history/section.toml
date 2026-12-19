@@ -1,0 +1,7 @@
+title = "history: the busy beaver"
+summary = "Eight rules, and nobody would guess what they do."
+needs = ["step"]
+hints = [
+    "Begin with `Machine(\"A\", \"\")`, a machine with an empty tape.",
+    "Repeat `step` as long as it returns `True`. After each step, add a row with the symbols from `-size` to `size`. Empty cells may be missing in the dictionary: use `get` with `\"_\"`.",
+]

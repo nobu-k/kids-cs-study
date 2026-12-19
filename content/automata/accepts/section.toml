@@ -1,0 +1,18 @@
+title = "accepts: a machine with states"
+summary = "A table and a finger that points to the current state."
+hints = [
+    "The machine begins in the state `start`. Keep the current state in a variable.",
+    "For each character, look up the pair of the state and the character in the table. The result is the new state.",
+    "At the end, check whether the state is one of the accepting ones.",
+]
+animation = "automata-accepts"
+
+[[questions]]
+question = "An automaton with 10 states reads a text with a million characters. How much can it remember about the text?"
+choices = [
+    "Only which of the 10 states it is in",
+    "The last 10 characters",
+    "The whole text",
+    "The number of the characters",
+]
+explanation = "That is why it is so fast and needs no memory. And that is why it cannot check whether brackets match: for that, it would have to count."

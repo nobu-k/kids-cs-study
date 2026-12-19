@@ -1,0 +1,4 @@
+title = "What computers can do"
+summary = "The smallest machines that can decide something, and a question that no machine can answer."
+part = "Languages"
+after = ["recursion", "graph"]

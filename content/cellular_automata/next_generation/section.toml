@@ -1,0 +1,17 @@
+title = "next_generation: birth and death"
+summary = "Two rules, and the grid comes to life."
+needs = ["count_neighbors"]
+hints = [
+    "Build a **new** grid. If you change the old one while you are counting, the later cells see the wrong neighbors.",
+    "A cell is alive in the next generation if it has 3 living neighbors, or if it has 2 and is alive already.",
+]
+
+[[questions]]
+question = "Why must the new cells not be written into the old grid?"
+choices = [
+    "The cells that come later would count neighbors of the wrong generation",
+    "The grid would become larger",
+    "The edges would no longer be connected",
+    "It would take more time",
+]
+explanation = "All cells change at the same moment. So you always need the whole old generation."

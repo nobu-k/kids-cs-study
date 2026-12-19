@@ -1,0 +1,7 @@
+title = "count_neighbors: the Game of Life"
+summary = "Every cell has eight neighbors, also at the edge."
+hints = [
+    "Two loops go from one row above to one row below, and from one column to the left to one to the right. That makes nine cells. Leave out the cell itself.",
+    "Use the remainder for the rows and for the columns, as in the last section.",
+]
+animation = "cells-neighbors"

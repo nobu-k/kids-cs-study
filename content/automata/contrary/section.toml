@@ -1,0 +1,16 @@
+title = "run: a question without an answer"
+summary = "Why no program can tell whether a program stops."
+hints = [
+    "Ask `self.halts(self)` what it thinks about this very program.",
+    "Then do the opposite: if it says that the program stops, return `\"runs forever\"`. Otherwise return `\"stops\"`.",
+]
+
+[[questions]]
+question = "What follows from this for your daily work?"
+choices = [
+    "No tool can find every endless loop in every program",
+    "Programs with loops cannot be tested",
+    "Every program stops at some point",
+    "Endless loops cannot be interrupted",
+]
+explanation = "A tool can recognize many of them. But it must sometimes answer “I do not know”."
