@@ -21,6 +21,7 @@ course(
         "//content/graph_search",
         "//content/shortest_paths",
         "//content/union_find",
+        "//content/dynamic_programming",
         "//content/maze",
         "//content/word_ladder",
         "//content/sliding_puzzle",

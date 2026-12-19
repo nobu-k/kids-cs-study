@@ -1,0 +1,7 @@
+title = "climb_stairs: use what you know already"
+summary = "Counting the ways up a staircase, without counting anything twice."
+hints = [
+    "Create a list with the answers for 0 and 1 steps, which are both 1. Then append the answer for 2, 3 and so on, up to `steps`.",
+    "Each new answer is the sum of the last two in the list. The result is the entry at index `steps`. Make sure that it is also right for 0 steps.",
+]
+animation = "climb-stairs"
