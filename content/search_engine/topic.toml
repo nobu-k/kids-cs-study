@@ -1,0 +1,4 @@
+title = "Full-text search"
+summary = "Find a word in a million texts, and put the best texts first."
+part = "Databases"
+after = ["hash_map", "array_techniques"]

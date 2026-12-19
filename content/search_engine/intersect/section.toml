@@ -1,0 +1,16 @@
+title = "intersect: both words"
+summary = "Two fingers on two sorted lists."
+hints = [
+    "Compare the two numbers at `i` and `j`. If they are equal, the text contains both words.",
+    "Otherwise, move on in the list with the **smaller** number.",
+]
+animation = "search_engine/intersect"
+
+[[questions]]
+question = "Three words have lists with 10, 5000 and a million numbers. Which two do you intersect first?"
+choices = [
+    "The two shortest",
+    "The two longest",
+    "It makes no difference",
+]
+explanation = "After the first step, at most 10 numbers remain. So the long list is compared with only 10."

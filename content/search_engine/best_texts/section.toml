@@ -1,0 +1,7 @@
+title = "best_texts: the first page"
+summary = "Nobody looks at the second one."
+hints = [
+    "Keep only texts with a score greater than 0.",
+    "Sort by the score, greatest first. If two are equal, the smaller number comes first: the key `(-score, number)` does both.",
+]
+animation = "search_engine/best_texts"

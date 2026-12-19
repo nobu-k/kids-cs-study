@@ -1,0 +1,7 @@
+title = "build_index: from the word to the texts"
+summary = "Like the index at the end of a book."
+hints = [
+    "For each word, the index has a list of the numbers of its texts.",
+    "If a word is twice in the same text, the number should be in the list only once. It is enough to look at the last element.",
+]
+animation = "search_engine/build_index"

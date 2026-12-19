@@ -1,0 +1,16 @@
+title = "score: which text fits best?"
+summary = "Rare words say more than common ones."
+hints = [
+    "The weight of a word is `log2(texts / found_in)`. Use `math.log2` in Python and `.log2()` in Rust.",
+    "Add up `times · weight` for all words of the question.",
+]
+animation = "search_engine/score"
+
+[[questions]]
+question = "You search for \"the hobbit\". Why does the word \"the\" hardly change the order of the results?"
+choices = [
+    "It is in almost all texts, so its weight is nearly 0",
+    "It is too short",
+    "Search engines delete all short words",
+]
+explanation = "The logarithm of 1 is 0. No list of unimportant words is necessary."

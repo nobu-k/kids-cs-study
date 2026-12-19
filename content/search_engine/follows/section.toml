@@ -1,0 +1,7 @@
+title = "follows: exactly these words in this order"
+summary = "The index also knows the place."
+hints = [
+    "A phrase begins at `place` if the second word is at `place + 1`.",
+    "Go through the places of the first word, and keep those for which this is true. A set makes the search fast.",
+]
+animation = "search_engine/follows"

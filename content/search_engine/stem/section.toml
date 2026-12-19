@@ -1,0 +1,16 @@
+title = "stem: whale and whales"
+summary = "Cut off the ending."
+hints = [
+    "Go through the endings in the given order. The first one that fits is cut off.",
+    "The rest must have at least three letters. Otherwise, look at the next ending.",
+]
+animation = "search_engine/stem"
+
+[[questions]]
+question = "A search engine with stemming finds \"university\" if you search for \"universe\". Why?"
+choices = [
+    "Both words are reduced to the same stem",
+    "Both have the same meaning",
+    "It ignores the end of all texts",
+]
+explanation = "Strong rules find more texts, but also wrong ones. It is a compromise."

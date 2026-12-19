@@ -1,0 +1,7 @@
+title = "words: cut a text into words"
+summary = "The computer sees only letters."
+hints = [
+    "Make all letters small first: `text.lower()` or `text.to_lowercase()`.",
+    "Everything that is not a letter or a digit separates words. In Python, replace such characters by spaces, then use `split()`. In Rust, `split` takes a function, and the empty parts have to go.",
+]
+animation = "search_engine/words"
