@@ -6,6 +6,7 @@ rust_library(
         "src/annotated.rs",
         "src/language.rs",
         "src/lib.rs",
+        "src/pages.rs",
         "src/topic.rs",
     ],
     crate_name = "content_bundler",
@@ -36,10 +37,23 @@ rust_binary(
     ],
 )
 
+rust_binary(
+    name = "page_generator",
+    srcs = ["src/pages_main.rs"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":content_bundler_lib",
+        "@crates//:anyhow",
+        "@crates//:clap",
+        "@crates//:serde_json",
+    ],
+)
+
 rustfmt_test(
     name = "rustfmt_test",
     targets = [
         ":content_bundler",
         ":content_bundler_lib",
+        ":page_generator",
     ],
 )

@@ -1,6 +1,7 @@
 //! Builds the course content from its sources.
 //!
 //! * [`build_bundle`] creates `lessons.json`, which the web UI loads.
+//! * [`pages::pages`] creates the page of each section from `lessons.json`.
 //! * [`topic::Topic::program`] assembles the program of one section, which is what
 //!   the UI runs. Bazel uses it to test each section's starter code and solution.
 //!
@@ -21,6 +22,7 @@ use crate::topic::{Harness, Question, Segment, Topic, Variant, split_description
 
 pub mod annotated;
 pub mod language;
+pub mod pages;
 pub mod topic;
 
 /// Version of the `lessons.json` format (checked by the web UI).

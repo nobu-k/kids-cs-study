@@ -41,8 +41,27 @@ scope.addEventListener("fetch", (event) => {
   const isFile = SITE_FILES.some((file) => new URL(file, scope.registration.scope).href === withoutParameters(request.url));
   if (request.method === "GET" && isFile) {
     event.respondWith(load(request));
+  } else if (request.mode === "navigate" && isSection(request.url)) {
+    event.respondWith(fetch(request).catch(sectionPage));
   }
 });
+
+/** Whether this is the address of a section or of a topic, such as <site>/vector/push/. */
+function isSection(url: string): boolean {
+  const { scope: top } = scope.registration;
+  return url.startsWith(top) && /^[a-z0-9_]+(\/[a-z0-9_]+)?\/?$/.test(withoutParameters(url).slice(top.length));
+}
+
+/** The page of any section, for when the server cannot be reached. They differ only in their <head>. */
+async function sectionPage(): Promise<Response> {
+  const cache = await caches.open(CACHE);
+  const start = await cache.match(scope.registration.scope);
+  if (start === undefined) {
+    return Response.error();
+  }
+  const page = (await start.text()).replace('<base href="./" />', '<base href="' + scope.registration.scope + '" />');
+  return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
 
 async function load(request: Request): Promise<Response> {
   const cache = await caches.open(CACHE);

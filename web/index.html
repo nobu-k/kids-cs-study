@@ -2,8 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- The pages of the sections have another base, see //tools/content_bundler:src/pages.rs. -->
+    <base href="./" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>cs-study</title>
+    <meta name="description" content="Computer science in small programs" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app/main.js"></script>
@@ -11,7 +14,7 @@
   <body>
     <header class="site-header">
       <button id="menu" type="button" class="menu" aria-controls="sidebar" aria-expanded="false">☰ Sections</button>
-      <h1><a href="#">cs-study</a> <span class="subtitle">Computer science in small programs</span></h1>
+      <h1><a href="./">cs-study</a> <span class="subtitle">Computer science in small programs</span></h1>
       <span id="progress" class="progress"></span>
       <span id="mode" class="mode-badge">Detecting environment...</span>
     </header>

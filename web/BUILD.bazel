@@ -3,6 +3,7 @@ load("@aspect_rules_js//js:defs.bzl", "js_library", "js_test")
 load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
 load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+load("@bazel_lib//lib:run_binary.bzl", "run_binary")
 load("@bazel_skylib//rules:native_binary.bzl", "native_binary")
 load("@tar.bzl", "mutate", "tar")
 
@@ -70,6 +71,26 @@ copy_to_directory(
     replace_prefixes = {"**/node_modules/pyodide/": ""},
 )
 
+# A page for each topic and each section, e.g. vector/push/index.html.
+run_binary(
+    name = "pages",
+    srcs = [
+        "index.html",
+        "//content:lessons",
+    ],
+    args = [
+        "--index",
+        "$(execpath index.html)",
+        "--lessons",
+        "$(execpath //content:lessons)",
+        "--out",
+        "$(@D)",
+    ],
+    mnemonic = "GeneratePages",
+    out_dirs = ["pages"],
+    tool = "//tools/content_bundler:page_generator",
+)
+
 # The complete static web site. It is deployed as is for the pure web version
 # and served by the local server (and its container image) for the local version.
 copy_to_directory(
@@ -80,6 +101,7 @@ copy_to_directory(
         "licenses.txt",
         "style.css",
         ":main_js",
+        ":pages",
         ":pyodide",
         ":python_worker_js",
         ":service_worker_js",
@@ -88,6 +110,7 @@ copy_to_directory(
     root_paths = [
         "content",
         "web",
+        "web/pages",
     ],
 )
 
@@ -233,7 +256,7 @@ js_test(
     entry_point = "testing/review_test.mjs",
 )
 
-# Tests that the list of files that work offline is complete.
+# Tests that the list of files that work offline is complete, and that each section has a page.
 js_test(
     name = "site_files_test",
     data = [

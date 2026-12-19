@@ -141,13 +141,28 @@ pub fn wait_until_ready(address: &str, timeout: Duration) -> Result<()> {
     }
 }
 
-/// Checks the static web site: page, scripts, lessons and the Pyodide runtime.
+/// Checks the static web site: pages, scripts, lessons and the Pyodide runtime.
 pub fn check_site(address: &str) -> Result<()> {
     let index = send(address, "GET", "/", &[], None)?;
     ensure!(index.status == 200, "GET / returned {}", index.status);
     ensure!(
         index.text().contains("app/main.js"),
         "index.html does not load app/main.js"
+    );
+
+    let section = send(address, "GET", "/vector/push/", &[], None)?;
+    ensure!(
+        section.status == 200 && section.text().contains("<base href=\"../../\" />"),
+        "GET /vector/push/ returned {}: {}",
+        section.status,
+        section.text()
+    );
+    let redirect = send(address, "GET", "/vector/push", &[], None)?;
+    ensure!(
+        redirect.header("location") == Some("/vector/push/"),
+        "GET /vector/push returned {} to {:?}",
+        redirect.status,
+        redirect.header("location")
     );
 
     let lessons = send(address, "GET", "/lessons.json", &[], None)?;

@@ -1,5 +1,5 @@
 Is a value in the vector, and where? Nothing is known about the order of the elements, so
-the only way to find out is to look at them one by one: the **linear search** of the topic Searching.
+the only way to find out is to look at them one by one: [linear search](searching/linear_search/).
 
 ```text
 index    0   1   2   3
@@ -19,8 +19,8 @@ compare with `*value`. A position that was found is returned as `Some(i)`.
 
 ### Cost
 
-O(n). If the value is missing, every element has to be checked. If the vector is sorted, binary search
-is much faster.
+O(n). If the value is missing, every element has to be checked. If the vector is sorted,
+[binary search](searching/binary_search/) is much faster.
 
 ### In standard libraries
 

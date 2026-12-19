@@ -680,7 +680,7 @@
           "FILE:@@//Cargo.lock 733111a6437bef32dfdcec8e94442a630cd972697daffbe641bfd7660763bb46",
           "FILE:@@//Cargo.toml 6f3066634d6b43134d1935c21864895c1fe788c9918d992bb117c082377974a2",
           "FILE:@@//server/Cargo.toml 1ae5cb13f4391a5410b5dc7f1196793e2d27554f1f8d395d2bd97612ebc61ac4",
-          "FILE:@@//tools/content_bundler/Cargo.toml 27ef17a2973ccc7ff44d7ef37d06472302ab1cb35fb59d44987109ece5248ac5",
+          "FILE:@@//tools/content_bundler/Cargo.toml 0c9890aeec9d47ceb553c921e96d2b2b40eddc73b92967c961c670b9b9f64f0e",
           "FILE:@@//tools/e2e/Cargo.toml 0792f7c3e17c0f810e3448e20bfff316a6df7979c1ee82a74faa6b8ed3a2bdf1",
           "FILE:@@//tools/section_test/Cargo.toml 8c4b87bdee8d9e0a8d5341c4cbaef5a0f6dfdca895b6feae9e145fd6ab3a1191"
         ],

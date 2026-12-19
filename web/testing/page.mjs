@@ -8,7 +8,8 @@ import { loadPyodide } from "pyodide";
 
 import { installHarness, runPython, tracePython } from "../src/python_exec.js";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+// Unlike browsers, jsdom applies a relative base again when the address changes.
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8").replace('<base href="./" />', '<base href="http://localhost/" />');
 const lessonsJson = readFileSync(process.env.LESSONS, "utf8");
 
 export const lessons = JSON.parse(lessonsJson);
@@ -57,9 +58,9 @@ class FakeWorker {
   }
 }
 
-/** Opens the app at `hash`. `stored` is what is in localStorage already. */
-export async function openPage(hash = "", stored = {}) {
-  const dom = new JSDOM(html, { url: "http://localhost/" + hash, pretendToBeVisual: true });
+/** Opens the app at an address such as "vector/push/". `stored` is what is in localStorage already. */
+export async function openPage(address = "", stored = {}) {
+  const dom = new JSDOM(html, { url: "http://localhost/" + address, pretendToBeVisual: true });
   const { window } = dom;
   for (const [key, value] of Object.entries(stored)) {
     window.localStorage.setItem(key, value);
@@ -144,7 +145,7 @@ class Page {
   }
 
   async open(path) {
-    this.window.location.hash = "#section=" + path;
+    this.click('#sidebar a[href="' + path + '/"]');
     const title = sectionOf(path).title;
     await this.until(() => this.text("#lesson-title") === title);
   }

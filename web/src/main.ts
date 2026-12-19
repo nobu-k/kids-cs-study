@@ -21,6 +21,7 @@ import { progress } from "./progress.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
 import { SqlRunner } from "./sql_runner.js";
 import { review } from "./review.js";
+import { changeAddress, currentPath, onLink } from "./router.js";
 import type { OutputSink, RunResult, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
 import { StepView } from "./steps/step_view.js";
@@ -240,10 +241,17 @@ class App {
   }
 
   private bindEvents(): void {
-    window.addEventListener("hashchange", () => {
-      this.showPlace();
+    window.addEventListener("popstate", () => this.turnPage());
+    onLink((path) => {
+      if (path !== "" && this.placeAt(path) === undefined) {
+        return false;
+      }
+      if (path !== currentPath()) {
+        changeAddress(path, "push");
+        this.turnPage();
+      }
       this.openMenu(false);
-      window.scrollTo(0, 0);
+      return true;
     });
     this.ui.menu.addEventListener("click", () => this.openMenu(!this.ui.sidebar.classList.contains("open")));
     this.ui.language.addEventListener("change", () => {
@@ -271,9 +279,22 @@ class App {
     return this.places.find((place) => place.path === path);
   }
 
-  /** Shows the section that the URL names, or the start page. */
+  /** Shows another page after the address has changed. */
+  private turnPage(): void {
+    this.showPlace();
+    this.openMenu(false);
+    window.scrollTo(0, 0);
+  }
+
+  /** Shows the section that the address names, or the start page. */
   private showPlace(): void {
-    const place = this.placeAt(new URLSearchParams(location.hash.slice(1)).get("section"));
+    const path = currentPath();
+    // The address of a topic leads to its first section.
+    const place = this.placeAt(path) ?? this.places.find(({ topic }) => topic.id === path);
+    const shown = place?.path ?? "";
+    if (shown !== path || location.hash !== "") {
+      changeAddress(shown, "replace");
+    }
     this.ui.home.hidden = place !== undefined;
     this.ui.lesson.hidden = place === undefined;
     if (place === undefined) {

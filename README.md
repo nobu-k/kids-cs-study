@@ -105,7 +105,7 @@ Pass server options as environment variables or as arguments after the image nam
 | `content/` | The course content: one package per topic, bundled into `lessons.json` |
 | `server/` | The local server (Rust, axum): serves the site and compiles/runs Rust code |
 | `docker/` | The container image (rules_oci) and its end-to-end test |
-| `tools/content_bundler/` | Builds `lessons.json` and assembles each section's program |
+| `tools/content_bundler/` | Builds `lessons.json` and the page of each section, and assembles each section's program |
 | `tools/section_test/` | Test driver for the Rust programs of the sections |
 | `tools/e2e/` | End-to-end checks shared by the server and image tests |
 
@@ -123,6 +123,11 @@ Pass server options as environment variables or as arguments after the image nam
   that records the variables and the objects they lead to. Then
   [drawing.ts](web/src/steps/drawing.ts) turns each step into a frame, like those of the
   animations.
+- Each section has its own address, e.g. `vector/push/`. The site contains a page for each of them
+  ([pages.rs](tools/content_bundler/src/pages.rs)), so the addresses work on any static host without
+  special rules. Inside the page, [router.ts](web/src/router.ts) only changes the address, and nothing
+  is loaded again. Every page has a `<base>` element, so all relative addresses begin at the top of the
+  site, which can be in any directory.
 - In the web version, a service worker ([service_worker.ts](web/src/service_worker.ts)) keeps a copy
   of the site. It is only used if the server cannot be reached, so updates arrive at once.
 - Rust is sent to `POST api/run`. The server compiles it with `rustc` (no Cargo,
@@ -191,7 +196,8 @@ There are two ways to make a section smaller:
 
 The description should be short, too: the build fails if more than 180 words are visible, without
 code and tables. It ends with `### Your task`. The headings that follow, such as `### Cost` or
-`### In standard libraries`, are folded on the page under "Good to know".
+`### In standard libraries`, are folded on the page under "Good to know". A link to another section
+looks like this: `[linear search](searching/linear_search/)`.
 
 Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
 visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all. Parts that

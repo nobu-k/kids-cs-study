@@ -2,12 +2,13 @@
 import { create } from "./dom.js";
 import type { Section, Topic } from "./lessons.js";
 import { progress } from "./progress.js";
+import { addressOf } from "./router.js";
 
 /** A section together with the topic it belongs to. */
 export interface Place {
   topic: Topic;
   section: Section;
-  /** Identifies the section in URLs and in localStorage. */
+  /** Identifies the section in addresses and in localStorage. */
   path: string;
 }
 
@@ -20,7 +21,7 @@ export function placesOf(topics: Topic[]): Place[] {
 /** A link to a section. */
 export function linkTo(place: Place, text: string): HTMLAnchorElement {
   const link = create("a", "", text);
-  link.href = "#section=" + place.path;
+  link.href = addressOf(place.path);
   return link;
 }
 
