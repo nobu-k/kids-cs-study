@@ -1,0 +1,8 @@
+title = "choose_rows: WHERE"
+summary = "Keep the rows that fulfil the condition."
+show_baseline = true
+hints = [
+    "Find the position of the column first: `table.columns.index(name)` in Python, `.position(…)` in Rust.",
+    "The operator is `=`, `<` or `>`. Compare the value of the row at this position, and keep the row if it is true.",
+]
+animation = "sql_engine/choose_rows"

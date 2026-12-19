@@ -1,0 +1,7 @@
+title = "sort_rows: ORDER BY"
+summary = "Sort the rows by one column."
+hints = [
+    "Sort by the value at the position of the column: `sorted(rows, key=…)` or `rows.sort_by(…)`.",
+    "For `descending`, turn the order around: `reverse=True` in Python, or compare `b` with `a` in Rust.",
+]
+animation = "sql_engine/sort_rows"

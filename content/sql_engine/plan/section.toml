@@ -1,0 +1,16 @@
+title = "plan: what comes first?"
+summary = "SQL is not executed in the order in which it is written."
+hints = [
+    "`ORDER_OF_STEPS` contains all clauses in the right order.",
+    "Keep those that are in `clauses`.",
+]
+animation = "sql_engine/plan"
+
+[[questions]]
+question = "Why can `WHERE` not use the result of `COUNT(*)`?"
+choices = [
+    "The rows are chosen before the groups are made",
+    "`WHERE` works only with texts",
+    "Because `COUNT` is a function",
+]
+explanation = "That is why SQL has a second word, `HAVING`, which chooses groups."

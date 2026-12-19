@@ -1,0 +1,7 @@
+title = "read_value: a number or a text?"
+summary = "´1815´ and ´'1815'´ are not the same."
+hints = [
+    "If the token begins with a quotation mark, the text is everything between the first and the last letter.",
+    "Otherwise, it is a number: `int(token)` or `token.parse()`.",
+]
+animation = "sql_engine/read_value"

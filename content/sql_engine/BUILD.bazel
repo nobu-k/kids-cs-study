@@ -1,0 +1,19 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql_engine",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "tokens",
+        "split_clauses",
+        "read_value",
+        "choose_rows",
+        "project",
+        "sort_rows",
+        "count_groups",
+        "join",
+        "plan",
+        "run",
+    ],
+)

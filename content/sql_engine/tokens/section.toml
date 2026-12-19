@@ -1,0 +1,7 @@
+title = "tokens: cut the query into pieces"
+summary = "First step: from letters to words."
+hints = [
+    "Look at the first letter of the rest. A quotation mark begins a text: it ends with the next quotation mark.",
+    "A word goes on as long as `is_word` is true. Everything else, such as `,` or `=`, is a piece of one letter.",
+]
+animation = "sql_engine/tokens"

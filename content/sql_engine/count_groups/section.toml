@@ -1,0 +1,7 @@
+title = "count_groups: GROUP BY"
+summary = "How many rows for each value?"
+hints = [
+    "Count in a map: the value of the column is the key.",
+    "Each pair of the map becomes a row with two values. Sort them by the first one.",
+]
+animation = "sql_engine/count_groups"

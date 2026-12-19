@@ -1,0 +1,8 @@
+title = "run: your database answers"
+summary = "Connect all parts."
+needs = ["tokens", "split_clauses", "read_value", "choose_rows", "project", "sort_rows", "count_groups", "join", "plan"]
+hints = [
+    "Cut the query into tokens, and the tokens into clauses. `plan` returns the steps.",
+    "Start with an empty table. For each step, call `apply(table, step, words, database)` with the words of this clause, and go on with the table that it returns.",
+]
+animation = "sql_engine/run"

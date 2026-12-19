@@ -1,0 +1,7 @@
+title = "join: JOIN … ON"
+summary = "Two tables become one."
+hints = [
+    "For each row of the left table, look at all rows of the right table.",
+    "If both values are equal, the new row is the left row, followed by the right row.",
+]
+animation = "sql_engine/join"

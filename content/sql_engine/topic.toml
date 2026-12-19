@@ -1,0 +1,4 @@
+title = "Your own SQL database"
+summary = "From the text of a query to its result: a small RDBMS in ten functions."
+part = "Databases"
+after = ["sql", "database", "calculator"]

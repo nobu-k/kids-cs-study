@@ -1,0 +1,7 @@
+title = "split_clauses: what belongs together?"
+summary = "Second step: from words to clauses."
+hints = [
+    "If the token is one of the `KEYWORDS`, a new clause begins: store an empty list under this word.",
+    "Otherwise, the token belongs to the current clause. Skip `,` and `BY`: nobody needs them anymore.",
+]
+animation = "sql_engine/split_clauses"

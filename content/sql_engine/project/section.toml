@@ -1,0 +1,7 @@
+title = "project: SELECT"
+summary = "Only the wanted columns, in the wanted order."
+hints = [
+    "Find the position of each name in `table.columns`.",
+    "A new row contains the values at these positions, in this order.",
+]
+animation = "sql_engine/project"
