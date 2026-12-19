@@ -1,0 +1,8 @@
+title = "find_and_shorten: clean up on the way"
+summary = "Path compression: a search that makes the next one faster."
+needs = ["find"]
+hints = [
+    "While you walk up, you do not know the root yet. So do it in two rounds: first find the root, then start again from the element and change the parents.",
+    "In the second round, remember the old parent before you overwrite it. Otherwise you cannot go on to it.",
+]
+animation = "path-compression"
