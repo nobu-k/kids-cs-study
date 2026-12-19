@@ -1,3 +1,7 @@
 title = "has_negative_cycle: ways without an end"
 summary = "When there is no shortest way at all."
 needs = ["relax", "bellman_ford"]
+hints = [
+    "`bellman_ford` returns the distances. Go through all edges once more, as in one of its rounds.",
+    "If `relax` returns True for any edge, there is a negative cycle. If it never does, there is none.",
+]

@@ -1,3 +1,9 @@
 title = "a_star: search in the direction of the goal"
 summary = "Finding the goal sooner with a good estimate."
 needs = ["relax"]
+hints = [
+    "Begin with your `dijkstra` again. The distances are calculated in the same way as before. Only the numbers in the heap are different: `distance + estimate`.",
+    "When a node is taken from the heap: ignore it if it has been visited. Otherwise mark it and add it to the list of visited nodes.",
+    "If this node is the goal, return its distance and the list. If the heap gets empty before, there is no way.",
+]
+animation = "a-star"

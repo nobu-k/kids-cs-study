@@ -1,3 +1,8 @@
 title = "path_length: add up the weights"
 summary = "Why the way with the fewest steps is not always the shortest."
 show_baseline = true
+hints = [
+    "The edges of the way lead from the first node to the second one, from the second one to the third one, and so on. A way with 4 nodes has 3 edges.",
+    "Go through the positions from 1 to the last one, and look up the weight of the edge from the node before. If there is no such edge, return None at once.",
+    "What is the length of a way with a single node? If you begin with 0, this is right without a special case.",
+]

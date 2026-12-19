@@ -1,2 +1,8 @@
 title = "all_distances: from everywhere to everywhere"
 summary = "Three loops that solve the whole problem."
+hints = [
+    "You need three loops: the stopover outside, then a, then b.",
+    "The way through the stopover has the length `table[a][stopover] + table[stopover][b]`. If one of the two entries is None, there is no such way.",
+    "Store it if there was no way from a to b before, or if the new one is shorter.",
+]
+animation = "all-distances"

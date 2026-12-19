@@ -1,3 +1,9 @@
 title = "dijkstra: always go on from the nearest node"
 summary = "The most famous algorithm for shortest ways."
 needs = ["relax"]
+hints = [
+    "Begin with the distance 0 for the start, None for all others, and a heap that contains the pair (0, start).",
+    "Take the smallest pair. If its distance is greater than the one in the list, ignore it. Otherwise call `relax` for each edge of the node.",
+    "`relax` returns whether the distance got better. If so, push a new pair for the target.",
+]
+animation = "dijkstra"

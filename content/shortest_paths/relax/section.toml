@@ -1,2 +1,8 @@
 title = "relax: is this way better?"
 summary = "The one step that all of these algorithms share."
+hints = [
+    "If the source has not been reached, its edge does not help anybody. Return False.",
+    "The new distance is the one of the source plus the weight of the edge.",
+    "Store it only if the target has not been reached yet or if its old distance is greater. If both are equal, nothing has improved.",
+]
+animation = "relax"

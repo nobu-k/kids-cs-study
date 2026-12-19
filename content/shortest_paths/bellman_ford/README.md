@@ -33,3 +33,5 @@ nodes that cannot be reached. Do not use more than n - 1 rounds; the next sectio
 
 O(n * e) for n nodes and e edges. This is much slower than Dijkstra's algorithm, so use it only if
 there are negative weights. You can stop earlier if a round has not improved anything.
+
+Press **Measure** to compare both algorithms. The graphs there have no negative weights.
