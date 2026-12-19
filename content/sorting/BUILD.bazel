@@ -10,5 +10,6 @@ topic(
         "merge_sort",
         "partition",
         "quicksort",
+        "counting_sort",
     ],
 )

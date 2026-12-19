@@ -1,0 +1,8 @@
+title = "counting_sort: no comparisons at all"
+summary = "Sorting small numbers by counting how often each occurs."
+needs = ["partition", "quicksort"]
+hints = [
+    "Create a list with `limit` counters that are all 0. The number itself is the index of its counter.",
+    "After counting, go through all possible numbers from 0 up to `limit` in order. Append each one as many times as its counter says. Numbers that do not occur are appended 0 times, so they need no special treatment.",
+]
+animation = "counting-sort"
