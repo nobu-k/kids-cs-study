@@ -902,6 +902,11 @@ textarea {
 }
 
 /* How long a test takes for inputs that get larger. */
+/* A picture should not be cut off. */
+.output:has(.pictures) {
+  max-height: none;
+}
+
 .pictures {
   max-width: 34rem;
   margin: 0.5rem 0 1rem 1.5rem;

@@ -20,6 +20,10 @@ const SPEEDS = [
   ["fast", 70, 0],
 ] as const;
 
+/** The largest size of a picture, in pixels. */
+const MAX_WIDTH = 480;
+const MAX_HEIGHT = 560;
+
 interface DrawnPicture {
   caption: string;
   rows: string[];
@@ -85,7 +89,7 @@ export class PicturesView {
     this.svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     this.svg.setAttribute("aria-label", picture.caption);
     // Small pictures get large cells, but no picture fills the whole page.
-    this.svg.style.width = Math.min(width * 24, 480) + "px";
+    this.svg.style.width = Math.min(width * Math.min(24, MAX_HEIGHT / height), MAX_WIDTH) + "px";
     this.svg.replaceChildren(...[...paths].map(([color, d]) => createSvg("path", { class: "cell-" + (color === "#" ? "ink" : color), d })));
     this.caption.textContent = picture.caption;
   }
