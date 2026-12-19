@@ -1,2 +1,7 @@
 title = "draw_path: show the way"
 summary = "From data back to a picture."
+hints = [
+    "Copy every row: `[list(row) for row in maze]` in Python, `maze.to_vec()` in Rust.",
+    "Leave out the first and the last cell of the way. Write a point into all others.",
+    "Then join the characters of each row, and join the rows with a line break.",
+]

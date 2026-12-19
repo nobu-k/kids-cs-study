@@ -1,2 +1,7 @@
 title = "open_neighbors: the graph in the maze"
 summary = "Calculating the edges instead of storing them."
+hints = [
+    "Write down the four candidates as a list of pairs, and check each of them in a loop.",
+    "There are three conditions: the row exists, the column exists, and the cell is not a wall. Check them in this order.",
+    "In Rust, calculate with `isize` or use `checked_sub`, `wrapping_sub` or `get`. `maze.get(row)` returns None for a row that does not exist.",
+]

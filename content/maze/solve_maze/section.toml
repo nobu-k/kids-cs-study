@@ -1,3 +1,9 @@
 title = "solve_maze: put it together"
 summary = "The complete solution, and a maze that is worth it."
 needs = ["parse_maze", "find_cell", "open_neighbors", "explore", "walk_back", "draw_path"]
+hints = [
+    "The picture above shows the order of the functions. The result of each one is the input of the next one.",
+    "`find_cell` is used twice: for S before the search, and for G after it.",
+    "`walk_back` returns None if there is no way. Return None then, too, and do not draw anything.",
+]
+animation = "maze-explore"

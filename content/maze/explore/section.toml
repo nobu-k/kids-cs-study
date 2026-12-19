@@ -1,3 +1,9 @@
 title = "explore: search the maze"
 summary = "Breadth-first search on the cells."
 needs = ["open_neighbors"]
+hints = [
+    "Begin with a map that only contains the start, with None as its value, and a queue with the start.",
+    "As long as the queue is not empty: take a cell from its front and look at its open neighbors.",
+    "If a neighbor is not a key of the map yet, store the current cell as its previous one, and add the neighbor to the queue.",
+]
+animation = "maze-explore"

@@ -1,2 +1,7 @@
 title = "walk_back: from the goal to the start"
 summary = "Turning the result of the search into a way."
+hints = [
+    "If the goal is not a key of the map, there is no way. Check this first.",
+    "Add the current cell to the list and go to its previous one, until there is none. The start is the last cell that you add.",
+]
+animation = "maze-walk-back"
