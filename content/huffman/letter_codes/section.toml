@@ -1,0 +1,6 @@
+title = "letter_codes: read the tree"
+summary = "Walking through a tree, and remembering the way."
+hints = [
+    "There are two kinds of nodes. In Python, `isinstance(tree, Leaf)` tells you which one it is. In Rust, use `match`.",
+    "If it is a leaf, the way is the code of its letter. If it is a branch, call the function for both sides. The way to the left side has one more 0, and the way to the right side has one more 1.",
+]

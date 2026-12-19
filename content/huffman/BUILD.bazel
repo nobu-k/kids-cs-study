@@ -7,5 +7,6 @@ topic(
     sections = [
         "count_letters",
         "build_tree",
+        "letter_codes",
     ],
 )
