@@ -1,0 +1,16 @@
+title = "RANK: who is first?"
+summary = "And what happens if two are equal."
+hints = [
+    "Inside of the brackets, say in which order the rows are ranked: `OVER (ORDER BY pages DESC)`.",
+    "`RANK() OVER (ORDER BY pages DESC)`",
+]
+animation = "sql_windows/book_ranks"
+
+[[questions]]
+question = "Two runners are second. Which place does `RANK()` give to the next one?"
+choices = [
+    "4",
+    "3",
+    "2",
+]
+explanation = "Three runners were faster. `DENSE_RANK()` would say 3."

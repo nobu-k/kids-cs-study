@@ -1,0 +1,16 @@
+title = "REFERENCES: no link into the void"
+summary = "The database watches over the connections."
+hints = [
+    "`book_id INTEGER NOT NULL REFERENCES book (id)`",
+    "The table has three columns: `id`, `book_id` and `member_id`. The last two refer to other tables.",
+]
+animation = "sql_design/reservations"
+
+[[questions]]
+question = "Where should it be checked that an order belongs to an existing customer?"
+choices = [
+    "In the database, with a foreign key",
+    "Only in the program that creates the order",
+    "Nowhere, because it cannot happen",
+]
+explanation = "Several programs, scripts and people change the same data. The rule in the database holds for all of them."

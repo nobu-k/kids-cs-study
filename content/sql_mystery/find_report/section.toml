@@ -1,0 +1,8 @@
+title = "The report"
+summary = "What has happened on that day?"
+show_baseline = true
+hints = [
+    "Choose the rows of `report` with the right day and the right place.",
+    "`WHERE day = '2024-05-17' AND place = 'museum'`",
+]
+animation = "sql_mystery/find_report"

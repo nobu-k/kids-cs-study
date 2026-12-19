@@ -1,0 +1,7 @@
+title = "CREATE TABLE: a new table"
+summary = "Columns, types, and what may be missing."
+hints = [
+    "The columns stand in brackets, with commas between them: name, type, rules.",
+    "`CREATE TABLE room (id INTEGER PRIMARY KEY, name TEXT NOT NULL, seats INTEGER);`",
+]
+animation = "sql_design/create_table"

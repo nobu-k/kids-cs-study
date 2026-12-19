@@ -1,0 +1,14 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql_windows",
+    # Students work on the sections in this order. Change it freely.
+    sections = [
+        "share_of_all",
+        "book_ranks",
+        "longest_of_genre",
+        "visitors_so_far",
+        "change_of_day",
+        "smooth",
+    ],
+)

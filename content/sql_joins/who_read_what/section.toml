@@ -1,0 +1,7 @@
+title = "JOIN, twice: three tables"
+summary = "A table that connects two others."
+hints = [
+    "Begin with `loan`, and join `member` and `book` to it.",
+    "`FROM loan JOIN member ON member.id = loan.member_id JOIN book ON book.id = loan.book_id`",
+]
+animation = "sql_joins/who_read_what"

@@ -1,0 +1,16 @@
+title = "CREATE INDEX: do not read everything"
+summary = "The most important way to make a database fast."
+hints = [
+    "`CREATE INDEX name ON table (column);`",
+    "`CREATE INDEX view_user ON page_view (user);`",
+]
+animation = "sql_design/find_user"
+
+[[questions]]
+question = "Why not create an index for each column?"
+choices = [
+    "Every change of the table has to change all indexes",
+    "A table can have only one index",
+    "Queries would return other results",
+]
+explanation = "An index makes reading faster and writing slower."

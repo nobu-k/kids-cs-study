@@ -1,0 +1,7 @@
+title = "CREATE VIEW: save a question"
+summary = "A table that is always up to date."
+hints = [
+    "Join `loan`, `book` and `member`, and keep the rows with `returned IS NULL`.",
+    "`CREATE VIEW open_loan AS SELECT title, name FROM loan JOIN … WHERE returned IS NULL;`",
+]
+animation = "sql_design/open_loans"

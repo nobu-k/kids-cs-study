@@ -1,0 +1,23 @@
+-- @test all members
+-- @expect
+-- name | …
+-- Ana  | 3
+-- Ben  | 3
+-- Cem  | 1
+-- Dora | 2
+-- Emil | 1
+-- Fay  | 2
+-- Gil  | 0
+
+-- @test another Ana
+INSERT INTO member VALUES (8, 'Ana', 'Rome', 2024, 2);
+-- @expect
+-- name | …
+-- Ana  | 3
+-- Ben  | 3
+-- Cem  | 1
+-- Dora | 2
+-- Emil | 1
+-- Fay  | 2
+-- Gil  | 0
+-- Ana  | 0

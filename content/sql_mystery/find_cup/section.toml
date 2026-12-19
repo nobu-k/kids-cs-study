@@ -1,0 +1,7 @@
+title = "Where is the cup?"
+summary = "From hand to hand."
+hints = [
+    "The first query is written already: it contains the thief.",
+    "The second one follows the bag: `SELECT handover.to_id FROM handover JOIN holder ON handover.from_id = holder.id`.",
+]
+animation = "sql_mystery/find_cup"

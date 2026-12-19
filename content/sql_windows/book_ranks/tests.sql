@@ -1,0 +1,33 @@
+-- @test all books
+-- @expect
+-- title                           | pages | …
+-- War and Peace                   | 1225  | 1
+-- Anna Karenina                   | 864   | 2
+-- The Mysterious Island           | 723   | 3
+-- Emma                            | 474   | 4
+-- The War of the Worlds           | 287   | 5
+-- Frankenstein                    | 280   | 6
+-- Around the World in Eighty Days | 252   | 7
+-- Persuasion                      | 249   | 8
+-- Kokoro                          | 248   | 9
+-- Botchan                         | 184   | 10
+-- Beowulf                         | 120   | 11
+-- The Time Machine                | 118   | 12
+
+-- @test two books with the same length
+INSERT INTO book VALUES (13, 'Twin of Emma', NULL, 'novel', 2000, 474);
+-- @expect
+-- title                           | pages | …
+-- War and Peace                   | 1225  | 1
+-- Anna Karenina                   | 864   | 2
+-- The Mysterious Island           | 723   | 3
+-- Emma                            | 474   | 4
+-- Twin of Emma                    | 474   | 4
+-- The War of the Worlds           | 287   | 6
+-- Frankenstein                    | 280   | 7
+-- Around the World in Eighty Days | 252   | 8
+-- Persuasion                      | 249   | 9
+-- Kokoro                          | 248   | 10
+-- Botchan                         | 184   | 11
+-- Beowulf                         | 120   | 12
+-- The Time Machine                | 118   | 13

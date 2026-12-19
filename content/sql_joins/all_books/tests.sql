@@ -1,0 +1,33 @@
+-- @test all twelve books
+-- @expect
+-- title                           | name
+-- Emma                            | Jane Austen
+-- Persuasion                      | Jane Austen
+-- Around the World in Eighty Days | Jules Verne
+-- The Mysterious Island           | Jules Verne
+-- Frankenstein                    | Mary Shelley
+-- The Time Machine                | H. G. Wells
+-- The War of the Worlds           | H. G. Wells
+-- Botchan                         | Natsume Soseki
+-- Kokoro                          | Natsume Soseki
+-- War and Peace                   | Leo Tolstoy
+-- Anna Karenina                   | Leo Tolstoy
+-- Beowulf                         | NULL
+
+-- @test one more unknown author
+INSERT INTO book VALUES (13, 'Gilgamesh', NULL, 'poem', NULL, 96);
+-- @expect
+-- title                           | name
+-- Emma                            | Jane Austen
+-- Persuasion                      | Jane Austen
+-- Around the World in Eighty Days | Jules Verne
+-- The Mysterious Island           | Jules Verne
+-- Frankenstein                    | Mary Shelley
+-- The Time Machine                | H. G. Wells
+-- The War of the Worlds           | H. G. Wells
+-- Botchan                         | Natsume Soseki
+-- Kokoro                          | Natsume Soseki
+-- War and Peace                   | Leo Tolstoy
+-- Anna Karenina                   | Leo Tolstoy
+-- Beowulf                         | NULL
+-- Gilgamesh                       | NULL

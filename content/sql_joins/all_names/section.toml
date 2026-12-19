@@ -1,0 +1,7 @@
+title = "UNION: one below the other"
+summary = "Two results become one list."
+hints = [
+    "Write one query for the authors and one for the members, with `UNION ALL` between them.",
+    "The second column is a text: `SELECT name, 'author' AS kind FROM author`.",
+]
+animation = "sql_joins/all_names"

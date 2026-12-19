@@ -1,0 +1,16 @@
+title = "WITH RECURSIVE: invitations of invitations"
+summary = "SQL can repeat something, too."
+hints = [
+    "The first query is written already: it finds those whom Ana has invited.",
+    "The second one finds the members whom somebody in `found` has invited: `FROM member JOIN found ON member.invited_by = found.id`.",
+]
+animation = "sql_joins/family_tree"
+
+[[questions]]
+question = "When does `WITH RECURSIVE` stop?"
+choices = [
+    "When a round finds no new rows",
+    "After as many rounds as the table has rows",
+    "Never, so it needs `LIMIT`",
+]
+explanation = "`UNION` drops rows that are known already. So it ends even if the graph has a cycle."

@@ -1,0 +1,7 @@
+title = "WITH: give a query a name"
+summary = "Long questions in small steps."
+hints = [
+    "The first step is written already: `counts` has the number of loans for each book.",
+    "Compare `loans` with `(SELECT MAX(loans) FROM counts)`, and join `book` to get the title.",
+]
+animation = "sql_joins/favorites"

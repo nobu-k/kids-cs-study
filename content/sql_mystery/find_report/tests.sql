@@ -1,0 +1,4 @@
+-- @test the report of the day
+-- @expect
+-- text
+-- The golden cup was there at 17:00, and gone at 18:00.

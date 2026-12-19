@@ -1,0 +1,7 @@
+title = "Who has lied?"
+summary = "A claim without a proof."
+hints = [
+    "Join the receipts to the alibis with `LEFT JOIN`. They fit if the person *and* the shop are the same.",
+    "Keep the rows without a partner: `WHERE receipt.person_id IS NULL`.",
+]
+animation = "sql_mystery/false_alibi"

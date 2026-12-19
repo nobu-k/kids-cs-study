@@ -1,0 +1,7 @@
+title = "DELETE: remove rows"
+summary = "Only those that nobody needs anymore."
+hints = [
+    "Find the members first: `SELECT name FROM member WHERE id NOT IN (SELECT member_id FROM loan)`.",
+    "Then write `DELETE` instead of `SELECT name`.",
+]
+animation = "sql_design/inactive_members"

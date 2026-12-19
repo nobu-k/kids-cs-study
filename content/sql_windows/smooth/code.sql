@@ -1,0 +1,4 @@
+--: begin
+SELECT day, ROUND(AVG(number) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1)
+FROM visitor;
+--: end

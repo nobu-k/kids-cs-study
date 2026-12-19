@@ -1,0 +1,7 @@
+title = "The footprint and the violin"
+summary = "Combine two traces."
+hints = [
+    "The size is in `person`, and the club in `club_member`. Join them.",
+    "The people who were there: `id IN (SELECT person_id FROM present)`. The view `present` is provided.",
+]
+animation = "sql_mystery/footprint"

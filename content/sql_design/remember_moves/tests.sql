@@ -1,0 +1,22 @@
+-- @test Ana moves
+-- @then UPDATE member SET town = 'Rome' WHERE id = 1;
+-- @check SELECT * FROM moved;
+-- @expect
+-- member_id | old_town | new_town
+-- 1         | Porto    | Rome
+
+-- @test everybody from Porto moves
+-- @then UPDATE member SET town = 'Lisbon' WHERE town = 'Porto';
+-- @check SELECT * FROM moved;
+-- @expect
+-- member_id | old_town | new_town
+-- 1         | Porto    | Lisbon
+-- 4         | Porto    | Lisbon
+-- 6         | Porto    | Lisbon
+
+-- @test another change
+-- @then UPDATE member SET name = 'Anna' WHERE id = 1;
+-- @check SELECT COUNT(*) FROM moved;
+-- @expect
+-- …
+-- 0

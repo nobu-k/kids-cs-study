@@ -1,0 +1,16 @@
+title = "An index for two columns"
+summary = "Find and sort in one go."
+hints = [
+    "The column that is compared comes first, the one that sorts comes second.",
+    "`CREATE INDEX view_user_day ON page_view (user, day);`",
+]
+animation = "sql_design/two_columns"
+
+[[questions]]
+question = "There is an index for (town, name). Which query does it *not* help?"
+choices = [
+    "`WHERE name = 'Ana'`",
+    "`WHERE town = 'Porto'`",
+    "`WHERE town = 'Porto' AND name = 'Ana'`",
+]
+explanation = "The index is sorted by the town first. People called Ana are spread all over it."

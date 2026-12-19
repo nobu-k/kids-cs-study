@@ -1,0 +1,7 @@
+title = "A table joined with itself"
+summary = "The same table in two roles."
+hints = [
+    "Give the two copies of `member` different names: `member AS guest` and `member AS host`.",
+    "They fit if `host.id = guest.invited_by`.",
+]
+animation = "sql_joins/invited"

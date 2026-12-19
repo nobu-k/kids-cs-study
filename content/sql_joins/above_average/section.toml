@@ -1,0 +1,7 @@
+title = "A query inside of a query"
+summary = "First one number, then compare with it."
+hints = [
+    "`SELECT AVG(pages) FROM book` returns a single number.",
+    "Put this query in brackets, where the number belongs: `WHERE pages > (SELECT …)`.",
+]
+animation = "sql_joins/above_average"

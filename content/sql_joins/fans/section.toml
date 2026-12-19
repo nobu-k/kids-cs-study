@@ -1,0 +1,16 @@
+title = "IN: is it in the list?"
+summary = "A query whose result is a list."
+hints = [
+    "First find the ids of the science fiction books, then the members who borrowed one of them.",
+    "`WHERE id IN (SELECT member_id FROM loan JOIN book ON book.id = loan.book_id WHERE genre = 'science fiction')`",
+]
+animation = "sql_joins/fans"
+
+[[questions]]
+question = "What is the advantage of `IN` over `JOIN` in this section?"
+choices = [
+    "Nobody appears twice",
+    "It can use several tables",
+    "It also finds NULL",
+]
+explanation = "With `JOIN`, a member with three such loans would be in the result three times."

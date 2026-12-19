@@ -1,0 +1,31 @@
+-- @test books and authors
+-- @expect
+-- title                           | name
+-- Emma                            | Jane Austen
+-- Persuasion                      | Jane Austen
+-- Around the World in Eighty Days | Jules Verne
+-- The Mysterious Island           | Jules Verne
+-- Frankenstein                    | Mary Shelley
+-- The Time Machine                | H. G. Wells
+-- The War of the Worlds           | H. G. Wells
+-- Botchan                         | Natsume Soseki
+-- Kokoro                          | Natsume Soseki
+-- War and Peace                   | Leo Tolstoy
+-- Anna Karenina                   | Leo Tolstoy
+
+-- @test one more book
+INSERT INTO book VALUES (13, 'Nils Holgersson', 7, 'novel', 1906, 540);
+-- @expect
+-- title                           | name
+-- Emma                            | Jane Austen
+-- Persuasion                      | Jane Austen
+-- Around the World in Eighty Days | Jules Verne
+-- The Mysterious Island           | Jules Verne
+-- Frankenstein                    | Mary Shelley
+-- The Time Machine                | H. G. Wells
+-- The War of the Worlds           | H. G. Wells
+-- Botchan                         | Natsume Soseki
+-- Kokoro                          | Natsume Soseki
+-- War and Peace                   | Leo Tolstoy
+-- Anna Karenina                   | Leo Tolstoy
+-- Nils Holgersson                 | Selma Lagerlöf

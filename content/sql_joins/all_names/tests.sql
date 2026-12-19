@@ -1,0 +1,37 @@
+-- @test everybody
+-- @expect in order
+-- name           | kind
+-- Ana            | member
+-- Ben            | member
+-- Cem            | member
+-- Dora           | member
+-- Emil           | member
+-- Fay            | member
+-- Gil            | member
+-- H. G. Wells    | author
+-- Jane Austen    | author
+-- Jules Verne    | author
+-- Leo Tolstoy    | author
+-- Mary Shelley   | author
+-- Natsume Soseki | author
+-- Selma Lagerlöf | author
+
+-- @test two members called Ben
+INSERT INTO member VALUES (8, 'Ben', 'Rome', 2024, 2);
+-- @expect
+-- name           | kind
+-- Ana            | member
+-- Ben            | member
+-- Ben            | member
+-- Cem            | member
+-- Dora           | member
+-- Emil           | member
+-- Fay            | member
+-- Gil            | member
+-- H. G. Wells    | author
+-- Jane Austen    | author
+-- Jules Verne    | author
+-- Leo Tolstoy    | author
+-- Mary Shelley   | author
+-- Natsume Soseki | author
+-- Selma Lagerlöf | author

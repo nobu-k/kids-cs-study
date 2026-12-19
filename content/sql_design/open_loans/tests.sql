@@ -1,0 +1,15 @@
+-- @test at the desk
+-- @check SELECT * FROM open_loan;
+-- @expect named
+-- title        | name
+-- Emma         | Fay
+-- Frankenstein | Fay
+
+-- @test the data changes later
+-- @then UPDATE loan SET returned = '2024-05-01' WHERE id = 10;
+-- @then INSERT INTO loan VALUES (13, 9, 7, '2024-05-02', NULL);
+-- @check SELECT * FROM open_loan;
+-- @expect
+-- title        | name
+-- Frankenstein | Fay
+-- Kokoro       | Gil

@@ -1,0 +1,7 @@
+title = "ON CONFLICT: insert or update"
+summary = "One statement instead of two."
+hints = [
+    "Insert a row with the number 1.",
+    "`ON CONFLICT (day) DO UPDATE SET number = number + 1`",
+]
+animation = "sql_design/count_visit"

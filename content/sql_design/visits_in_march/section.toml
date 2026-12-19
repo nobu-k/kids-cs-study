@@ -1,0 +1,7 @@
+title = "When an index does not help"
+summary = "The same question, written differently."
+hints = [
+    "`substr(day, 1, 7)` has to be calculated for each row, so the index for `day` is useless.",
+    "March is everything from `'2024-03-01'` up to, but not including, `'2024-04-01'`.",
+]
+animation = "sql_design/visits_in_march"

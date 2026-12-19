@@ -1,0 +1,7 @@
+title = "OVER: a sum next to each row"
+summary = "Groups without losing the rows."
+hints = [
+    "`SUM(number) OVER ()` is the sum of all rows.",
+    "`ROUND(100.0 * number / SUM(number) OVER ())`",
+]
+animation = "sql_windows/share_of_all"

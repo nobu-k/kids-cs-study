@@ -1,0 +1,7 @@
+title = "Calls to the dealer"
+summary = "Once can be a mistake."
+hints = [
+    "Choose the calls to this number, and make a group for each caller.",
+    "`HAVING COUNT(*) >= 2`",
+]
+animation = "sql_mystery/frequent_calls"

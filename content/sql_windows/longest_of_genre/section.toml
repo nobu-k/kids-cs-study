@@ -1,0 +1,7 @@
+title = "PARTITION BY: the best of each group"
+summary = "A question that is asked every day."
+hints = [
+    "Number the books within each genre: `ROW_NUMBER() OVER (PARTITION BY genre ORDER BY pages DESC) AS place`.",
+    "`WHERE` comes before the window functions. So put this query into the `WITH` part, and choose `place = 1` in the main query.",
+]
+animation = "sql_windows/longest_of_genre"

@@ -1,0 +1,7 @@
+title = "CHECK: rules for values"
+summary = "One opinion per book, with 1 to 5 stars."
+hints = [
+    "`stars INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 5)`",
+    "At the end of the columns: `PRIMARY KEY (book_id, member_id)`.",
+]
+animation = "sql_design/ratings"

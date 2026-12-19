@@ -1,0 +1,5 @@
+title = "SQL: build a database"
+summary = "Create tables with rules, change the data, and make slow queries fast."
+part = "Databases"
+after = ["sql_joins"]
+independent = true

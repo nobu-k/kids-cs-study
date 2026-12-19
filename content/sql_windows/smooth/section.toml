@@ -1,0 +1,7 @@
+title = "ROWS: a moving average"
+summary = "See the trend behind the noise."
+hints = [
+    "The window goes from two rows before to the current row.",
+    "`AVG(number) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`",
+]
+animation = "sql_windows/smooth"

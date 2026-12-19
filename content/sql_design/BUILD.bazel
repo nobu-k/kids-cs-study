@@ -1,0 +1,21 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql_design",
+    # Students work on the sections in this order. Change it freely.
+    sections = [
+        "create_table",
+        "new_members",
+        "bring_back",
+        "inactive_members",
+        "count_visit",
+        "reservations",
+        "ratings",
+        "one_place",
+        "open_loans",
+        "remember_moves",
+        "find_user",
+        "two_columns",
+        "visits_in_march",
+    ],
+)

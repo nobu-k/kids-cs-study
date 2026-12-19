@@ -1,0 +1,7 @@
+title = "LEFT JOIN … IS NULL: who is missing?"
+summary = "Find what does not exist."
+hints = [
+    "Join all loans to the books with `LEFT JOIN`.",
+    "A book without a loan has NULL in all columns of `loan`: `WHERE loan.id IS NULL`.",
+]
+animation = "sql_joins/never_lent"

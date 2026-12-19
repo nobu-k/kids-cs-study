@@ -1,0 +1,5 @@
+title = "SQL: look at the neighbors"
+summary = "Ranks, running totals and moving averages: each row can see the others."
+part = "Databases"
+after = ["sql_joins"]
+independent = true

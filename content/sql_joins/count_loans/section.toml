@@ -1,0 +1,16 @@
+title = "COUNT after LEFT JOIN: zero counts, too"
+summary = "Why COUNT(*) would be wrong here."
+hints = [
+    "`FROM member LEFT JOIN loan ON … GROUP BY member.id`",
+    "Count `loan.id`, so that the NULL of a member without loans does not count.",
+]
+animation = "sql_joins/count_loans"
+
+[[questions]]
+question = "A member has no loans. What is `COUNT(*)` for this member after a `LEFT JOIN`?"
+choices = [
+    "1",
+    "0",
+    "NULL",
+]
+explanation = "The member still has one row, with NULL in the columns of `loan`. `COUNT(*)` counts this row."

@@ -1,0 +1,11 @@
+-- @test the plan for one user
+-- @plan SELECT seconds FROM page_view WHERE user = 77;
+-- @expect
+-- plan
+-- SEARCH page_view USING INDEX view_user (user=?)
+
+-- @test the result is the same
+-- @check SELECT COUNT(*), SUM(seconds) FROM page_view WHERE user = 77;
+-- @expect
+-- …  | …
+-- 50 | 9950

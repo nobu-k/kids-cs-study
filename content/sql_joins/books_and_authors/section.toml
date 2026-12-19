@@ -1,0 +1,17 @@
+title = "JOIN: two tables become one"
+summary = "Follow the number from one table to the other."
+show_baseline = true
+hints = [
+    "The two tables belong together where `author.id = book.author_id`.",
+    "`SELECT title, name FROM book JOIN author ON …`",
+]
+animation = "sql_joins/books_and_authors"
+
+[[questions]]
+question = "Why does `book` contain only the number of the author?"
+choices = [
+    "The details of an author are stored once, and can be changed at one place",
+    "Numbers are easier to sort than names",
+    "A column cannot contain names",
+]
+explanation = "If the name were in every row, a correction would have to find all of them."

@@ -1,0 +1,16 @@
+title = "Who was there?"
+summary = "Two periods that overlap."
+hints = [
+    "Whoever left at 17:00 or before was not there. Neither was anybody who came at 18:00 or later.",
+    "Two periods overlap if each of them begins before the other one ends: `came < '18:00' AND gone > '17:00'`.",
+]
+animation = "sql_mystery/who_was_there"
+
+[[questions]]
+question = "When do two periods overlap?"
+choices = [
+    "Each one begins before the other one ends",
+    "One of them begins inside of the other",
+    "They have the same length",
+]
+explanation = "The second answer forgets a period that contains the other one completely, if you look only from one side."

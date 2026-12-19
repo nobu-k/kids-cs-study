@@ -1,0 +1,11 @@
+-- @test find and sort
+-- @plan SELECT day, seconds FROM page_view WHERE user = 77 ORDER BY day;
+-- @expect
+-- plan
+-- SEARCH page_view USING INDEX view_user_day (user=?)
+
+-- @test only one day of a user
+-- @plan SELECT seconds FROM page_view WHERE user = 77 AND day = '2024-03-01';
+-- @expect
+-- plan
+-- SEARCH page_view USING INDEX view_user_day (user=? AND day=?)

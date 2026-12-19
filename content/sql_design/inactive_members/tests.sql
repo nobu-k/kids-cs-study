@@ -1,0 +1,22 @@
+-- @test who is left
+-- @check SELECT name FROM member;
+-- @expect
+-- name
+-- Ana
+-- Ben
+-- Cem
+-- Dora
+-- Emil
+-- Fay
+
+-- @test another member without a loan
+INSERT INTO member VALUES (8, 'Hana', 'Rome', 2024, NULL);
+-- @check SELECT name FROM member;
+-- @expect
+-- name
+-- Ana
+-- Ben
+-- Cem
+-- Dora
+-- Emil
+-- Fay

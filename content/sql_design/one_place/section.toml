@@ -1,0 +1,17 @@
+title = "Say everything once"
+summary = "Two small tables are better than one large table."
+hints = [
+    "Create `teacher` with `name` as the primary key.",
+    "Fill it with `INSERT INTO teacher SELECT DISTINCT teacher, phone FROM course;`.",
+    "Then remove the column: `ALTER TABLE course DROP COLUMN phone;`",
+]
+animation = "sql_design/one_place"
+
+[[questions]]
+question = "A table of orders contains the address of the customer in each row. What can go wrong?"
+choices = [
+    "After a move, different rows have different addresses",
+    "The table cannot be sorted",
+    "A customer can have only one order",
+]
+explanation = "Data that is stored twice becomes contradictory sooner or later. There are exceptions: an old invoice should keep the old address."

@@ -1,0 +1,5 @@
+title = "SQL: several tables"
+summary = "Put tables together, and ask questions inside of questions."
+part = "Databases"
+after = ["sql"]
+independent = true

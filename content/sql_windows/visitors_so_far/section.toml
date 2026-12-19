@@ -1,0 +1,7 @@
+title = "ORDER BY: a running total"
+summary = "Each row sees all rows before it."
+hints = [
+    "`SUM(number) OVER (ORDER BY day)`",
+    "The window needs its own `ORDER BY`. It does not matter how the result is sorted.",
+]
+animation = "sql_windows/visitors_so_far"

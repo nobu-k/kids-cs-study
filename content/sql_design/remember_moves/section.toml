@@ -1,0 +1,7 @@
+title = "CREATE TRIGGER: react to a change"
+summary = "The database does something on its own."
+hints = [
+    "`old` is the row before the change, and `new` is the row after it.",
+    "`INSERT INTO moved VALUES (old.id, old.town, new.town);`",
+]
+animation = "sql_design/remember_moves"

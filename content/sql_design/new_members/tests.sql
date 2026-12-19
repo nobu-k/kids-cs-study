@@ -1,0 +1,14 @@
+-- @test two new members
+-- @check SELECT id, name, town, joined, invited_by FROM member WHERE joined = 2024;
+-- @expect
+-- id | name | town  | joined | invited_by
+-- 6  | Fay  | Porto | 2024   | 4
+-- 7  | Gil  | NULL  | 2024   | NULL
+-- 8  | Hana | Rome  | 2024   | NULL
+-- 9  | Ivo  | Izmir | 2024   | 3
+
+-- @test nobody else has changed
+-- @check SELECT COUNT(*) FROM member WHERE joined < 2024;
+-- @expect
+-- …
+-- 5

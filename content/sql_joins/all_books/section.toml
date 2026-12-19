@@ -1,0 +1,16 @@
+title = "LEFT JOIN: do not lose anybody"
+summary = "Keep the rows that have no partner."
+hints = [
+    "Write `LEFT JOIN` instead of `JOIN`.",
+    "`book` must be on the left, because all its rows should stay.",
+]
+animation = "sql_joins/all_books"
+
+[[questions]]
+question = "A report about customers and their orders uses `JOIN`. Who is missing?"
+choices = [
+    "Customers without orders",
+    "Customers with several orders",
+    "Nobody",
+]
+explanation = "A customer without an order has no partner. With `LEFT JOIN`, such customers stay."

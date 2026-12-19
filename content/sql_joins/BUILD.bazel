@@ -1,0 +1,19 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql_joins",
+    # Students work on the sections in this order. Change it freely.
+    sections = [
+        "books_and_authors",
+        "who_read_what",
+        "all_books",
+        "never_lent",
+        "count_loans",
+        "invited",
+        "above_average",
+        "fans",
+        "favorites",
+        "all_names",
+        "family_tree",
+    ],
+)

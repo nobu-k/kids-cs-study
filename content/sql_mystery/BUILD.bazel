@@ -1,0 +1,14 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "sql_mystery",
+    # Students work on the sections in this order. Change it freely.
+    sections = [
+        "find_report",
+        "who_was_there",
+        "footprint",
+        "frequent_calls",
+        "false_alibi",
+        "find_cup",
+    ],
+)

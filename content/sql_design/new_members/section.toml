@@ -1,0 +1,7 @@
+title = "INSERT: new rows"
+summary = "Name the columns, and leave out the rest."
+hints = [
+    "`INSERT INTO member (name, town, joined, invited_by) VALUES (…), (…);`",
+    "Nobody has invited Hana, so `invited_by` is `NULL`. Cem has the number 3.",
+]
+animation = "sql_design/new_members"

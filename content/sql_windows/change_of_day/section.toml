@@ -1,0 +1,7 @@
+title = "LAG: compare with the day before"
+summary = "Look at the row above."
+hints = [
+    "`LAG(number) OVER (ORDER BY day)` is the number of the row before.",
+    "Subtract it: `number - LAG(number) OVER (ORDER BY day)`.",
+]
+animation = "sql_windows/change_of_day"
