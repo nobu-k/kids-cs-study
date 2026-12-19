@@ -1,0 +1,8 @@
+title = "contains: is it a word?"
+summary = "The difference between a word and the beginning of one."
+needs = ["find_node"]
+hints = [
+    "First use `find_node`. If it returns `None`, the word is not there.",
+    "If there is a node, its mark decides.",
+]
+animation = "trie-contains"

@@ -7,5 +7,6 @@ topic(
     sections = [
         "insert",
         "find_node",
+        "contains",
     ],
 )
