@@ -1,4 +1,4 @@
 title = "Shortest paths"
 summary = "Finding the best way when the roads have different lengths."
-part = "Trees and graphs"
+part = "Algorithms"
 after = ["binary_heap", "graph_search"]

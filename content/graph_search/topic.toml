@@ -1,4 +1,4 @@
 title = "Graph search"
 summary = "Exploring a graph in depth or in breadth, and the questions this answers."
-part = "Trees and graphs"
+part = "Algorithms"
 after = ["stack", "queue", "graph"]

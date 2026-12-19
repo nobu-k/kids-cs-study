@@ -9,8 +9,9 @@ program; the code it builds on and the tests are provided, but folded.
 **Try it:** <https://nobu-k.github.io/kids-cs-study/> (the web version, with Python and SQL)
 
 - **Start here:** how the page works, and what O(n) means.
-- **Data structures** from the vector to the heap, **algorithms** from recursion to dynamic
-  programming, and then both together: **trees and graphs**.
+- **Elementary algorithms:** recursion, searching and sorting.
+- **Data structures** from the vector to the trie, and **algorithms** from graphs to dynamic
+  programming.
 - **Puzzles**, e.g. a maze, and **projects**, e.g. a spell checker. They lead from the model
   and the data structure to the algorithm. At the end, there is a complete program.
 - **How computers work:** from a single logic gate to a computer that runs programs.

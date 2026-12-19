@@ -1,5 +1,5 @@
 title = "Recursion"
-summary = "A function that calls itself. Sorting, trees and many puzzles need it."
-part = "Algorithms"
+summary = "A function that calls itself. Searching, sorting, trees and many puzzles need it."
+part = "Elementary algorithms"
 after = ["cost"]
 independent = true
