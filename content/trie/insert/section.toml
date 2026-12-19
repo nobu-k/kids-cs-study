@@ -1,0 +1,9 @@
+title = "insert: one node for each letter"
+summary = "What a trie looks like, and how to add a word to it."
+show_baseline = true
+hints = [
+    "Use a variable for the current node, which is the root at first. After each letter, it becomes the child.",
+    "Before you go to the child, check whether the letter is in `node.children`. If not, put a new, empty node there. In Rust, `node.children.entry(letter).or_default()` does both and returns the child.",
+    "After the last letter, the current node is the end of the word. Set its `is_word` to true. Do not touch the marks on the way, because other words may end there.",
+]
+animation = "trie-insert"

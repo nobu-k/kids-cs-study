@@ -1,0 +1,3 @@
+title = "Trie"
+summary = "A tree of letters that finds words by how they begin."
+part = "Data structures"
