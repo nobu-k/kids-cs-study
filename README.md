@@ -3,9 +3,16 @@
 A course on implementing data structures and algorithms. Students edit and run code
 right in the page. Each topic, e.g. a data structure, is split into sections that teach
 one thing each, e.g. one method. In a section, students write one small piece of a
-program; the code it builds on and the tests are provided, but folded. The last topics are
-puzzles, e.g. a maze. They lead from the model and the data structure to the algorithm, and
-the last section of each puzzle is a complete solution.
+program; the code it builds on and the tests are provided, but folded.
+
+- **Data structures** and **algorithms**, from the vector to dynamic programming.
+- **Puzzles**, e.g. a maze, and **projects**, e.g. a spell checker. They lead from the model
+  and the data structure to the algorithm. At the end, there is a complete program.
+- **Practice:** wrong programs in which students find the bug.
+
+Hints can be revealed one after the other, animations show how the elements move, and some
+sections measure the student's code and draw a chart. The page remembers the progress in the
+browser.
 
 The course comes in two versions with the same web UI:
 
@@ -61,6 +68,7 @@ Pass server options as environment variables or as arguments after the image nam
 | Path | Contents |
 |---|---|
 | `web/` | The web UI (TypeScript, bundled with esbuild) and the static site `//web:site` |
+| `web/src/animation/` | The animations: one module per topic, and the player |
 | `content/` | The course content: one package per topic, bundled into `lessons.json` |
 | `server/` | The local server (Rust, axum): serves the site and compiles/runs Rust code |
 | `docker/` | The container image (rules_oci) and its end-to-end test |
@@ -99,10 +107,11 @@ topic(
 | `topic.toml` | `title`, `summary` and `part` of the topic, and optionally `independent` |
 | `base.py`, `base.rs` | Code that all sections build on, e.g. the type and its constructor |
 | `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections |
-| `<section>/section.toml` | `title`, `summary`, and optionally `needs` and `show_baseline` |
+| `<section>/section.toml` | `title`, `summary`, `hints`, and optionally `animation`, `needs` and `show_baseline` |
 | `<section>/README.md` | The explanation shown above the code |
 | `<section>/code.py`, `code.rs` | The section's code, including the solution |
 | `<section>/tests.py`, `tests.rs` | Tests of that code |
+| `<section>/measure.py`, `measure.rs` | Optional code that measures how long that code takes |
 
 The program of a section is assembled from these files: the base, the solutions of all
 earlier sections, the section's own code, and its tests. Only the section's own code can be
@@ -119,6 +128,9 @@ def push(self, value):
     #: end
 ```
 
+In an exercise about finding a bug, the wrong code stands between `bug` and `begin`. Students
+start with it instead of an empty function.
+
 Such `#:` (Rust: `//:`) comments also divide the base into parts that are folded or
 visible; [annotated.rs](tools/content_bundler/src/annotated.rs) describes them all. Parts that
 several topics share are in `content/shared/`.
@@ -132,10 +144,34 @@ several topics share are in `content/shared/`.
   base. If the sections do not build on each other, set `independent = true` in `topic.toml`.
   Then a program contains only the sections listed in `needs`.
 - **Testing:** `bazel test //content/...` checks for every section and language that the
-  solution passes the tests, and that the code students start with runs but fails them.
+  solution passes the tests, and that the code students start with runs but fails them. If
+  there are measurements, it checks that they work.
 
 A section without `begin` and `end` has no tests. Its code is shown completely, and an
-optional `expected_output.txt` says what it must print.
+optional `expected_output.txt` says what it must print. Later sections do not contain it.
+
+### Hints
+
+Every exercise needs `hints`, a list of Markdown texts in `section.toml`. Students reveal them
+one after the other, and can see the answer after the last one. So begin with the idea and
+end with the details.
+
+### Animations
+
+`animation = "<id>"` in `section.toml` shows an animation from
+[catalog.ts](web/src/animation/catalog.ts) above the code. An animation is a function that
+returns frames. Each frame is a caption with shapes and links at fixed places. The player moves
+every shape to its place in the next frame, so a shape needs the same id in all of them.
+[scene.ts](web/src/animation/scene.ts) has the types, and
+[layout.ts](web/src/animation/layout.ts) places arrays, trees, graphs and tables.
+`//web:animation_test` checks the frames of all animations.
+
+### Measurements
+
+`measure.py` and `measure.rs` define `measure_all`. It calls `measure` with a title, the sizes,
+and up to three functions that get a size and return a time.
+`content/harness/measure.*` provides `measure`, `time_of` and `random_numbers`. List the
+sections whose functions are measured in `needs`.
 
 ## Development
 
