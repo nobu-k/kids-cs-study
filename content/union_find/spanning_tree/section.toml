@@ -1,0 +1,9 @@
+title = "spanning_tree: connect everything"
+summary = "Kruskal's algorithm chooses the cheapest cables."
+needs = ["find", "union"]
+hints = [
+    "At first, every node is its own group: the parents are 0, 1, 2 and so on.",
+    "Sort the edges first. Tuples are compared by their first component, so sorting them orders them by price. Do not change the caller's list: sort a copy.",
+    "Go through the sorted edges and call `union` for the two nodes of each. If it returns true, the edge belongs to the result.",
+]
+animation = "kruskal"

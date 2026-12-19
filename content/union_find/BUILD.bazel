@@ -10,5 +10,6 @@ topic(
         "count_groups",
         "union_by_size",
         "find_and_shorten",
+        "spanning_tree",
     ],
 )
