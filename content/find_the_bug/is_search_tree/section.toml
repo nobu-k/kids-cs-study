@@ -1,0 +1,7 @@
+title = "is_search_tree: try to prove it wrong"
+summary = "Looking for a counterexample."
+hints = [
+    "Put the 4 at the question mark. It is smaller than its parent 8. Which rule of the tree does it break?",
+    "Everything in the right part of the tree must be larger than 5. Which values do `low` and `high` have when the function arrives at the 4? Who should have told it about the 5?",
+    "When the function goes to the left, only the upper limit changes, and when it goes to the right, only the lower one. The other limit still comes from the nodes further above, so it must be passed on instead of being forgotten: `low` on the left side, `high` on the right side.",
+]
