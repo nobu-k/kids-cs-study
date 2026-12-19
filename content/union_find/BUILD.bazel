@@ -14,5 +14,6 @@ topic(
         "all_walls",
         "open_walls",
         "draw_maze",
+        "maze_generator",
     ],
 )

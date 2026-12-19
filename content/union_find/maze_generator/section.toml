@@ -1,0 +1,3 @@
+title = "A maze generator"
+summary = "The finished program: a new maze each time you press Run."
+needs = ["find", "union", "all_walls", "open_walls", "draw_maze"]
