@@ -1,0 +1,17 @@
+title = "is_stuck: everybody waits"
+summary = "Finding a deadlock by following the chain."
+hints = [
+    "Begin at the program, and always go to the one that it waits for. If there is none, the program at the end of the chain can work, so nobody is stuck.",
+    "If you arrive at a program where you have been before, you are walking in a circle. Remember the visited programs in a set.",
+]
+animation = "os-deadlock"
+
+[[questions]]
+question = "What can an operating system do about a deadlock that has already happened?"
+choices = [
+    "End one of the programs in the circle",
+    "Give all programs more time",
+    "Wait until it disappears",
+    "Let the programs run in another order",
+]
+explanation = "The others can go on with what it had. Waiting does not help, because nothing ever changes."

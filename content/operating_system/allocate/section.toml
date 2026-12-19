@@ -1,0 +1,8 @@
+title = "allocate: a place in the memory"
+summary = "The first hole that is large enough."
+hints = [
+    "Go through the holes with their index. The first one whose size is at least `size` is the right one.",
+    "The program gets the beginning of the hole. What is left begins `size` later, and is `size` smaller.",
+    "If nothing is left, remove the hole from the list.",
+]
+animation = "os-allocate"

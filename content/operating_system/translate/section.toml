@@ -1,0 +1,17 @@
+title = "translate: every program has its own memory"
+summary = "Addresses that are not the real ones."
+hints = [
+    "Divide the address by 100. The whole part is the page, and the remainder is the place inside it.",
+    "Look up the frame of the page. The real address is the frame times 100, plus the place inside the page.",
+]
+animation = "os-translate"
+
+[[questions]]
+question = "Two programs use the address 1234 at the same time. What happens?"
+choices = [
+    "Nothing bad: the address leads to different places",
+    "One of them overwrites the data of the other",
+    "The second program has to wait",
+    "The operating system moves one of them to 1235",
+]
+explanation = "Each program has its own page table. So a program cannot even see the memory of another one."

@@ -1,0 +1,18 @@
+title = "page_faults: not enough memory"
+summary = "Which page has to go?"
+hints = [
+    "`frames` is a list of the pages in the memory, the one that was used last at the end. If the page is in it, remove it there.",
+    "Otherwise, it is a page fault: count it. If the list is full, remove the first page: nobody has used it for the longest time.",
+    "In both cases, append the page at the end.",
+]
+animation = "os-page-faults"
+
+[[questions]]
+question = "A computer gets extremely slow when too many programs are open. Why?"
+choices = [
+    "It is busy with moving pages between the memory and the disk",
+    "The programs share a single page table",
+    "The processor gets too hot",
+    "The addresses become too long",
+]
+explanation = "As soon as a page is loaded, another one that is needed soon has to go. This is called *thrashing*."

@@ -1,0 +1,17 @@
+title = "merge_holes: tidy up"
+summary = "Many small holes are worth less than a large one."
+hints = [
+    "Build a new list. For each hole, look at the last one in the new list.",
+    "If the last hole ends exactly where this one begins, make the last one longer. Otherwise append the hole.",
+]
+animation = "os-merge-holes"
+
+[[questions]]
+question = "The memory has 100 free addresses in ten separate holes. Why may a program that needs 50 not fit?"
+choices = [
+    "It needs 50 addresses side by side",
+    "Half of the memory is always reserved",
+    "The holes belong to other programs",
+    "Ten holes are too many to search",
+]
+explanation = "This is called *fragmentation*. The next section shows how the memory can be divided so that this does not matter."

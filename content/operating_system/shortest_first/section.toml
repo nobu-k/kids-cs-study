@@ -1,0 +1,18 @@
+title = "shortest_first: a better order"
+summary = "The same work, but less waiting."
+needs = ["finish_times"]
+hints = [
+    "You need the numbers of the programs, sorted by something else: their durations.",
+    "In Python, `sorted` has a parameter `key`. In Rust, vectors have the method `sort_by_key`. Both keep the order of equal durations.",
+]
+animation = "os-shortest-first"
+
+[[questions]]
+question = "Short programs run first. Who can have a problem with this rule?"
+choices = [
+    "A long program, if short ones keep arriving",
+    "Every program, because all of them take longer",
+    "The program with the shortest duration",
+    "Nobody",
+]
+explanation = "It may wait forever. This is called *starvation*."

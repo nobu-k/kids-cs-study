@@ -1,0 +1,18 @@
+title = "round_robin: take turns"
+summary = "Why it looks as if all programs run at the same time."
+hints = [
+    "Take the first program of the queue. How long may it run? At most `slice`, but not longer than it still needs.",
+    "Add its number to the result once for each unit of time, and subtract the time from `left[program]`.",
+    "If it still needs time, put it at the end of the queue.",
+]
+animation = "os-round-robin"
+
+[[questions]]
+question = "The slices of time are made extremely short. What is the disadvantage?"
+choices = [
+    "Switching between the programs takes more time than the work",
+    "Long programs never finish",
+    "The programs have to be shorter",
+    "Only one program can run",
+]
+explanation = "For each change, the registers of one program have to be stored and those of the next one loaded."

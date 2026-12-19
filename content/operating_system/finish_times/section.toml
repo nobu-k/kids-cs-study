@@ -1,0 +1,7 @@
+title = "finish_times: first come, first served"
+summary = "The simplest way to share a processor."
+hints = [
+    "Keep the current time in a variable. It begins with 0.",
+    "Each program begins when the one before it has finished. So add its duration to the time, and write the time down.",
+]
+animation = "os-first-come"

@@ -1,0 +1,17 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "operating_system",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "finish_times",
+        "shortest_first",
+        "round_robin",
+        "allocate",
+        "merge_holes",
+        "translate",
+        "page_faults",
+        "is_stuck",
+    ],
+)
