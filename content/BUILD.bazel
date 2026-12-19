@@ -33,6 +33,7 @@ course(
         "//content/huffman",
         "//content/calculator",
         "//content/spell_checker",
+        "//content/find_the_bug",
     ],
     visibility = ["//visibility:public"],
 )

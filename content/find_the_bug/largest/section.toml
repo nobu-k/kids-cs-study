@@ -1,0 +1,7 @@
+title = "largest: read the message"
+summary = "The first clue is always the failing test."
+hints = [
+    "Compare the inputs. What do all lists have in common for which the result is wrong?",
+    "The wrong result is 0, although there is no 0 in the list. Where in the function does a 0 come from?",
+    "The function starts with the result 0 and only replaces it by larger numbers. If all numbers are negative, none of them is larger than 0. Never begin with an invented value. Begin with the first number of the list.",
+]
