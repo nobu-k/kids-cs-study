@@ -1,4 +1,4 @@
 title = "Balanced tree"
 summary = "A search tree that rotates its nodes to stay low. Also known as AVL tree."
-part = "Data structures"
+part = "Trees and graphs"
 after = ["search_tree"]

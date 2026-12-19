@@ -34,4 +34,4 @@ O(n) for n files and folders, because each of them is looked at once.
 ### You will meet this again
 
 Data that contains data of its own kind is a **tree**. Web pages, programs, and the search trees in the
-next topics are built like this. The functions for them look like `total_size`.
+part "Trees and graphs" are built like this. The functions for them look like `total_size`.

@@ -1,4 +1,4 @@
 title = "Trie"
 summary = "A tree of letters that finds words by how they begin."
-part = "Data structures"
+part = "Trees and graphs"
 after = ["hash_map", "search_tree"]
