@@ -28,6 +28,7 @@ test("Python", () => {
   ]);
   assert.deepEqual(colored('"""a\n"b" # c""" in Node', "python"), ['string:"""a\n"b" # c"""', "keyword:in", "type:Node"]);
   assert.deepEqual(colored("x = 'unfinished\nif", "python"), ["string:'unfinished", "keyword:if"]);
+  assert.deepEqual(colored("type Maze = list[str]; type(type)", "python"), ["keyword:type", "type:Maze"]);
 });
 
 test("Rust", () => {

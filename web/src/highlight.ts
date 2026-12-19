@@ -30,6 +30,8 @@ const SYNTAXES: Record<string, Syntax> = {
         /(?<comment>#[^\n]*)/u,
         /(?<string>\b[fFrRbBuU]{1,2}(?=["'])(?:"""[^]*?(?:"""|$)|'''[^]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|"""[^]*?(?:"""|$)|'''[^]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)/u,
         /(?<number>\b(?:0[xXbBoO][\da-fA-F_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?))/u,
+        // It is only a keyword in: type Name = ...
+        /(?<keyword>\btype(?= [\p{L}_][\p{L}\d_]* =(?!=)))/u,
         /(?<word>[\p{L}_][\p{L}\d_]*)/u,
       ]
         .map((part) => part.source)
@@ -117,7 +119,7 @@ export function tokenize(code: string, language: string): Token[] {
       add(wordKind(text, previousWord, syntax), text);
       previousWord = text;
     } else {
-      const kinds: TokenKind[] = ["comment", "string", "number", "function", "type"];
+      const kinds: TokenKind[] = ["comment", "string", "number", "keyword", "function", "type"];
       add(kinds.find((kind) => groups[kind] !== undefined) ?? "", text);
     }
   }
