@@ -11,7 +11,9 @@ programs that the UI runs:
   * the solution must pass the section's tests (or print expected_output.txt, for
     a section without tests);
   * the code students start with must run, but fail the tests;
-  * the section's measurements, if it has any, must work with the solution.
+  * the section's measurements, if it has any, must work with the solution;
+  * the type annotations of the topic's Python programs must be complete and fit
+    together.
 
 Rust is compiled with the Bazel Rust toolchain (the same release as the rustc in
 the local version's container image). Python runs under Pyodide in Node.js, i.e.
@@ -175,7 +177,7 @@ def topic(name, sections, visibility = ["//content:__pkg__"]):
 
     Generates `name`, for the `topics` of `course`, and for each section
     `<section>_python_test`, `<section>_rust_test` and `<section>_sql_test`, depending on the
-    languages that it has code for.
+    languages that it has code for. A topic with Python also gets a `python_types_test`.
 
     Args:
         name: the topic id, used in lessons.json and in URLs.
@@ -190,16 +192,25 @@ def topic(name, sections, visibility = ["//content:__pkg__"]):
         sections = sections,
         visibility = visibility,
     )
+    typed_programs = []
     for section in sections:
         expected_output = section + "/expected_output.txt"
         if not _exists(expected_output):
             expected_output = None
         if _exists(section + "/code.py"):
-            _python_test(name, section, expected_output)
+            typed_programs += _python_test(name, section, expected_output).values()
         if _exists(section + "/code.rs"):
             _rust_test(name, section, expected_output)
         if _exists(section + "/code.sql"):
             _python_test(name, section, expected_output, language = "sql", extension = "sql")
+    if typed_programs:
+        js_test(
+            name = "python_types_test",
+            size = "small",
+            data = typed_programs + ["//:node_modules/pyright"],
+            entry_point = "//web:check_python_types",
+            env = {"PROGRAMS": " ".join(["$(rootpath %s)" % program for program in typed_programs])},
+        )
 
 def _programs(topic, section, language, extension):
     """Generates the program variants to test; returns {variant: file name}."""
@@ -223,7 +234,10 @@ def _programs(topic, section, language, extension):
     return files
 
 def _python_test(topic, section, expected_output, language = "python", extension = "py"):
-    """Tests programs that run in the browser. Python contains the database engine for SQL."""
+    """Tests programs that run in the browser; returns {variant: file name}.
+
+    Python contains the database engine for SQL.
+    """
     programs = _programs(topic, section, language, extension)
     env = {"SECTION_LANGUAGE": language}
     env.update({
@@ -241,6 +255,7 @@ def _python_test(topic, section, expected_output, language = "python", extension
         entry_point = "//web:run_python_section",
         env = env,
     )
+    return programs
 
 def _rust_test(topic, section, expected_output):
     programs = _programs(topic, section, "rust", "rs")

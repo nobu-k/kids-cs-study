@@ -270,6 +270,12 @@ copy_to_bin(
     srcs = ["testing/run_python_section.mjs"],
 )
 
+# Used by the python_types_test targets of the course content.
+copy_to_bin(
+    name = "check_python_types",
+    srcs = ["testing/check_python_types.mjs"],
+)
+
 js_library(
     name = "python_section_runtime",
     data = ["//:package_json"],

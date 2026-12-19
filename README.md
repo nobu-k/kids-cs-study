@@ -158,7 +158,7 @@ earlier sections, the section's own code, and its tests. Only the section's own 
 edited, and it lacks the solution, which is marked with `begin` and `end`:
 
 ```python
-def push(self, value):
+def push(self, value: int) -> None:
     """Adds `value` after the last element."""
     #: begin
     if self._length == len(self._buffer):
@@ -171,6 +171,12 @@ def push(self, value):
 In an exercise about finding a bug, the wrong code stands between `bug` and `begin`. Students
 start with it instead of an empty function. It can also be correct, but hopelessly slow (see
 [Programs that never finish](#programs-that-never-finish)).
+
+All functions have type annotations, except the tests themselves. They are the same as in Rust where
+possible, but a data structure that students build contains `int` in Python, so that they do not have
+to know generic types. `python_types_test` checks them with Pyright, together with the solutions, the
+tests and the measurements. Names for long types, like `type Maze = list[list[str]]`, belong into the
+base.
 
 A section should fit into a short break. So the build fails if students would have to write more
 than 12 lines (without comments and closing brackets; lines that they start with do not count).
@@ -201,7 +207,8 @@ several topics share are in `content/shared/`.
   suggests to do them first, and the build fails if one of them comes later.
 - **Testing:** `bazel test //content/...` checks for every section and language that the
   solution passes the tests, and that the code students start with runs but fails them, or never
-  finishes. If there are measurements, it checks that they work.
+  finishes. If there are measurements, it checks that they work. For every topic, it checks the types
+  in Python.
 
 A test may read the standard input, e.g. so that students can try their own text. Then the page
 shows a field for it.

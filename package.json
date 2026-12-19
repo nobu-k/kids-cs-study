@@ -7,6 +7,7 @@
   },
   "devDependencies": {
     "jsdom": "31.3.0",
+    "pyright": "1.1.414",
     "typescript": "6.0.3"
   }
 }
