@@ -1,0 +1,8 @@
+title = "quicksort: sort both sides"
+summary = "Using partition again and again until everything is in order."
+needs = ["partition", "merge", "merge_sort"]
+hints = [
+    "If the range has fewer than two numbers, there is nothing to sort. How many numbers are there from `low` up to, but not including, `high`?",
+    "Otherwise call `partition`. It returns where the equal numbers begin and end. Everything from `low` up to the beginning is one side, and everything from the end up to `high` is the other one.",
+]
+animation = "quicksort-three-way"
