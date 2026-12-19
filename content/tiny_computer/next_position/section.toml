@@ -1,0 +1,17 @@
+title = "next_position: jumps"
+summary = "How a computer repeats something, and how it decides."
+hints = [
+    "There are only two possible results: `number`, or the position after the current one.",
+    "`jump` always returns `number`. `jump_if_zero` returns it only if the register is 0.",
+]
+animation = "computer-jump"
+
+[[questions]]
+question = "A processor has no loops, only jumps. How does it execute a `while` loop?"
+choices = [
+    "It jumps back to an earlier instruction",
+    "It copies the instructions as often as needed",
+    "It starts the program again",
+    "It counts the instructions in the loop",
+]
+explanation = "And it needs a conditional jump that leaves the loop at some point."

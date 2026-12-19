@@ -1,0 +1,7 @@
+title = "find_labels: names for places"
+summary = "Nobody wants to count instructions."
+hints = [
+    "Go through the lines, and count the instructions in a variable. A label is not an instruction.",
+    "If the line ends with `:`, store the name without the colon, together with the current count. Otherwise, increase the count.",
+]
+animation = "computer-labels"

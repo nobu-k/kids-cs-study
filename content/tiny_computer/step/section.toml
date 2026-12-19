@@ -1,0 +1,9 @@
+title = "step: fetch and execute"
+summary = "What a processor does billions of times per second."
+needs = ["move_data", "calculate", "next_position"]
+hints = [
+    "Get the instruction with `program[self.position]`. It consists of the name and the number.",
+    "Give both to `move_data` and to `calculate`. Only one of them will do something.",
+    "At the end, `next_position` says where to go on. Do not forget to store its result.",
+]
+animation = "computer-run"

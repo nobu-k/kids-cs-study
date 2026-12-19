@@ -1,0 +1,7 @@
+title = "equal_program: your first machine code"
+summary = "Now you are the programmer of your computer."
+hints = [
+    "Our computer cannot compare two numbers. But you can subtract one from the other. What does it mean if the result is 0?",
+    "Load the first number, subtract the second one, and jump to another place if the result is 0.",
+    "Print 1 in one place and 0 in the other one, and do not forget the `stop` between them. Otherwise, the processor simply goes on.",
+]

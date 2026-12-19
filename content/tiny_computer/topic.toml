@@ -1,0 +1,4 @@
+title = "A tiny computer"
+summary = "Build a processor, and write programs for it in its own language."
+part = "How computers work"
+after = ["logic_gates"]

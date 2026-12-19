@@ -1,0 +1,4 @@
+title = "Machine code"
+summary = "Write programs for the tiny computer, and then the tool that translates them."
+part = "How computers work"
+after = ["tiny_computer"]

@@ -1,0 +1,18 @@
+title = "move_data: load and store"
+summary = "The processor and its memory."
+show_baseline = true
+hints = [
+    "There are four instructions, so there are four cases. Each of them moves one number.",
+    "`load` copies from `self.memory[number]` to `self.value`, and `store` the other way around.",
+]
+animation = "computer-move"
+
+[[questions]]
+question = "What does a processor need a register for?"
+choices = [
+    "To hold the numbers that it is working with",
+    "To store the program",
+    "To count the instructions per second",
+    "To keep data without electricity",
+]
+explanation = "The memory is large but far away. Calculations use the few registers inside the processor."

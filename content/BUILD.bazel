@@ -38,6 +38,8 @@ course(
         "//content/calculator",
         "//content/spell_checker",
         "//content/logic_gates",
+        "//content/tiny_computer",
+        "//content/machine_code",
         "//content/find_the_bug",
         "//content/which_tool",
     ],

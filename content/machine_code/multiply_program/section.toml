@@ -1,0 +1,8 @@
+title = "multiply_program: a loop in machine code"
+summary = "The computer can only add. Teach it to multiply."
+hints = [
+    "3 · 4 is 4 + 4 + 4. So add `b` to the result, and make `a` smaller by 1, until `a` is 0.",
+    "Begin the loop with `load 0` and a `jump_if_zero` to the `stop` at the end.",
+    "In the loop: subtract 1 from `a` and store it. Then load the result, add `b`, and store it. Then jump back to the beginning.",
+]
+animation = "computer-multiply"

@@ -1,0 +1,17 @@
+title = "run: until it stops"
+summary = "The computer works on its own."
+needs = ["step"]
+hints = [
+    "Call `step` in a loop that repeats at most `limit` times.",
+    "If `step` returns `False`, the program has stopped: return `True`. After the loop, the limit was reached: return `False`.",
+]
+
+[[questions]]
+question = "Why does `run` have a limit for the number of steps?"
+choices = [
+    "A program with an endless loop would never stop",
+    "The processor needs a break after some time",
+    "The memory becomes too small",
+    "The position may become negative",
+]
+explanation = "You cannot know in advance whether a program stops. A later chapter shows why."

@@ -1,0 +1,17 @@
+title = "decode: programs are numbers"
+summary = "Why a computer can load a new program without being rebuilt."
+hints = [
+    "Think of the code 307 as 3 · 100 + 7. Which operation gives you the 3, and which one the 7?",
+    "The whole part of `code / 100` is the position of the name in `NAMES`, and the remainder is the number.",
+]
+animation = "computer-decode"
+
+[[questions]]
+question = "Programs and data are both just numbers in the memory. What does this make possible?"
+choices = [
+    "A program can load or create other programs",
+    "Programs need no memory at all",
+    "Data is checked for mistakes automatically",
+    "Every program runs on every processor",
+]
+explanation = "Compilers, app stores and browsers depend on it. But so do viruses: data that is suddenly executed as a program."

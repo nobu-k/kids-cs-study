@@ -1,0 +1,7 @@
+title = "calculate: the arithmetic unit"
+summary = "One number comes from the memory, the other one is in the register."
+hints = [
+    "The second number is `self.memory[number]`.",
+    "The result goes into the register. The memory does not change.",
+]
+animation = "computer-calculate"

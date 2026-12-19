@@ -1,5 +1,6 @@
 /** All animations. A section refers to one by its id, in section.toml. */
 import { circuitAnimations } from "./circuits.js";
+import { computerAnimations } from "./computer.js";
 import { arrayTechniqueAnimations } from "./array_techniques.js";
 import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
@@ -53,5 +54,6 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...shortestPathsAnimations,
   ...mazeAnimations,
   ...puzzleAnimations,
+  ...computerAnimations,
   ...circuitAnimations,
 };
