@@ -1,0 +1,7 @@
+title = "serve_order: like an elevator"
+summary = "A disk does not jump around."
+hints = [
+    "Divide the requests: those at or above the head, and those below it.",
+    "First the upper ones in growing order, then the lower ones in falling order.",
+]
+animation = "devices/serve_order"

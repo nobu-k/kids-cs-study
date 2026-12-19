@@ -1,0 +1,7 @@
+title = "key_presses: a key that trembles"
+summary = "One press, five signals."
+hints = [
+    "Remember the time of the last signal that counted.",
+    "A signal counts if it is the first one, or if at least `quiet` milliseconds have passed since the last one that counted.",
+]
+animation = "devices/key_presses"

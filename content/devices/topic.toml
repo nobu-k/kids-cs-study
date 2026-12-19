@@ -1,0 +1,4 @@
+title = "Devices"
+summary = "Disks, keyboards and network cards, and what can go wrong with them."
+part = "How computers work"
+after = ["operating_system"]

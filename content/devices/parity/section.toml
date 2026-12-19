@@ -1,0 +1,7 @@
+title = "parity: one disk can fail"
+summary = "A third disk that protects two others."
+hints = [
+    "`a ^ b` is the \"exclusive or\" of two numbers. A bit of the result is 1 if exactly one of both bits is 1.",
+    "Begin with a row of zeros, and combine it with each disk, position by position.",
+]
+animation = "devices/parity"

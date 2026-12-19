@@ -1,0 +1,16 @@
+title = "rebuild: bring back what is lost"
+summary = "The same trick, a second time."
+hints = [
+    "Combine **all** disks that are left with `^`, also the one with the parity.",
+    "Each value that is there twice disappears. What remains is the lost one.",
+]
+animation = "devices/rebuild"
+
+[[questions]]
+question = "Two of five disks fail at the same time, and there is only one with the parity. What can be rebuilt?"
+choices = [
+    "Nothing",
+    "One of them",
+    "Both",
+]
+explanation = "The result would be the two lost disks combined, and nobody can take them apart."

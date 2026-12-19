@@ -1,0 +1,16 @@
+title = "count_interrupts: do not disturb"
+summary = "A million packets per second."
+hints = [
+    "The first packet starts a timer. All packets that arrive before `time + wait` belong to the same interrupt.",
+    "The next packet after that starts a new timer, and a new interrupt.",
+]
+animation = "devices/count_interrupts"
+
+[[questions]]
+question = "When is it better to ask all the time than to wait for interrupts?"
+choices = [
+    "When something new arrives almost every time you ask",
+    "When hardly anything arrives",
+    "Never",
+]
+explanation = "Very fast network programs do this: they ask in a loop, because the answer is nearly always \"yes\"."
