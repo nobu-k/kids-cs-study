@@ -1,0 +1,18 @@
+title = "lower_left: one rotation or two?"
+summary = "Repairing a node whose left side is too high."
+needs = ["rotate_right", "rotate_left"]
+animation = "rebalance"
+hints = [
+    "Look at the left child: is **its right** side higher than **its left** side? Then rotate the child to the left first, and store the result as the new left child.",
+    "In both cases, the last step is to rotate the node itself to the right. The rotation returns the new root. Return it.",
+]
+
+[[questions]]
+question = "The left side of a node is too high. When do you need **two** rotations?"
+choices = [
+    "When the left child is higher on its right side",
+    "When the left child is higher on its left side",
+    "When the right side of the node is empty",
+    "When the node is the root",
+]
+explanation = "A single rotation would move this inner part to the other side, where it is as deep as before. So the left child is rotated first."

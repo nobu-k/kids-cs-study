@@ -1,5 +1,11 @@
+def _lower_right(self, node):
+    """The mirror image of _lower_left, for a right side that is too high."""
+    if self._height(node.right.right) < self._height(node.right.left):
+        node.right = self._rotate_right(node.right)
+    return self._rotate_left(node)
+
 def _rebalance(self, node):
-    """Updates the height of `node` and rotates if one side is too high.
+    """Updates the height of `node` and repairs it if one side is too high.
 
     The sides may differ by two levels at most. Returns the root of the balanced
     tree.
@@ -7,12 +13,8 @@ def _rebalance(self, node):
     #: begin
     self._update_height(node)
     if self._height(node.left) > self._height(node.right) + 1:
-        if self._height(node.left.left) < self._height(node.left.right):
-            node.left = self._rotate_left(node.left)
-        return self._rotate_right(node)
+        return self._lower_left(node)
     if self._height(node.right) > self._height(node.left) + 1:
-        if self._height(node.right.right) < self._height(node.right.left):
-            node.right = self._rotate_right(node.right)
-        return self._rotate_left(node)
+        return self._lower_right(node)
     return node
     #: end

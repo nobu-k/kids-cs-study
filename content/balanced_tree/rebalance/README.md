@@ -1,53 +1,26 @@
-After a change, the sides of a node can differ by two levels. Suppose the **left** side is too high.
-Usually, a single rotation to the right repairs that:
+`lower_left` repairs a node whose left side is too high. For the right side, everything is the other way
+around. This mirror image is provided: `lower_right` (`_lower_right` in Python).
+
+What is missing is the decision. A node may differ from perfect balance by **one** level, because otherwise a
+tree with two elements would be impossible:
 
 ```text
-         8
-        /                    5
-       5         ->        /   \
-      /                   3     8
-     3
+height of the left side      2        2        2
+height of the right side     2        1        0
+                            fine     fine     too high: lower_left
 ```
-
-But if the *inner* side of the child is the higher one, the rotation does not help. The inner part
-only moves to the other side, and stays as deep as before:
-
-```text
-       8                 5
-      /                    \
-     5           ->          8          still not balanced
-      \                     /
-       6                   6
-```
-
-In this case, rotate the **child** first, in the other direction. Then the outer side is the higher
-one, and the rotation from above works:
-
-```text
-       8                  8
-      /                  /                  6
-     5         ->       6         ->      /   \
-      \                /                  5     8
-       6              5
-
-          child to the left     node to the right
-```
-
-If the right side is too high, it is the mirror image.
 
 ### Your task
 
 Write `rebalance` (`_rebalance` in Python). It is called when something below a node has changed,
 and it returns the root of the repaired tree:
 
-1. Update the height of the node.
-2. If the left side is more than one level higher than the right one: rotate the left child to the
-   left if its right side is higher than its left side. Then rotate the node to the right.
-3. The same for the right side, the other way around.
-4. If the node is balanced, return it as it is.
+1. Update the height of the node. It may have changed, too.
+2. If one side is more than one level higher than the other one, let `lower_left` or `lower_right` repair it.
+3. If the node is balanced, return it as it is.
 
-If both sides of the child have the *same* height, one rotation is enough. Using two would be wrong.
+All methods that change the tree will call it for each node on their way back to the root.
 
 ### Cost
 
-O(1): at most two rotations.
+O(1).

@@ -1,19 +1,18 @@
-title = "rebalance: choose the right rotation"
-summary = "When one rotation is enough, and when two are needed."
-needs = ["update_height", "rotate_right", "rotate_left"]
+title = "rebalance: is there something to repair?"
+summary = "One method for every node on the way back to the root."
+needs = ["update_height", "rotate_right", "rotate_left", "lower_left"]
 hints = [
-    "After updating the height, compare the heights of both sides. Only if they differ by more than 1, there is something to do.",
-    "If the left side is too high, look at the left child: is **its right** side higher than **its left** side? Then rotate the child to the left first, and store the result as the new left child.",
-    "The rotation of the node itself returns the new root. Return it.",
+    "Begin with `update_height`. The height of the node is needed further up.",
+    "Compare the heights of both sides with `height(...)`, which also works for an empty side. Only if they differ by more than 1, there is something to do.",
+    "`lower_left` and `lower_right` return the new root. Return it.",
 ]
-animation = "rebalance"
 
 [[questions]]
-question = "The left side of a node is too high. When do you need **two** rotations?"
+question = "Why may the two sides of a node differ by one level?"
 choices = [
-    "When the left child is higher on its right side",
-    "When the left child is higher on its left side",
-    "When the right side of the node is empty",
-    "When the node is the root",
+    "With two elements, one side is always higher",
+    "Rotations would be too slow otherwise",
+    "The left side needs more room",
+    "It saves the memory for the heights",
 ]
-explanation = "A single rotation would move this inner part to the other side, where it is as deep as before. So the left child is rotated first."
+explanation = "A node with a single child has a side with one level and an empty one. No rotation can change that."

@@ -8,6 +8,7 @@ topic(
         "update_height",
         "rotate_right",
         "rotate_left",
+        "lower_left",
         "rebalance",
         "insert",
         "remove_min",
