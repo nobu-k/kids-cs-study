@@ -1,8 +1,8 @@
-def remove(self, value):
+def remove(self, value: int) -> None:
     """Removes `value`. Does nothing if it is not in the tree."""
     self._root = self._remove_from(self._root, value)
 
-def _remove_root(self, node):
+def _remove_root(self, node: Node) -> Node | None:
     """Removes the element of `node` as in the chapter Search tree. `node` may need a rotation."""
     if node.left is None:
         return node.right
@@ -11,7 +11,7 @@ def _remove_root(self, node):
     node.value, node.right = self._take_min(node.right)
     return node
 
-def _remove_from(self, node, value):
+def _remove_from(self, node: Node | None, value: int) -> Node | None:
     """Removes `value` from the tree below `node`, which may be None.
 
     Returns the root of the changed tree, which is balanced.

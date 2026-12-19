@@ -1,4 +1,4 @@
-def power(base, exponent):
+def power(base: int, exponent: int) -> int:
     """Returns base to the power of exponent, which is not negative."""
     #: begin
     if exponent == 0:

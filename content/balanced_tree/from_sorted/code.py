@@ -1,11 +1,11 @@
 @classmethod
-def from_sorted(cls, values):
+def from_sorted(cls, values: list[int]) -> BalancedTree:
     """Creates a tree from different elements in ascending order."""
     tree = cls()
     tree._root = tree._build(values, 0, len(values))
     return tree
 
-def _build(self, values, low, high):
+def _build(self, values: list[int], low: int, high: int) -> Node | None:
     """Creates a tree from the elements from `low` up to, but not including, `high`.
 
     Returns its root, or None if there are no elements.

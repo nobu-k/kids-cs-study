@@ -1,4 +1,4 @@
-def get(self, position):
+def get(self, position: int) -> int:
     """Returns the element at `position`. The first element has the position 0.
 
     Raises IndexError if there is no such element.

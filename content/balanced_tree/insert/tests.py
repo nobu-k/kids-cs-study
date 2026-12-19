@@ -1,4 +1,4 @@
-def check_insert(values, expected):
+def check_insert(values: list[int], expected: str) -> None:
     t = BalancedTree()
     for value in values:
         t.insert(value)

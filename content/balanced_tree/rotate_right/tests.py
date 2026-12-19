@@ -1,4 +1,4 @@
-def check(before, expected):
+def check(before: Node, expected: str) -> None:
     what = f"{shape(before)} after the rotation"
     check_node(what, BalancedTree()._rotate_right(before), expected)
 

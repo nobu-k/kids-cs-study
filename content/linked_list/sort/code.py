@@ -1,4 +1,4 @@
-def sort(self):
+def sort(self) -> None:
     """Sorts the elements in ascending order."""
     #: begin
     if self._head is None or self._head.next is None:

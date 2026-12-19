@@ -1,4 +1,4 @@
-def calculate(left, operator, right):
+def calculate(left: int, operator: str, right: int) -> int:
     """Returns the value of e.g. 3 + 4."""
     if operator == "+":
         return left + right
@@ -7,7 +7,7 @@ def calculate(left, operator, right):
     return left * right
 
 
-def evaluate_postfix(words):
+def evaluate_postfix(words: list[str]) -> int:
     """Returns the value of an expression in postfix notation.
 
     Each word is a number or one of the operators +, - and *.

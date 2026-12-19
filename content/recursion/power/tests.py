@@ -1,4 +1,4 @@
-def check(base, exponent, expected):
+def check(base: int, exponent: int, expected: int) -> None:
     check_equal(f"power({base}, {exponent})", power(base, exponent), expected)
 
 

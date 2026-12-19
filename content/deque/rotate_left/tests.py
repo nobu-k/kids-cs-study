@@ -30,7 +30,7 @@ def test_rotate_an_empty_deque():
 
 def test_take_turns():
     # Seven children stand in a circle. Every third one leaves.
-    d = deque_of(range(1, 8))
+    d = deque_of(list(range(1, 8)))
     left = []
     while len(d) > 0:
         d.rotate_left(2)

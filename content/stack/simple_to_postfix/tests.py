@@ -1,4 +1,4 @@
-def check(expression, expected):
+def check(expression: str, expected: str) -> None:
     check_equal(f"{expression} in postfix notation", simple_to_postfix(words(expression)), words(expected))
 
 

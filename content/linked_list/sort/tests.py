@@ -1,4 +1,4 @@
-def check_sort(values):
+def check_sort(values: list[int]) -> None:
     l = list_of(values)
     l.sort()
     check_equal(f"the elements of {values} after sorting", elements(l), sorted(values))

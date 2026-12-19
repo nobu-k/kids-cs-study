@@ -1,4 +1,4 @@
-def push_front(self, value):
+def push_front(self, value: int) -> None:
     """Adds `value` before the first element."""
     #: begin
     if self._length == len(self._buffer):

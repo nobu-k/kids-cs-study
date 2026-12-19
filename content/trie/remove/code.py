@@ -1,8 +1,8 @@
-def remove(self, word):
+def remove(self, word: str) -> bool:
     """Removes `word`. Returns False if it is not in the trie."""
     return self._remove_from(self._root, word)
 
-def _remove_from(self, node, rest):
+def _remove_from(self, node: Node, rest: str) -> bool:
     """Removes the word that you reach from `node` with the letters of `rest`."""
     #: begin
     if rest == "":

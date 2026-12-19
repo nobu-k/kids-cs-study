@@ -1,4 +1,4 @@
-def keys(self):
+def keys(self) -> list[str]:
     """Returns a list of all keys, in no particular order."""
     #: begin
     result = []

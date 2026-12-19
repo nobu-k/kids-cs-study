@@ -1,4 +1,4 @@
-def get(self, key):
+def get(self, key: str) -> int | None:
     """Returns the value that belongs to `key`, or None if there is none."""
     #: begin
     for entry in self._buckets[self._bucket_index(key)]:

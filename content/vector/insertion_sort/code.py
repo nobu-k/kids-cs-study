@@ -1,4 +1,4 @@
-def insertion_sort(self):
+def insertion_sort(self) -> None:
     """Sorts the elements in ascending order."""
     #: begin
     for i in range(1, self._length):

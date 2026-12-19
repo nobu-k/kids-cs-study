@@ -1,4 +1,4 @@
-def insert(self, position, value):
+def insert(self, position: int, value: int) -> None:
     """Inserts `value` so that it is at `position` afterwards.
 
     Moves the elements before or behind it, whichever are fewer. Raises
@@ -17,7 +17,7 @@ def insert(self, position, value):
             self._swap(i, i - 1)
     #: end
 
-def _swap(self, i, j):
+def _swap(self, i: int, j: int) -> None:
     """Swaps the elements at the positions `i` and `j`."""
     a, b = self._slot(i), self._slot(j)
     self._buffer[a], self._buffer[b] = self._buffer[b], self._buffer[a]

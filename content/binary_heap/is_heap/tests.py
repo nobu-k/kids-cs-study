@@ -1,4 +1,4 @@
-def check(items, expected):
+def check(items: list[int], expected: bool) -> None:
     check_equal(f"_is_heap() for {items}", heap_with(items)._is_heap(), expected)
 
 

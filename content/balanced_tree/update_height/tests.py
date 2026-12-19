@@ -1,4 +1,4 @@
-def check(root, expected):
+def check(root: Node, expected: int) -> None:
     root.height = 99  # wrong on purpose
     BalancedTree()._update_height(root)
     check_equal(f"the height of {shape(root)}", root.height, expected)

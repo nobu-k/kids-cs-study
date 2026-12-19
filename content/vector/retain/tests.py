@@ -1,4 +1,4 @@
-def is_even(number):
+def is_even(number: int) -> bool:
     return number % 2 == 0
 
 
@@ -36,7 +36,7 @@ def test_retain_empties_the_slots():
 def test_retain_asks_once_for_each_element():
     asked = []
 
-    def keep(number):
+    def keep(number: int) -> bool:
         asked.append(number)
         return is_even(number)
 

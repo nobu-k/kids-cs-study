@@ -1,4 +1,4 @@
-def is_palindrome(letters):
+def is_palindrome(letters: str) -> bool:
     """Returns whether the text reads the same in both directions."""
     #: begin
     if len(letters) < 2:

@@ -1,4 +1,4 @@
-def check(numbers, expected):
+def check(numbers: list[int], expected: list[int | None]) -> None:
     check_equal(f"next_greater({numbers})", next_greater(numbers), expected)
 
 
@@ -27,25 +27,25 @@ class Counted(int):
 
     comparisons = 0
 
-    def __lt__(self, other):
+    def __lt__(self, other: int) -> bool:
         Counted.comparisons += 1
         return int(self) < int(other)
 
-    def __le__(self, other):
+    def __le__(self, other: int) -> bool:
         Counted.comparisons += 1
         return int(self) <= int(other)
 
-    def __gt__(self, other):
+    def __gt__(self, other: int) -> bool:
         Counted.comparisons += 1
         return int(self) > int(other)
 
-    def __ge__(self, other):
+    def __ge__(self, other: int) -> bool:
         Counted.comparisons += 1
         return int(self) >= int(other)
 
 
 def test_many_numbers_in_a_single_pass():
-    numbers = [Counted(number) for number in range(1000, 0, -1)]
+    numbers: list[int] = [Counted(number) for number in range(1000, 0, -1)]
     Counted.comparisons = 0
     result = next_greater(numbers)
     check_equal("the number of answers", len(result or []), 1000)

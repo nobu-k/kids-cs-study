@@ -1,4 +1,4 @@
-def rotate_left(self, count):
+def rotate_left(self, count: int) -> None:
     """Moves the first `count` elements to the back, one after the other."""
     #: begin
     if self._length > 0:

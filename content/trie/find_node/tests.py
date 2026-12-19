@@ -1,7 +1,7 @@
 WORDS = ["in", "tea", "ten", "to"]
 
 
-def check(text, expected):
+def check(text: str, expected: list[str] | None) -> None:
     """Compares the letters that can follow after `text`."""
     node = trie_of(WORDS)._find_node(text)
     result = None if node is None else sorted(node.children)

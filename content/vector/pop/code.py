@@ -1,4 +1,4 @@
-def pop(self):
+def pop(self) -> int:
     """Removes the last element and returns it.
 
     Raises IndexError if the vector is empty.

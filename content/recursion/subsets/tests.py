@@ -1,4 +1,4 @@
-def check(items, expected):
+def check(items: list[int], expected: list[list[int]]) -> None:
     check_equal(f"subsets({items}), sorted", sorted(subsets(items)), expected)
 
 

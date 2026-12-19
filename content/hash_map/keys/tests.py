@@ -1,4 +1,4 @@
-def check_keys(hash_map, expected):
+def check_keys(hash_map: HashMap, expected: list[str]) -> None:
     keys = hash_map.keys()
     if keys is None:
         raise CheckFailed("m.keys(): expected a list, got None")

@@ -1,7 +1,7 @@
 WORDS = ["in", "tea", "team", "ten", "to"]
 
 
-def check(beginning, expected):
+def check(beginning: str, expected: list[str]) -> None:
     what = f"complete({beginning!r}) with the words {WORDS}"
     check_equal(what, trie_of(WORDS).complete(beginning), expected)
 

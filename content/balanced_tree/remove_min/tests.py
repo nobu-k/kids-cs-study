@@ -18,7 +18,7 @@ def test_remove_min_with_a_rotation():
 
 def test_remove_all_elements():
     # 1 to 31 in a tree in which all levels are full
-    def full(low, high):
+    def full(low: int, high: int) -> Node | None:
         middle = (low + high) // 2
         return node(middle, full(low, middle - 1), full(middle + 1, high)) if low <= high else None
 

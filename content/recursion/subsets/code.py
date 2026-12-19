@@ -1,4 +1,4 @@
-def subsets(items):
+def subsets(items: list[int]) -> list[list[int]]:
     """Returns a list of all ways to choose some of the items."""
     #: begin
     if not items:

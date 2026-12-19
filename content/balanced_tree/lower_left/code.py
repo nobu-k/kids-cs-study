@@ -1,4 +1,4 @@
-def _lower_left(self, node):
+def _lower_left(self, node: Node) -> Node:
     """Repairs a node whose left side is two levels higher than its right side.
 
     Returns the root of the balanced tree.

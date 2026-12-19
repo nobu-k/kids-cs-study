@@ -1,4 +1,4 @@
-def pop_back(self):
+def pop_back(self) -> int:
     """Removes the last element and returns it.
 
     Raises IndexError if the deque is empty.

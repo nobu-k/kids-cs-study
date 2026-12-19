@@ -1,5 +1,5 @@
 # Functions used by the tests.
-def trie_of(words):
+def trie_of(words: list[str]) -> Trie:
     """Creates a trie without using the method insert."""
     trie = Trie()
     for word in words:
@@ -10,7 +10,7 @@ def trie_of(words):
     return trie
 
 
-def describe(node, beginning=""):
+def describe(node: Node, beginning: str = "") -> list[str]:
     """Returns the letters on the way to each node below `node`, with * after a word."""
     result = []
     for letter in sorted(node.children):

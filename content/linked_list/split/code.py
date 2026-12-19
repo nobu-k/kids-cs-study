@@ -1,4 +1,4 @@
-def split(self):
+def split(self) -> LinkedList:
     """Removes the second half of the elements and returns it as a list.
 
     If the length is odd, this list keeps one element more than the other.

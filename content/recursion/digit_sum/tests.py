@@ -1,4 +1,4 @@
-def check(n, expected):
+def check(n: int, expected: int) -> None:
     check_equal(f"digit_sum({n})", digit_sum(n), expected)
 
 

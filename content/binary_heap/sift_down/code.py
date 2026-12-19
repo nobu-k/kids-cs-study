@@ -1,4 +1,4 @@
-def _sift_down(self, position):
+def _sift_down(self, position: int) -> None:
     """Swaps the element at `position` with its smaller child while that is smaller."""
     #: begin
     items = self._items

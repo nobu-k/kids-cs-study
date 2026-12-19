@@ -1,4 +1,4 @@
-def push(self, value):
+def push(self, value: int) -> None:
     """Adds `value` after the last element."""
     #: begin
     if self._length == len(self._buffer):

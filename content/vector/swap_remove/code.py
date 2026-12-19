@@ -1,4 +1,4 @@
-def swap_remove(self, index):
+def swap_remove(self, index: int) -> int:
     """Removes the element at `index` and returns it.
 
     The last element takes its place.

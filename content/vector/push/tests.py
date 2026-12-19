@@ -27,7 +27,7 @@ def test_push_when_all_slots_are_in_use():
 
 
 def test_push_many_elements():
-    v = vector_of(range(100))
+    v = vector_of(list(range(100)))
     check_equal("len(v)", len(v), 100)
     for i in range(100):
         check_equal(f"v[{i}]", v[i], i)

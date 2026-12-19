@@ -1,4 +1,4 @@
-def retain(self, keep):
+def retain(self, keep: Callable[[int], bool]) -> None:
     """Removes all elements for which `keep(element)` is false.
 
     The other elements stay in order.

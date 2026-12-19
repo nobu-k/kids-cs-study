@@ -1,4 +1,4 @@
-def digit_sum(n):
+def digit_sum(n: int) -> int:
     """Returns the sum of the digits of n, which is not negative."""
     #: begin
     if n < 10:

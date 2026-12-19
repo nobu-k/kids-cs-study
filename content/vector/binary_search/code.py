@@ -1,4 +1,4 @@
-def binary_search(self, value):
+def binary_search(self, value: int) -> int | None:
     """Returns the index of an element equal to `value`, or None.
 
     The elements must be in ascending order.

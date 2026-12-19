@@ -1,4 +1,4 @@
-def check_merge(values, others, expected):
+def check_merge(values: list[int], others: list[int], expected: list[int]) -> None:
     l = list_of(values)
     l.merge(list_of(others))
     check_equal(f"the elements of {values} merged with {others}", elements(l), expected)
@@ -24,6 +24,7 @@ def test_merge_empty_lists():
 
 
 def test_equal_elements_of_this_list_go_first():
-    l = list_of([1, 2])
-    l.merge(list_of([1.0, 2.0]))
-    check_equal("the elements", repr(elements(l)), "[1, 1.0, 2, 2.0]")
+    # In Python, False is equal to 0, and True is equal to 1.
+    l = list_of([0, 1])
+    l.merge(list_of([False, True]))
+    check_equal("the elements", repr(elements(l)), "[0, False, 1, True]")

@@ -1,4 +1,4 @@
-def check(words, expected):
+def check(words: list[str], expected: list[str]) -> None:
     trie = Trie()
     for word in words:
         trie.insert(word)

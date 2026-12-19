@@ -4,7 +4,7 @@ def test_heapify_a_few_elements():
 
 
 def test_heapify_falling_elements():
-    h = MinHeap.from_list(range(20, 0, -1))
+    h = MinHeap.from_list(list(range(20, 0, -1)))
     check_equal("len(h)", len(h), 20)
     check_order(h)
 

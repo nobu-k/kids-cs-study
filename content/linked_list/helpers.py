@@ -1,5 +1,5 @@
 # Functions used by the tests.
-def list_of(values):
+def list_of(values: list[int]) -> LinkedList:
     """Creates a linked list with the given elements."""
     result = LinkedList()
     for value in reversed(values):
@@ -7,7 +7,7 @@ def list_of(values):
     return result
 
 
-def elements(linked_list):
+def elements(linked_list: LinkedList) -> list[int]:
     """Returns the elements as a Python list."""
     result = []
     node = linked_list._head

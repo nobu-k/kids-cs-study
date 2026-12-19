@@ -1,4 +1,4 @@
-def min(self):
+def min(self) -> int:
     """Returns the smallest element. Raises IndexError if the tree is empty."""
     #: begin
     if self._root is None:

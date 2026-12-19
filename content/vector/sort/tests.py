@@ -28,10 +28,10 @@ def test_sort_an_empty_vector():
     check_equal("the elements", elements(v), [])
 
 
-def test_sort_strings():
-    v = vector_of(["plum", "apple", "pear"])
+def test_sort_negative_numbers():
+    v = vector_of([4, -7, 0, -2])
     v.sort()
-    check_equal("the elements", elements(v), ["apple", "pear", "plum"])
+    check_equal("the elements", elements(v), [-7, -2, 0, 4])
 
 
 def test_sort_many_elements():

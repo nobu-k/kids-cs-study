@@ -7,7 +7,7 @@ def test_len_of_one_element():
 
 
 def test_len_of_many_elements():
-    check_equal("len(l)", len(list_of(range(100))), 100)
+    check_equal("len(l)", len(list_of(list(range(100)))), 100)
 
 
 def test_len_does_not_change_the_list():

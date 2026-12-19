@@ -1,4 +1,4 @@
-def check(values, expected):
+def check(values: list[int], expected: str) -> None:
     t = BalancedTree.from_sorted(values)
     check_node(f"the tree from {values}", t._root, expected)
 
@@ -20,7 +20,7 @@ def test_no_elements():
 
 
 def test_many_elements():
-    t = BalancedTree.from_sorted(range(1000))
+    t = BalancedTree.from_sorted(list(range(1000)))
     check_balance(t._root)
     check_equal("the height", check_heights(t._root), 10)
     check_equal("the number of elements", len(elements(t._root)), 1000)

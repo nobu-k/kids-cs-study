@@ -1,4 +1,4 @@
-def permutations(items):
+def permutations(items: list[int]) -> list[list[int]]:
     """Returns a list of all orders of the items."""
     #: begin
     if not items:

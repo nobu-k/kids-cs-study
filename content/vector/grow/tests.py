@@ -22,7 +22,7 @@ def test_grow_when_some_slots_are_empty():
 
 
 def test_push_grows_the_vector():
-    v = vector_of(range(1000))
+    v = vector_of(list(range(1000)))
     check_equal("len(v)", len(v), 1000)
     for i in range(1000):
         check_equal(f"v[{i}]", v[i], i)

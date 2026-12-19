@@ -1,4 +1,4 @@
-def insert(self, index, value):
+def insert(self, index: int, value: int) -> None:
     """Inserts `value` so that it becomes the element at `index`.
 
     The elements from `index` on move one position to the right.

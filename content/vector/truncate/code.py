@@ -1,4 +1,4 @@
-def truncate(self, length):
+def truncate(self, length: int) -> None:
     """Keeps the first `length` elements and drops the others.
 
     Does nothing if the vector is not longer than `length`.

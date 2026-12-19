@@ -1,7 +1,7 @@
 WORDS = ["in", "tea", "team", "to"]
 
 
-def check(word, expected):
+def check(word: str, expected: bool) -> None:
     check_equal(f"contains({word!r}) with the words {WORDS}", trie_of(WORDS).contains(word), expected)
 
 

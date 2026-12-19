@@ -1,4 +1,4 @@
-def remove(self, key):
+def remove(self, key: str) -> int | None:
     """Removes the entry of `key` and returns its value.
 
     Returns None if there is no such entry.

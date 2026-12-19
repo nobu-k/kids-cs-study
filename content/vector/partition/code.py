@@ -1,4 +1,4 @@
-def _partition(self, low, high):
+def _partition(self, low: int, high: int) -> int:
     """Rearranges the elements from `low` up to, but not including, `high`.
 
     The last of them is the pivot. Elements smaller than the pivot go to its

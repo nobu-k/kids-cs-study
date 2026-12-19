@@ -1,4 +1,4 @@
-def __len__(self):
+def __len__(self) -> int:
     """`len(l)`: returns the number of elements."""
     #: begin
     count = 0

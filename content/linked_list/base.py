@@ -2,7 +2,7 @@
 class Node:
     """An element of a list."""
 
-    def __init__(self, value, next):
+    def __init__(self, value: int, next: Node | None) -> None:
         self.value = value
         # The next node, or None at the end of the list.
         self.next = next
@@ -13,9 +13,9 @@ class LinkedList:
     """A chain of nodes. Each node knows the next one."""
 
     #: baseline Field _head, constructor
-    def __init__(self):
+    def __init__(self) -> None:
         """Creates an empty list."""
         # The first node, or None if the list is empty.
-        self._head = None
+        self._head: Node | None = None
 
     #: sections

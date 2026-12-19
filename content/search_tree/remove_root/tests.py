@@ -1,4 +1,4 @@
-def check(node, expected):
+def check(node: Node, expected: str) -> None:
     what = f"{shape(node)} after _remove_root"
     check_equal(what, shape(SearchTree()._remove_root(node)), expected)
 

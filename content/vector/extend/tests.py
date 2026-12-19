@@ -18,5 +18,5 @@ def test_extend_by_nothing():
 
 def test_extend_by_more_than_there_is_room_for():
     v = vector_of([0, 1, 2])
-    v.extend(range(3, 20))
+    v.extend(list(range(3, 20)))
     check_equal("the elements", elements(v), list(range(20)))

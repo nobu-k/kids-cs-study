@@ -1,4 +1,4 @@
-def check_hash(key, expected):
+def check_hash(key: str, expected: int) -> None:
     check_equal(f"the hash of {key!r}", HashMap()._hash(key), expected)
 
 

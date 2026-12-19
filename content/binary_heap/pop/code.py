@@ -1,4 +1,4 @@
-def pop(self):
+def pop(self) -> int:
     """Removes the smallest element and returns it.
 
     Raises IndexError if the heap is empty.

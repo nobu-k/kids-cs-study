@@ -1,4 +1,4 @@
-def reverse(self):
+def reverse(self) -> None:
     """Reverses the order of the elements."""
     #: begin
     reversed_head = None

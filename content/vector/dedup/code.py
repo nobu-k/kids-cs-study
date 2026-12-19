@@ -1,4 +1,4 @@
-def dedup(self):
+def dedup(self) -> None:
     """Keeps only the first of neighboring equal elements."""
     #: begin
     kept = 0

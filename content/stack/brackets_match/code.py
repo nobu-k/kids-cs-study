@@ -1,4 +1,4 @@
-def brackets_match(text):
+def brackets_match(text: str) -> bool:
     """Returns True if every bracket in `text` is closed by a matching one.
 
     The brackets are (), [] and {}. All other characters are ignored.

@@ -1,4 +1,4 @@
-def remove(self, position):
+def remove(self, position: int) -> int:
     """Removes the element at `position` and returns it.
 
     Raises IndexError if there is no such element.

@@ -1,4 +1,4 @@
-def dequeue(self):
+def dequeue(self) -> int:
     """Removes the element at the front and returns it.
 
     Raises IndexError if the queue is empty.

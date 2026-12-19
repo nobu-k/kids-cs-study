@@ -20,6 +20,6 @@ def test_index_of_in_an_empty_vector():
     check_equal("v.index_of(7)", v.index_of(7), None)
 
 
-def test_index_of_a_string():
-    v = vector_of(["pear", "apple", "plum"])
-    check_equal("v.index_of('apple')", v.index_of("apple"), 1)
+def test_index_of_a_negative_number():
+    v = vector_of([7, -2, 2])
+    check_equal("v.index_of(-2)", v.index_of(-2), 1)

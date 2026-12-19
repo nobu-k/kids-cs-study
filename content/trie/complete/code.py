@@ -1,4 +1,4 @@
-def complete(self, beginning):
+def complete(self, beginning: str) -> list[str]:
     """Returns all words that start with `beginning`, in alphabetical order."""
     #: begin
     result = []

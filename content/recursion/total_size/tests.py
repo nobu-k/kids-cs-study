@@ -1,4 +1,4 @@
-def check(item, expected):
+def check(item: Item, expected: int) -> None:
     check_equal(f"total_size({item})", total_size(item), expected)
 
 

@@ -1,4 +1,4 @@
-def insert(self, position, value):
+def insert(self, position: int, value: int) -> None:
     """Inserts `value` so that it is at `position` afterwards.
 
     Raises IndexError if `position` is greater than the length.

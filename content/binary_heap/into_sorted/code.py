@@ -1,4 +1,4 @@
-def into_sorted(self):
+def into_sorted(self) -> list[int]:
     """Returns a list of all elements in ascending order.
 
     The heap is empty afterwards.

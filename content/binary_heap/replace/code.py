@@ -1,4 +1,4 @@
-def replace(self, value):
+def replace(self, value: int) -> int:
     """Removes the smallest element, adds `value` and returns the removed one.
 
     The heap must not be empty.

@@ -1,4 +1,4 @@
-def _grow(self):
+def _grow(self) -> None:
     """Doubles the number of buckets."""
     #: begin
     old_buckets = self._buckets

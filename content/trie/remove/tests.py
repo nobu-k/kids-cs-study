@@ -1,4 +1,4 @@
-def check(words, removed, expected_result, expected_nodes):
+def check(words: list[str], removed: str, expected_result: bool, expected_nodes: list[str]) -> None:
     what = f"remove({removed!r}) with the words {words}"
     trie = trie_of(words)
     check_equal(what, trie.remove(removed), expected_result)

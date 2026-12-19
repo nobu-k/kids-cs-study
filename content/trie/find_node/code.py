@@ -1,4 +1,4 @@
-def _find_node(self, text):
+def _find_node(self, text: str) -> Node | None:
     """Returns the node that you reach with the letters of `text`, or None."""
     #: begin
     node = self._root

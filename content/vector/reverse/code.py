@@ -1,4 +1,4 @@
-def reverse(self):
+def reverse(self) -> None:
     """Reverses the order of the elements."""
     #: begin
     for i in range(self._length // 2):

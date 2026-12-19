@@ -1,4 +1,4 @@
-def to_postfix(words):
+def to_postfix(words: list[str]) -> list[str]:
     """Translates an expression into postfix notation.
 
     Each word is a number, one of the operators +, - and *, or a bracket ( or ).

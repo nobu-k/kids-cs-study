@@ -1,4 +1,4 @@
-def peek(self):
+def peek(self) -> int:
     """Returns the element at the front without removing it.
 
     Raises IndexError if the queue is empty.

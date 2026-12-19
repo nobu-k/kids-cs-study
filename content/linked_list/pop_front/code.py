@@ -1,4 +1,4 @@
-def pop_front(self):
+def pop_front(self) -> int:
     """Removes the first element and returns it.
 
     Raises IndexError if the list is empty.

@@ -1,4 +1,4 @@
-def push_back(self, value):
+def push_back(self, value: int) -> None:
     """Adds `value` after the last element."""
     #: begin
     new_node = Node(value, None)

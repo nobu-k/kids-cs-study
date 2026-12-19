@@ -1,4 +1,4 @@
-def insert(self, word):
+def insert(self, word: str) -> None:
     """Adds `word`."""
     #: begin
     node = self._root

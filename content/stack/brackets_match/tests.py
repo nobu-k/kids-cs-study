@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: bool) -> None:
     check_equal(f"brackets_match({text!r})", brackets_match(text), expected)
 
 

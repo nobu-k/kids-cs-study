@@ -1,4 +1,4 @@
-def check(words):
+def check(words: list[str]) -> None:
     check_equal(f"words() after inserting {words}", trie_of(words).words(), sorted(words))
 
 

@@ -1,4 +1,4 @@
-def insert(self, key, value):
+def insert(self, key: str, value: int) -> None:
     """Stores `value` for `key`. Replaces the old value if there is one."""
     bucket = self._buckets[self._bucket_index(key)]
     #: bug

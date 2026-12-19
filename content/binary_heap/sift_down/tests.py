@@ -1,4 +1,4 @@
-def check(items, position, expected):
+def check(items: list[int], position: int, expected: list[int]) -> None:
     h = heap_with(items)
     h._sift_down(position)
     check_equal(f"the items of {items} after _sift_down({position})", h._items, expected)

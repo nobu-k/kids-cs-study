@@ -26,32 +26,30 @@ def test_search_in_an_empty_vector():
     check_equal("v.binary_search(1)", v.binary_search(1), None)
 
 
-class Counted:
+class Counted(int):
     """A number that counts how often it is compared with another one."""
 
     comparisons = 0
 
-    def __init__(self, number):
-        self.number = number
-
-    def compare(self, other):
+    def __eq__(self, other: object) -> bool:
         Counted.comparisons += 1
-        return self.number - other.number
+        return int(self) == other
 
-    def __eq__(self, other):
-        return self.compare(other) == 0
+    def __lt__(self, other: int) -> bool:
+        Counted.comparisons += 1
+        return int(self) < int(other)
 
-    def __lt__(self, other):
-        return self.compare(other) < 0
+    def __le__(self, other: int) -> bool:
+        Counted.comparisons += 1
+        return int(self) <= int(other)
 
-    def __le__(self, other):
-        return self.compare(other) <= 0
+    def __gt__(self, other: int) -> bool:
+        Counted.comparisons += 1
+        return int(self) > int(other)
 
-    def __gt__(self, other):
-        return self.compare(other) > 0
-
-    def __ge__(self, other):
-        return self.compare(other) >= 0
+    def __ge__(self, other: int) -> bool:
+        Counted.comparisons += 1
+        return int(self) >= int(other)
 
 
 def test_search_needs_few_comparisons():

@@ -1,8 +1,8 @@
-def sort(self):
+def sort(self) -> None:
     """Sorts the elements in ascending order."""
     self._sort_range(0, self._length)
 
-def _sort_range(self, low, high):
+def _sort_range(self, low: int, high: int) -> None:
     """Sorts the elements from `low` up to, but not including, `high`."""
     #: begin
     if high - low < 2:

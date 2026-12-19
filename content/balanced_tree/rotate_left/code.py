@@ -1,4 +1,4 @@
-def _rotate_left(self, node):
+def _rotate_left(self, node: Node) -> Node:
     """Makes the right child of `node` the root, and returns it.
 
     `node` becomes the left child of the new root.

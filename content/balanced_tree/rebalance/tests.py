@@ -1,4 +1,4 @@
-def check(before, expected):
+def check(before: Node, expected: str) -> None:
     what = f"{shape(before)} after _rebalance"
     check_node(what, BalancedTree()._rebalance(before), expected)
 

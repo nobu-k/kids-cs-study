@@ -1,4 +1,4 @@
-def _grow(self):
+def _grow(self) -> None:
     """Doubles the capacity and keeps the elements."""
     #: begin
     buffer = RawArray(2 * len(self._buffer))

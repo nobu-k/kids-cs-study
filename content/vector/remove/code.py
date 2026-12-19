@@ -1,4 +1,4 @@
-def remove(self, index):
+def remove(self, index: int) -> int:
     """Removes the element at `index` and returns it.
 
     The elements after it move one position to the left.

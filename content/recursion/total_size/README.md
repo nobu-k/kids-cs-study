@@ -19,8 +19,8 @@ level. But you need not know. The data has the same form on each level, and so d
 - The size of a **file** is known. That is the easy case.
 - The size of a **folder** is the sum of the sizes of what is in it.
 
-In Python, a file is a number, and a folder is a list: the picture is `[3, [10, [4]], 5]`. In Rust, the
-type `Item` says that an item is one or the other.
+In Python, a file is a number, and a folder is a list: the picture is `[3, [10, [4]], 5]`. The type
+`Item` says that an item is one or the other.
 
 ### Your task
 

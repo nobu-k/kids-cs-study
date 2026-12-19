@@ -1,5 +1,5 @@
 # Functions used by the tests.
-def node(value, left=None, right=None):
+def node(value: int, left: Node | None = None, right: Node | None = None) -> Node:
     """Creates a node with the right height."""
     result = Node(value)
     result.left = left
@@ -9,14 +9,14 @@ def node(value, left=None, right=None):
     return result
 
 
-def tree(root):
+def tree(root: Node) -> BalancedTree:
     """Creates a balanced tree with the given nodes."""
     result = BalancedTree()
     result._root = root
     return result
 
 
-def shape(node):
+def shape(node: Node | None) -> str:
     """Describes a tree: 5(2, 8) is a 5 with the children 2 and 8."""
     if node is None:
         return "-"
@@ -25,7 +25,7 @@ def shape(node):
     return f"{node.value}({shape(node.left)}, {shape(node.right)})"
 
 
-def check_heights(node):
+def check_heights(node: Node | None) -> int:
     """Checks the heights stored in all nodes and returns the height of the tree."""
     if node is None:
         return 0
@@ -34,13 +34,13 @@ def check_heights(node):
     return height
 
 
-def check_node(what, node, expected):
+def check_node(what: str, node: Node | None, expected: str) -> None:
     """Checks the shape and the heights of the tree below `node`."""
     check_equal(what, shape(node), expected)
     check_heights(node)
 
 
-def check_balance(node):
+def check_balance(node: Node | None) -> None:
     """Checks that no node has a side that is more than one level higher than the other."""
     if node is not None:
         left, right = check_heights(node.left), check_heights(node.right)
@@ -50,6 +50,6 @@ def check_balance(node):
         check_balance(node.right)
 
 
-def elements(node):
+def elements(node: Node | None) -> list[int]:
     """Returns the elements in order."""
     return [] if node is None else elements(node.left) + [node.value] + elements(node.right)

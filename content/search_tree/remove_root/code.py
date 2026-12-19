@@ -1,4 +1,4 @@
-def _remove_root(self, node):
+def _remove_root(self, node: Node) -> Node | None:
     """Removes the element of `node` from the tree below it.
 
     Returns the root of the remaining tree, or None if nothing is left.

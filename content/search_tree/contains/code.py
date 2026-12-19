@@ -1,4 +1,4 @@
-def contains(self, value):
+def contains(self, value: int) -> bool:
     """Returns True if `value` is in the tree."""
     #: begin
     node = self._root

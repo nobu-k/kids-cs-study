@@ -1,4 +1,4 @@
-def level_order(self):
+def level_order(self) -> list[int]:
     """Returns a list of all elements, level by level, each from left to right."""
     #: begin
     result = []

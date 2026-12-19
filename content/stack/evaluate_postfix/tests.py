@@ -1,4 +1,4 @@
-def check(expression, expected):
+def check(expression: str, expected: int) -> None:
     check_equal(f"the value of {expression}", evaluate_postfix(words(expression)), expected)
 
 

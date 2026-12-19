@@ -1,8 +1,8 @@
-def insert(self, value):
+def insert(self, value: int) -> None:
     """Adds `value`. Does nothing if it is in the tree already."""
     self._root = self._insert_into(self._root, value)
 
-def _insert_into(self, node, value):
+def _insert_into(self, node: Node | None, value: int) -> Node:
     """Adds `value` to the tree below `node`, which is None if the tree is empty.
 
     Returns the root of the changed tree, which is balanced.

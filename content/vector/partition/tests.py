@@ -1,4 +1,4 @@
-def check_partition(values, low, high):
+def check_partition(values: list[int], low: int, high: int) -> None:
     """Partitions a part of a vector with the given elements and checks the result."""
     v = vector_of(values)
     call = f"_partition({low}, {high}) of {values}"

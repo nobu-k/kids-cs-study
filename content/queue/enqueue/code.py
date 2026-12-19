@@ -1,4 +1,4 @@
-def enqueue(self, value):
+def enqueue(self, value: int) -> None:
     """Adds `value` at the back."""
     #: begin
     if self._length == len(self._buffer):

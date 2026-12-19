@@ -1,4 +1,4 @@
-def check_split(values, first, second):
+def check_split(values: list[int], first: list[int], second: list[int]) -> None:
     l = list_of(values)
     second_half = l.split()
     if second_half is None:

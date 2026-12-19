@@ -1,4 +1,4 @@
-def check(before, expected):
+def check(before: Node, expected: str) -> None:
     what = f"{shape(before)} after _lower_left"
     check_node(what, BalancedTree()._lower_left(before), expected)
 
