@@ -1,0 +1,8 @@
+title = "complete: what could follow?"
+summary = "Autocomplete: all words with a certain beginning."
+needs = ["insert", "find_node", "words"]
+hints = [
+    "Call `find_node` with the beginning. What should the result be if there is no such node?",
+    "`collect` needs the node, the letters on the way to it, and an empty list for the result. The letters on the way are the given beginning, not an empty text.",
+]
+animation = "trie-complete"
