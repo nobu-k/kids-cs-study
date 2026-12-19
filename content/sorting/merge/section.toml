@@ -1,0 +1,7 @@
+title = "merge: two sorted lists become one"
+summary = "Combining sorted lists in a single pass."
+hints = [
+    "You need two indexes: `i` for `left` and `j` for `right`. As long as both are inside their lists, compare `left[i]` with `right[j]`, append the smaller one to the result and move its index.",
+    "After the loop, one list is used up. Everything that is left in the other one is larger than all numbers in the result, and it is sorted. Append it in one go. You need not find out which list it is: append the rest of both, one of them is empty.",
+]
+animation = "merge"
