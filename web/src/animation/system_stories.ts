@@ -271,7 +271,7 @@ export const systemStories: Record<string, Animation> = {
   ),
   "machine_learning/vote": graphStory(
     "The nearest ones decide",
-    "? 150 80, r1@r 180 70, b1@b 115 60, b2@b 170 130, r2@r 40 20, b3@b 60 130, r3@r 280 30",
+    "? 220 110, r1@r 285 90, b1@b 140 60, b2@b 250 200, r2@r 20 10, b3@b 60 190, r3@r 420 30",
     ["A new point. Is it r or b?", "", "?:c"],
     ["Only one neighbor: the nearest one is an r. But it stands alone among the b.", "?-r1", "?:c r1:w", "?-r1:f"],
     ["Three neighbors: r, b and b.", "?-r1, ?-b1, ?-b2", "?:c r1:f b1:d b2:d", "?-r1:m ?-b1:d ?-b2:d"],

@@ -44,18 +44,18 @@ function boxes(title: string, moving: boolean, frames: ReadonlyArray<readonly [c
     frames() {
       const scene = new Recorder();
       const parsed = frames.map(([caption, ...lines]) => ({ caption, lines: lines.map((line) => (line.startsWith("= ") ? line : parseLine(line))) }));
-      const rowsOf = (index: number): Line[] => parsed.flatMap(({ lines }) => (typeof lines[index] === "object" ? [lines[index]] : []));
-      const columnsOf = (index: number): number => Math.max(0, ...rowsOf(index).map((line) => line.items.length));
+      const all = parsed.flatMap(({ lines }) => lines).filter((line) => typeof line === "object");
+      const names = [...new Set(all.map(({ name }) => name))];
+      const columnsOf = (name: string): number => Math.max(...all.filter((line) => line.name === name).map((line) => line.items.length));
       const boxWidth = (texts: readonly string[]): number => Math.max(38, ...texts.map((text) => text.length * 9 + 14));
       /**
        * The widths of the columns of a line. Lines with the same number of columns belong
        * together, and elements that move must fit everywhere.
        */
-      const widthsOf = (index: number): number[] => {
-        const count = Math.max(...parsed.map(({ lines }) => lines.length));
-        const related = Array.from({ length: count }, (_, other) => other).filter((other) => moving || columnsOf(other) === columnsOf(index));
-        const items = related.flatMap(rowsOf).map((line) => line.items);
-        return Array.from({ length: columnsOf(index) }, (_, column) => boxWidth(moving ? items.flat() : items.map((row) => row[column] ?? "")));
+      const widthsOf = (name: string): number[] => {
+        const related = names.filter((other) => moving || columnsOf(other) === columnsOf(name));
+        const items = all.filter((line) => related.includes(line.name)).map((line) => line.items);
+        return Array.from({ length: columnsOf(name) }, (_, column) => boxWidth(moving ? items.flat() : items.map((row) => row[column] ?? "")));
       };
       for (const { caption, lines } of parsed) {
         const shapes: Shape[] = [];
@@ -67,7 +67,7 @@ function boxes(title: string, moving: boolean, frames: ReadonlyArray<readonly [c
             y += 40;
             return;
           }
-          const widths = widthsOf(index);
+          const widths = widthsOf(line.name);
           if (line.name !== "") {
             shapes.push(rowLabel("name" + index, spaces(line.name), -4, y));
           }
@@ -217,9 +217,17 @@ export function graphStory(
       for (const [caption, edges, marks = "", edgeMarks = "", extra] of frames) {
         const { states, notes } = parseMarks(marks);
         const links = parseMarks(edgeMarks).states;
+        const placeOf = (id: string | undefined): number[] => (nodes.find(([name = ""]) => name.split("@")[0] === id) ?? []).slice(1).map(Number);
+        /** Whether an edge leaves the node downwards, so that it would cross a text below. */
+        const hasEdgeBelow = (id: string): boolean =>
+          edges.split(", ").some((edge) => {
+            const ends = (words(edge)[0] ?? "").split(/[->]/);
+            const [[x = 0, y = 0], [otherX = 0, otherY = 0]] = [placeOf(id), placeOf(ends.find((end) => end !== id))];
+            return ends.includes(id) && otherY - y > 0.7 * Math.abs(otherX - x);
+          });
         const shapes = nodes.map(([name = "", x = "0", y = "0"]): Shape => {
           const [id = "", text = id] = name.split("@");
-          return fit({ id, kind: "circle", x: Number(x), y: Number(y), text: spaces(text), state: states[id], note: notes[id] });
+          return fit({ id, kind: "circle", x: Number(x), y: Number(y), text: spaces(text), state: states[id], note: notes[id], noteAbove: hasEdgeBelow(id) });
         });
         scene.step(
           caption,

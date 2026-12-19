@@ -435,7 +435,7 @@ const election: Animation = {
       const shapes = names.map((name, position): Shape => {
         const [x, y] = ringPlace(position, names.length, 120);
         const vote = votes.get(position);
-        return { id: name, kind: "circle", x, y, width: 46, height: 46, text: name, note: vote === undefined ? "no vote" : "votes for " + names[vote], state: options.states?.[position] };
+        return { id: name, kind: "circle", x, y, width: 46, height: 46, text: name, note: vote === undefined ? "no vote" : "votes for " + names[vote], noteAbove: y < 0, state: options.states?.[position] };
       });
       const links = (options.asking ?? []).map(([from, to, state]): Link => ({ id: from + "-" + to, from: names[from] as string, to: names[to] as string, arrow: true, state }));
       scene.step(caption, [...shapes, label("round", "election " + (options.round ?? 1), 0, 0)], links);

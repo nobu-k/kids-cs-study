@@ -110,8 +110,11 @@ const attention: Animation = {
         if (index > 3 || step === 0) {
           return [box];
         }
-        return [box, label("score" + index, step === 1 ? "score " + scores[index] : percent[index] + " %", box.x, 160)];
+        return [box, label("score" + index, step === 1 ? String(scores[index]) : percent[index] + " %", box.x, 160)];
       });
+      if (step > 0) {
+        shapes.push(rowLabel("scores", step === 1 ? "score" : "chance", 0, 160));
+      }
       const it = boxes[4] as Shape;
       const links = step < 2 ? [] : boxes.slice(0, 4).map((box, index): Link => ({ id: "look" + index, from: "question", to: box.id, arrow: true, state: index === 1 ? "done" : "muted" }));
       scene.step(caption, [...shapes, { id: "question", kind: "box", x: it.x, y: 20, width: 190, height: 32, text: "looking for an animal", state: "focus" }], links);

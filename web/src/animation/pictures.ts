@@ -76,8 +76,7 @@ const fill: Animation = {
         ...cells(
           4,
           3,
-          (x, y) => (x + "-" + y === current ? state : painted.has(x + "-" + y) ? "done" : undefined),
-          (x, y) => (picture[y]?.[x] === "#" ? "#" : ""),
+          (x, y) => (x + "-" + y === current ? state : painted.has(x + "-" + y) ? "done" : picture[y]?.[x] === "#" ? "wall" : undefined),
         ),
         label("stack", "stack: " + (stack.length === 0 ? "empty" : stack.map((one) => "(" + one.replace(/(\d)-(\d)/, "$1, $2") + ")").slice(-4).join(" ")), 270, 36),
       ]);
@@ -117,8 +116,8 @@ const rotate: Animation = {
       scene.step(
         turn === 0 ? "The corner A is at (0, -110)." : "After " + step * turn + " degrees, A is at (" + Math.round(x) + ", " + Math.round(y) + ").",
         [
-          dot("edge1", -150, -120, "", undefined, 1),
-          dot("edge2", 150, 120, "", undefined, 1),
+          label("edge1", "", -150, -120),
+          label("edge2", "", 150, 120),
           dot("middle", 0, 0, "", "muted", 8),
           ...places.map(([px, py], index) => dot("corner" + index, px, py, "ABC"[index], index === 0 ? "focus" : undefined, 30)),
         ],
@@ -146,7 +145,7 @@ const project: Animation = {
           { id: "post", kind: "box", x: distance, y: -height / 2, width: 12, height, text: "", state: "done" },
           dot("top", distance, -height, "", undefined, 4),
           dot("image", screen, -size, "", "compare", 12),
-          dot("far", 640, 0, "", undefined, 1),
+          label("far", "", 640, 0),
         ],
         [
           { id: "ray", from: "eye", to: "top", state: "focus" },
@@ -176,8 +175,8 @@ const ray: Animation = {
           { id: "ball", kind: "circle", x: centerX, y: centerY, width: 2 * radius, height: 2 * radius, text: "", state: hit === null ? undefined : "done" },
           dot("eye", 0, 0, "", "focus", 18),
           dot("end", dx * far, dy * far, "", hit === null ? "wrong" : "compare", 12),
-          dot("corner1", 0, -230, "", undefined, 1),
-          dot("corner2", 440, 230, "", undefined, 1),
+          label("corner1", "", 0, -230),
+          label("corner2", "", 440, 230),
         ],
         [{ id: "ray", from: "eye", to: "end", arrow: true, state: hit === null ? "wrong" : "focus" }],
       );
@@ -196,13 +195,13 @@ const light: Animation = {
       scene.step(
         degrees === 0 ? "The light comes from straight ahead. The surface has the full brightness 1." : degrees < 90 ? "An angle of " + degrees + " degrees: the brightness is " + value.toFixed(2) + "." : degrees === 90 ? "The light comes from the side. The brightness is 0." : "The light comes from behind. The surface stays dark.",
         [
-          { id: "surface", kind: "box", x: 0, y: 8, width: 200, height: 16, text: "", state: value > 0.7 ? "done" : value > 0 ? "compare" : "muted" },
+          { id: "surface", kind: "box", x: 0, y: 18, width: 200, height: 16, text: "", state: value > 0.7 ? "done" : value > 0 ? "compare" : "muted" },
           dot("point", 0, 0, "", undefined, 6),
           dot("tip", 0, -90, "", undefined, 4),
-          label("normal", "normal", 0, -108),
+          label("normal", "normal", -44, -70),
           dot("lamp", 150 * Math.sin(angle), -150 * Math.cos(angle), "☼", "focus", 34),
-          dot("corner1", -160, -170, "", undefined, 1),
-          dot("corner2", 170, 110, "", undefined, 1),
+          label("corner1", "", -160, -170),
+          label("corner2", "", 170, 110),
         ],
         [
           { id: "normal-line", from: "point", to: "tip", arrow: true },
@@ -294,7 +293,7 @@ const error: Animation = {
     let sum = 0;
     const show = (caption: string, current = -1): void => {
       const { shapes, links } = plot(a, b, current);
-      scene.step(caption, [...shapes, label("sum", "sum of the squares: " + sum, 440, 100)], links);
+      scene.step(caption, [...shapes, label("sum", "sum of the squares: " + sum, 160, 220)], links);
     };
     show("The points are the data, and the green line is a guess.");
     POINTS.forEach(([x, y], index) => {

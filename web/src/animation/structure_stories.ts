@@ -194,10 +194,10 @@ export const structureStories: Record<string, Animation> = {
   "graph/connect": graphStory(
     "Two edges for a friendship",
     "Ann 0 0, Ben 120 0, Cem 60 90",
-    ["Three people, and no edges.", "", "", "", "Ann: -   Ben: -   Cem: -"],
-    ["connect(Ann, Ben): first add an edge from Ann to Ben.", "Ann>Ben", "Ann:f Ben:f", "Ann>Ben:f", "Ann: Ben   Ben: -   Cem: -"],
-    ["Then add one from Ben to Ann. Now the friendship is valid for both.", "Ann-Ben", "Ann:d Ben:d", "Ann-Ben:d", "Ann: Ben   Ben: Ann   Cem: -"],
-    ["connect(Ben, Cem) adds two more edges.", "Ann-Ben, Ben-Cem", "Cem:d Ben:d", "Ben-Cem:d", "Ann: Ben   Ben: Ann, Cem   Cem: Ben"],
+    ["Three people, and no edges.", "", "", "", "Ann: -; Ben: -; Cem: -"],
+    ["connect(Ann, Ben): first add an edge from Ann to Ben.", "Ann>Ben", "Ann:f Ben:f", "Ann>Ben:f", "Ann: Ben; Ben: -; Cem: -"],
+    ["Then add one from Ben to Ann. Now the friendship is valid for both.", "Ann-Ben", "Ann:d Ben:d", "Ann-Ben:d", "Ann: Ben; Ben: Ann; Cem: -"],
+    ["connect(Ben, Cem) adds two more edges.", "Ann-Ben, Ben-Cem", "Cem:d Ben:d", "Ben-Cem:d", "Ann: Ben; Ben: Ann, Cem; Cem: Ben"],
   ),
   "graph/has_edge": graphStory(
     "Look into the list of neighbors",
@@ -231,7 +231,7 @@ export const structureStories: Record<string, Animation> = {
   ),
   "lru_cache/drop_oldest": graphStory(
     "Forget the last one",
-    "start 0 0, C 110 0, B 220 0, A 330 0, end 440 0",
+    "start 0 0, C 110 0, B 220 0, A 330 60, end 440 0",
     ["The least recently used entry is always the last one, A.", "start-C, C-B, B-A, A-end", "A:w start:m end:m"],
     ["Take it out of the list: B and the end are connected.", "start-C, C-B, B-end", "A:w start:m end:m B:c", "B-end:f"],
     ["Also delete it from the hash map. Otherwise you could still find it there.", "start-C, C-B, B-end", "A:m start:m end:m"],

@@ -7,7 +7,7 @@ const SUDOKU = "53..7..../6..195.../.98....6./8...6...3/4..8.3..1/7...2...6/.6..
 export const projectStories: Record<string, Animation> = {
   "maze/parse_maze": story(
     "A list of lists",
-    ["The map is a text with several lines.", "= ####   #S.#   #.G#"],
+    ["The map is a text with several lines.", "= ####⏎#S.#⏎#.G#"],
     ["Split it into lines. Each line is a row.", "row~0: #### | f", "row~1: #S.# | f", "row~2: #.G# | f"],
     ["Split each row into characters. Now maze[1][2] is a single cell.", "row~0: # # # #", "row~1: # S · #", "row~2: # · G # | ..d"],
   ),

@@ -49,7 +49,7 @@ function counterScene(title: string, orders: ReadonlyArray<readonly number[]>, l
             })),
           ];
           if (locked) {
-            shapes.push({ id: "lock", kind: "circle", x: 190, y: 95, text: holder === null ? "free" : String(holder), note: "lock", state: holder === null ? undefined : "compare" });
+            shapes.push({ id: "lock", kind: "circle", width: 46, height: 46, x: 190, y: 95, text: holder === null ? "free" : String(holder), note: "lock", state: holder === null ? undefined : "compare" });
           }
           scene.step(caption, shapes);
         };
