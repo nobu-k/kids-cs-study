@@ -12,5 +12,6 @@ topic(
         "quicksort",
         "counting_sort",
         "radix_sort",
+        "compare",
     ],
 )

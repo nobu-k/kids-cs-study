@@ -1,0 +1,3 @@
+title = "Which one is the best?"
+summary = "An experiment with all methods on the same data."
+needs = ["insertion_sort", "merge", "merge_sort", "partition", "quicksort", "counting_sort"]
