@@ -36,6 +36,8 @@ export interface Section {
   animation: string | null;
   /** Questions for students who have solved the section some days ago. */
   questions: Question[];
+  /** Earlier ids of the section. Their addresses lead to it, too. */
+  formerly: string[];
 }
 
 /** A question with answers to choose from, rendered from Markdown at build time. */

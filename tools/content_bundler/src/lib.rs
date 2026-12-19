@@ -109,6 +109,8 @@ pub struct BundledSection {
     pub animation: Option<String>,
     /// Questions for students who have solved the section some days ago.
     pub questions: Vec<BundledQuestion>,
+    /// Earlier ids of the section. Their addresses lead to it, too.
+    pub formerly: Vec<String>,
 }
 
 #[derive(Debug, Serialize)]
@@ -182,6 +184,7 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
             measure,
             animation: section.meta.animation.clone(),
             questions: section.meta.questions.iter().map(bundle_question).collect(),
+            formerly: section.meta.formerly.clone(),
         });
     }
     Ok(BundledTopic {

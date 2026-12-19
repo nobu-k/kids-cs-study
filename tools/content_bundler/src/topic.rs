@@ -8,7 +8,7 @@
 //! helpers.py, helpers.rs (optional) functions used by the tests of all sections
 //! <section>/
 //!     section.toml       title, summary, hints, needs, show_baseline, animation,
-//!                        questions
+//!                        questions, formerly
 //!     README.md          the description
 //!     code.py, code.rs   the section's code, see `annotated`
 //!     tests.py, tests.rs the tests of an exercise
@@ -118,6 +118,10 @@ pub struct SectionMeta {
     /// Questions that the UI asks some days after a student has solved the section.
     #[serde(default)]
     pub questions: Vec<Question>,
+    /// Ids that the section had before, or those of sections that it replaces. Their
+    /// addresses lead to this section.
+    #[serde(default)]
+    pub formerly: Vec<String>,
 }
 
 /// A question with answers to choose from. All texts are Markdown.
@@ -218,6 +222,13 @@ impl Topic {
                 sections[0].id,
                 section.id
             );
+            for id in &section.meta.formerly {
+                ensure!(
+                    is_valid_id(id) && !ids.contains(id.as_str()),
+                    "section `{}` was formerly `{id}`, which is invalid or another section",
+                    section.id
+                );
+            }
             for need in &section.meta.needs {
                 ensure!(
                     ids.contains(need.as_str()),

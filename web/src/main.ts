@@ -276,7 +276,8 @@ class App {
   }
 
   private placeAt(path: string | null): Place | undefined {
-    return this.places.find((place) => place.path === path);
+    const formerly = ({ topic, section }: Place): boolean => section.formerly.some((id) => topic.id + "/" + id === path);
+    return this.places.find((place) => place.path === path) ?? this.places.find(formerly);
   }
 
   /** Shows another page after the address has changed. */

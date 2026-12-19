@@ -154,7 +154,7 @@ topic(
 | `topic.toml` | `title`, `summary` and `part` of the topic, and optionally `after` and `independent` |
 | `base.py`, `base.rs` | Code that all sections build on, e.g. the type and its constructor |
 | `helpers.py`, `helpers.rs` | Optional functions for the tests of all sections, e.g. `check_fast` from `content/shared/` |
-| `<section>/section.toml` | `title`, `summary`, `hints`, and optionally `animation`, `needs`, `show_baseline` and `questions` |
+| `<section>/section.toml` | `title`, `summary`, `hints`, and optionally `animation`, `needs`, `show_baseline`, `questions` and `formerly` |
 | `<section>/README.md` | The explanation shown above the code |
 | `<section>/code.py`, `code.rs` | The section's code, including the solution |
 | `<section>/tests.py`, `tests.rs` | Tests of that code |
@@ -207,6 +207,8 @@ several topics share are in `content/shared/`.
 - **Reordering sections:** change the order of `sections`. If a section's code or tests use
   another section, list that one in `needs` in `section.toml`. Then its code is provided even
   if it comes later.
+- **Renaming a section, or replacing it by another one:** add the old name to `formerly` in
+  `section.toml`. Then old links lead to the new section.
 - **Adding a topic:** create its package and add it to `topics` in `content/BUILD.bazel`. The
   code of earlier sections is inserted at the line `#: sections` (Rust: `//: sections`) of the
   base. If the sections do not build on each other, set `independent = true` in `topic.toml`.

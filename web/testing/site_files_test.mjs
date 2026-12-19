@@ -17,7 +17,7 @@ const isPage = (file) => file.endsWith("/index.html");
 
 test("each topic and each section has a page", () => {
   const { topics } = JSON.parse(readFileSync(process.env.SITE + "/lessons.json", "utf8"));
-  const paths = topics.flatMap(({ id, sections }) => [id, ...sections.map((section) => id + "/" + section.id)]);
+  const paths = topics.flatMap(({ id, sections }) => [id, ...sections.flatMap((section) => [section.id, ...section.formerly].map((name) => id + "/" + name))]);
   const pages = filesIn("").filter(isPage);
   assert.deepEqual(pages.sort(), paths.map((path) => path + "/index.html").sort());
   for (const file of ["index.html", ...pages]) {
