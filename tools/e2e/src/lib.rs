@@ -162,9 +162,14 @@ pub fn check_site(address: &str) -> Result<()> {
         "the first section is not hello_world: {hello}"
     );
     for language in ["python", "rust"] {
-        let code = &hello["code"][language][0]["code"];
+        let segments = hello["code"][language].as_array();
+        let code: String = segments
+            .into_iter()
+            .flatten()
+            .filter_map(|segment| segment["code"].as_str())
+            .collect();
         ensure!(
-            code.as_str().is_some_and(|code| code.contains("Hello")),
+            code.contains("Hello"),
             "hello_world has no {language} code: {code}"
         );
     }
@@ -174,6 +179,7 @@ pub fn check_site(address: &str) -> Result<()> {
         ("/favicon.svg", "image/svg+xml"),
         ("/app/main.js", "javascript"),
         ("/app/python_worker.js", "javascript"),
+        ("/service_worker.js", "javascript"),
         ("/pyodide/pyodide.mjs", "javascript"),
         ("/pyodide/pyodide.asm.mjs", "javascript"),
         ("/pyodide/pyodide.asm.wasm", "application/wasm"),
