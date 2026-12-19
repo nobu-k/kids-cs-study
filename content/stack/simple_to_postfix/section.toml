@@ -1,0 +1,18 @@
+title = "simple_to_postfix: operators have to wait"
+summary = "Translating expressions without brackets."
+animation = "simple-to-postfix"
+hints = [
+    "A number can go to the result at once. What has to happen before an operator can wait on the stack?",
+    "While the stack is not empty and `precedence` of the top is at least as high as the one of the new operator, move the top to the result. Then push the new one.",
+    "After the last word, some operators are still waiting. Move them to the result, too, beginning with the top.",
+]
+
+[[questions]]
+question = "What is `2 + 3 * 4` in postfix?"
+choices = [
+    "`2 3 4 * +`",
+    "`2 3 + 4 *`",
+    "`2 3 4 + *`",
+    "`+ 2 * 3 4`",
+]
+explanation = "The multiplication comes first, so its sign comes first, too. `2 3 + 4 *` would be (2 + 3) * 4."

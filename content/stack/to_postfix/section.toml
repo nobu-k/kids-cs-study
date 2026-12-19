@@ -1,18 +1,19 @@
-title = "to_postfix: translate an expression"
-summary = "Holding back operators until it is their turn."
+title = "to_postfix: brackets"
+summary = "An opening bracket protects the operators below it."
+needs = ["simple_to_postfix"]
 hints = [
-    "There are four kinds of words: `(`, `)`, operators, and numbers. Write one case for each of them, and begin with the simple ones.",
-    "For an operator: while the stack is not empty and `precedence` of the top is at least as high as the one of the new operator, move the top to the result. Then push the new one.",
-    "`precedence(\"(\")` is 0, so this loop stops at an opening bracket without a special check.",
+    "An opening bracket only has to wait: push it.",
+    "At a closing bracket, look at the top of the stack. As long as it is not the opening one, move it to the result.",
+    "Then the opening bracket is on top. Take it off the stack, but do not write it to the result. The closing bracket is not written anywhere.",
 ]
 animation = "to-postfix"
 
 [[questions]]
-question = "What is `2 + 3 * 4` in postfix?"
+question = "Why are there no brackets in postfix notation?"
 choices = [
-    "`2 3 4 * +`",
-    "`2 3 + 4 *`",
-    "`2 3 4 + *`",
-    "`+ 2 * 3 4`",
+    "The order of the operators says already what comes first",
+    "Brackets are only needed for very long expressions",
+    "The stack adds them again when the value is calculated",
+    "A multiplication always comes before an addition",
 ]
-explanation = "The multiplication comes first, so its sign comes first, too. `2 3 + 4 *` would be (2 + 3) * 4."
+explanation = "`3 4 + 2 *` adds first, and `3 4 2 * +` multiplies first. An operator always takes the two values before it."

@@ -1,3 +1,12 @@
+def calculate(left, operator, right):
+    """Returns the value of e.g. 3 + 4."""
+    if operator == "+":
+        return left + right
+    if operator == "-":
+        return left - right
+    return left * right
+
+
 def evaluate_postfix(words):
     """Returns the value of an expression in postfix notation.
 
@@ -9,12 +18,7 @@ def evaluate_postfix(words):
         if word in ["+", "-", "*"]:
             right = numbers.pop()
             left = numbers.pop()
-            if word == "+":
-                numbers.push(left + right)
-            elif word == "-":
-                numbers.push(left - right)
-            else:
-                numbers.push(left * right)
+            numbers.push(calculate(left, word, right))
         else:
             numbers.push(int(word))
     return numbers.pop()

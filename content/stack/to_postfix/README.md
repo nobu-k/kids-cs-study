@@ -1,28 +1,23 @@
-The previous calculator understands only postfix notation. This section translates the usual
-notation into it. Together they form a real calculator.
+Now the translation learns about brackets:
 
 ```text
-3 + 4 * 2      becomes   3 4 2 * +
 (3 + 4) * 2    becomes   3 4 + 2 *
 ```
 
-The numbers stay in the same order; only the operators move. When you read the `+` in
-`3 + 4 * 2`, you cannot write it down yet, because `4 * 2` has to come first. So operators wait on
-a stack. Go through the words from left to right:
+In the result, there are no brackets. The order of the operators says the same. There are two new cases:
 
-- **A number** is written to the result right away.
-- **An operator** goes on the stack. But before that, operators on top of the stack that have to
-  be calculated first go to the result: those with a higher or the *same* precedence.
-- **(** goes on the stack. No operator below it may leave before the bracket is closed.
+- **(** goes on the stack. It is like a wall: no operator below it may leave before the bracket is
+  closed.
 - **)** sends operators from the stack to the result until the matching `(` is on top. Both
   brackets are dropped.
 
-At the end, the remaining operators go to the result.
-
 ### Your task
 
-Write `to_postfix`. The function `precedence` is provided. It returns 0 for `(`, which is less than
-for any operator. You can assume that the brackets match.
+The code of the last section is there already. Add the two cases to `to_postfix`. You can assume that the
+brackets match.
+
+Nothing else has to change. `precedence` returns 0 for `(`, which is less than for any operator. So an
+operator never moves the `(` to the result.
 
 ### Where it is used
 

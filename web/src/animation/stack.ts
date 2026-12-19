@@ -91,11 +91,11 @@ const evaluatePostfix: Animation = {
   },
 };
 
-const toPostfix: Animation = {
-  title: "Translating ( 3 + 4 ) * 2 - 1",
+const toPostfix = (expression: string): Animation => ({
+  title: "Translating " + expression,
   frames() {
     const precedence: Record<string, number> = { "(": 0, "+": 1, "-": 1, "*": 2 };
-    const words = ["(", "3", "+", "4", ")", "*", "2", "-", "1"];
+    const words = expression.split(" ");
     const scene = new StackScene(words);
     scene.show("Numbers go to the result below. Operators wait on the stack.", -1);
     const top = (): Item | undefined => scene.stack[scene.stack.length - 1];
@@ -132,7 +132,7 @@ const toPostfix: Animation = {
     scene.show("This is the expression in postfix notation.", -1);
     return scene.frames;
   },
-};
+});
 
 const nextGreater: Animation = {
   title: "The next greater number",
@@ -178,6 +178,7 @@ const nextGreater: Animation = {
 export const stackAnimations: Record<string, Animation> = {
   "brackets-match": bracketsMatch,
   "evaluate-postfix": evaluatePostfix,
-  "to-postfix": toPostfix,
+  "simple-to-postfix": toPostfix("3 + 4 * 2 - 1"),
+  "to-postfix": toPostfix("( 3 + 4 ) * 2 - 1"),
   "next-greater": nextGreater,
 };

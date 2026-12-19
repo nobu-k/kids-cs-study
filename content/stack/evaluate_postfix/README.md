@@ -20,7 +20,7 @@ result back. At the end, the stack holds one number: the value of the expression
 ### Your task
 
 Write `evaluate_postfix`. The expression is given as a list of words, which are numbers and the
-operators `+`, `-` and `*`.
+operators `+`, `-` and `*`. The function `calculate` is provided. It returns e.g. 7 for 3, `+` and 4.
 
 For `-`, the order matters: `9 4 -` means 9 - 4. Which of the two numbers do you get first when
 you take them off the stack?
