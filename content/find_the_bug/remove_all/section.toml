@@ -1,0 +1,7 @@
+title = "remove_all: let the program tell you"
+summary = "Printing what happens, step by step."
+hints = [
+    "Try `[2, 2]`. Which values does `i` have, and which elements are at these places at that moment?",
+    "When an element is removed, all elements after it move one place to the left. Where is the next one that should be checked?",
+    "After removing an element at index i, the next element is at index i, too. But the loop goes on to i + 1 and skips it. So increase `i` only if nothing was removed. Changing a list while you walk through it is one of the most frequent mistakes of all.",
+]
