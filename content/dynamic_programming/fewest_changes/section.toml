@@ -1,0 +1,17 @@
+title = "fewest_changes: compare the last letters"
+summary = "The edit distance, which spell checkers and version control use."
+hints = [
+    "First compare the two letters. If they are equal, they need no change.",
+    "If they are different, find the smallest of the three numbers `diagonal`, `above` and `left`.",
+    "Add 1 to it, because the last letter needs a change.",
+]
+
+[[questions]]
+question = "How many letters do you have to insert, delete or replace to turn `kitten` into `sitting`?"
+choices = [
+    "3",
+    "2",
+    "4",
+    "7",
+]
+explanation = "Replace `k` by `s`, replace `e` by `i`, and insert `g` at the end."

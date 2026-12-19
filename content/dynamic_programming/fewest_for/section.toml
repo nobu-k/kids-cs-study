@@ -1,0 +1,17 @@
+title = "fewest_for: think about the last coin"
+summary = "Why taking the largest coin is not always right."
+hints = [
+    "Try each coin as the last one. It is possible if it is not larger than the amount, and if the table entry for the rest is not `None`.",
+    "With this coin, you need one coin more than for the rest: `fewest[amount - coin] + 1`.",
+    "Keep the smallest of these numbers. If no coin is possible, the answer is `None`.",
+]
+
+[[questions]]
+question = "There are coins of 1, 3 and 4. What is the smallest number of coins for 6?"
+choices = [
+    "2",
+    "3",
+    "4",
+    "6",
+]
+explanation = "3 + 3. If you always take the largest coin first, you get 4 + 1 + 1, which are three coins."

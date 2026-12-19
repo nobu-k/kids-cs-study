@@ -3,12 +3,6 @@ def fewest_coins(coins, amount):
     #: begin
     fewest = [0]
     for current in range(1, amount + 1):
-        best = None
-        for coin in coins:
-            if coin <= current and fewest[current - coin] is not None:
-                count = fewest[current - coin] + 1
-                if best is None or count < best:
-                    best = count
-        fewest.append(best)
+        fewest.append(fewest_for(coins, current, fewest))
     return fewest
     #: end

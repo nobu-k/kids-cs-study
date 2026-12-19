@@ -6,11 +6,7 @@ fn best_values(items: &[(usize, u32)], capacity: usize) -> Vec<Vec<u32>> {
         let previous = &table[table.len() - 1];
         let mut row = Vec::new();
         for c in 0..=capacity {
-            let mut best = previous[c];
-            if weight <= c {
-                best = best.max(value + previous[c - weight]);
-            }
-            row.push(best);
+            row.push(best_with_item(previous, c, weight, value));
         }
         table.push(row);
     }

@@ -1,18 +1,19 @@
-title = "fewest_coins: giving change"
-summary = "Why taking the largest coin is not always right."
+title = "fewest_coins: fill in the table"
+summary = "From the smallest amount to the largest one."
+needs = ["fewest_for"]
 hints = [
-    "The table begins with `[0]`, because the amount 0 needs no coins. Then calculate the entries for 1, 2 and so on, up to `amount`, in one loop.",
-    "For each amount, go through the coins. A coin is possible if it is not larger than the amount and if the table entry for the rest is not `None`.",
-    "Collect the numbers of all possible coins and take the smallest one plus 1. If no coin is possible, the entry is `None`.",
+    "The table begins with `[0]`, because the amount 0 needs no coins.",
+    "Then go through the amounts 1, 2 and so on, up to `amount`. `fewest_for` gets the part of the table that exists already.",
+    "Append each answer to the table, so that the next amount can use it.",
 ]
 animation = "coin-table"
 
 [[questions]]
-question = "There are coins of 1, 3 and 4. What is the smallest number of coins for 6?"
+question = "A table for dynamic programming begins with the smallest case. Why?"
 choices = [
-    "2",
-    "3",
-    "4",
-    "6",
+    "The larger cases need its answer",
+    "The smallest case is needed most often",
+    "The program can stop early if it is impossible",
+    "It takes less memory in this order",
 ]
-explanation = "3 + 3. If you always take the largest coin first, you get 4 + 1 + 1, which are three coins."
+explanation = "Each entry is calculated from entries that are in the table already, so the order matters."

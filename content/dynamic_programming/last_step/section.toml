@@ -1,0 +1,18 @@
+title = "last_step: where does this number come from?"
+summary = "Finding out which rule was used for an entry of the table."
+needs = ["fewest_changes", "edit_table"]
+hints = [
+    "The letters in question are `a[i - 1]` and `b[j - 1]`. Rules 1 and 2 need both, so check `i > 0` and `j > 0` first.",
+    "\"Exactly 1 less\" means, e.g. for rule 2: `table[i - 1][j - 1] == table[i][j] - 1`.",
+    "Rule 3 needs only `i > 0`. If none of the rules fits, it was an insertion.",
+]
+
+[[questions]]
+question = "The table of edit distances says that two words differ by 2 changes. How can you find the changes?"
+choices = [
+    "Walk back from the last entry, and ask where each number came from",
+    "Compare the two words letter by letter, from left to right",
+    "Fill in a second table, which contains the letters",
+    "It is not possible, because the table contains only numbers",
+]
+explanation = "Each entry was calculated from one of its neighbors. Comparing the numbers shows which one it was."

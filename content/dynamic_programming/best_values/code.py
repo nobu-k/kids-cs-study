@@ -3,13 +3,9 @@ def best_values(items, capacity):
     #: begin
     table = [[0] * (capacity + 1)]
     for weight, value in items:
-        previous = table[-1]
         row = []
         for c in range(capacity + 1):
-            best = previous[c]
-            if weight <= c:
-                best = max(best, value + previous[c - weight])
-            row.append(best)
+            row.append(best_with_item(table[-1], c, weight, value))
         table.append(row)
     return table
     #: end

@@ -1,0 +1,17 @@
+title = "best_with_item: take it or leave it"
+summary = "The knapsack problem, for a single item."
+hints = [
+    "If you leave the item, the answer is `previous[capacity]`.",
+    "If you take it, `capacity - weight` is left for the other items. So you get `value + previous[capacity - weight]`.",
+    "Taking it is only possible if the weight is not greater than the capacity. If it is possible, return the larger one of the two numbers.",
+]
+
+[[questions]]
+question = "For each item, the table for the knapsack takes the better one of two values. Which ones?"
+choices = [
+    "The best value without the item, and the best value with it",
+    "The value of the item, and the value of the item before it",
+    "The value of the item, and its weight",
+    "The value of the whole knapsack, and the average value",
+]
+explanation = "If the item is packed, the rest of the space is filled in the best way, which is in the table already."
