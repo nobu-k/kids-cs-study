@@ -1,7 +1,8 @@
 import time
+from collections.abc import Callable
 
 
-def check_fast(what, action):
+def check_fast(what: str, action: Callable[[], object]) -> None:
     """Checks that `action` takes less than a second."""
     start = time.perf_counter()
     action()

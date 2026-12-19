@@ -2,18 +2,20 @@
 import sys
 import time
 import traceback
+from collections.abc import Callable, Iterable
+from types import FunctionType
 
 
 class CheckFailed(Exception):
     """A test found a wrong value."""
 
 
-def check_equal(what, actual, expected):
+def check_equal(what: str, actual: object, expected: object) -> None:
     if actual != expected:
         raise CheckFailed(f"{what}:\n  expected {expected!r}\n  got      {actual!r}")
 
 
-def check_raises(what, error, action):
+def check_raises(what: str, error: type[Exception], action: Callable[[], object]) -> None:
     try:
         action()
     except error:
@@ -21,7 +23,9 @@ def check_raises(what, error, action):
     raise CheckFailed(f"{what}: expected {error.__name__}")
 
 
-def check_finishes(name, sizes, run, expected):
+def check_finishes(
+    name: str, sizes: list[int], run: Callable[[int], object], expected: object
+) -> None:
     """Calls `run` for inputs that get larger, and checks the result for the last one.
 
     The page shows the times, and how long it takes if the last one never finishes.
@@ -34,7 +38,7 @@ def check_finishes(name, sizes, run, expected):
     check_equal(f"the result for {size} {name}", result, expected)
 
 
-def show_picture(caption, rows):
+def show_picture(caption: str, rows: Iterable[Iterable[object]]) -> None:
     """Shows a picture on the page. Several pictures in a test are an animation.
 
     Each character of a row is a cell. The digits 0 to 9 are gray, from black to white.
@@ -45,7 +49,7 @@ def show_picture(caption, rows):
     print(f"@picture\t{caption}\t{picture}", flush=True)
 
 
-def describe_failure(error):
+def describe_failure(error: Exception) -> list[str]:
     # Skip the frame of run_tests. The next one is the test.
     frames = traceback.extract_tb(error.__traceback__)[1:]
     if isinstance(error, CheckFailed):
@@ -55,7 +59,7 @@ def describe_failure(error):
     return [f"{type(error).__name__}: {error}", *calls]
 
 
-def run_tests(tests):
+def run_tests(tests: list[FunctionType]) -> None:
     passed = 0
     for test in tests:
         name = test.__name__.removeprefix("test_").replace("_", " ")

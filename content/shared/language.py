@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 
 # Expressions, which have a value
+type Expression = Number | Name | Operation | Call
 
 
 @dataclass
@@ -25,9 +26,9 @@ class Name:
 class Operation:
     """x + 1, with the operators + - * / % < > =="""
 
-    left: object
+    left: Expression
     operator: str
-    right: object
+    right: Expression
 
 
 @dataclass
@@ -35,10 +36,12 @@ class Call:
     """square(x)"""
 
     name: str
-    arguments: list
+    arguments: list[Expression]
 
 
-# Statements, which do something. A block is a list of them.
+# Statements, which do something
+type Statement = Set | Print | If | While | Function
+type Block = list[Statement]
 
 
 @dataclass
@@ -46,31 +49,31 @@ class Set:
     """x = 12"""
 
     name: str
-    value: object
+    value: Expression
 
 
 @dataclass
 class Print:
     """print x"""
 
-    value: object
+    value: Expression
 
 
 @dataclass
 class If:
     """if x > 0 { ... } else { ... }"""
 
-    condition: object
-    then: list
-    otherwise: list
+    condition: Expression
+    then: Block
+    otherwise: Block
 
 
 @dataclass
 class While:
     """while x > 0 { ... }"""
 
-    condition: object
-    body: list
+    condition: Expression
+    body: Block
 
 
 @dataclass
@@ -78,12 +81,12 @@ class Function:
     """function square(x) { result = x * x }"""
 
     name: str
-    parameters: list
-    body: list
+    parameters: list[str]
+    body: Block
 
 
 #: provided apply(operator, left, right), which calculates 2 + 3 or 2 < 3 (1 is true, 0 is false)
-def apply(operator, left, right):
+def apply(operator: str, left: int, right: int) -> int:
     if operator == "+":
         return left + right
     if operator == "-":
@@ -105,12 +108,12 @@ def apply(operator, left, right):
 OPERATORS = [["<", ">", "=="], ["+", "-"], ["*", "/", "%"]]
 
 
-def parse(text):
+def parse(text: str) -> Block:
     """Returns the statements of a program."""
     return parse_block(deque(re.findall(r"\w+|==|\S", text)))
 
 
-def parse_block(words):
+def parse_block(words: deque[str]) -> Block:
     result = []
     while words and words[0] != "}":
         result.append(parse_statement(words))
@@ -119,7 +122,7 @@ def parse_block(words):
     return result
 
 
-def parse_statement(words):
+def parse_statement(words: deque[str]) -> Statement:
     first = words.popleft()
     if first == "print":
         return Print(parse_expression(words))
@@ -152,7 +155,7 @@ def parse_statement(words):
     return Set(first, parse_expression(words))
 
 
-def parse_expression(words, level=0):
+def parse_expression(words: deque[str], level: int = 0) -> Expression:
     if level == len(OPERATORS):
         return parse_value(words)
     result = parse_expression(words, level + 1)
@@ -161,7 +164,7 @@ def parse_expression(words, level=0):
     return result
 
 
-def parse_value(words):
+def parse_value(words: deque[str]) -> Expression:
     word = words.popleft()
     if word == "(":
         result = parse_expression(words)
@@ -181,7 +184,7 @@ def parse_value(words):
     return Call(word, arguments)
 
 
-def expect(words, expected):
+def expect(words: deque[str], expected: str) -> None:
     word = words.popleft() if words else "the end"
     if word != expected:
         raise SyntaxError(f"{expected} is missing before {word}")

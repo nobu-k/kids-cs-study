@@ -2,22 +2,25 @@
 # begin with "@".
 import random
 import time
+from collections.abc import Callable
 
 
-def time_of(action):
+def time_of(action: Callable[[], object]) -> float:
     """Calls `action` and returns how many seconds that takes."""
     start = time.perf_counter()
     action()
     return time.perf_counter() - start
 
 
-def random_numbers(count):
+def random_numbers(count: int) -> list[int]:
     """Returns `count` numbers. They look random, but are the same each time."""
     generator = random.Random(count)
     return [generator.randrange(1000000) for _ in range(count)]
 
 
-def measure(title, x_label, sizes, cases):
+def measure(
+    title: str, x_label: str, sizes: list[int], cases: dict[str, Callable[[int], float]]
+) -> None:
     """Measures each of the `cases` with each of the `sizes`.
 
     `cases` is a dict with a name and a function. The function gets the size and

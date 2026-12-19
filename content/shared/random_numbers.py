@@ -1,4 +1,4 @@
-def random_numbers(count, limit, seed=1):
+def random_numbers(count: int, limit: int, seed: int = 1) -> list[int]:
     """Returns numbers from 0 to limit - 1 that look random, but are always the same."""
     result = []
     for _ in range(count):
