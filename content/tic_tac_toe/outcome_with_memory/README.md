@@ -21,16 +21,15 @@ It works here because the result depends on nothing but the board.
 
 ### Your task
 
-Write `outcome_with_memory`. It does the same as `outcome`, and gets the hash map `memory` in
-addition:
+`outcome_with_memory` does the same as `outcome`, and passes a hash map `memory` on to all calls. But it does
+not use it yet. Two things are missing:
 
-1. If the board is in the memory, return the value from there.
-2. Otherwise, calculate the outcome as before. In the recursive calls, pass the same memory on.
-3. Store the result in the memory before you return it.
+1. At the beginning: if the board is in the memory, return the value from there.
+2. At the end: store the result in the memory before you return it.
 
 ### Cost
 
-Each board is calculated only once. The first test asks for the outcome of the empty board. The
+Each board is calculated only once. The last test asks for the outcome of the empty board. The
 answer is 0: if nobody makes a mistake, tic-tac-toe always ends with a draw.
 
 Press **Measure** to compare both functions. Each additional empty cell makes a big difference

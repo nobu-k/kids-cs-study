@@ -1,11 +1,3 @@
-def test_the_empty_board():
-    memory = {}
-    result = outcome_with_memory(".........", memory)
-    check_equal('outcome_with_memory(".........", memory)', result, 0)
-    check_equal("the stored outcome of the empty board", memory.get("........."), 0)
-    check_equal('the stored outcome of "XO......."', memory.get("XO......."), 1)
-
-
 def test_use_the_memory():
     # The stored number is wrong on purpose. That shows whether it is used.
     board = "XX.OO...."
@@ -25,3 +17,11 @@ def test_several_boards():
     for board, expected in boards:
         what = f'outcome_with_memory("{board}", {{}})'
         check_equal(what, outcome_with_memory(board, {}), expected)
+
+
+def test_the_empty_board():
+    memory = {}
+    result = outcome_with_memory(".........", memory)
+    check_equal('outcome_with_memory(".........", memory)', result, 0)
+    check_equal("the stored outcome of the empty board", memory.get("........."), 0)
+    check_equal('the stored outcome of "XO......."', memory.get("XO......."), 1)

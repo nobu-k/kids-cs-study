@@ -1,14 +1,3 @@
-fn test_the_empty_board() {
-    let mut memory = HashMap::new();
-    let empty = board_of(".........");
-    let result = outcome_with_memory(&empty, &mut memory);
-    check_equal("the outcome of the empty board", result, 0);
-    let stored = memory.get(&empty).copied();
-    check_equal("the stored outcome of the empty board", stored, Some(0));
-    let stored = memory.get(&board_of("XO.......")).copied();
-    check_equal("the stored outcome of XO.......", stored, Some(1));
-}
-
 fn test_use_the_memory() {
     // The stored number is wrong on purpose. That shows whether it is used.
     let board = board_of("XX.OO....");
@@ -40,11 +29,22 @@ fn test_several_boards() {
     }
 }
 
+fn test_the_empty_board() {
+    let mut memory = HashMap::new();
+    let empty = board_of(".........");
+    let result = outcome_with_memory(&empty, &mut memory);
+    check_equal("the outcome of the empty board", result, 0);
+    let stored = memory.get(&empty).copied();
+    check_equal("the stored outcome of the empty board", stored, Some(0));
+    let stored = memory.get(&board_of("XO.......")).copied();
+    check_equal("the stored outcome of XO.......", stored, Some(1));
+}
+
 fn main() {
     run_tests![
-        test_the_empty_board,
         test_use_the_memory,
         test_pass_the_memory_on,
         test_several_boards,
+        test_the_empty_board,
     ];
 }

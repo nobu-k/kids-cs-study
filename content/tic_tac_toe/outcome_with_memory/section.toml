@@ -2,8 +2,9 @@ title = "outcome_with_memory: do not calculate twice"
 summary = "The same boards appear again and again."
 needs = ["winner", "next_player", "next_boards", "outcome"]
 hints = [
-    "The first lines and the last lines are new, everything between them is the same as in `outcome`.",
-    "Do not return in the middle of the function anymore. Store the value in a variable, so that there is a single place at the end where it is written into the memory.",
+    "Both additions are short. The first one belongs in front of everything else.",
+    "In Python, `board in memory` asks whether the board is known. In Rust, `memory.get(board)` returns `Some` with a reference to the value.",
+    "The result is in a variable already. So there is a single place at the end where it can be written into the memory.",
 ]
 
 [[questions]]
