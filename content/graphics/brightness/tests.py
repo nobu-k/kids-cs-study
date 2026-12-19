@@ -10,8 +10,9 @@ def test_a_ball_in_the_light():
                 ray = (x / length, y / length, 1 / length)
                 distance = hit_ball(ray, center, 2)
                 if distance is not None:
-                    normal = [(distance * d - c) / 2 for d, c in zip(ray, center)]
-                    canvas[row][column] = str(min(round(1 + 8 * (brightness(normal, (lx, -0.6, lz)) or 0)), 9))
+                    nx, ny, nz = [(distance * d - c) / 2 for d, c in zip(ray, center)]
+                    light = brightness((nx, ny, nz), (lx, -0.6, lz)) or 0
+                    canvas[row][column] = str(min(round(1 + 8 * light), 9))
         show_picture("The lamp moves around the ball", canvas)
     check_close("brightness((0, 0, -1), (0, 0, -1))", brightness((0, 0, -1), (0, 0, -1)), 1)
 

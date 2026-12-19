@@ -1,4 +1,4 @@
-def escape_time(x, y, limit):
+def escape_time(x: float, y: float, limit: int) -> int:
     """Returns the round in which the point (x, y) escapes, or the limit."""
     #: begin
     a = b = 0

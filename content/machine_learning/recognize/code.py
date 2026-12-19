@@ -12,10 +12,10 @@ DIGITS = [
 ]
 
 
-def recognize(picture):
+def recognize(picture: str) -> int:
     """Returns the digit that is most similar to the picture."""
     #: begin
-    def differences(digit):
+    def differences(digit: int) -> int:
         return sum(a != b for a, b in zip(picture, DIGITS[digit]))
 
     return min(range(10), key=differences)

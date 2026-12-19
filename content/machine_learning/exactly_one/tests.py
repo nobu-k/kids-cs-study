@@ -1,4 +1,4 @@
-def check(x, y, expected):
+def check(x: float, y: float, expected: int) -> None:
     check_equal(f"exactly_one({x}, {y})", exactly_one(x, y), expected)
 
 

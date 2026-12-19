@@ -1,4 +1,4 @@
-def next_generation(grid):
+def next_generation(grid: list[list[int]]) -> list[list[int]]:
     """Returns the grid after one step."""
     #: begin
     result = []

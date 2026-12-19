@@ -1,4 +1,4 @@
-def merge_pair(parts, first, second):
+def merge_pair(parts: list[str], first: str, second: str) -> list[str]:
     """Returns the parts, with each pair of `first` and `second` joined."""
     #: begin
     result = []

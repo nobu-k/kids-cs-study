@@ -1,4 +1,4 @@
-def move_centers(points, centers):
+def move_centers(points: list[Point], centers: list[Point]) -> list[Point]:
     """Returns the centers after each has moved to the middle of its points."""
     result = []
     for i, center in enumerate(centers):

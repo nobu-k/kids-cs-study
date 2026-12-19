@@ -1,4 +1,4 @@
-def check(x0, y0, x1, y1, expected):
+def check(x0: int, y0: int, x1: int, y1: int, expected: list[str]) -> None:
     canvas = new_canvas(len(expected[0]), len(expected))
     draw_line(canvas, x0, y0, x1, y1, "b")
     check_equal(f"draw_line(canvas, {x0}, {y0}, {x1}, {y1}, 'b')", rows_of(canvas), expected)

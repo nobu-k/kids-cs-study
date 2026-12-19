@@ -1,4 +1,4 @@
-def check(rows, x, y, expected):
+def check(rows: list[str], x: int, y: int, expected: list[str]) -> None:
     canvas = [list(row) for row in rows]
     fill_area(canvas, x, y, "o")
     check_equal(f"fill_area({rows}, {x}, {y}, 'o')", rows_of(canvas), expected)

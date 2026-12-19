@@ -1,4 +1,4 @@
-def count_neighbors(grid, row, column):
+def count_neighbors(grid: list[list[int]], row: int, column: int) -> int:
     """Returns the number of living cells around this one."""
     #: begin
     count = 0

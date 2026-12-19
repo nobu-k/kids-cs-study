@@ -1,4 +1,4 @@
-def fill_area(canvas, x, y, color):
+def fill_area(canvas: Canvas, x: int, y: int, color: str) -> None:
     """Paints the area with the same color around this cell."""
     old = canvas[y][x]
     if old == color:

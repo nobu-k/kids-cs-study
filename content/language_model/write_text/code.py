@@ -1,4 +1,4 @@
-def write_text(counts, word, numbers):
+def write_text(counts: dict[str, dict[str, int]], word: str, numbers: list[int]) -> str:
     """Returns a text that begins with `word`, with one more word for each number."""
     text = [word]
     for number in numbers:

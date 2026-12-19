@@ -1,4 +1,7 @@
 # Functions used by the tests.
+from collections.abc import Callable
+
+
 #: include ../shared/check_close.py
 
 
@@ -8,7 +11,7 @@
 SIZE = 48
 
 
-def clouds(seed, count=30, size=40):
+def clouds(seed: int, count: int = 30, size: int = 40) -> list[Example]:
     """Two clouds of examples that overlap a little."""
     result = []
     for label, cx, cy in (("r", 16, 18), ("b", 32, 30)):
@@ -21,7 +24,7 @@ def clouds(seed, count=30, size=40):
     return result
 
 
-def show_map(caption, examples, answer):
+def show_map(caption: str, examples: list[Example], answer: Callable[[float, float], str]) -> None:
     """Shows the answer for each cell, and the examples."""
     rows = [["o" if answer(x, y) == "r" else "c" for x in range(SIZE)] for y in range(SIZE)]
     for example in examples:

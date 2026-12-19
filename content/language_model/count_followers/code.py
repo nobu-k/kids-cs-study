@@ -1,4 +1,4 @@
-def count_followers(words):
+def count_followers(words: list[str]) -> dict[str, dict[str, int]]:
     """Returns how often each word follows each other word."""
     #: begin
     counts = {}

@@ -1,4 +1,4 @@
-def next_cell(rule, left, middle, right):
+def next_cell(rule: int, left: int, middle: int, right: int) -> int:
     """Returns the cell below these three cells."""
     #: begin
     case = 4 * left + 2 * middle + right

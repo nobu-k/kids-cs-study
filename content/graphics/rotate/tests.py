@@ -1,7 +1,7 @@
 def test_a_star():
     for frame in range(24):
         canvas = new_canvas(45, 45)
-        corners = []
+        corners: list[tuple[int, int]] = []
         for i in range(5):
             # Every second corner of a pentagon makes a star.
             angle = 4 * math.pi * i / 5 + 2 * math.pi * frame / 24 / 5

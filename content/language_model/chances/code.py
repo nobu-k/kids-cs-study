@@ -1,4 +1,4 @@
-def chances(scores, temperature):
+def chances(scores: list[float], temperature: float) -> list[float]:
     """Returns the chance for each score. All of them add up to 1."""
     #: begin
     powers = [math.exp(score / temperature) for score in scores]

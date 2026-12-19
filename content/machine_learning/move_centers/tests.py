@@ -5,7 +5,7 @@ def test_three_groups():
     for i in range(0, 360, 4):
         cx, cy = places[i // 4 % 3]
         points.append((cx + (numbers[i] + numbers[i + 1]) / 2 - 9, cy + (numbers[i + 2] + numbers[i + 3]) / 2 - 9))
-    centers = [(3, 44), (8, 45), (44, 40)]
+    centers: list[Point] = [(3, 44), (8, 45), (44, 40)]
     for round in range(10):
         rows = [["."] * SIZE for _ in range(SIZE)]
         for x, y in points:
@@ -20,7 +20,7 @@ def test_three_groups():
 
 
 def test_one_round():
-    points = [(1, 1), (3, 1), (2, 4), (10, 10), (12, 10)]
+    points: list[Point] = [(1, 1), (3, 1), (2, 4), (10, 10), (12, 10)]
     check_close("move_centers(points, [(0, 0), (9, 9)])", move_centers(points, [(0, 0), (9, 9)]), [(2, 2), (11, 10)])
 
 

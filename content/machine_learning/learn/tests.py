@@ -4,7 +4,7 @@ def test_find_a_border():
     examples = [one for pair in zip(examples[:25], examples[25:]) for one in pair]
     weights, bias = [0.5, 0], 0
 
-    def answer(x, y):
+    def answer(x: float, y: float) -> str:
         return "b" if fires(weights, bias, [x / 24 - 1, y / 24 - 1]) else "r"
 
     for step in range(150):

@@ -3,7 +3,7 @@ def test_a_cube():
     edges = [(a, b) for a in range(8) for b in range(a) if sum(p != q for p, q in zip(corners[a], corners[b])) == 1]
     for frame in range(36):
         canvas = new_canvas(49, 49)
-        places = []
+        places: list[tuple[int, int]] = []
         for x, y, z in corners:
             x, z = rotate(x, z, math.pi * frame / 18)
             y, z = rotate(y, z, 0.5)

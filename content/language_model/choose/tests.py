@@ -1,4 +1,4 @@
-def check(number, expected):
+def check(number: int, expected: str) -> None:
     followers = [("fox", 2), ("river", 1), ("forest", 3)]
     check_equal(f"choose({followers}, {number})", choose(followers, number), expected)
 

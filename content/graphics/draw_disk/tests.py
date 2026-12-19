@@ -1,4 +1,4 @@
-def check(width, height, cx, cy, radius, expected):
+def check(width: int, height: int, cx: int, cy: int, radius: int, expected: list[str]) -> None:
     canvas = new_canvas(width, height)
     draw_disk(canvas, cx, cy, radius, "r")
     check_equal(f"draw_disk(canvas, {cx}, {cy}, {radius}, 'r')", rows_of(canvas), expected)

@@ -1,4 +1,4 @@
-def next_row(rule, row):
+def next_row(rule: int, row: list[int]) -> list[int]:
     """Returns the row below this one."""
     #: begin
     n = len(row)

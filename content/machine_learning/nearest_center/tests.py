@@ -1,4 +1,4 @@
-def check(centers, point, expected):
+def check(centers: list[Point], point: Point, expected: int) -> None:
     check_equal(f"nearest_center({centers}, {point})", nearest_center(centers, point), expected)
 
 

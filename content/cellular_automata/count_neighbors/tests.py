@@ -1,4 +1,4 @@
-def check(row, column, expected):
+def check(row: int, column: int, expected: int) -> None:
     grid = grid_of("#...", "##..", "....", ".#.#")
     check_equal(f"count_neighbors(grid, {row}, {column})", count_neighbors(grid, row, column), expected)
 

@@ -1,4 +1,4 @@
-def check(text, first, second, expected):
+def check(text: str, first: str, second: str, expected: str) -> None:
     result = merge_pair(text.split(), first, second)
     check_equal(f"merge_pair({text.split()}, {first!r}, {second!r})", result, expected.split())
 

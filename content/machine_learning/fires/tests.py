@@ -1,4 +1,4 @@
-def check(inputs, expected):
+def check(inputs: list[float], expected: int) -> None:
     check_equal(f"fires([2, 3, -5], -1, {inputs})", fires([2, 3, -5], -1, inputs), expected)
 
 

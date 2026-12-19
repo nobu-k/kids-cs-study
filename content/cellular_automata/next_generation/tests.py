@@ -1,4 +1,4 @@
-def film(caption, grid, steps):
+def film(caption: str, grid: list[list[int]], steps: int) -> list[list[int]]:
     """Shows some generations, and returns the last one."""
     show_picture(caption, picture_of(grid))
     for _ in range(steps):

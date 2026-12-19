@@ -6,9 +6,10 @@ import math
 # of gray from black to white.
 #
 # The cell in column x and row y is canvas[y][x]. The first row is at the top.
+type Canvas = list[list[str]]
 
 
-def new_canvas(width, height):
+def new_canvas(width: int, height: int) -> Canvas:
     return [["."] * width for _ in range(height)]
 
 

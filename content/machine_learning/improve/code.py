@@ -1,4 +1,6 @@
-def improve(points, a, b, rate):
+def improve(
+    points: list[tuple[float, float]], a: float, b: float, rate: float
+) -> tuple[float, float]:
     """Returns a and b after a small step downhill."""
     slope_a = slope_b = 0
     #: begin

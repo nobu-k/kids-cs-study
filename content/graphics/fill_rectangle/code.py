@@ -1,4 +1,6 @@
-def fill_rectangle(canvas, left, top, width, height, color):
+def fill_rectangle(
+    canvas: Canvas, left: int, top: int, width: int, height: int, color: str
+) -> None:
     """Colors all cells of a rectangle."""
     #: begin
     for y in range(top, top + height):
