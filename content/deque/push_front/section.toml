@@ -1,3 +1,8 @@
 title = "push_front: add an element at the front"
 summary = "Walking backwards around the ring."
 show_baseline = true
+hints = [
+    "Move the front one slot backwards first. Then store the element there.",
+    "In Python, `(0 - 1) % 8` is 7, so `%` handles the step before slot 0. In Rust, use `(self.front + capacity - 1) % capacity`.",
+]
+animation = "deque-ring"

@@ -1,2 +1,7 @@
 title = "rotate_left: move elements from the front to the back"
 summary = "Combining the methods of both ends."
+hints = [
+    "One step of the rotation takes the first element and adds it at the back. Both methods exist already.",
+    "Repeat this `count` times. If the deque is empty, there is nothing to take, so return before the loop.",
+]
+animation = "rotate-left"

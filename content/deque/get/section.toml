@@ -1,2 +1,5 @@
 title = "get: read any element"
 summary = "Turning a position into a slot."
+hints = [
+    "The element at position 0 is in slot `front`, the one at position 1 in the next slot. Do not forget the end of the buffer.",
+]

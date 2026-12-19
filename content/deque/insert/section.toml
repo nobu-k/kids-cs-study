@@ -1,3 +1,9 @@
 title = "insert: add an element at any position"
 summary = "Moving the shorter side."
 needs = ["push_front", "get"]
+hints = [
+    "There are `position` elements before the new one and `length - position` after it. Compare these two numbers.",
+    "After `push_front`, the new element is at position 0. Swap 0 with 1, then 1 with 2, until it is at `position`.",
+    "After `push_back`, it is at the last position. Swap it with the one before, until it is at `position`.",
+]
+animation = "deque-insert"

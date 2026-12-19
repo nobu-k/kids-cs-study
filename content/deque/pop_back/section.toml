@@ -1,2 +1,7 @@
 title = "pop_back: remove the last element"
 summary = "Finding the slot of the last element."
+hints = [
+    "The elements are in the slots `front`, `front + 1`, and so on. Which one is the last of `length` elements?",
+    "It is in slot `(front + length - 1) % capacity`. If you decrease the length first, you need not subtract 1.",
+]
+animation = "deque-ring"
