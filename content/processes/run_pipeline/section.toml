@@ -1,0 +1,17 @@
+title = "run_pipeline: connected with pipes"
+summary = "Small programs become a large one."
+needs = ["run_command"]
+hints = [
+    "Split the line at `|`, and each part into its words.",
+    "The output of one command is the input of the next one: call `run_command` again and again.",
+]
+animation = "processes/run_pipeline"
+
+[[questions]]
+question = "Why is `sort | uniq` something else than `uniq | sort`?"
+choices = [
+    "`uniq` finds only equal lines that are neighbors",
+    "`sort` removes lines",
+    "The second one is not allowed",
+]
+explanation = "After sorting, equal lines are next to each other. Before, they can be anywhere."

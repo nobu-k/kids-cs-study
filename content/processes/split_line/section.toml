@@ -1,0 +1,7 @@
+title = "split_line: what have you typed?"
+summary = "The first step of a shell."
+hints = [
+    "Go through the letters. A quotation mark turns `quoted` on or off, and is not copied.",
+    "A space outside of quotation marks ends the word. Inside, it is a letter like any other.",
+]
+animation = "processes/split_line"

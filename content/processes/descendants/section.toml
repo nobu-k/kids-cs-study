@@ -1,0 +1,7 @@
+title = "descendants: the family of a process"
+summary = "Every program was started by another one."
+hints = [
+    "Go through all processes. If the parent is in the family already, the process belongs to it, too.",
+    "A child always has a greater number than its parent here. So one way through the sorted map is enough.",
+]
+animation = "processes/descendants"

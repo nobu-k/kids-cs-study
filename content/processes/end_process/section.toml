@@ -1,0 +1,17 @@
+title = "end_process: orphans find a new parent"
+summary = "What happens to the children?"
+needs = []
+hints = [
+    "Remove the process from the map.",
+    "All processes whose parent was this one get the parent 1.",
+]
+animation = "processes/end_process"
+
+[[questions]]
+question = "You start a long program in a terminal, and close the terminal. What happens usually?"
+choices = [
+    "The program is ended, too",
+    "It goes on and shows its output on the desktop",
+    "The computer waits for it",
+]
+explanation = "The terminal tells its family to end before it goes. Tools like `nohup` and `tmux` protect a program from it."

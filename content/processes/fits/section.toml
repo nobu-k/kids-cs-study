@@ -1,0 +1,16 @@
+title = "fits: what does the star mean?"
+summary = "´*.txt´ stands for many files."
+hints = [
+    "The text in front of the star must be the beginning of the name, and the text behind it the end.",
+    "Both parts must not overlap: the name needs at least as many letters as both parts together.",
+]
+animation = "processes/fits"
+
+[[questions]]
+question = "A directory contains a file with the name `-r`. Why can `delete *` be dangerous there?"
+choices = [
+    "The program sees `-r` as an option, not as a file",
+    "The star does not find it",
+    "Names must not begin with a minus",
+]
+explanation = "The program cannot see whether you have typed a word or the star has produced it."

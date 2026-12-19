@@ -1,0 +1,7 @@
+title = "redirect: to a file instead of the screen"
+summary = "´>´ and ´<´ are not for the program."
+hints = [
+    "Go through the words one by one. After a `<` or `>`, the next word is the name of a file.",
+    "All other words belong to the command.",
+]
+animation = "processes/redirect"

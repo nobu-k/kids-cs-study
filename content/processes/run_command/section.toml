@@ -1,0 +1,7 @@
+title = "run_command: small programs"
+summary = "Each does one thing, and does it well."
+hints = [
+    "Look at the first word. `sort` returns the sorted lines, and `uniq` leaves out lines that are equal to the line before.",
+    "`head 3` returns the first three lines: the second word is a number, but it is still a text.",
+]
+animation = "processes/run_command"

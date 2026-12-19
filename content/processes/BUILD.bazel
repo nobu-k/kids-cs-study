@@ -1,0 +1,16 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "processes",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "descendants",
+        "end_process",
+        "split_line",
+        "fits",
+        "redirect",
+        "run_command",
+        "run_pipeline",
+    ],
+)
