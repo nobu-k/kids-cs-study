@@ -1,0 +1,7 @@
+title = "radix_sort: one digit at a time"
+summary = "Why it matters that a sorting method keeps the order of equal elements."
+hints = [
+    "The digit is `number // power % 10` in Python and `number / power % 10` in Rust. Try it for 802 and the power 10: 802 divided by 10 is 80, and the remainder is 0.",
+    "Create ten empty lists. Append each number to the list for its digit. At the end, join the ten lists in order.",
+]
+animation = "radix-sort"

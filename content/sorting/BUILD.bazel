@@ -11,5 +11,6 @@ topic(
         "partition",
         "quicksort",
         "counting_sort",
+        "radix_sort",
     ],
 )
