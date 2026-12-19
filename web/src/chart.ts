@@ -7,7 +7,8 @@ import type { Measurements, Series } from "./measurements.js";
 
 const WIDTH = 640;
 const HEIGHT = 300;
-const MARGIN = { top: 12, right: 16, bottom: 44, left: 64 };
+/** The right margin has room for half of the last label, such as 1,000,000. */
+const MARGIN = { top: 12, right: 40, bottom: 44, left: 64 };
 /** There are colors for this many series. */
 const MAX_SERIES = 3;
 

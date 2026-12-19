@@ -1190,6 +1190,12 @@ textarea {
   color: var(--accent);
 }
 
+.solved-note button {
+  margin-left: 0.75rem;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.9rem;
+}
+
 .animation {
   margin-top: 1.5rem;
   padding: 0.75rem 1rem;

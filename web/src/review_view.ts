@@ -116,7 +116,7 @@ export class ReviewView {
       wrong.size === 0
         ? "Very good! You remember " + (count === 1 ? "it." : "everything.")
         : "Done. The questions about " +
-          [...wrong].map((place) => place.topic.title + ", " + place.section.id).join("; ") +
+          [...wrong].map((place) => place.topic.title + " › " + place.section.id).join(", ") +
           " come back tomorrow.";
     this.element.querySelector("h3")?.after(create("p", "ok", message));
   }

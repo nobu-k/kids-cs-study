@@ -37,6 +37,13 @@ export class HelpView {
     this.render();
   }
 
+  /** Shows the answer and all hints, for students who have solved the exercise. */
+  showAnswer(): void {
+    this.visible = this.hints.length + 1;
+    this.render();
+    this.revealed.lastElementChild?.scrollIntoView({ block: "nearest" });
+  }
+
   private render(): void {
     const children: HTMLElement[] = this.hints.slice(0, this.visible).map((html, index) => {
       const hint = create("div", "hint");

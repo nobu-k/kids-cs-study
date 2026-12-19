@@ -61,7 +61,7 @@ export class HomeView {
       element.append("You have solved every section. Congratulations!");
       return element;
     }
-    const link = linkTo(next, isNew ? "Start the course" : "Continue: " + next.topic.title + ", " + next.section.title);
+    const link = linkTo(next, isNew ? "Start the course" : "Continue: " + next.topic.title + " › " + next.section.title);
     link.className = "button primary";
     element.append(link);
     return element;

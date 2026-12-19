@@ -18,6 +18,8 @@ test("a student solves a section", async () => {
   page.enter("#editor", sectionOf("vector/push").answer.python);
   assert.match(await page.run(), /All \d+ tests passed/);
   assert.match(page.text("#solved"), /Solved!.*Next: pop/);
+  page.button("Compare with another answer").click();
+  assert.equal(page.text("#help .answer").trim(), sectionOf("vector/push").answer.python.trim());
   assert.equal(page.all("#sidebar a.solved").length, 1);
   assert.match(page.text("#progress"), /^1 of /);
 });
@@ -111,7 +113,7 @@ test("the start page leads to the next section", async () => {
   assert.match(page.find("#home .next-step a").href, /getting_started\/hello_world$/);
 
   const later = await openPage("", { "cs-study.last": "vector/push", "cs-study.solved.vector/push": "python" });
-  assert.match(later.text("#home .next-step"), /Continue: Vector, pop/);
+  assert.match(later.text("#home .next-step"), /Continue: Vector › pop/);
   assert.match(later.text("#progress"), /^1 of \d+ sections solved in Python$/);
   await later.open("vector/pop");
   assert.ok(later.isVisible("#lesson"));
@@ -163,7 +165,7 @@ test("questions about solved sections come back", async () => {
   assert.match(page.text(".review h4"), /Once more/);
   choose("vector/pop", true);
   page.button("Finish").click();
-  assert.match(page.text(".review"), /Vector, pop come back tomorrow/);
+  assert.match(page.text(".review"), /Vector › pop come back tomorrow/);
   assert.match(page.text(".review"), /nothing to review today.*come tomorrow/);
   assert.equal(page.window.localStorage.getItem("cs-study.review.vector/push"), "2," + day(14));
   assert.equal(page.window.localStorage.getItem("cs-study.review.vector/pop"), "0," + day(1));
@@ -225,6 +227,13 @@ test("code and progress can move to another browser", async () => {
   other.window.confirm = () => true;
   await load(backup);
   assert.equal(other.window.localStorage.getItem("cs-study.code.vector/push.python"), "mine\n");
+});
+
+test("only programs without tests offer an input", async () => {
+  const page = await openPage("#section=getting_started/hello_world");
+  assert.equal(page.isVisible("#stdin"), true);
+  await page.open("vector/push");
+  assert.equal(page.isVisible("#stdin"), false);
 });
 
 test("hints appear one after the other, and then an answer", async () => {

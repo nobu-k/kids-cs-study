@@ -351,7 +351,7 @@ class App {
       if (other === undefined) {
         return create("span");
       }
-      const name = (other.topic === topic ? "" : other.topic.title + ", ") + other.section.title;
+      const name = (other.topic === topic ? "" : other.topic.title + " › ") + other.section.title;
       return linkTo(other, before + name + after);
     };
     this.ui.neighbors.replaceChildren(
@@ -383,6 +383,9 @@ class App {
     const program = this.currentProgram();
     const code = storage.get(this.codeKey()) ?? starterCode(program);
     this.program.show(program, code, id, "Your " + languageName(id) + " code");
+    // Tests do not read any input.
+    const hasTests = program.some((segment) => segment.kind === "tests");
+    (this.ui.stdin.closest("details") as HTMLElement).hidden = hasTests;
     this.help.setAnswer(this.place.section.answer[id], id);
     this.clearResults();
     this.forgetDiscarded();
@@ -570,10 +573,16 @@ class App {
     const message = create("span", "", isExercise ? "✓ Solved!" : "✓ Done!");
     this.ui.solved.replaceChildren(message);
     if (next !== undefined) {
-      const name = (next.topic === place.topic ? "" : next.topic.title + ", ") + next.section.title;
+      const name = (next.topic === place.topic ? "" : next.topic.title + " › ") + next.section.title;
       this.ui.solved.append(" ", linkTo(next, "Next: " + name));
     } else {
       this.ui.solved.append(" That was the last section.");
+    }
+    if (isExercise) {
+      const compare = create("button", "", "Compare with another answer");
+      compare.type = "button";
+      compare.addEventListener("click", () => this.help.showAnswer());
+      this.ui.solved.append(" ", compare);
     }
     this.ui.solved.hidden = false;
   }
