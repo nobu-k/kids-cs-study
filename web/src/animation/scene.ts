@@ -19,8 +19,9 @@ export interface Shape {
   width?: number;
   height?: number;
   state?: State | undefined;
-  /** A small text below the shape. */
+  /** A small text below the shape, or above it. */
   note?: string | undefined;
+  noteAbove?: boolean;
 }
 
 /** A line between two shapes. */
@@ -56,11 +57,13 @@ export interface Animation {
 
 export const BOX_SIZE = 40;
 export const CIRCLE_SIZE = 36;
-/** The height of the small text below a shape. */
+/** The height of the small text below or above a shape. */
 export const NOTE_HEIGHT = 16;
 
 export function widthOf(shape: Shape): number {
-  return shape.width ?? (shape.kind === "circle" ? CIRCLE_SIZE : BOX_SIZE);
+  // A text has no border, but links must not touch its letters.
+  const textWidth = shape.kind === "text" ? shape.text.length * 8.4 + 8 : 0;
+  return shape.width ?? Math.max(shape.kind === "circle" ? CIRCLE_SIZE : BOX_SIZE, textWidth);
 }
 
 export function heightOf(shape: Shape): number {
@@ -86,8 +89,9 @@ export function bounds(frames: Frame[]): { x: number; y: number; width: number; 
     const halfHeight = heightOf(shape) / 2;
     left = Math.min(left, shape.x - halfWidth);
     right = Math.max(right, shape.x + halfWidth);
-    top = Math.min(top, shape.y - halfHeight);
-    bottom = Math.max(bottom, shape.y + halfHeight + (shape.note === undefined ? 0 : NOTE_HEIGHT));
+    const noteHeight = shape.note === undefined ? 0 : NOTE_HEIGHT;
+    top = Math.min(top, shape.y - halfHeight - (shape.noteAbove ? noteHeight : 0));
+    bottom = Math.max(bottom, shape.y + halfHeight + (shape.noteAbove ? 0 : noteHeight));
   }
   const margin = 10;
   return {

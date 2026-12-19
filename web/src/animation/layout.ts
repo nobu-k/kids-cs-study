@@ -1,5 +1,5 @@
 /** Places the shapes of common structures: arrays, trees, graphs, tables. */
-import { BOX_SIZE, type Link, type Shape, type State } from "./scene.js";
+import { BOX_SIZE, widthOf, type Link, type Shape, type State } from "./scene.js";
 
 /** An element that keeps its identity when it moves. */
 export interface Item {
@@ -56,10 +56,13 @@ export function row(items: ReadonlyArray<Item | null>, options: RowOptions = {})
   return shapes;
 }
 
-/** A name with an arrow that points up to a slot of a row. */
+/**
+ * A name with an arrow that points up to a slot of a row. If two of them point to the
+ * same slot, put one of them into the next `line`.
+ */
 export function pointer(name: string, index: number, options: { x?: number; y?: number; line?: number } = {}): Shape {
   const { x = 0, y = 0, line = 0 } = options;
-  return { id: "pointer-" + name, kind: "text", x: slotX(index, x), y: y + 48 + 18 * line, text: "↑ " + name };
+  return { id: "pointer-" + name, kind: "text", x: slotX(index, x), y: y + 46 + 34 * line, text: "↑", note: name };
 }
 
 /** Elements on top of each other. The last one is on top, and `y` is the place of the first one. */
@@ -108,6 +111,12 @@ export function ringPlace(index: number, count: number, radius: number): [x: num
 /** A text that is not part of a structure. */
 export function label(id: string, text: string, x: number, y: number): Shape {
   return { id, kind: "text", x, y, text };
+}
+
+/** The name of a row whose slots begin at `left`. It ends before them. */
+export function rowLabel(id: string, text: string, left: number, y: number): Shape {
+  const shape = label(id, text, left, y);
+  return { ...shape, x: left - widthOf(shape) / 2 - 4 };
 }
 
 /** A node of a binary tree. */
@@ -195,6 +204,8 @@ export function tree(root: TreeNode, options: TreeOptions = {}): { shapes: Shape
       height: 36,
       state: states[node.id],
       note: node.note,
+      // Below the root, the links would cross the text.
+      noteAbove: depth === 0,
     });
     return place;
   };
@@ -221,6 +232,13 @@ export function graph(
   } = {},
 ): { shapes: Shape[]; links: Link[] } {
   const { directed = false, names, states = {}, linkStates = {}, notes } = options;
+  /** Whether an edge leaves the node steeply downwards (1) or upwards (-1). */
+  const hasSteepEdge = (node: number, direction: 1 | -1): boolean =>
+    edges.some(({ from, to }) => {
+      const other = places[from === node ? to : to === node ? from : -1];
+      const place = places[node];
+      return other !== undefined && place !== undefined && (other[1] - place[1]) * direction > 0.7 * Math.abs(other[0] - place[0]);
+    });
   return {
     shapes: places.map(([x, y], index) => ({
       id: "node" + index,
@@ -230,6 +248,7 @@ export function graph(
       text: names?.[index] ?? String(index),
       state: states[index],
       note: notes?.[index],
+      noteAbove: hasSteepEdge(index, 1) && !hasSteepEdge(index, -1),
     })),
     links: edges.map(({ from, to, weight }) => ({
       id: from + "-" + to,
@@ -263,7 +282,7 @@ export function table(
   cells.forEach((line, r) => {
     const title = rows[r];
     if (title !== undefined) {
-      shapes.push({ id: name + "-row" + r, kind: "text", x: x - cellSize, y: y + r * cellSize, text: title });
+      shapes.push(rowLabel(name + "-row" + r, title, x - cellSize / 2, y + r * cellSize));
     }
     line.forEach((text, c) => {
       shapes.push({

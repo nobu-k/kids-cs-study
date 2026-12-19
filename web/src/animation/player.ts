@@ -298,7 +298,8 @@ export class AnimationPlayer {
     }
     children.push(text);
     if (shape.note !== undefined) {
-      const note = createSvg("text", { class: "note", "text-anchor": "middle", y: height / 2 + 12 });
+      const y = shape.noteAbove ? -height / 2 - 7 : height / 2 + 12;
+      const note = createSvg("text", { class: "note", "text-anchor": "middle", y });
       note.textContent = shape.note;
       children.push(note);
     }

@@ -586,6 +586,10 @@ textarea {
 .shape text.note {
   fill: var(--muted);
   font-size: 11px;
+  /* Readable even if a link crosses it. */
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
 }
 
 .shape.text text {
@@ -641,6 +645,10 @@ textarea {
 .shape.wall rect {
   fill: var(--muted);
   stroke: var(--muted);
+}
+
+.shape.wall text {
+  fill: var(--bg);
 }
 
 .shape.muted text {

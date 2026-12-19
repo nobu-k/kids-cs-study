@@ -163,7 +163,8 @@ const backtracking: Animation = {
       }
       for (const digit of possible) {
         line[column] = digit;
-        show("The candidates for this cell are " + possible.join(" and ") + ". Try " + digit + ", and solve the rest.", row, column);
+        const choice = possible.length === 1 ? "The only candidate for this cell is " + digit : "The candidates for this cell are " + possible.join(" and ");
+        show(choice + ". Try " + digit + ", and solve the rest.", row, column);
         if (solve()) {
           return true;
         }

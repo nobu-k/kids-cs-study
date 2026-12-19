@@ -22,7 +22,7 @@ function forest(parents: number[], states: Record<number, State | undefined> = {
     } else {
       x = ((places[0] as number) + (places[places.length - 1] as number)) / 2;
     }
-    shapes.push({ id: "element" + element, kind: "circle", x, y: depth * LEVEL, text: String(element), state: states[element], note: notes[element] });
+    shapes.push({ id: "element" + element, kind: "circle", x, y: depth * LEVEL, text: String(element), state: states[element], note: notes[element], noteAbove: true });
     return x;
   };
   parents.forEach((parent, element) => {

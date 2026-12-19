@@ -15,10 +15,12 @@ class RingScene extends Recorder {
   private created = 0;
 
   show(caption: string, states: Record<number, State> = {}, others: Shape[] = []): void {
-    const [x, y] = ringPlace(this.front, CAPACITY, RADIUS - 44);
+    const [x, y] = ringPlace(this.front, CAPACITY, RADIUS);
+    // Inside the ring: beside the slot, or above or below it.
+    const place = x === 0 ? { x, y: y - 52 * Math.sign(y) } : { x: x - 50 * Math.sign(x), y };
     this.step(caption, [
       ...ring(this.buffer, { radius: RADIUS, states }),
-      { id: "front", kind: "text", x, y, text: "front" },
+      { id: "front", kind: "text", ...place, text: "front" },
       ...others,
     ]);
   }

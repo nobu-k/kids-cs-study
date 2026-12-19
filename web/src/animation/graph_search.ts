@@ -136,7 +136,7 @@ function waves(title: string, withDistances: boolean): Animation {
           scene.show(
             withDistances
               ? names + (found.length > 1 ? " are" : " is") + " new. Distance: " + distances[node] + " + 1 = " + distances[found[0] as number] + "."
-              : names + (found.length > 1 ? " are" : " is") + " new. Mark and add " + (found.length > 1 ? "them" : "it") + " at the back.",
+              : names + (found.length > 1 ? " are" : " is") + " new. " + (found.length > 1 ? "Mark them and add them" : "Mark it and add it") + " at the back.",
           );
         } else {
           scene.show("All neighbors of " + node + " have been found already.");
@@ -325,7 +325,7 @@ const topologicalOrder: Animation = {
         }
       }
       write();
-      scene.show("Take " + names[node] + " and cross out its edges." + (ready.length > 0 ? " Now " + ready.join(" and ") + " is ready, too." : ""));
+      scene.show("Take " + names[node] + " and cross out its edges." + (ready.length > 0 ? " Now ready, too: " + ready.join(" and ") + "." : ""));
     }
     scene.show("The order is " + order.map((node) => names[node]).join(", ") + ".");
     return scene.frames;

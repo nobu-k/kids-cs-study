@@ -1,6 +1,6 @@
 /** Animations for the topic "Sorting". */
 import { ArrayScene, range } from "./array.js";
-import { itemsOf, label, pointer, row, slotX, type Item } from "./layout.js";
+import { itemsOf, label, pointer, row, rowLabel, SLOT, slotX, type Item } from "./layout.js";
 import { Recorder, type Animation, type NumberInput, type Shape, type State } from "./scene.js";
 
 function numbers(initial: number[], max = 8, label = "Numbers", min = 1): NumberInput {
@@ -58,11 +58,11 @@ const merge: Animation = {
       const rest = (list: Item[], from: number): Array<Item | null> => list.map((item, index) => (index < from ? null : item));
       const slots = Array.from({ length: items.length }, (_, index) => result[index] ?? null);
       scene.step(caption, [
-        label("left", "left", -50, 0),
+        rowLabel("left", "left", -SLOT / 2, 0),
         ...row(rest(left, i), { name: "left", states: { [i]: compare ? "compare" : undefined } }),
         label("right", "right", rightX + slotX(right.length) + 10, 0),
         ...row(rest(right, j), { name: "right", x: rightX, states: { [j]: compare ? "compare" : undefined } }),
-        label("result", "result", -50, 100),
+        rowLabel("result", "result", -SLOT / 2, 100),
         ...row(slots, { name: "result", y: 100, states: { [result.length - 1]: added ? "focus" : undefined } }),
         ...(i < left.length ? [pointer("i", i)] : []),
         ...(j < right.length ? [pointer("j", j, { x: rightX })] : []),
@@ -246,14 +246,14 @@ const countingSort: Animation = {
     const counts = Array.from({ length: limit }, () => 0);
     const show = (caption: string, top: Array<Item | null>, bottom: Array<Item | null>, state: { top?: number; count?: number; bottom?: number } = {}): void => {
       scene.step(caption, [
-        label("name-numbers", "numbers", -60, 0),
+        rowLabel("name-numbers", "numbers", -SLOT / 2, 0),
         ...row(top, { name: "numbers", notes: null, states: { [state.top ?? -1]: "compare" } }),
-        label("name-counts", "counts", -60, 75),
+        rowLabel("name-counts", "counts", -SLOT / 2, 75),
         ...row(
           counts.map((count, digit) => ({ id: "count" + digit, text: String(count) })),
           { name: "counts", y: 75, states: { [state.count ?? -1]: "focus" } },
         ),
-        label("name-result", "result", -60, 165),
+        rowLabel("name-result", "result", -SLOT / 2, 165),
         ...row(bottom, { name: "result", y: 165, notes: null, states: { [state.bottom ?? -1]: "done" } }),
       ]);
     };

@@ -1,5 +1,5 @@
 /** Animations for the topic "Dynamic programming". */
-import { label, table } from "./layout.js";
+import { label, rowLabel, table } from "./layout.js";
 import { Recorder, type Animation, type Shape, type State } from "./scene.js";
 
 const CELL = 42;
@@ -83,7 +83,7 @@ const knapsack: Animation = {
       const names = ["no items", ...items.map(({ name, weight, value }) => name + ": weighs " + weight + ", value " + value)];
       scene.step(caption, [
         ...table(cells, { columns: Array.from({ length: capacity + 1 }, (_, c) => String(c)), states, cellSize: CELL }),
-        ...names.map((name, r) => label("item" + r, name, -140, r * CELL)),
+        ...names.map((name, r) => rowLabel("item" + r, name, -CELL / 2, r * CELL)),
       ]);
     };
     rows.push(Array.from({ length: capacity + 1 }, () => 0));
