@@ -1,4 +1,4 @@
-def steps_to(index, goal):
+def steps_to(index: Index, goal: str) -> dict[str, int]:
     """Returns a dict with the number of steps from each word to `goal`.
 
     Words from which the goal cannot be reached are missing.

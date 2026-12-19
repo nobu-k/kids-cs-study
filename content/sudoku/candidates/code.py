@@ -1,4 +1,4 @@
-def candidates(grid, row, column):
+def candidates(grid: Grid, row: int, column: int) -> list[int]:
     """Returns the digits that are possible in an empty cell, in ascending order."""
     #: begin
     taken = digits_around(grid, row, column)

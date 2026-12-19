@@ -1,4 +1,4 @@
-def check(row, column, expected):
+def check(row: int, column: int, expected: list[int]) -> None:
     result = candidates(grid_of(SAMPLE), row, column)
     check_equal(f"candidates(sample, {row}, {column})", result, expected)
 

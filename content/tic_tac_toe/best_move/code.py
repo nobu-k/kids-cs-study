@@ -1,4 +1,4 @@
-def best_move(board):
+def best_move(board: str) -> str:
     """Returns the board after the best move of the player whose turn it is."""
     #: begin
     memory = {}

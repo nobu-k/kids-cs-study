@@ -1,4 +1,4 @@
-def open_neighbors(maze, position):
+def open_neighbors(maze: Maze, position: Position) -> list[Position]:
     """Returns the positions next to `position` that are on the map and not a wall."""
     #: begin
     row, column = position

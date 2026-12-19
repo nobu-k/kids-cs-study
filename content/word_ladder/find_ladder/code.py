@@ -1,4 +1,4 @@
-def find_ladder(words, start, goal):
+def find_ladder(words: list[str], start: str, goal: str) -> list[str] | None:
     """Returns the words of a shortest ladder from `start` to `goal`, or None."""
     #: begin
     index = build_index(words)

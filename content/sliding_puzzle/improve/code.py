@@ -1,4 +1,9 @@
-def improve(neighbor, board, moves, previous):
+def improve(
+    neighbor: Board,
+    board: Board,
+    moves: dict[Board, int],
+    previous: dict[Board, Board | None],
+) -> bool:
     """Stores the way to `neighbor` over `board` if it is the first or a shorter one.
 
     Returns whether it was stored.

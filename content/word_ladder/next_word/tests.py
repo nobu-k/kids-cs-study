@@ -1,4 +1,4 @@
-def check(words, goal, word, expected):
+def check(words: list[str], goal: str, word: str, expected: str | None) -> None:
     index = index_of(words)
     steps = steps_to(index, goal)
     check_equal(f'next_word(index, steps to "{goal}", "{word}")', next_word(index, steps, word), expected)

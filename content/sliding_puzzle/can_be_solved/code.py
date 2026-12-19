@@ -1,4 +1,4 @@
-def can_be_solved(board):
+def can_be_solved(board: Board) -> bool:
     """Returns True if there are moves that lead from `board` to GOAL."""
     #: begin
     inversions = 0

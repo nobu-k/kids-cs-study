@@ -1,4 +1,4 @@
-def find_cell(maze, wanted):
+def find_cell(maze: Maze, wanted: str) -> Position | None:
     """Returns the position (row, column) of the character `wanted`, or None."""
     #: begin
     for row in range(len(maze)):

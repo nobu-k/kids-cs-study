@@ -1,4 +1,4 @@
-def winner(board):
+def winner(board: str) -> str | None:
     """Returns the player who has three in a line, "X" or "O", or None."""
     #: begin
     for a, b, c in LINES:

@@ -1,4 +1,4 @@
-def neighbors(index, word):
+def neighbors(index: Index, word: str) -> list[str]:
     """Returns the words that differ from `word` in exactly one letter."""
     #: begin
     result = []

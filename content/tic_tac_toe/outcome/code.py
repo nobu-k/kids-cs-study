@@ -1,4 +1,4 @@
-def outcome(board):
+def outcome(board: str) -> int:
     """Returns 1 if X wins, -1 if O wins, and 0 for a draw, if nobody makes mistakes."""
     #: begin
     if winner(board) == "X":

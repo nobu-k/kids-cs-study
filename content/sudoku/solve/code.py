@@ -1,4 +1,7 @@
-def solve(grid, choose_cell):
+from collections.abc import Callable
+
+
+def solve(grid: Grid, choose_cell: Callable[[Grid], tuple[int, int] | None]) -> bool:
     """Fills the empty cells of `grid` and returns True.
 
     `choose_cell` is a function that returns an empty cell of a grid, or None.

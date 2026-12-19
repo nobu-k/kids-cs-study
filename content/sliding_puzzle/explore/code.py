@@ -1,10 +1,10 @@
-def explore(start):
+def explore(start: Board) -> dict[Board, Board | None]:
     """Searches the shortest way from `start` to GOAL.
 
     Returns a dict with the previous board for each board that was found. For
     `start`, it is None.
     """
-    previous = {start: None}
+    previous: dict[Board, Board | None] = {start: None}
     moves = {start: 0}
     heap = MinHeap()
     heap.push((estimate(start), start))

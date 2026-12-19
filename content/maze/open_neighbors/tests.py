@@ -1,4 +1,4 @@
-def check(text, position, expected):
+def check(text: str, position: Position, expected: list[Position]) -> None:
     result = open_neighbors(maze_of(text), position)
     # The order does not matter, so the test sorts the result.
     what = f"open_neighbors(maze, {position}), sorted by the test"

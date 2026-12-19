@@ -1,4 +1,4 @@
-def draw_path(maze, path):
+def draw_path(maze: Maze, path: list[Position]) -> str:
     """Returns the map as text, with a dot for each cell between the ends of `path`."""
     #: begin
     rows = [list(row) for row in maze]

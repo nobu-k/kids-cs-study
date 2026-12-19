@@ -1,4 +1,4 @@
-def check(start, moves):
+def check(start: Board, moves: int) -> int:
     """Counts the moves from GOAL back to the start."""
     previous = explore(start)
     board, count = GOAL, 0

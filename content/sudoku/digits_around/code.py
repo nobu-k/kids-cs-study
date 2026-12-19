@@ -1,4 +1,4 @@
-def digits_around(grid, row, column):
+def digits_around(grid: Grid, row: int, column: int) -> set[int]:
     """Returns the set of the digits in the same row, column and box as an empty cell."""
     #: begin
     top, left = row // 3 * 3, column // 3 * 3

@@ -1,4 +1,4 @@
-def first_empty(grid):
+def first_empty(grid: Grid) -> tuple[int, int] | None:
     """Returns the position (row, column) of the first empty cell, or None."""
     #: begin
     for row in range(9):

@@ -1,4 +1,4 @@
-def check(cells, row, column, expected):
+def check(cells: list[tuple[int, int, int]], row: int, column: int, expected: set[int]) -> None:
     """Checks a grid that has only the given cells, written as (row, column, digit)."""
     grid = [[0] * 9 for _ in range(9)]
     for r, c, digit in cells:

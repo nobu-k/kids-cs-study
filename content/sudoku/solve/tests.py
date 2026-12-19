@@ -27,7 +27,7 @@ def test_there_is_no_solution():
 
 
 def test_it_uses_choose_cell():
-    def last_empty(grid):
+    def last_empty(grid: Grid) -> tuple[int, int] | None:
         cells = [(r, c) for r in range(9) for c in range(9) if grid[r][c] == 0]
         chosen.append(cells[-1] if cells else None)
         return chosen[-1]

@@ -1,4 +1,4 @@
-def is_one_step(a, b):
+def is_one_step(a: str, b: str) -> bool:
     """Returns True if the words have the same length and differ in exactly one letter."""
     #: begin
     if len(a) != len(b):

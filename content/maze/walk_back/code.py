@@ -1,4 +1,6 @@
-def walk_back(previous, goal):
+def walk_back(
+    previous: dict[Position, Position | None], goal: Position
+) -> list[Position] | None:
     """Returns the cells on the way from the start to `goal`.
 
     `previous` has the cell before each cell, and None for the start. Returns None

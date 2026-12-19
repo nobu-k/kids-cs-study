@@ -7,7 +7,7 @@ hard hare care core corn born barn bark dark dart cart echo
 """.split()
 
 
-def index_of(words):
+def index_of(words: list[str]) -> Index:
     """Creates an index for the tests."""
     index = {}
     for word in words:

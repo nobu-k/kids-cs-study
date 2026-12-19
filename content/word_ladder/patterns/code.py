@@ -1,4 +1,4 @@
-def patterns(word):
+def patterns(word: str) -> list[str]:
     """Returns `word` with a gap instead of the first letter, the second letter, ..."""
     #: begin
     result = []

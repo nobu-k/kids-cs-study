@@ -22,6 +22,6 @@ SAMPLE_SOLUTION = """\
 345286179"""
 
 
-def grid_of(text):
+def grid_of(text: str) -> Grid:
     """Creates a grid for the tests."""
     return [[int(c) for c in line.replace(".", "0")] for line in text.split("\n")]

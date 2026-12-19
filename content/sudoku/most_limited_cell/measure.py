@@ -17,7 +17,7 @@ GIVEN = {
 }  # fmt: skip
 
 
-def make_puzzle(empty):
+def make_puzzle(empty: int) -> Grid:
     """Returns the solution without its last digits: `empty` of them are missing."""
     grid = [[int(digit) for digit in line] for line in SOLUTION]
     cells = [(row, column) for row in range(9) for column in range(9)]
@@ -26,17 +26,17 @@ def make_puzzle(empty):
     return grid
 
 
-def with_first_empty(empty):
+def with_first_empty(empty: int) -> float:
     grid = make_puzzle(empty)
     return time_of(lambda: solve(grid, first_empty))
 
 
-def with_most_limited_cell(empty):
+def with_most_limited_cell(empty: int) -> float:
     grid = make_puzzle(empty)
     return time_of(lambda: solve(grid, most_limited_cell))
 
 
-def measure_all():
+def measure_all() -> None:
     cases = {"first_empty": with_first_empty, "most_limited_cell": with_most_limited_cell}
     print("@bounded")
     measure("Solving a puzzle with n empty cells", "n", [35, 40, 45, 50, 55], cases)

@@ -1,4 +1,4 @@
-def next_boards(board):
+def next_boards(board: Board) -> list[Board]:
     """Returns the boards that can be reached from `board` with one move."""
     gap = board.index(0)
     row, column = gap // 3, gap % 3

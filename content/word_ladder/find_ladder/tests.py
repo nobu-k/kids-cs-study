@@ -1,4 +1,4 @@
-def check(start, goal, steps):
+def check(start: str, goal: str, steps: int) -> None:
     """Checks a ladder. There may be several right ones."""
     ladder = find_ladder(WORDS, start, goal)
     what = f'find_ladder(words, "{start}", "{goal}")'

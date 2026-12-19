@@ -1,4 +1,6 @@
-def check(towers, source, target, after, moved):
+def check(
+    towers: list[list[int]], source: int, target: int, after: list[list[int]], moved: bool
+) -> None:
     what = f"after moving from {source} to {target}"
     before = str(towers)
     result = move_disk(towers, source, target)

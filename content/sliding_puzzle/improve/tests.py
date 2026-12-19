@@ -2,7 +2,13 @@ A = (1, 2, 3, 4, 5, 6, 7, 0, 8)
 B = (1, 2, 3, 4, 5, 0, 7, 8, 6)
 
 
-def check(moves, previous, expected, expected_moves, expected_previous):
+def check(
+    moves: dict[Board, int],
+    previous: dict[Board, Board | None],
+    expected: bool,
+    expected_moves: int,
+    expected_previous: Board,
+) -> None:
     what = f"improve(GOAL, A, moves, previous) with {moves[A]} moves to A and {moves.get(GOAL)} to GOAL"
     check_equal(what, improve(GOAL, A, moves, previous), expected)
     check_equal(f"{what}. The moves to GOAL", moves[GOAL], expected_moves)

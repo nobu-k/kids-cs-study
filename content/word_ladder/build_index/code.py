@@ -1,4 +1,4 @@
-def build_index(words):
+def build_index(words: list[str]) -> Index:
     """Returns a dict with the list of the words that match each pattern."""
     #: begin
     index = {}

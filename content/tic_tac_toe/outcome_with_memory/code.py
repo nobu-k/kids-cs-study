@@ -1,4 +1,4 @@
-def outcome_with_memory(board, memory):
+def outcome_with_memory(board: str, memory: dict[str, int]) -> int:
     """Returns 1 if X wins, -1 if O wins, and 0 for a draw, if nobody makes mistakes.
 
     `memory` is a dict with the outcomes that are known already.

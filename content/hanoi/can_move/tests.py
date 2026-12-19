@@ -1,4 +1,4 @@
-def check(towers, source, target, expected):
+def check(towers: list[list[int]], source: int, target: int, expected: bool) -> None:
     what = f"can_move({towers}, {source}, {target})"
     check_equal(what, can_move(towers, source, target), expected)
 

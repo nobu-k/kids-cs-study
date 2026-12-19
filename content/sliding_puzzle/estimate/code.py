@@ -1,4 +1,4 @@
-def estimate(board):
+def estimate(board: Board) -> int:
     """Returns a number that is not greater than the number of moves to GOAL.
 
     It is the sum of the distances of the tiles from their places.

@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: str, expected: str) -> None:
     check_equal(f'best_move("{board}")', best_move(board), expected)
 
 
@@ -16,7 +16,7 @@ def test_the_only_good_answer():
     check("X........", "X...O....")
 
 
-def play(board, player, moves, results):
+def play(board: str, player: str, moves: dict[str, str], results: set[str | None]) -> None:
     """Plays against every possible opponent and collects the winners."""
     if winner(board) is not None or "." not in board:
         results.add(winner(board))

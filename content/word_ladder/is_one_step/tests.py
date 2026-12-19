@@ -1,4 +1,4 @@
-def check(a, b, expected):
+def check(a: str, b: str, expected: bool) -> None:
     check_equal(f'is_one_step("{a}", "{b}")', is_one_step(a, b), expected)
 
 

@@ -1,4 +1,4 @@
-def solve_puzzle(board):
+def solve_puzzle(board: Board) -> list[Board] | None:
     """Returns the boards of a shortest solution, from `board` to GOAL, or None."""
     #: begin
     if not can_be_solved(board):

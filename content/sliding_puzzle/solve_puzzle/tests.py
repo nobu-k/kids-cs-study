@@ -1,4 +1,4 @@
-def show(boards):
+def show(boards: list[Board]) -> None:
     """Prints the boards next to each other, eight in a line."""
     for i in range(0, len(boards), 8):
         for row in range(3):
@@ -7,7 +7,7 @@ def show(boards):
         print()
 
 
-def check(board, moves):
+def check(board: Board, moves: int) -> list[Board]:
     solution = solve_puzzle(board)
     if not solution:
         raise CheckFailed(f"solve_puzzle({board}) has not found the solution")

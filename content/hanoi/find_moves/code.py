@@ -1,4 +1,4 @@
-def find_moves(count, source, target, spare):
+def find_moves(count: int, source: int, target: int, spare: int) -> list[tuple[int, int]]:
     """Returns the moves (from, to) that bring `count` disks from `source` to `target`."""
     #: begin
     if count == 0:

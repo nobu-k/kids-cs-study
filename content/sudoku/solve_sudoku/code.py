@@ -1,4 +1,4 @@
-def solve_sudoku(text):
+def solve_sudoku(text: str) -> str | None:
     """Returns the solution of the puzzle as text, or None if there is none."""
     #: begin
     grid = parse_sudoku(text)

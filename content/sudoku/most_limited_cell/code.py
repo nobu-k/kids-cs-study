@@ -1,4 +1,4 @@
-def most_limited_cell(grid):
+def most_limited_cell(grid: Grid) -> tuple[int, int] | None:
     """Returns the position (row, column) of the empty cell with the fewest candidates.
 
     Returns None if there is no empty cell.

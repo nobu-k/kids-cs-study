@@ -1,4 +1,4 @@
-def solve_maze(text):
+def solve_maze(text: str) -> str | None:
     """Returns the map with a shortest way from S to G drawn into it, or None."""
     #: begin
     maze = parse_maze(text)

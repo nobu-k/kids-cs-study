@@ -9,7 +9,7 @@ PREVIOUS = {
 }
 
 
-def check(goal, expected):
+def check(goal: Position, expected: list[Position] | None) -> None:
     check_equal(f"walk_back(previous, {goal})", walk_back(PREVIOUS, goal), expected)
 
 

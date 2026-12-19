@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: Board, expected: int) -> None:
     check_equal(f"estimate({board})", estimate(board), expected)
 
 

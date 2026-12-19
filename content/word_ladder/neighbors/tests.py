@@ -1,4 +1,4 @@
-def check(word, expected):
+def check(word: str, expected: list[str]) -> None:
     # The order does not matter, so the test sorts the result.
     result = sorted(neighbors(index_of(WORDS), word))
     check_equal(f'neighbors(index, "{word}"), sorted by the test', result, expected)

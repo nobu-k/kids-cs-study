@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: str, expected: str | None) -> None:
     check_equal(f'winner("{board}")', winner(board), expected)
 
 

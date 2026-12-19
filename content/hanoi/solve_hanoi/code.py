@@ -1,4 +1,4 @@
-def solve_hanoi(count):
+def solve_hanoi(count: int) -> list[list[list[int]]]:
     """Returns the towers before the first move, and after each move."""
     #: begin
     towers = new_towers(count)

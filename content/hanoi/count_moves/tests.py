@@ -1,4 +1,4 @@
-def check(count, expected):
+def check(count: int, expected: int) -> None:
     check_equal(f"count_moves({count})", count_moves(count), expected)
 
 

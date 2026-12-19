@@ -1,4 +1,6 @@
-def check(count, source, target, spare, expected):
+def check(
+    count: int, source: int, target: int, spare: int, expected: list[tuple[int, int]]
+) -> None:
     what = f"find_moves({count}, {source}, {target}, {spare})"
     check_equal(what, find_moves(count, source, target, spare), expected)
 

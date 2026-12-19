@@ -1,4 +1,4 @@
-def steps_back(previous, cell):
+def steps_back(previous: dict[Position, Position | None], cell: Position) -> int:
     """Counts the steps from `cell` back to the start."""
     steps = 0
     while previous[cell] is not None:

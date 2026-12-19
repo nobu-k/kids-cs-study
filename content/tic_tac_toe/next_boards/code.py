@@ -1,4 +1,4 @@
-def next_boards(board):
+def next_boards(board: str) -> list[str]:
     """Returns the boards after each possible move, in the order of the cells."""
     #: begin
     player = next_player(board)

@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: str, expected: list[str]) -> None:
     check_equal(f'next_boards("{board}")', next_boards(board), expected)
 
 

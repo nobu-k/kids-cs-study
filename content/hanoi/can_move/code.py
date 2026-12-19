@@ -1,4 +1,4 @@
-def can_move(towers, source, target):
+def can_move(towers: list[list[int]], source: int, target: int) -> bool:
     """Returns True if the top disk of `source` may be put on `target`."""
     #: begin
     if not towers[source]:

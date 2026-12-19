@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: str, expected: str) -> None:
     check_equal(f'next_player("{board}")', next_player(board), expected)
 
 

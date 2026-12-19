@@ -1,4 +1,4 @@
-def check(word, expected):
+def check(word: str, expected: list[str]) -> None:
     check_equal(f'patterns("{word}")', patterns(word), expected)
 
 

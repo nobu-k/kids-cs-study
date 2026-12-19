@@ -1,4 +1,4 @@
-def parse_sudoku(text):
+def parse_sudoku(text: str) -> Grid:
     """Returns the rows of the puzzle as lists of numbers, with 0 for an empty cell."""
     #: begin
     grid = []

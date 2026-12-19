@@ -1,11 +1,11 @@
-def explore(maze, start):
+def explore(maze: Maze, start: Position) -> dict[Position, Position | None]:
     """Returns a dict that has each cell that can be reached from `start` as a key.
 
     The value is the cell before it on a shortest way from `start`. For `start`
     itself, it is None.
     """
     #: begin
-    previous = {start: None}
+    previous: dict[Position, Position | None] = {start: None}
     queue = deque([start])
     while queue:
         cell = queue.popleft()

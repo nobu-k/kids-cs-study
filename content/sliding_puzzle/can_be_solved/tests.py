@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: Board, expected: bool) -> None:
     check_equal(f"can_be_solved({board})", can_be_solved(board), expected)
 
 

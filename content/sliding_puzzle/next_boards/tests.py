@@ -1,4 +1,4 @@
-def check(board, expected):
+def check(board: Board, expected: list[Board]) -> None:
     # The order does not matter, so the test sorts the boards.
     what = f"next_boards({board}), sorted by the test"
     check_equal(what, sorted(next_boards(board)), sorted(expected))
