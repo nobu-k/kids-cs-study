@@ -9,6 +9,7 @@ topic(
         "link_first",
         "get",
         "drop_oldest",
+        "add",
         "put",
         "get_or_load",
     ],

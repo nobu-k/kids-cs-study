@@ -1,0 +1,18 @@
+title = "add: a new entry"
+summary = "Making room if necessary, and using both data structures."
+needs = ["unlink", "link_first", "drop_oldest"]
+hints = [
+    "First ask whether the number of entries has reached the capacity. If so, call `drop_oldest`.",
+    "Create the entry, and store it in the dictionary under its key.",
+    "Then put it at the beginning of the list with `link_first`. An entry has to be in both data structures.",
+]
+
+[[questions]]
+question = "The LRU cache consists of a hash map and a linked list. What is each of them good for?"
+choices = [
+    "The map finds an entry, the list knows which one was used last",
+    "The list finds an entry, the map knows which one was used last",
+    "The map contains the new entries, the list the old ones",
+    "Both contain the same, in case one of them fails",
+]
+explanation = "A map has no order, and a list is slow to search. Together, everything takes constant time."

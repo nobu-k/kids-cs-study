@@ -1,19 +1,18 @@
 title = "put: remember a value"
-summary = "Bringing the hash map and the list together."
-needs = ["unlink", "link_first", "drop_oldest", "get"]
+summary = "A new key, or a new value for an old one."
+needs = ["unlink", "link_first", "drop_oldest", "get", "add"]
 hints = [
-    "Check first whether the key exists. If so, change the value of its entry and move it to the beginning, as in `get`. Then you are done.",
-    "Otherwise, if the number of entries has reached the capacity, call `drop_oldest`.",
-    "Then create the entry, add it to the dictionary, and put it at the beginning of the list. Do not forget either of the two data structures.",
+    "Ask the dictionary for the entry. If there is none, call `add`, and you are done.",
+    "Otherwise, change the value of the entry, and move it to the beginning of the list, as in `get`.",
 ]
 animation = "lru-cache"
 
 [[questions]]
-question = "The LRU cache consists of a hash map and a linked list. What is each of them good for?"
+question = "A key is in the cache already, and `put` stores a new value for it. What happens to the other entries?"
 choices = [
-    "The map finds an entry, the list knows which one was used last",
-    "The list finds an entry, the map knows which one was used last",
-    "The map contains the new entries, the list the old ones",
-    "Both contain the same, in case one of them fails",
+    "All of them stay in the cache",
+    "The oldest one is forgotten",
+    "The newest one is forgotten",
+    "They get the new value, too",
 ]
-explanation = "A map has no order, and a list is slow to search. Together, everything takes constant time."
+explanation = "The number of entries stays the same, so nothing has to make room. Only the order changes."

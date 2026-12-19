@@ -1,20 +1,17 @@
-Now the cache gets its entries. There are three cases:
+`add` is for new keys. But a key can also be in the cache already. Then there must not be a second entry for
+it. The old entry gets the new value:
 
 ```text
 capacity 3, list: A=1, C=3, B=2
 
-put("C", 7)    C is there already: A, C, B  becomes  C=7, A=1, B=2
-put("D", 4)    D is new, but the cache is full: drop B, then D=4, A=1, C=3
+put("C", 7)    C is there already:  C=7, A=1, B=2
+put("D", 4)    D is new:            `add` does the work
 ```
-
-If the key is new and there is still room, nothing has to be dropped.
 
 ### Your task
 
-Write `put`. In every case, the entry is the most recently used one afterwards.
-
-In Rust, a new entry needs an index. If an entry was dropped, use its place, otherwise append the
-new entry to `self.entries`.
+Write `put`, the method that the users of the cache call. Find out whether the key is known. In both cases,
+the entry is the most recently used one afterwards.
 
 ### Cost
 
