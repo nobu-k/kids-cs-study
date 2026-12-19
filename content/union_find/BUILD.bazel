@@ -13,5 +13,6 @@ topic(
         "spanning_tree",
         "all_walls",
         "open_walls",
+        "draw_maze",
     ],
 )

@@ -1,0 +1,7 @@
+title = "draw_maze: from numbers to a picture"
+summary = "Turning the opened walls into the map that the Maze chapter uses."
+hints = [
+    "Create a list of rows, and each row is a list of characters that are all `#`. You need `2 * height + 1` rows and `2 * width + 1` columns. At the end, join the characters of each row.",
+    "You get the place of a cell from its number: the column is the remainder of dividing it by `width`, and the row is the quotient, rounded down.",
+    "The opened wall is exactly in the middle between its two cells. If cell a is at line 2·ya + 1 and cell b at line 2·yb + 1, the wall is at line ya + yb + 1. It is the same for the columns.",
+]
