@@ -9,5 +9,6 @@ topic(
         "binary_search",
         "remove_all",
         "insert_at",
+        "is_balanced",
     ],
 )

@@ -1,0 +1,7 @@
+title = "is_balanced: the forgotten case"
+summary = "Which kinds of input did the programmer not think of?"
+hints = [
+    "The function returns True or False in three places. In which situation is each of them reached?",
+    "What is left in the stack at the end of `((a)`?",
+    "An **opening** bracket without a partner is never noticed, because only closing brackets are checked. Such brackets are still in the stack at the end. So the text is only balanced if the stack is empty then.",
+]
