@@ -1,6 +1,6 @@
 /** Animations for the topics about the inside of a database. */
 import type { Animation } from "./scene.js";
-import { graphStory, story } from "./story.js";
+import { graphStory, story, treeStory } from "./story.js";
 import { scanStory, tableStory } from "./table_stories.js";
 
 const PAIRS = "T1 0 0, T2 160 0, T3 320 0";
@@ -356,5 +356,14 @@ export const databaseStories: Record<string, Animation> = {
     ["Then both do it.", "bank~A: ? yes commit | ..d", "bank~B: ? yes commit | ..d"],
     ["If one of them does not answer ...", "bank~A: ? yes | .d", "bank~B: ? _ | .w"],
     ["... nobody does it.", "bank~A: ? yes abort | ..w", "bank~B: ? _ abort | ..w"],
+  ),
+  "b_tree/between": treeStory(
+    "All keys from 30 to 60",
+    ["In the root, 50 is in the range, and 20 is not.", "root@20~50(a@5~10,b@30~35~40,c@60~70)", "root:f", "found: "],
+    ["All keys of the first child are smaller than 20. Skip it.", "root@20~50(a@5~10,b@30~35~40,c@60~70)", "a:m root:c", "found: "],
+    ["The child between 20 and 50 may contain some. Read it.", "root@20~50(a@5~10,b@30~35~40,c@60~70)", "a:m b:f", "found: 30 35 40"],
+    ["Now comes the key 50 itself.", "root@20~50(a@5~10,b@30~35~40,c@60~70)", "a:m b:d root:f", "found: 30 35 40 50"],
+    ["After it, the next child: 60 is in the range, and 70 is not.", "root@20~50(a@5~10,b@30~35~40,c@60~70)", "a:m b:d c:f", "found: 30 35 40 50 60"],
+    ["Everything is in order, and one node was never read.", "root@20~50(a@5~10,b@30~35~40,c@60~70)", "a:m b:d c:d root:d", "found: 30 35 40 50 60"],
   ),
 };

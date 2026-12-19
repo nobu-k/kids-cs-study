@@ -1,0 +1,18 @@
+title = "between: from 30 to 60"
+summary = "Read a range in order, without the rest of the tree."
+hints = [
+    "Between two neighboring keys of a node, there is exactly one child. All of its keys are between these two keys.",
+    "Begin with `between` for the child at the position `first`. It may contain keys that are smaller than `low`, but the call removes them.",
+    "Then go through the positions from `first` to `last`, without `last`: add the key at this position, and everything from the child at `position + 1`.",
+]
+animation = "b_tree/between"
+
+[[questions]]
+question = "A table has an index on the date. Which query does it **not** help?"
+choices = [
+    "Orders from any Monday",
+    "Orders from the last week",
+    "The ten newest orders",
+    "Orders from one certain day",
+]
+explanation = "The Mondays are spread over the whole index. The others are neighbors in the sorted order, so they are next to each other in the tree."

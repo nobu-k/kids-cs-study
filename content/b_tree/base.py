@@ -1,5 +1,5 @@
 #: baseline Node: sorted keys, and the children between them
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 
 # A node with more keys is split into two.
 MAX_KEYS = 4
