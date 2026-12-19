@@ -6,6 +6,7 @@
     "pyodide": "314.0.8"
   },
   "devDependencies": {
+    "jsdom": "31.3.0",
     "typescript": "6.0.3"
   }
 }

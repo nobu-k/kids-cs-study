@@ -143,6 +143,22 @@ js_test(
     env = {"LESSONS": "$(rootpath //content:lessons)"},
 )
 
+# Tests the whole page: navigation, running code, hints, animations, progress.
+js_test(
+    name = "app_test",
+    data = [
+        "index.html",
+        "testing/page.mjs",
+        ":ts",
+        "//:node_modules/jsdom",
+        "//:node_modules/pyodide",
+        "//:package_json",
+        "//content:lessons",
+    ],
+    entry_point = "testing/app_test.mjs",
+    env = {"LESSONS": "$(rootpath //content:lessons)"},
+)
+
 # Tests how the output of measurements is read.
 js_test(
     name = "measurements_test",

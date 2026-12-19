@@ -1,0 +1,75 @@
+// Tests the web UI as a whole, see page.mjs.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { openPage, sectionOf } from "./page.mjs";
+
+test("a student solves a section", async () => {
+  const page = await openPage("#section=vector/push");
+  assert.ok(page.text("#lesson-title").startsWith("push"));
+  assert.ok(page.isVisible("#animation"));
+
+  assert.match(await page.run(), /FAIL {2}/);
+  assert.equal(page.isVisible("#solved"), false);
+  assert.equal(page.all("nav a.solved").length, 0);
+
+  page.enter("#editor", sectionOf("vector/push").answer.python);
+  assert.match(await page.run(), /All \d+ tests passed/);
+  assert.match(page.text("#solved"), /Solved!.*Next: pop/);
+  assert.equal(page.all("nav a.solved").length, 1);
+  assert.match(page.text("#progress"), /^1 of /);
+});
+
+test("code and progress are there again after a reload", async () => {
+  const page = await openPage("#section=vector/push");
+  page.enter("#editor", "mine");
+  const stored = { ...page.window.localStorage, "cs-study.solved.vector/push": "python" };
+
+  const later = await openPage("#section=vector/push", stored);
+  assert.equal(later.find("#editor").value, "mine");
+  assert.equal(later.all("nav a.solved").length, 1);
+
+  later.click("#reset");
+  assert.match(later.find("#editor").value, /TODO/);
+});
+
+test("hints appear one after the other, and then an answer", async () => {
+  const page = await openPage("#section=vector/pop");
+  const { hintsHtml } = sectionOf("vector/pop");
+  for (let count = 0; count <= hintsHtml.length; count += 1) {
+    assert.equal(page.all("#help .hint").length, count);
+    page.click("#help button");
+  }
+  assert.match(page.text("#help .answer"), /return/);
+  assert.equal(page.isVisible("#help button"), false);
+
+  await page.open("vector/push");
+  assert.equal(page.all("#help .hint").length, 0);
+});
+
+test("the animation can be moved to any step", async () => {
+  const page = await openPage("#section=vector/push");
+  const counter = () => page.text("#animation .animation-counter");
+  assert.match(counter(), /^1 \//);
+  page.enter("#animation input[type=range]", "3");
+  assert.match(counter(), /^4 \//);
+  page.button("Step ▶").click();
+  assert.match(counter(), /^5 \//);
+  page.button("◀ Step").click();
+  assert.match(counter(), /^4 \//);
+});
+
+test("measurements become a chart", async () => {
+  const page = await openPage("#section=tic_tac_toe/outcome_with_memory");
+  page.enter("#editor", sectionOf("tic_tac_toe/outcome_with_memory").answer.python);
+  await page.run("#measure");
+  assert.ok(page.isVisible("#chart svg"));
+});
+
+test("Rust can be read, but not run, without the local server", async () => {
+  const page = await openPage("#section=vector/push");
+  page.enter("#language", "rust", "change");
+  assert.match(page.find("#editor").value, /fn push/);
+  assert.ok(page.isVisible("#language-note"));
+  assert.ok(page.find("#run").disabled);
+});
