@@ -27,7 +27,7 @@ export class HomeView {
     const isNew = last === undefined && solved.length === 0;
     this.review.show();
     this.root.replaceChildren(
-      create("h2", "", isNew ? "Build data structures and algorithms yourself" : "Welcome back"),
+      create("h2", "", isNew ? "Build it yourself, one small piece at a time" : "Welcome back"),
       ...(isNew ? introduction() : []),
       this.nextStep(language, last, isNew),
       this.review.element,

@@ -1,7 +1,8 @@
 # cs-study
 
-A course on implementing data structures and algorithms. Students edit and run code
-right in the page. Each topic, e.g. a data structure, is split into sections that teach
+A course on computer science in which students write everything themselves: data structures and
+algorithms, and then small versions of a computer, a programming language, a database, a neuron
+and more. They edit and run code right in the page. Each topic is split into sections that teach
 one thing each, e.g. one method. In a section, students write one small piece of a
 program; the code it builds on and the tests are provided, but folded.
 
@@ -9,6 +10,13 @@ program; the code it builds on and the tests are provided, but folded.
 - **Data structures** and **algorithms**, from the vector to dynamic programming.
 - **Puzzles**, e.g. a maze, and **projects**, e.g. a spell checker. They lead from the model
   and the data structure to the algorithm. At the end, there is a complete program.
+- **How computers work:** from a single logic gate to a computer that runs programs, the
+  operating system, and threads.
+- **Languages:** an interpreter, a compiler, a garbage collector, and what no program can do.
+- **Networks and data:** packets and routers, encryption, databases, and many computers that have
+  to agree. Computers, threads and networks are simulated, so that each run is the same.
+- **Pictures and learning:** computer graphics up to a shaded ball, machine learning, and a tiny
+  language model. The students' code draws the pictures.
 - **Practice:** wrong programs in which students find the bug, and problems for which they
   choose the data structure themselves.
 
@@ -18,7 +26,7 @@ What helps students:
 - **Step through** runs the student's own Python code line by line, with its variables and a
   picture of its lists, chains and trees.
 - Hints can be revealed one after the other, and then an answer.
-- Animations show how the elements move. Some sections measure the student's code, draw a
+- Animations show how the elements move, in nearly every section. Some sections measure the student's code, draw a
   chart, and estimate how long it would take with much more data.
 - Some programs are correct, but would run for thousands of years. Students watch them, see the
   estimate, and then find the idea that saves them.
@@ -180,6 +188,9 @@ several topics share are in `content/shared/`.
   solution passes the tests, and that the code students start with runs but fails them, or never
   finishes. If there are measurements, it checks that they work.
 
+A test may read the standard input, e.g. so that students can try their own text. Then the page
+shows a field for it.
+
 A section without `begin` and `end` has no tests. Its code is shown completely, and an
 optional `expected_output.txt` says what it must print. Later sections do not contain it.
 
@@ -212,6 +223,19 @@ returns frames. Each frame is a caption with shapes and links at fixed places. T
 every shape to its place in the next frame, so a shape needs the same id in all of them.
 [scene.ts](web/src/animation/scene.ts) has the types, and
 [layout.ts](web/src/animation/layout.ts) places arrays, trees, graphs and tables.
+
+Most short animations are just written down, frame by frame. [story.ts](web/src/animation/story.ts)
+draws lines of boxes, trees, graphs and maps from texts like these, in which each letter after the
+bar marks a box, e.g. `f` for "look here" and `d` for "done":
+
+```ts
+story(
+  "Add up the numbers",
+  ["Take the first number: 0 + 3 = 3.", "numbers: 3 5 2 | f..", "result: 3 | d"],
+  ["Take the next number: 3 + 5 = 8.", "numbers: 3 5 2 | mf.", "result: 8 | d"],
+);
+```
+
 `//web:animation_test` checks the frames of all animations.
 
 ### Measurements

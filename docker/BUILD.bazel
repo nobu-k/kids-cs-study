@@ -42,7 +42,7 @@ oci_image(
     },
     exposed_ports = ["8080/tcp"],
     labels = {
-        "org.opencontainers.image.description": "cs-study local version: lessons on data structures and algorithms with Python and Rust",
+        "org.opencontainers.image.description": "cs-study local version: lessons on data structures, algorithms and computer science with Python and Rust",
         "org.opencontainers.image.title": "cs-study",
     },
     # Least frequently changing layer first.
