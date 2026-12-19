@@ -3,6 +3,7 @@
  * A table below it contains the same numbers.
  */
 import { create, createSvg } from "./dom.js";
+import { describeTime, forecast } from "./forecast.js";
 import type { Measurements, Series } from "./measurements.js";
 
 const WIDTH = 640;
@@ -57,6 +58,7 @@ export class ChartView {
       ...(series.length > 1 ? [legend(series)] : []),
       this.plot(series, measurements.sizeLabel),
       table(series, measurements.sizeLabel, tableWasOpen),
+      ...(measurements.isBounded ? [] : outlook(series, measurements.sizeLabel)),
     );
   }
 
@@ -184,4 +186,35 @@ function table(series: Series[], sizeLabel: string, open: boolean): HTMLElement 
   details.open = open;
   details.append(create("summary", "", "Show the numbers"), element);
   return details;
+}
+
+/** The sizes for which the outlook estimates the times: round numbers, much larger than `size`. */
+export function largerSizes(size: number, isExponential: boolean): number[] {
+  if (isExponential) {
+    return [10, 20, 40].map((more) => size + more);
+  }
+  const first = 10 ** Math.ceil(Math.log10(5 * size));
+  return [first, 10 * first, 100 * first];
+}
+
+/** Says how long it would take for much larger inputs. Nothing if there are too few points. */
+function outlook(series: Series[], sizeLabel: string): HTMLElement[] {
+  if (series.some((one) => one.points.length < 3)) {
+    return [];
+  }
+  const largest = Math.max(...series.flatMap((one) => one.points.map((point) => point.size)));
+  const isExponential = series.some((one) => forecast(one.points, largest)?.isExponential);
+  const head = create("tr");
+  head.append(create("th", "", sizeLabel), ...series.map((one) => create("th", "", one.name)));
+  const rows = largerSizes(largest, isExponential).map((size) => {
+    const row = create("tr");
+    row.append(
+      create("td", "", size.toLocaleString("en-US")),
+      ...series.map((one) => create("td", "", describeTime(forecast(one.points, size)?.milliseconds ?? 0))),
+    );
+    return row;
+  });
+  const element = create("table", "outlook");
+  element.append(head, ...rows);
+  return [create("p", "outlook-title", "And with more data? If the time goes on growing like this, it takes about:"), element];
 }

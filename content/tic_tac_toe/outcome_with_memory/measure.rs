@@ -22,6 +22,7 @@ fn without_memory(empty: usize) -> std::time::Duration {
 }
 
 fn measure_all() {
+    println!("@bounded");
     measure(
         "The outcome of a board with n empty cells",
         "n",

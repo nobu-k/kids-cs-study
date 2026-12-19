@@ -38,4 +38,5 @@ def with_most_limited_cell(empty):
 
 def measure_all():
     cases = {"first_empty": with_first_empty, "most_limited_cell": with_most_limited_cell}
+    print("@bounded")
     measure("Solving a puzzle with n empty cells", "n", [35, 40, 45, 50, 55], cases)

@@ -25,7 +25,8 @@ fn random_numbers(count: usize) -> Vec<i64> {
 /// A name, and a function that gets the size and returns the time it has measured.
 type Case = (&'static str, fn(usize) -> std::time::Duration);
 
-/// Measures each of the `cases` with each of the `sizes`.
+/// Measures each of the `cases` with each of the `sizes`. The page also estimates the
+/// times for much larger sizes, unless the program has printed "@bounded" before.
 fn measure(title: &str, x_label: &str, sizes: &[usize], cases: &[Case]) {
     println!("@chart\t{title}\t{x_label}");
     for (name, case) in cases {

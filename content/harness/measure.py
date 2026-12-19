@@ -21,7 +21,8 @@ def measure(title, x_label, sizes, cases):
     """Measures each of the `cases` with each of the `sizes`.
 
     `cases` is a dict with a name and a function. The function gets the size and
-    returns how many seconds it has measured.
+    returns how many seconds it has measured. The page also estimates the times for
+    much larger sizes, unless the program has printed "@bounded" before.
     """
     print(f"@chart\t{title}\t{x_label}")
     for name, case in cases.items():

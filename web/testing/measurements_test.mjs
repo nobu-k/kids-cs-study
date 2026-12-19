@@ -25,11 +25,16 @@ test("collects the points of each series", () => {
   assert.deepEqual(measurements, {
     title: "Title",
     sizeLabel: "n",
+    isBounded: false,
     series: [
       { name: "fast", points: [{ size: 10, milliseconds: 0.5 }, { size: 20, milliseconds: 1 }] },
       { name: "slow", points: [{ size: 10, milliseconds: 2 }] },
     ],
   });
+});
+
+test("some measurements have no larger sizes", () => {
+  assert.equal(collect([["stdout", "@bounded\n@chart\tTitle\tn\n"]]).measurements.isBounded, true);
 });
 
 test("lines can arrive in pieces", () => {

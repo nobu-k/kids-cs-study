@@ -18,4 +18,5 @@ def without_memory(empty):
 
 def measure_all():
     cases = {"with memory": with_memory, "without memory": without_memory}
+    print("@bounded")
     measure("The outcome of a board with n empty cells", "n", [2, 3, 4, 5, 6, 7], cases)

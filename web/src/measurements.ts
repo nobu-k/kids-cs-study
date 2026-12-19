@@ -3,6 +3,7 @@
  *
  *   @chart <title> <what the size is>
  *   @point <series> <size> <milliseconds>
+ *   @bounded                                  if there are no much larger sizes
  *
  * The parts are separated by tabs. All other lines are normal output.
  */
@@ -21,12 +22,14 @@ export interface Series {
 export interface Measurements {
   title: string;
   sizeLabel: string;
+  /** Whether there are no much larger inputs, e.g. because a board has a fixed size. */
+  isBounded: boolean;
   series: Series[];
 }
 
 /** Passes normal output on to another sink and collects the measurements. */
 export class MeasurementSink implements OutputSink {
-  readonly measurements: Measurements = { title: "", sizeLabel: "", series: [] };
+  readonly measurements: Measurements = { title: "", sizeLabel: "", isBounded: false, series: [] };
   private readonly output: OutputSink;
   private readonly onChange: () => void;
   /** The beginning of a line of standard output whose end is still missing. */
@@ -66,6 +69,8 @@ export class MeasurementSink implements OutputSink {
     if (command === "@chart" && values.length === 2) {
       this.measurements.title = values[0] ?? "";
       this.measurements.sizeLabel = values[1] ?? "";
+    } else if (command === "@bounded") {
+      this.measurements.isBounded = true;
     } else if (command === "@point" && values.length === 3) {
       const name = values[0] ?? "";
       let series = this.measurements.series.find((known) => known.name === name);

@@ -901,6 +901,49 @@ textarea {
   font-weight: 600;
 }
 
+/* How long a test takes for inputs that get larger. */
+.attempts {
+  margin: 0.5rem 0 0.5rem 1.5rem;
+  white-space: normal;
+}
+
+.attempts table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.attempts th,
+.attempts td {
+  padding: 0.15rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.attempts th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.attempts .running td {
+  font-weight: 600;
+}
+
+.attempts .stopped td {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.attempts-message {
+  width: fit-content;
+  max-width: 44rem;
+  margin: 0.6rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--warning);
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 .line-link {
   padding: 0;
   border: 0;
@@ -1558,6 +1601,15 @@ textarea {
   margin-top: 0.5rem;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
+}
+
+.outlook-title {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.chart .outlook {
+  font-size: 0.9rem;
 }
 
 .chart th,

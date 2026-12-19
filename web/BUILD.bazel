@@ -235,6 +235,15 @@ js_test(
 
 # Tests how the output of measurements is read.
 js_test(
+    name = "forecast_test",
+    data = [
+        ":ts",
+        "//:package_json",
+    ],
+    entry_point = "testing/forecast_test.mjs",
+)
+
+js_test(
     name = "measurements_test",
     data = [
         ":ts",

@@ -45,6 +45,7 @@ fn with_most_limited_cell(empty: usize) -> std::time::Duration {
 }
 
 fn measure_all() {
+    println!("@bounded");
     measure(
         "Solving a puzzle with n empty cells",
         "n",
