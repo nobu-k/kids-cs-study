@@ -12,5 +12,6 @@ topic(
         "find_and_shorten",
         "spanning_tree",
         "all_walls",
+        "open_walls",
     ],
 )

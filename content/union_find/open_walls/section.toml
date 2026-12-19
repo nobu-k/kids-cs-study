@@ -1,0 +1,8 @@
+title = "open_walls: exactly one way"
+summary = "Which walls to remove so that every cell can be reached."
+needs = ["find", "union"]
+hints = [
+    "This is like `spanning_tree`, but shorter: there is no price, and nothing is sorted. What are the groups at the beginning?",
+    "Open a wall if, and only if, `union` returns true for its two cells.",
+]
+animation = "generate-maze"
