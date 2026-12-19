@@ -1,0 +1,17 @@
+title = "make_leaves: one small tree for each letter"
+summary = "The codes come from a tree. It grows from its leaves."
+show_baseline = true
+hints = [
+    "Go through the letters in alphabetical order: `sorted(counts)` in Python. In Rust, collect the keys in a vector and sort it.",
+    "The number of a tree is the number of trees that are in the heap already: `len(heap)`.",
+]
+
+[[questions]]
+question = "Letters are only at the ends of the ways through the tree. What is this good for?"
+choices = [
+    "No code is the beginning of another one",
+    "All codes have the same length",
+    "The tree has fewer nodes",
+    "The letters are in alphabetical order",
+]
+explanation = "So you always know where a code ends, and no separator is necessary."

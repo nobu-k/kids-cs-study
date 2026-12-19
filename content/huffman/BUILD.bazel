@@ -6,6 +6,7 @@ topic(
     # a section builds on is provided even if its own section comes later.
     sections = [
         "count_letters",
+        "make_leaves",
         "build_tree",
         "letter_codes",
         "encode",

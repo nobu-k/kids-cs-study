@@ -1,8 +1,9 @@
 title = "build_tree: the rare ones go down first"
 summary = "Huffman's algorithm: a heap that builds a tree."
+needs = ["make_leaves"]
 hints = [
-    "Use a counter for the numbers of the trees. The letters in alphabetical order get the numbers 0, 1, 2 and so on, and each united tree gets the next one.",
     "As long as the heap has more than one item, take two items and push one: the sum of the counts, the next number, and `Branch(left, right)`.",
+    "Use a counter for the numbers. It begins with the number of leaves.",
     "In the end, the heap contains a single item. Its tree is the result.",
 ]
 animation = "huffman-tree"
