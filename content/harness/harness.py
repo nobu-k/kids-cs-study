@@ -1,5 +1,6 @@
 # The code below runs the tests and prints the results.
 import sys
+import time
 import traceback
 
 
@@ -18,6 +19,19 @@ def check_raises(what, error, action):
     except error:
         return
     raise CheckFailed(f"{what}: expected {error.__name__}")
+
+
+def check_finishes(name, sizes, run, expected):
+    """Calls `run` for inputs that get larger, and checks the result for the last one.
+
+    The page shows the times, and how long it takes if the last one never finishes.
+    """
+    for size in sizes:
+        print(f"@try\t{name}\t{size}", flush=True)
+        start = time.perf_counter()
+        result = run(size)
+        print(f"@time\t{1000 * (time.perf_counter() - start):.4f}", flush=True)
+    check_equal(f"the result for {size} {name}", result, expected)
 
 
 def describe_failure(error):

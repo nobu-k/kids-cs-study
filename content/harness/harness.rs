@@ -17,6 +17,27 @@ fn check_panics(what: &str, action: impl FnOnce()) {
     }
 }
 
+/// Calls `run` for inputs that get larger, and checks the result for the last one.
+/// The page shows the times, and how long it takes if the last one never finishes.
+#[track_caller]
+fn check_finishes<T: PartialEq + Debug>(
+    name: &str,
+    sizes: &[usize],
+    run: impl Fn(usize) -> T,
+    expected: T,
+) {
+    let mut last = None;
+    for &size in sizes {
+        println!("@try\t{name}\t{size}");
+        let start = std::time::Instant::now();
+        let result = std::hint::black_box(run(std::hint::black_box(size)));
+        println!("@time\t{:.4}", 1000.0 * start.elapsed().as_secs_f64());
+        last = Some((size, result));
+    }
+    let (size, result) = last.expect("at least one size");
+    check_equal(&format!("the result for {size} {name}"), result, expected);
+}
+
 /// Runs the given test functions.
 macro_rules! run_tests {
     ($($test:ident),* $(,)?) => {

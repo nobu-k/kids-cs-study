@@ -2,6 +2,7 @@
  * The output panel. Shows the report of the tests (see //content/harness) as a
  * list with marks, and turns line numbers into links to the program.
  */
+import { AttemptsView } from "./attempts.js";
 import { comparison } from "./comparison.js";
 import { create } from "./dom.js";
 import { explain } from "./explanations.js";
@@ -50,6 +51,8 @@ export class OutputView implements OutputSink {
   private tests: TestCounts | null = null;
   /** What the user waits for. */
   private waiting: HTMLElement | null = null;
+  /** The inputs that the current test tries. */
+  private attempts: AttemptsView | null = null;
 
   constructor(root: HTMLElement, handlers: OutputHandlers) {
     this.root = root;
@@ -86,6 +89,8 @@ export class OutputView implements OutputSink {
     this.explained.clear();
     this.tests = null;
     this.waiting = null;
+    this.attempts?.stop();
+    this.attempts = null;
   }
 
   wait(text: string): void {
@@ -114,6 +119,7 @@ export class OutputView implements OutputSink {
   /** Is called when the program has ended. */
   finish(): void {
     this.endWaiting();
+    this.attempts?.stop();
     // Students should look at the first problem first.
     const first = this.root.querySelector<HTMLElement>(".test.failed") ?? this.firstError;
     if (first !== null) {
@@ -174,6 +180,19 @@ export class OutputView implements OutputSink {
 
   /** Returns how to show a line of the tests' report, or null if it is another line. */
   private reportLine(line: string): (() => void) | null {
+    const [command, name = "", size] = line.split("\t");
+    if (command === "@try" && size !== undefined) {
+      return () => {
+        if (this.attempts === null) {
+          this.attempts = new AttemptsView(name);
+          this.root.append(this.attempts.element);
+        }
+        this.attempts.begin(Number(size));
+      };
+    }
+    if (command === "@time" && this.attempts !== null) {
+      return () => this.attempts?.end(Number(name));
+    }
     const test = /^(ok {4}|FAIL {2})(.+)$/.exec(line);
     if (test !== null) {
       const failed = test[1] === "FAIL  ";
@@ -218,6 +237,8 @@ export class OutputView implements OutputSink {
       }
     }
     this.results.set(name, !failed);
+    this.attempts?.endTest();
+    this.attempts = null;
     this.root.append(element);
     this.test = { element, failed };
     this.expected = null;

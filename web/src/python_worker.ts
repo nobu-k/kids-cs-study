@@ -20,6 +20,12 @@ const PYODIDE_URL = new URL("../pyodide/", import.meta.url).href;
 /** How often buffered output is sent to the page while a program runs. */
 const FLUSH_INTERVAL_MS = 50;
 
+/**
+ * The first pieces of output are sent at once. If the program does not end, the
+ * page has to show everything that came before.
+ */
+const IMMEDIATE_PIECES = 2000;
+
 /** Output beyond this many characters per run is dropped. */
 const MAX_OUTPUT_CHARS = 1_000_000;
 
@@ -92,6 +98,7 @@ class OutputBuffer {
   private chunks: OutputChunk[] = [];
   private lastFlush = performance.now();
   private total = 0;
+  private pieces = 0;
   private readonly id: number;
 
   constructor(id: number) {
@@ -110,7 +117,8 @@ class OutputBuffer {
     } else {
       this.append(stream, text);
     }
-    if (performance.now() - this.lastFlush >= FLUSH_INTERVAL_MS) {
+    this.pieces += 1;
+    if (this.pieces <= IMMEDIATE_PIECES || performance.now() - this.lastFlush >= FLUSH_INTERVAL_MS) {
       this.flush();
     }
   }

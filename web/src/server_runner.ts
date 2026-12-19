@@ -50,7 +50,7 @@ export class ServerRunner implements Runner {
       let summary = exitSummary(outcome.exitCode);
       if (outcome.timedOut) {
         summary = "time limit exceeded";
-        sink.write("info", "The program was stopped because it ran for too long. Is there a loop or a call that never ends?\n");
+        sink.write("info", "The program was stopped because it ran for too long. Either it never ends, or it needs a faster algorithm.\n");
       } else if (outcome.signal !== null) {
         summary = "killed by signal " + outcome.signal;
       }

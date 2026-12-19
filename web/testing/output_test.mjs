@@ -153,3 +153,43 @@ test("very long output is cut", () => {
   assert.ok(root.textContent.length < 201_000);
   assert.match(root.textContent, /output truncated/);
 });
+
+test("a test shows the times for growing inputs", () => {
+  const { root, view } = show(["stdout", "ok    small\n@try\tfields\t2000\n@time\t12.3\n@try\tfields\t4000\n@time\t48\nok    large\n"]);
+  assert.deepEqual(texts(root, ".attempts td"), ["2,000", "12 ms", "4,000", "48 ms"]);
+  assert.equal(root.querySelector(".attempts-message").hidden, true);
+  view.write("stdout", "@try\tcoins\t5\n@time\t1\nok    other\n");
+  assert.equal(root.querySelectorAll(".attempts").length, 2);
+  view.finish();
+  assert.equal(root.querySelector(".stopped"), null);
+});
+
+test("an error ends an attempt", (context) => {
+  context.mock.timers.enable({ apis: ["setInterval"] });
+  const { root } = show(["stdout", "@try\tcoins\t10\n@time\t100\n@try\tcoins\t12\n@time\t400\n@try\tcoins\t60\nFAIL  many coins\n      KeyError: 3\n"]);
+  context.mock.method(performance, "now", () => 1e9);
+  context.mock.timers.tick(5000);
+  assert.equal(texts(root, ".attempts td").at(-1), "failed");
+  assert.equal(root.querySelector(".attempts-message").hidden, true);
+});
+
+test("a program that never finishes counts the seconds and says how long it takes", async (context) => {
+  context.mock.timers.enable({ apis: ["setInterval"] });
+  let now = 0;
+  context.mock.method(performance, "now", () => now);
+  const lines = [16, 18, 20, 22].map((size) => "@try\tfields\t" + size + "\n@time\t" + 2 ** size / 20_000 + "\n");
+  const { root, view } = show(["stdout", lines.join("") + "@try\tfields\t64\n"]);
+  const last = () => texts(root, ".attempts td").at(-1);
+  const message = root.querySelector(".attempts-message");
+  assert.equal(last(), "…");
+  now = 4300;
+  context.mock.timers.tick(200);
+  assert.equal(last(), "running for 4 s");
+  assert.equal(message.textContent, "At this pace, it takes about 29,000 years. Press Stop when you have seen enough.");
+  view.finish();
+  assert.equal(last(), "stopped after 4.3 s");
+  assert.match(message.textContent, /would take about 29,000 years\. .* another idea/);
+  now = 9000;
+  context.mock.timers.tick(5000);
+  assert.equal(last(), "stopped after 4.3 s");
+});

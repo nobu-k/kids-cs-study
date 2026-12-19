@@ -32,8 +32,8 @@ const LANGUAGE_NAMES: ReadonlyArray<readonly [id: string, name: string]> = [
   ["rust", "Rust"],
 ];
 
-/** After this time, the status line tells what to do if the program never ends. */
-const LONG_RUN_MS = 5_000;
+/** After this time, the status line counts the seconds, and tells what to do if the program never ends. */
+const LONG_RUN_MS = 3_000;
 
 interface Elements {
   mode: HTMLElement;
@@ -536,9 +536,13 @@ class App {
     this.clearResults();
     this.showingResult = true;
     this.setStatus("Running...", "");
-    const hint = window.setTimeout(() => {
-      this.setStatus("Still running. If a loop never ends, press Stop.", "");
-    }, LONG_RUN_MS);
+    const started = performance.now();
+    const clock = window.setInterval(() => {
+      const elapsed = performance.now() - started;
+      if (elapsed >= LONG_RUN_MS) {
+        this.setStatus("Running for " + Math.floor(elapsed / 1000) + " s. If it takes too long, press Stop.", "");
+      }
+    }, 500);
     try {
       const result = await runner.run({ code, stdin: this.ui.stdin.value }, sink);
       this.setStatus(this.summary(result) + " (" + formatDuration(result.durationMs) + ")", result.ok ? "ok" : "error");
@@ -548,7 +552,7 @@ class App {
       this.setStatus("error", "error");
       return false;
     } finally {
-      window.clearTimeout(hint);
+      window.clearInterval(clock);
       this.running = null;
       this.updateButtons();
       this.program.markErrors(this.output.errorLines);
