@@ -10,5 +10,6 @@ topic(
         "parse_factor",
         "parse_product",
         "parse_sum",
+        "run_line",
     ],
 )
