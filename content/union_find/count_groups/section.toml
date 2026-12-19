@@ -1,0 +1,7 @@
+title = "count_groups: how many are left?"
+summary = "Counting groups without looking at their members."
+needs = ["find", "union"]
+hints = [
+    "Each group has exactly one root. How do you recognize a root in the list?",
+    "Count the elements that are their own parent.",
+]

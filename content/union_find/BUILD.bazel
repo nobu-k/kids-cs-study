@@ -7,5 +7,6 @@ topic(
     sections = [
         "find",
         "union",
+        "count_groups",
     ],
 )
