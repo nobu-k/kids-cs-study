@@ -5,3 +5,13 @@ hints = [
     "If the goal has no previous node and is not the start, it cannot be reached. Check this first.",
     "The list goes from the goal to the start. Turn it around at the end.",
 ]
+
+[[questions]]
+question = "What does a search have to remember so that you can read off the **way** to a node at the end?"
+choices = [
+    "For each node, from which node it was found",
+    "For each node, all ways that lead to it",
+    "The order in which the nodes were found",
+    "Only the number of visited nodes",
+]
+explanation = "From the goal, you go back from node to node until you are at the start. Then you turn the list around."

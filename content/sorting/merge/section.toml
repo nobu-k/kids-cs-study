@@ -5,3 +5,13 @@ hints = [
     "After the loop, one list is used up. Everything that is left in the other one is larger than all numbers in the result, and it is sorted. Append it in one go. You need not find out which list it is: append the rest of both, one of them is empty.",
 ]
 animation = "merge"
+
+[[questions]]
+question = "You merge two sorted lists, and their first numbers are equal. Which one do you take first to keep equal elements in their order?"
+choices = [
+    "The one of the left list",
+    "The one of the right list",
+    "The one of the longer list",
+    "That is not possible",
+]
+explanation = "In the original list, the left one came first. A method that respects this is called *stable*."

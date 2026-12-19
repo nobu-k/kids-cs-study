@@ -6,3 +6,13 @@ hints = [
     "Otherwise the result is at position 0. Put the last element there and let it sink with `sift_down`.",
 ]
 animation = "heap-pop"
+
+[[questions]]
+question = "`pop` takes the smallest element from the top of a heap. Which element fills the gap at first?"
+choices = [
+    "The last one of the array",
+    "The smaller one of its children",
+    "The larger one of its children",
+    "The largest one",
+]
+explanation = "That leaves no gap in the array. Then the element sinks to where it belongs."

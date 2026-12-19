@@ -5,3 +5,13 @@ hints = [
     "`bellman_ford` returns the distances. Go through all edges once more, as in one of its rounds.",
     "If `relax` returns True for any edge, there is a negative cycle. If it never does, there is none.",
 ]
+
+[[questions]]
+question = "How can you tell that a graph has a negative cycle on the way from the start?"
+choices = [
+    "A distance still gets smaller in round n",
+    "A distance is smaller than 0",
+    "At least one of the edges has a negative weight",
+    "Dijkstra's algorithm finds no way",
+]
+explanation = "Without such a cycle, n - 1 rounds are enough. With it, each further trip around the cycle makes the way shorter."

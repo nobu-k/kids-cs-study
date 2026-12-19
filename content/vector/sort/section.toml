@@ -6,3 +6,13 @@ hints = [
     "Call `partition`. It returns the final place of the pivot. The left side goes from `low` to this place, and the right side begins one after it.",
 ]
 animation = "quicksort"
+
+[[questions]]
+question = "Quicksort with the last element as the pivot is very slow for a vector that is already sorted. Why?"
+choices = [
+    "Each round puts only one element in its place",
+    "All elements have to be moved to the other side",
+    "The recursion never ends",
+    "It needs a second buffer for vectors that are sorted",
+]
+explanation = "One side of the pivot is always empty. That makes n rounds with up to n comparisons each: O(n²). A pivot from the middle or a random one avoids this."

@@ -5,3 +5,13 @@ hints = [
     "For n disks: the smaller tower moves twice, and the largest disk once. So the number is twice the number for n - 1 disks, plus 1.",
 ]
 animation = "hanoi"
+
+[[questions]]
+question = "A tower with 10 disks takes 1023 moves. How many does a tower with 11 disks take?"
+choices = [
+    "2047",
+    "1024",
+    "1034",
+    "2046",
+]
+explanation = "The 10 upper disks have to move twice, and the largest one moves once: 2 * 1023 + 1."

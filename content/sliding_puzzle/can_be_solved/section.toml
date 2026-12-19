@@ -5,3 +5,13 @@ hints = [
     "A pair is an inversion if the tile that comes first is larger. Leave out all pairs with the gap.",
     "The number is even if the remainder of the division by 2 is 0.",
 ]
+
+[[questions]]
+question = "You put the tiles of a sliding puzzle back in random places. How likely is it that the puzzle can be solved?"
+choices = [
+    "50 %",
+    "100 %",
+    "10 %",
+    "0 %",
+]
+explanation = "The moves connect only half of all boards with the solution. If you swap two tiles of a board, it belongs to the other half."

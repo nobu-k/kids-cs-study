@@ -6,3 +6,13 @@ hints = [
     "Each element goes to the same position in the new buffer. After the loop, make the new buffer the buffer of the vector.",
 ]
 animation = "vector-grow"
+
+[[questions]]
+question = "Why does a full buffer double its size, instead of getting one more slot?"
+choices = [
+    "On average, `push` takes constant time then",
+    "The computer can only reserve powers of two",
+    "The vector needs less memory in total",
+    "The old elements do not have to be copied then",
+]
+explanation = "With one more slot each time, every `push` would copy all elements: O(n²) for n of them. With doubling, copying becomes so rare that n calls copy fewer than 2n elements altogether."

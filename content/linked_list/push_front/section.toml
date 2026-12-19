@@ -6,3 +6,13 @@ hints = [
     "The next node of the new one is the old head, even if this is None. Then the new node becomes the head.",
 ]
 animation = "list-push-front"
+
+[[questions]]
+question = "You add a node at the front of a list. Why does the new node get its link **before** the head changes?"
+choices = [
+    "Otherwise nothing would lead to the old nodes anymore",
+    "Otherwise the list would be in reverse order",
+    "Otherwise all the other nodes would have to move in memory",
+    "There is no reason, the order does not matter",
+]
+explanation = "The head is the only way to the first node. If it changes first, the rest of the list is lost."

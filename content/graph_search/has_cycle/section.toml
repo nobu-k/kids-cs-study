@@ -6,3 +6,13 @@ hints = [
     "If no neighbor leads to a cycle, return False after setting the state to done.",
 ]
 animation = "has-cycle"
+
+[[questions]]
+question = "A depth-first search follows an edge with a direction and comes to a node that it knows already. When is this a cycle?"
+choices = [
+    "When the visit of that node has not ended yet",
+    "Always, because there are two ways to it now",
+    "When the node has no other neighbors",
+    "When the node was visited twice before",
+]
+explanation = "Then there is a way from that node to here, and the edge closes the circle. If its visit has ended, there are just two ways to the same node."

@@ -6,3 +6,13 @@ hints = [
     "In a cycle, every node waits for another one, so none of them ever gets ready. Then the order is shorter than the number of nodes.",
 ]
 animation = "topological-order"
+
+[[questions]]
+question = "When is it impossible to put tasks into an order in which each one comes after those it needs?"
+choices = [
+    "When there is a cycle",
+    "When a task needs more than one other task",
+    "When two tasks need the same one",
+    "When a task needs no other task",
+]
+explanation = "In a cycle, each task waits for another one, so none of them can be the first."

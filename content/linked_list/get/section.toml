@@ -5,3 +5,13 @@ hints = [
     "Count the nodes while you walk. When the count is equal to the position, return the value of the current node.",
     "If the loop ends, the list is too short.",
 ]
+
+[[questions]]
+question = "Reading the element at position i is fast in a vector. Why is it slow in a linked list?"
+choices = [
+    "Only the node before it knows where a node is",
+    "The nodes are larger than the elements of a vector",
+    "The list has to count its elements first",
+    "The list has to be sorted first",
+]
+explanation = "So you have to walk from the first node to position i: O(n)."

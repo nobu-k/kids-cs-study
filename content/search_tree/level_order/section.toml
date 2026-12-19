@@ -5,3 +5,13 @@ hints = [
     "In each round: take a node from the front, append its value to the result, and add its children at the back. Leave out children that do not exist.",
 ]
 animation = "tree-level-order"
+
+[[questions]]
+question = "What helps you to visit a tree level by level?"
+choices = [
+    "A queue",
+    "A stack",
+    "A heap",
+    "A hash map",
+]
+explanation = "You take a node from the front and put its children at the back. So all nodes of a level come before those of the next one."

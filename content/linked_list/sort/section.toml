@@ -5,3 +5,13 @@ hints = [
     "A list with no element or a single one is sorted already.",
     "Otherwise: split the list, sort both halves by calling `sort` on them, and merge them. These are four lines, because all the work is in the other methods.",
 ]
+
+[[questions]]
+question = "Why is merge sort a good method for linked lists in particular?"
+choices = [
+    "It only needs to walk from the front to the back",
+    "It does not need any comparisons",
+    "It is the only method that works with links",
+    "It takes O(n) for lists",
+]
+explanation = "Other methods jump to any position, which is slow in a list. Merging always needs only the two first nodes."

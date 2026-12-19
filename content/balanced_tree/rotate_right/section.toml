@@ -7,3 +7,13 @@ hints = [
     "The old root is below the new one now. So update its height first.",
 ]
 animation = "rotate-right"
+
+[[questions]]
+question = "What does a rotation do with a search tree?"
+choices = [
+    "It changes the shape, but not the order of the elements",
+    "It changes the order of the elements, but not the shape",
+    "It mirrors the tree",
+    "It removes the root",
+]
+explanation = "Listed from left to right, the elements are the same as before. That is why it is still a search tree."

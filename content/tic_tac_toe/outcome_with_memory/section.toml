@@ -5,3 +5,13 @@ hints = [
     "The first lines and the last lines are new, everything between them is the same as in `outcome`.",
     "Do not return in the middle of the function anymore. Store the value in a variable, so that there is a single place at the end where it is written into the memory.",
 ]
+
+[[questions]]
+question = "Why does it help to remember the results of boards in tic-tac-toe?"
+choices = [
+    "Different orders of moves lead to the same board",
+    "Each game ends with one of only three boards",
+    "Remembered boards are smaller",
+    "It finds better moves",
+]
+explanation = "There are 549,946 calls without memory, but only a few thousand different boards. The results are the same."

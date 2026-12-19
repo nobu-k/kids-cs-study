@@ -6,3 +6,13 @@ hints = [
     "Store it only if the target has not been reached yet or if its old distance is greater. If both are equal, nothing has improved.",
 ]
 animation = "relax"
+
+[[questions]]
+question = "You relax an edge from a to b. What do you check?"
+choices = [
+    "Whether the way over a is the shortest one to b so far",
+    "Whether the edge is shorter than all other edges of b",
+    "Whether b has been visited",
+    "Whether b is nearer to the start than a",
+]
+explanation = "The new way has the length of the distance of a plus the weight of the edge. All algorithms for shortest ways consist of this step."

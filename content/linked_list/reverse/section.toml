@@ -6,3 +6,13 @@ hints = [
     "When no node is left, the reversed list becomes the list.",
 ]
 animation = "list-reverse"
+
+[[questions]]
+question = "You turn the link of a node around, so that it leads to the previous node. What do you have to remember before that?"
+choices = [
+    "The next node",
+    "The first node of the list",
+    "The number of nodes",
+    "Nothing",
+]
+explanation = "The link was the only way to the rest of the list. Once it is turned around, the rest would be lost."

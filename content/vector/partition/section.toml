@@ -7,3 +7,13 @@ hints = [
     "At the end, everything before `boundary` is smaller. Swap the pivot to this place and return it.",
 ]
 animation = "partition"
+
+[[questions]]
+question = "What do you know about the pivot after `partition`?"
+choices = [
+    "It is where it will be in the sorted vector",
+    "It is exactly in the middle of the vector",
+    "It is the smallest element",
+    "It is at the end of the vector",
+]
+explanation = "Nothing in front of it is larger, and nothing behind it is smaller. So it never has to move again."

@@ -4,3 +4,13 @@ hints = [
     "For each position with a tile: where is this tile now, and where does it belong? The tile t belongs to the position t - 1.",
     "The distance is the difference between the two rows plus the difference between the two columns, both without a sign. Python and Rust have `abs` and `abs_diff` for this.",
 ]
+
+[[questions]]
+question = "A* needs an estimate for a sliding puzzle: the distances of all tiles from their places, added up. Why is this never too high?"
+choices = [
+    "A move brings only one tile closer, and only by one step",
+    "It is always exactly the number of moves that are needed",
+    "The distances are rounded down",
+    "Each tile has to move only once",
+]
+explanation = "So there have to be at least as many moves. In reality there are more, because the tiles are in each other's way."

@@ -6,3 +6,13 @@ hints = [
     "Open a wall if, and only if, `union` returns true for its two cells.",
 ]
 animation = "generate-maze"
+
+[[questions]]
+question = "A maze has 200 cells, and there is exactly one way between any two of them. How many walls have been opened?"
+choices = [
+    "199",
+    "200",
+    "100",
+    "That depends on the maze",
+]
+explanation = "At first, each cell is a group of its own. Each opened wall unites two groups, until only one is left."

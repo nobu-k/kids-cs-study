@@ -7,3 +7,13 @@ hints = [
     "With the length: the first half has `(length + 1) / 2` elements. Walk this many links, and take the rest with `take()`.",
 ]
 animation = "list-split"
+
+[[questions]]
+question = "One variable walks one node at a time through a list, another one two nodes. Where is the slow one when the fast one is at the end?"
+choices = [
+    "In the middle",
+    "At the end, too",
+    "At the first node",
+    "At the second to last node",
+]
+explanation = "It has walked half as far. So you find the middle without knowing the length."

@@ -6,3 +6,13 @@ hints = [
     "If the two letters are equal, the entry is `table[i - 1][j - 1]`. Otherwise it is 1 plus the smallest of the entries above, to the left, and diagonally above.",
 ]
 animation = "edit-table"
+
+[[questions]]
+question = "How many letters do you have to insert, delete or replace to turn `kitten` into `sitting`?"
+choices = [
+    "3",
+    "2",
+    "4",
+    "7",
+]
+explanation = "Replace `k` by `s`, replace `e` by `i`, and insert `g` at the end."

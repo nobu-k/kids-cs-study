@@ -6,3 +6,13 @@ hints = [
     "If the removed element is the last one, it moves into its own slot. Empty the last slot **after** that, then it works without a special case.",
 ]
 animation = "vector-swap-remove"
+
+[[questions]]
+question = "When can you use `swap_remove` instead of `remove`?"
+choices = [
+    "When the order of the elements does not matter",
+    "When the elements of the vector are sorted",
+    "When no element occurs twice in the vector",
+    "When the vector is short",
+]
+explanation = "It puts the last element into the gap. That takes constant time, but the elements are no longer in their original order."

@@ -6,3 +6,13 @@ hints = [
     "Put a loop around it that repeats this round n - 1 times.",
 ]
 animation = "bellman-ford"
+
+[[questions]]
+question = "Bellman-Ford relaxes all edges again and again. Why are n - 1 rounds enough for n nodes?"
+choices = [
+    "A shortest way has at most n - 1 edges",
+    "After that, all edges have been used up",
+    "Each round finishes one edge",
+    "The weights are smaller than n",
+]
+explanation = "After round k, all shortest ways with k edges have been found. A way with n edges would visit a node twice."

@@ -6,3 +6,13 @@ hints = [
     "It works like `parse_product`, with two differences: the operators are `+` and `-`, and the parts are products instead of factors.",
 ]
 animation = "parse"
+
+[[questions]]
+question = "How does the parser know that `*` comes before `+`?"
+choices = [
+    "`parse_sum` asks `parse_product` for its parts",
+    "It sorts the operators first",
+    "It reads the line twice",
+    "It calculates each line from the right to the left",
+]
+explanation = "So each product is finished before it becomes a part of the sum. The way in which the functions call each other contains the rule."

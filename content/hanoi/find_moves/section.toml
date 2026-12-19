@@ -6,3 +6,13 @@ hints = [
     "In the first call, the smaller tower goes from the source to the spare peg. In the second one, it goes from the spare peg to the target. The table shows the arguments.",
 ]
 animation = "hanoi"
+
+[[questions]]
+question = "You move a tower with 5 disks to another peg. What is the first big step of the recursion?"
+choices = [
+    "Move the 4 smaller disks to the spare peg",
+    "Move the 4 smaller disks to the target",
+    "Move the largest disk to the target",
+    "Move the smallest disk to the target",
+]
+explanation = "The largest disk can only move when all the others are out of the way, and the target has to be free for it."

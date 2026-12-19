@@ -6,3 +6,13 @@ hints = [
     "Only if this call returns true, something was removed. Then delete the child if it has no mark and no children.",
 ]
 animation = "trie-remove"
+
+[[questions]]
+question = "You remove a word from a trie. Which nodes can be deleted?"
+choices = [
+    "Those that no other word needs",
+    "All nodes of the word",
+    "Only the last node of the word",
+    "None, or the trie would break",
+]
+explanation = "Other words may share the first letters, or continue after the last one. So you go back from the end as long as a node is useless."

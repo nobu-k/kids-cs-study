@@ -6,3 +6,13 @@ hints = [
     "`precedence(\"(\")` is 0, so this loop stops at an opening bracket without a special check.",
 ]
 animation = "to-postfix"
+
+[[questions]]
+question = "What is `2 + 3 * 4` in postfix?"
+choices = [
+    "`2 3 4 * +`",
+    "`2 3 + 4 *`",
+    "`2 3 4 + *`",
+    "`+ 2 * 3 4`",
+]
+explanation = "The multiplication comes first, so its sign comes first, too. `2 3 + 4 *` would be (2 + 3) * 4."

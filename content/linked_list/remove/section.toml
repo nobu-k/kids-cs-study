@@ -6,3 +6,13 @@ hints = [
     "In Rust, when `link` is the link to the node: `let node = link.take()?` takes the node out, and `*link = node.next` closes the gap.",
 ]
 animation = "list-remove"
+
+[[questions]]
+question = "You take a node out of a list. Whose link has to change?"
+choices = [
+    "That of the node before it",
+    "That of the node after it",
+    "That of the node itself",
+    "Those of all nodes after it",
+]
+explanation = "The node before it leads past it, to the next one. The other nodes do not notice anything."

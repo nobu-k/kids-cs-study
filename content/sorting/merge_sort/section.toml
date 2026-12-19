@@ -7,3 +7,13 @@ hints = [
     "Call `merge_sort` for each half. You may rely on it: it returns them sorted. Give both results to `merge`, and return what it returns.",
 ]
 animation = "merge-sort"
+
+[[questions]]
+question = "What is the disadvantage of merge sort for lists with numbers, compared to quicksort?"
+choices = [
+    "It needs another list for merging",
+    "It is very slow for sorted lists",
+    "It mixes up equal elements",
+    "It takes O(n²) for random lists",
+]
+explanation = "Quicksort works inside of the list. On the other hand, merge sort is never slow, and it is stable."

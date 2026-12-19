@@ -5,3 +5,13 @@ hints = [
     "For each bit: go to one side, then check whether you are at a leaf. If so, append its letter to the result and go back to the root.",
 ]
 animation = "huffman-decode"
+
+[[questions]]
+question = "The codes of the letters have different lengths, and there are no gaps between them. How do you know where a code ends?"
+choices = [
+    "You have arrived at a letter in the tree",
+    "Each code ends with a 0",
+    "The length is written before each code",
+    "You try all lengths until a word makes sense",
+]
+explanation = "Letters are only at the ends of the branches. So no code is the beginning of another one."

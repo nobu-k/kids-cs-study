@@ -8,3 +8,13 @@ hints = [
     "Before you store anything, check whether the buffer is full: the length is equal to the number of slots, `len(self._buffer)` in Python and `self.buffer.len()` in Rust.",
 ]
 animation = "vector-push"
+
+[[questions]]
+question = "A vector has 3 elements and a buffer with 8 slots. What does `push` have to do?"
+choices = [
+    "Write the element into slot 3 and add 1 to the length",
+    "Write the element into slot 7, the last one of the buffer",
+    "Move all elements by one slot and write into slot 0",
+    "Create a buffer with 9 slots",
+]
+explanation = "The elements are in the slots 0 to 2, so slot 3 is the first free one. Nothing has to move, which is why `push` is fast."

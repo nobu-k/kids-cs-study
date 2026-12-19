@@ -6,3 +6,12 @@ hints = [
     "The partner of i is `length - 1 - i`. Only go through the first half of the positions: `length // 2` in Python, `length / 2` in Rust.",
 ]
 animation = "vector-reverse"
+
+[[questions]]
+question = "`reverse` swaps the first and the last element, then the second and the second to last, and so on. Where does it have to stop?"
+choices = [
+    "In the middle",
+    "At the end of the vector",
+    "One element before the end",
+]
+explanation = "If it went on, it would swap each pair a second time, and the vector would be the same as before."

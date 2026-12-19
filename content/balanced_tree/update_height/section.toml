@@ -5,3 +5,13 @@ hints = [
     "Ask `height` for both children. It returns 0 for a child that does not exist.",
     "The height is the greater one of these two numbers, plus 1 for the node itself.",
 ]
+
+[[questions]]
+question = "When is a node of your balanced tree in balance?"
+choices = [
+    "When the heights of its sides differ by 1 at most",
+    "When both sides have the same number of nodes",
+    "When both sides have the same height",
+    "When it has two children",
+]
+explanation = "More is not possible for every number of elements: with two elements, one side is higher already."

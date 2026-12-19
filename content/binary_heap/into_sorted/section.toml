@@ -5,3 +5,13 @@ hints = [
     "`pop` always returns the smallest element that is left. Repeat it until the heap is empty.",
 ]
 animation = "heap-pop"
+
+[[questions]]
+question = "Heapsort and quicksort both take O(n log n) for usual data. What is the advantage of heapsort?"
+choices = [
+    "There is no input for which it is much slower",
+    "It keeps equal elements in their original order",
+    "It works without comparisons",
+    "It is always faster",
+]
+explanation = "Each of the n elements sinks by log n levels at most, whatever the data is. In practice, a good quicksort is often faster, though."

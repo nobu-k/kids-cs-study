@@ -7,3 +7,23 @@ hints = [
     "`relax` returns whether the distance got better. If so, push a new pair for the target.",
 ]
 animation = "dijkstra"
+
+[[questions]]
+question = "Dijkstra's algorithm takes the nearest node from its heap. Why is its distance final then?"
+choices = [
+    "Every other way to it leads over nodes that are farther away",
+    "It has tried all ways to this node",
+    "All of its neighbors have been visited",
+    "It is not final: it can still become smaller in a later step",
+]
+explanation = "From a node that is farther away, a way can only get longer, because no weight is negative."
+
+[[questions]]
+question = "Which graphs does Dijkstra's algorithm **not** work for?"
+choices = [
+    "Graphs with negative weights",
+    "Graphs with circles",
+    "Graphs with several separate parts",
+    "Graphs in which all weights are equal",
+]
+explanation = "It relies on ways getting longer with each edge. For negative weights, there is the Bellman-Ford algorithm."

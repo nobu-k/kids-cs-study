@@ -7,3 +7,12 @@ hints = [
     "Counting down: `range(self._length, index, -1)` in Python, `(index..self.length).rev()` in Rust. In Rust, `take()` moves an element out of its slot.",
 ]
 animation = "vector-insert"
+
+[[questions]]
+question = "You insert an element at the front of a vector. Which of the other elements has to move first?"
+choices = [
+    "The last one",
+    "The first one",
+    "The order does not matter",
+]
+explanation = "Each element moves into the slot to its right. If the first one moved first, it would overwrite its neighbor."

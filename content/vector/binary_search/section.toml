@@ -7,3 +7,23 @@ hints = [
     "The loop runs as long as `low < high`. If it ends, nothing is left, and the value is not in the vector.",
 ]
 animation = "binary-search"
+
+[[questions]]
+question = "A sorted vector has a million elements. About how many steps does binary search need?"
+choices = [
+    "20",
+    "1000",
+    "500,000",
+    "1,000,000",
+]
+explanation = "Each step halves the part to search, and a million can be halved about 20 times."
+
+[[questions]]
+question = "What happens if you use binary search in a vector that is **not** sorted?"
+choices = [
+    "It may miss an element that is there",
+    "It takes longer, but finds the element",
+    "It never ends",
+    "It sorts the vector first",
+]
+explanation = "After each comparison it ignores one half. Only the order guarantees that the element is not in there."

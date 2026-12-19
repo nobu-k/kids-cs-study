@@ -6,3 +6,13 @@ hints = [
     "If the value is equal to the one of the node, return True. If there is no node anymore, the value is not in the tree.",
 ]
 animation = "tree-contains"
+
+[[questions]]
+question = "You look for 7 in a search tree, and you are at a node with 5. Where do you go on?"
+choices = [
+    "Only on the right side",
+    "Only on the left side",
+    "On both sides, one after the other",
+    "Back to the parent",
+]
+explanation = "All elements on the left side are smaller than 5. So each step rules out a whole side."

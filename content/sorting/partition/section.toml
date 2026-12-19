@@ -6,3 +6,13 @@ hints = [
     "When the loop is finished, the equal numbers are at the positions from `start` up to, but not including, `end`. These are the two results.",
 ]
 animation = "three-way-partition"
+
+[[questions]]
+question = "`partition` makes three groups: smaller, equal and larger. What is the advantage of the group in the middle?"
+choices = [
+    "Lists with many equal numbers are sorted much faster",
+    "The numbers need less memory",
+    "The two other groups always have the same size",
+    "The order of equal numbers stays the same",
+]
+explanation = "All numbers that are equal to the pivot are done at once, and the two other groups get shorter."

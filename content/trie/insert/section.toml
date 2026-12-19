@@ -7,3 +7,13 @@ hints = [
     "After the last letter, the current node is the end of the word. Set its `is_word` to true. Do not touch the marks on the way, because other words may end there.",
 ]
 animation = "trie-insert"
+
+[[questions]]
+question = "A trie contains the words `tea` and `ten`. How many nodes does it have, without the root?"
+choices = [
+    "4",
+    "6",
+    "3",
+    "2",
+]
+explanation = "The words share the nodes for `t` and `e`. Then there is one for `a` and one for `n`."

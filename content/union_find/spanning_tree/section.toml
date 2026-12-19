@@ -7,3 +7,13 @@ hints = [
     "Go through the sorted edges and call `union` for the two nodes of each. If it returns true, the edge belongs to the result.",
 ]
 animation = "kruskal"
+
+[[questions]]
+question = "Kruskal's algorithm looks at the edges, the cheapest one first. When does it skip an edge?"
+choices = [
+    "When its ends are already connected",
+    "When it is more expensive than the last one",
+    "When one of its ends has an edge already",
+    "When the total gets too high",
+]
+explanation = "The edge would only close a circle. Union-find tells quickly whether the ends are in the same group."

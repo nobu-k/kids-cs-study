@@ -6,3 +6,13 @@ hints = [
     "If the roots are the same, there is nothing to do. Otherwise, change the parent of one root to the other root.",
 ]
 animation = "union-find-union"
+
+[[questions]]
+question = "Two groups with 100 elements each become one. How many entries of the list have to change?"
+choices = [
+    "1",
+    "2",
+    "100",
+    "200",
+]
+explanation = "Only one root gets the other root as its parent. All elements below it belong to the new group automatically."

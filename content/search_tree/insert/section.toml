@@ -6,3 +6,13 @@ hints = [
     "Return the node in the end, also if the value was there already.",
 ]
 animation = "tree-insert"
+
+[[questions]]
+question = "You add 1, 2, 3, 4, 5, in this order, to a simple search tree. What does it look like?"
+choices = [
+    "A chain in which each node has only a right child",
+    "A chain in which each node has only a left child",
+    "A tree with 3 at the top",
+    "A tree with 5 at the top",
+]
+explanation = "Each element is larger than all before it, so it always goes to the right. Searching in this tree is as slow as in a list."

@@ -7,3 +7,13 @@ hints = [
     "The last step is easy to forget: the first element is in slot 0 now, so `front` is 0.",
 ]
 animation = "queue-grow"
+
+[[questions]]
+question = "A full ring gets a buffer that is twice as large. Why is it wrong to copy slot 0 to slot 0, slot 1 to slot 1, and so on?"
+choices = [
+    "The free slots could end up between the elements",
+    "The elements would be in the buffer in reverse order",
+    "The new buffer would be too small",
+    "It would take more time",
+]
+explanation = "The elements may go past the end of the old buffer and continue in slot 0. In the larger buffer, the end is somewhere else. So `grow` copies them in the order of the queue."

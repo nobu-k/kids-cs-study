@@ -6,3 +6,13 @@ hints = [
     "If the loop ends without having returned anything, the value is not there. A frequent mistake is to return None inside the loop, after the first element that is different.",
 ]
 animation = "vector-index-of"
+
+[[questions]]
+question = "You look for a value in an unsorted vector with 1000 elements, but it is not there. How many elements do you have to check?"
+choices = [
+    "1000",
+    "500",
+    "10",
+    "1",
+]
+explanation = "Without an order, each element could be the one. In a *sorted* vector, about 10 would be enough."

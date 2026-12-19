@@ -6,3 +6,13 @@ hints = [
     "Otherwise call `visit` with an empty list. Afterwards the list contains all nodes of the new component. Give each of them the current number, and increase the number.",
 ]
 animation = "components"
+
+[[questions]]
+question = "How do you count the separate parts of a graph?"
+choices = [
+    "Search from each unvisited node, and count the searches",
+    "Count the nodes without neighbors",
+    "Divide the number of nodes by the number of edges",
+    "Search from the first node, and count the visited nodes",
+]
+explanation = "Each search visits exactly one part. If nodes are left after it, they belong to another part."

@@ -5,3 +5,13 @@ hints = [
     "Each new answer is the sum of the last two in the list. The result is the entry at index `steps`. Make sure that it is also right for 0 steps.",
 ]
 animation = "climb-stairs"
+
+[[questions]]
+question = "A recursive function for the ways up a staircase calls itself for the last one or two steps. Why is it so slow?"
+choices = [
+    "It calculates the same results again and again",
+    "Recursion needs a lot of memory",
+    "The numbers get too large",
+    "It also tries many ways that do not end at the top",
+]
+explanation = "There are only n different questions. If you remember their answers, each one is calculated only once."

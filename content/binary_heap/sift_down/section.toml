@@ -6,3 +6,13 @@ hints = [
     "Then compare the element with this child. If it is not greater, you are done. Otherwise swap both, and continue at the position of the child.",
 ]
 animation = "heap-pop"
+
+[[questions]]
+question = "An element in a min-heap is larger than both of its children. With which one does it change places?"
+choices = [
+    "With the smaller one",
+    "With the larger one",
+    "With the left one",
+    "With any of them",
+]
+explanation = "The child that rises becomes the parent of the other one, so it must not be larger."

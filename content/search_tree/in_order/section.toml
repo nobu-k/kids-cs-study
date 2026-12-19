@@ -5,3 +5,13 @@ hints = [
     "Otherwise there are three lines: visit the left child, append the value of the node, visit the right child.",
 ]
 animation = "tree-in-order"
+
+[[questions]]
+question = "In which order do you have to visit a search tree to get its elements sorted?"
+choices = [
+    "Left side, node, right side",
+    "Node, left side, right side",
+    "Left side, right side, node",
+    "Level by level",
+]
+explanation = "Everything on the left side is smaller than the node, and everything on the right side is larger."

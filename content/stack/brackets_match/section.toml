@@ -7,3 +7,13 @@ hints = [
     "There are two more mistakes to notice: a closing bracket while the stack is empty, and a stack that is not empty at the end.",
 ]
 animation = "brackets-match"
+
+[[questions]]
+question = "You check the brackets in `( [ ) ]` with a stack. When do you notice the mistake?"
+choices = [
+    "At the `)`, because `[` is on top of the stack",
+    "At the end, because the stack is not empty",
+    "At the `[`, because `(` is still open",
+    "Never, because every bracket has a partner",
+]
+explanation = "A closing bracket must match the one that was opened last, and that is the one on top of the stack."

@@ -6,3 +6,13 @@ hints = [
     "Return the value as soon as a key is equal. If the loop ends, the key is not in the map.",
 ]
 animation = "hash-map-get"
+
+[[questions]]
+question = "Why is it so fast to look up a key in a hash map?"
+choices = [
+    "The key itself tells in which bucket to look",
+    "The keys are sorted",
+    "The map remembers the last key",
+    "All keys in the map are compared at the same time",
+]
+explanation = "The hash leads directly to one bucket, which contains only a few entries."

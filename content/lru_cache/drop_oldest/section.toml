@@ -5,3 +5,13 @@ hints = [
     "The oldest entry is `ends.previous`. Remember it in a variable before you change anything.",
     "Take it out of the list with `unlink`. Then delete its key from the dictionary.",
 ]
+
+[[questions]]
+question = "An LRU cache has room for 2 entries. You put A, put B, get A, and put C. Which entry is forgotten?"
+choices = [
+    "B",
+    "A",
+    "C",
+    "None of them",
+]
+explanation = "Reading A counts as using it. So B is the one that was not used for the longest time."

@@ -6,3 +6,12 @@ hints = [
     "The slots are counted from 0, so the last element is in the slot `length - 1`. Decrease the length first, then the length itself is this number.",
 ]
 animation = "vector-pop"
+
+[[questions]]
+question = "What happens to the buffer of a vector when you call `pop`?"
+choices = [
+    "It keeps its size, and one more slot is free",
+    "It becomes one slot smaller",
+    "The elements in it move one slot to the left",
+]
+explanation = "Only the length changes. The next `push` can use the free slot right away."

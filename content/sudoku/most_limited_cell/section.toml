@@ -5,3 +5,13 @@ hints = [
     "Look at all empty cells, and remember the best one so far together with its number of candidates.",
     "Begin with a number that is greater than 9. Then the first empty cell is always better.",
 ]
+
+[[questions]]
+question = "Why does the solver look for the cell with the **fewest** candidates?"
+choices = [
+    "There are fewer wrong guesses, and they are noticed earlier",
+    "The first digit that is tried there is always the right one",
+    "Such a cell is the fastest to find",
+    "Otherwise it would not find the solution",
+]
+explanation = "With a single candidate, there is nothing to guess at all. The result is the same, but there is much less to try."

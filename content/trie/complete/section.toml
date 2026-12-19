@@ -6,3 +6,13 @@ hints = [
     "`collect` needs the node, the letters on the way to it, and an empty list for the result. The letters on the way are the given beginning, not an empty text.",
 ]
 animation = "trie-complete"
+
+[[questions]]
+question = "What can a trie do quickly, but a hash set of words cannot?"
+choices = [
+    "Find all words that begin with certain letters",
+    "Tell whether it contains a certain word",
+    "Add a word",
+    "Remove a word",
+]
+explanation = "All these words are below the same node. In a hash set, they are in completely different buckets."

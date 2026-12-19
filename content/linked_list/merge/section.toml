@@ -6,3 +6,13 @@ hints = [
     "After the loop, one list is empty. Attach the rest of the other one with a single link.",
 ]
 animation = "list-merge"
+
+[[questions]]
+question = "You merge two sorted lists with n elements altogether. How many comparisons are enough?"
+choices = [
+    "About n",
+    "About n²",
+    "About n * log n",
+    "About log n",
+]
+explanation = "Each comparison decides about one element: the smaller one of the two heads comes next."

@@ -5,3 +5,13 @@ hints = [
     "When a neighbor is found, its distance is the one of the current node plus 1.",
 ]
 animation = "distances"
+
+[[questions]]
+question = "Why does breadth-first search find the way with the fewest steps?"
+choices = [
+    "It finds all nodes at distance k before any node at distance k + 1",
+    "It tries all ways from the start and takes the shortest one",
+    "It begins at both ends",
+    "It sorts the edges, and takes the shortest ones first",
+]
+explanation = "So when it finds a node for the first time, there cannot be a shorter way to it."

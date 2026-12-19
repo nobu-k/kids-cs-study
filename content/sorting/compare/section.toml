@@ -1,3 +1,13 @@
 title = "Which one is the best?"
 summary = "An experiment with all methods on the same data."
 needs = ["insertion_sort", "merge", "merge_sort", "partition", "quicksort", "counting_sort"]
+
+[[questions]]
+question = "No method that only **compares** elements can be faster than O(n log n) in general. How can counting sort and radix sort be faster?"
+choices = [
+    "They use the digits or values of the numbers instead",
+    "They skip some comparisons and are right most of the time",
+    "They sort only a part of the list",
+    "They cannot: the rule is valid for all methods",
+]
+explanation = "A value tells directly where a number belongs. But this works only for certain kinds of data."

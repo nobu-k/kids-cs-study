@@ -5,3 +5,13 @@ hints = [
     "The number that you take off the stack first was put there last. So it is the **right** side of the operator.",
 ]
 animation = "evaluate-postfix"
+
+[[questions]]
+question = "What is the value of the postfix expression `8 2 3 + -`?"
+choices = [
+    "3",
+    "9",
+    "-3",
+    "13",
+]
+explanation = "`+` takes 2 and 3 from the stack and puts 5 back. Then `-` calculates 8 - 5."

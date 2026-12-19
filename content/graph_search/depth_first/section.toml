@@ -6,3 +6,13 @@ hints = [
     "For each neighbor: if it has not been visited, call `visit` for it. The recursion finds the way back by itself.",
 ]
 animation = "depth-first"
+
+[[questions]]
+question = "Why does a search in a graph mark the nodes that it has visited?"
+choices = [
+    "Otherwise it could walk in circles forever",
+    "Otherwise it would need a queue",
+    "Otherwise it could not print them",
+    "Otherwise the graph would change",
+]
+explanation = "A tree has no circles, so it works without marks there. In a graph, you may get to the same node on many ways."

@@ -3,3 +3,13 @@ summary = "Something that does not have to be stored."
 hints = [
     "Count the signs. If both appear equally often, it is X's turn, otherwise O's.",
 ]
+
+[[questions]]
+question = "A tic-tac-toe board does not store whose turn it is. How can you find out?"
+choices = [
+    "Compare the numbers of X and O",
+    "Look at the last row",
+    "Count the empty rows",
+    "You cannot, it has to be stored",
+]
+explanation = "X begins. So if there are as many X as O, it is the turn of X. What can be calculated easily does not have to be stored."

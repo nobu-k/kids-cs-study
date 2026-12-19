@@ -6,3 +6,13 @@ hints = [
     "Instead of the node, return what `rebalance` returns for it.",
 ]
 animation = "balanced-insert"
+
+[[questions]]
+question = "When does your balanced tree repair itself after an insertion?"
+choices = [
+    "On the way back from the new node to the root",
+    "On the way from the root to the new node",
+    "When the next search is slow",
+    "After every tenth insertion",
+]
+explanation = "Only the nodes on this way have got a higher side. So the repair takes O(log n), like the insertion itself."

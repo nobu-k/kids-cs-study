@@ -6,3 +6,13 @@ hints = [
     "Start with the full capacity. For each row, compare `table[row][capacity]` with `table[row - 1][capacity]`. If they differ, item `row - 1` was packed, and you subtract its weight from the capacity.",
     "You find the items in descending order. Turn the list around at the end.",
 ]
+
+[[questions]]
+question = "The table for the knapsack is finished. How do you find out whether the last item was packed?"
+choices = [
+    "Compare the best values with and without this item",
+    "Check whether it fits into the knapsack",
+    "Check whether it is the most valuable item",
+    "Calculate the table a second time, backwards",
+]
+explanation = "If the value is the same without the item, it is not needed. Then you go on with the item before it."

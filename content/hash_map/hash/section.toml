@@ -5,3 +5,13 @@ hints = [
     "Begin with 0. For each byte, calculate the new hash from the old one.",
     "One step is `hash * 31 + byte`. Keep only the last 64 bits in each step, not only at the end.",
 ]
+
+[[questions]]
+question = "Two different keys have the same hash. What does that mean for a hash map?"
+choices = [
+    "They share a bucket, and the map compares the keys",
+    "The second key replaces the first one in the map",
+    "The map has to grow",
+    "Only one of them can be stored at the same time",
+]
+explanation = "This is called a collision. It costs a little time, but the map still works, because it stores the keys, too."

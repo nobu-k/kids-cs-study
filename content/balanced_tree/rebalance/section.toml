@@ -7,3 +7,13 @@ hints = [
     "The rotation of the node itself returns the new root. Return it.",
 ]
 animation = "rebalance"
+
+[[questions]]
+question = "The left side of a node is too high. When do you need **two** rotations?"
+choices = [
+    "When the left child is higher on its right side",
+    "When the left child is higher on its left side",
+    "When the right side of the node is empty",
+    "When the node is the root",
+]
+explanation = "A single rotation would move this inner part to the other side, where it is as deep as before. So the left child is rotated first."

@@ -5,3 +5,13 @@ hints = [
     "Then go through all edges. For an edge from a to b, set the entry in row a and column b.",
 ]
 animation = "graph-matrix"
+
+[[questions]]
+question = "When is a table (matrix) better than lists of neighbors?"
+choices = [
+    "When you often ask whether two certain nodes are connected",
+    "When there are a lot of nodes, but only a few edges",
+    "When you often visit all neighbors of a node, one by one",
+    "When the graph grows all the time",
+]
+explanation = "The table answers this question with a single look. Otherwise, lists need less memory and less time."

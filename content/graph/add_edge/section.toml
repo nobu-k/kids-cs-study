@@ -5,3 +5,13 @@ hints = [
     "Each node has its own list of neighbors. To which of the two lists does the new neighbor belong?",
 ]
 animation = "graph-add-edge"
+
+[[questions]]
+question = "A graph with a million nodes has about 5 edges per node. How should you store it?"
+choices = [
+    "With a list of neighbors for each node",
+    "With a table with a row and a column for each node",
+    "With a search tree",
+    "It does not matter",
+]
+explanation = "The table would have a million times a million fields, and nearly all of them would be empty."

@@ -7,3 +7,13 @@ hints = [
     "Then create the entry, add it to the dictionary, and put it at the beginning of the list. Do not forget either of the two data structures.",
 ]
 animation = "lru-cache"
+
+[[questions]]
+question = "The LRU cache consists of a hash map and a linked list. What is each of them good for?"
+choices = [
+    "The map finds an entry, the list knows which one was used last",
+    "The list finds an entry, the map knows which one was used last",
+    "The map contains the new entries, the list the old ones",
+    "Both contain the same, in case one of them fails",
+]
+explanation = "A map has no order, and a list is slow to search. Together, everything takes constant time."

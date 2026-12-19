@@ -7,3 +7,13 @@ hints = [
     "At the end, the first `kept` elements are the result. Cut off the others with `truncate`.",
 ]
 animation = "vector-retain"
+
+[[questions]]
+question = "`retain` could call `remove` for each element that does not match. Why does it move the matching elements to the front instead?"
+choices = [
+    "One pass is enough: O(n) instead of O(n²)",
+    "Otherwise the elements would get into another order",
+    "Otherwise the buffer would have to grow",
+    "Otherwise some elements would be lost",
+]
+explanation = "Each call of `remove` moves all elements behind the gap. With a single pass, each element moves once at most."

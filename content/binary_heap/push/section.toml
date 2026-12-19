@@ -5,3 +5,13 @@ hints = [
     "As long as the position is not 0: compare with the parent. If the parent is not greater, you are done. Otherwise swap both, and continue at the position of the parent.",
 ]
 animation = "heap-push"
+
+[[questions]]
+question = "A heap has 1000 elements. How many swaps does `push` need at most?"
+choices = [
+    "About 10",
+    "About 500",
+    "About 1000",
+    "Always 1",
+]
+explanation = "The new element rises one level with each swap, and a heap with 1000 elements has only 10 levels."

@@ -6,3 +6,13 @@ hints = [
     "Store it if there was no way from a to b before, or if the new one is shorter.",
 ]
 animation = "all-distances"
+
+[[questions]]
+question = "Floyd-Warshall has three loops inside of each other. What does the **outermost** one go through?"
+choices = [
+    "The nodes that may be used as a stopover",
+    "The nodes where the ways between the pairs begin",
+    "The nodes where the ways end",
+    "The edges of the graph",
+]
+explanation = "In each round, all pairs may use one more node as a stopover. With another order of the loops, some ways would be missed."

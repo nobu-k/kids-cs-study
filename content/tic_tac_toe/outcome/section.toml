@@ -6,3 +6,13 @@ hints = [
     "For all others, call `outcome` for each next board and collect the results. If it is X's turn, return the greatest one, otherwise the smallest one.",
 ]
 animation = "minimax"
+
+[[questions]]
+question = "In minimax, how does X judge one of its own moves?"
+choices = [
+    "By the result if O plays as well as possible after it",
+    "By the average of all games that can follow",
+    "By the best result for X that can follow in any game",
+    "By the number of X in a row",
+]
+explanation = "X wants the greatest number, but O always chooses the smallest one. A move that only works if O makes a mistake is not a good one."

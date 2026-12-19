@@ -7,3 +7,13 @@ hints = [
     "When both children are finished, update the height of the node.",
 ]
 animation = "from-sorted"
+
+[[questions]]
+question = "You build a balanced tree from a sorted list. Which element becomes the root?"
+choices = [
+    "The middle one",
+    "The first one",
+    "The last one",
+    "Any of them",
+]
+explanation = "So both sides get the same number of elements, give or take one. Then the same happens on both sides."

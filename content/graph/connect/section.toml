@@ -4,3 +4,13 @@ needs = ["add_edge"]
 hints = [
     "You have a method that adds an edge in one direction. Call it twice.",
 ]
+
+[[questions]]
+question = "How do lists of neighbors store an edge **without** a direction between a and b?"
+choices = [
+    "b is in the list of a, and a is in the list of b",
+    "b is in the list of a, and that is enough",
+    "The edge gets a list of its own",
+    "a and b share one list",
+]
+explanation = "Whoever looks at one end has to find the other one. It is the same as two edges with a direction."

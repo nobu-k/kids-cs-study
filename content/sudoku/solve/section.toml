@@ -7,3 +7,13 @@ hints = [
     "If no candidate has worked, write 0 into the cell again and return False.",
 ]
 animation = "backtracking"
+
+[[questions]]
+question = "Your Sudoku solver finds an empty cell into which no digit fits. What does it do?"
+choices = [
+    "It tries the next digit at the last decision",
+    "It starts again with an empty board",
+    "It leaves the cell empty and returns to it later",
+    "It knows that the puzzle has no solution",
+]
+explanation = "One of the earlier decisions was wrong. Backtracking takes them back one after the other, the last one first."

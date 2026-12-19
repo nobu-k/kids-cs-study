@@ -7,3 +7,13 @@ hints = [
     "If a neighbor is not a key of the map yet, store the current cell as its previous one, and add the neighbor to the queue.",
 ]
 animation = "maze-explore"
+
+[[questions]]
+question = "Why is breadth-first search better than depth-first search for a maze?"
+choices = [
+    "It finds the **shortest** way",
+    "Depth-first search gets stuck in a dead end",
+    "Breadth-first search never visits a dead end",
+    "Depth-first search does not work for circles",
+]
+explanation = "Both of them find a way if there is one. But the first way that depth-first search finds may be a long detour."

@@ -5,3 +5,13 @@ hints = [
     "Each group has exactly one root. How do you recognize a root in the list?",
     "Count the elements that are their own parent.",
 ]
+
+[[questions]]
+question = "There are 10 elements, each in a group of its own. Then there are 4 unions, each of two **different** groups. How many groups are left?"
+choices = [
+    "6",
+    "5",
+    "4",
+    "2",
+]
+explanation = "Each of these unions makes one group out of two. So the number gets smaller by one each time."

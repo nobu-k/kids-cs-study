@@ -6,3 +6,13 @@ hints = [
     "The last element that was kept is at `kept - 1`. If `kept` is 0, there is none, and the element is always kept. Check this first.",
 ]
 animation = "vector-dedup"
+
+[[questions]]
+question = "What does `dedup` leave of 3 3 1 3 3?"
+choices = [
+    "3 1 3",
+    "3 1",
+    "1",
+    "1 3 3",
+]
+explanation = "It only compares neighbors. To get rid of all repetitions, sort the vector first."

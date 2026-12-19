@@ -4,3 +4,13 @@ hints = [
     "In Python, walk while `last.next` is not None. Then `last` is the last node, and the new one becomes its next node.",
     "In Rust, `while let Some(node) = link { link = &mut node.next; }` moves to the last link. Then replace it.",
 ]
+
+[[questions]]
+question = "A list knows only its first node. What does it cost to add an element at the end?"
+choices = [
+    "O(n), because it has to walk to the last node",
+    "O(1), because only one link changes",
+    "O(n), because all nodes have to move",
+    "O(log n), because it can skip nodes",
+]
+explanation = "Changing the link is fast, but finding it is not. Many lists also remember their last node to avoid this."

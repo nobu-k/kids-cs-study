@@ -5,3 +5,13 @@ hints = [
     "Go through the lists of all nodes. Each entry is the target of an edge: increase the number of this target by 1.",
 ]
 animation = "graph-in-degrees"
+
+[[questions]]
+question = "You visit all edges of a graph with n nodes and e edges, stored as lists of neighbors. What does it cost?"
+choices = [
+    "O(n + e)",
+    "O(n * e)",
+    "O(n²)",
+    "O(log n)",
+]
+explanation = "You look at each of the n lists once, also at the empty ones, and at each edge once."

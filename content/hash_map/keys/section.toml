@@ -4,3 +4,13 @@ needs = ["hash"]
 hints = [
     "You need two loops: one for the buckets, and in it one for the entries of this bucket.",
 ]
+
+[[questions]]
+question = "In which order does your hash map list its keys?"
+choices = [
+    "In the order of the buckets",
+    "In alphabetical order",
+    "In the order in which they were added",
+    "The most used ones first",
+]
+explanation = "Hashes have nothing to do with the order of the keys. If you need them sorted, sort them, or use a search tree."

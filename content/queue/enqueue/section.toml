@@ -7,3 +7,13 @@ hints = [
     "If this number is too large, continue at the beginning: take the remainder of the division by the number of slots.",
 ]
 animation = "queue-ring"
+
+[[questions]]
+question = "A queue uses a buffer with 8 slots as a ring. Its front is in slot 6, and it has 3 elements. Where does the next one go?"
+choices = [
+    "Into slot 1",
+    "Into slot 3",
+    "Into slot 0",
+    "Into slot 9",
+]
+explanation = "The elements are in the slots 6, 7 and 0. The next slot is (6 + 3) % 8 = 1."

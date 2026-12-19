@@ -6,3 +6,13 @@ hints = [
     "Push i in any case, after this loop.",
 ]
 animation = "next-greater"
+
+[[questions]]
+question = "`next_greater` has a loop inside of a loop. Why does it still take only O(n)?"
+choices = [
+    "Each position is taken off the stack once at most",
+    "The inner loop runs once at most for each element",
+    "The stack never has more than one element",
+    "The list is sorted first",
+]
+explanation = "The inner loop can run many times for one element. But altogether it cannot take more from the stack than was put there."

@@ -6,3 +6,13 @@ hints = [
     "In the end, the heap contains a single item. Its tree is the result.",
 ]
 animation = "huffman-tree"
+
+[[questions]]
+question = "Which letters get the shortest codes from Huffman's algorithm?"
+choices = [
+    "The most frequent ones",
+    "The rarest ones",
+    "The first ones of the alphabet",
+    "The first ones of the text",
+]
+explanation = "A short code saves the most if it is used often. The rare letters are united first, so they end up at the bottom of the tree."

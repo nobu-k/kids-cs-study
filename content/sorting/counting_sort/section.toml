@@ -6,3 +6,13 @@ hints = [
     "After counting, go through all possible numbers from 0 up to `limit` in order. Append each one as many times as its counter says. Numbers that do not occur are appended 0 times, so they need no special treatment.",
 ]
 animation = "counting-sort"
+
+[[questions]]
+question = "For which numbers is counting sort a good choice?"
+choices = [
+    "Many numbers in a small range, such as the ages of people",
+    "Few numbers in a huge range, such as phone numbers",
+    "Numbers with many decimal places",
+    "It is the best choice for all numbers",
+]
+explanation = "It needs a counter for each possible number. If there are more counters than numbers, most of the work is for nothing."

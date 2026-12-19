@@ -7,3 +7,13 @@ hints = [
     "After `push_back`, it is at the last position. Swap it with the one before, until it is at `position`.",
 ]
 animation = "deque-insert"
+
+[[questions]]
+question = "`insert` moves the side of the deque that has fewer elements. How many have to move at worst, if there are n?"
+choices = [
+    "About n / 2",
+    "About n",
+    "About log n",
+    "None",
+]
+explanation = "The worst place is the middle, so it is still O(n). But near *both* ends it is fast, not only near the back."

@@ -5,3 +5,13 @@ hints = [
     "Create ten empty lists. Append each number to the list for its digit. At the end, join the ten lists in order.",
 ]
 animation = "radix-sort"
+
+[[questions]]
+question = "Radix sort begins with the last digit. Why must each pass keep the order of numbers with equal digits?"
+choices = [
+    "Otherwise it would destroy what the earlier passes have done",
+    "Otherwise numbers would get lost",
+    "Otherwise it would need twice as many passes for long numbers",
+    "Otherwise it could not count the digits",
+]
+explanation = "After the pass for the tens, 41 and 47 are in the right order only because the pass for the ones has put them in this order."

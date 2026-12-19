@@ -5,3 +5,13 @@ hints = [
     "As long as the element is not its own parent, go on to its parent.",
 ]
 animation = "union-find-find"
+
+[[questions]]
+question = "In union-find, how do you know that you have reached the root of a group?"
+choices = [
+    "It is its own parent",
+    "It has the smallest number",
+    "It has no children",
+    "It was visited first",
+]
+explanation = "All other elements have another element as their parent. If you always go to the parent, you arrive at the root."

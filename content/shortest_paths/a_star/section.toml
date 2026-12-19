@@ -7,3 +7,13 @@ hints = [
     "If this node is the goal, return its distance and the list. If the heap gets empty before, there is no way.",
 ]
 animation = "a-star"
+
+[[questions]]
+question = "A* uses an estimate of the distance to the goal. Which mistake would be bad?"
+choices = [
+    "An estimate that is too high",
+    "An estimate that is too low",
+    "An estimate of 0",
+    "None, the result is always right",
+]
+explanation = "If the estimate is too high for a node on the best way, the search might avoid it. If it is too low, the search only looks at more nodes than necessary."

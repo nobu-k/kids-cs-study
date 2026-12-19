@@ -7,3 +7,13 @@ hints = [
     "After the loop, decrease the length, and empty the slot behind the last element.",
 ]
 animation = "vector-remove"
+
+[[questions]]
+question = "What does it cost to remove the **first** of n elements, if the others keep their order?"
+choices = [
+    "O(n)",
+    "O(1)",
+    "O(log n)",
+    "O(n²)",
+]
+explanation = "All the others move one slot to the left. Near the end, only a few have to move."

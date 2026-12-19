@@ -6,3 +6,13 @@ hints = [
     "The next front is `(front + 1) % capacity`.",
 ]
 animation = "queue-ring"
+
+[[questions]]
+question = "Removing the first element of a vector moves all the others. Why not in a queue with a ring?"
+choices = [
+    "The front moves to the next slot instead",
+    "The last element takes the place of the first one",
+    "The queue removes the element at the back",
+    "The elements are connected by links",
+]
+explanation = "A queue remembers where its front is. So it can move the front by one slot, and all elements stay where they are."

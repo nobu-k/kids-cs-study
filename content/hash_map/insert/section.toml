@@ -7,3 +7,13 @@ hints = [
     "Calculate the index of the bucket **again** after growing. The number of buckets has changed.",
 ]
 animation = "hash-map-insert"
+
+[[questions]]
+question = "What does a hash map have to check before it adds an entry to a bucket?"
+choices = [
+    "Whether the key is there already",
+    "Whether the bucket is empty",
+    "Whether the key is larger than the others",
+    "Whether the other buckets contain the key",
+]
+explanation = "If the key is there, only its value changes. No other bucket can contain it, because the hash always leads to the same one."

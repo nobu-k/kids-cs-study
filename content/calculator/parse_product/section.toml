@@ -7,3 +7,13 @@ hints = [
     "Use a loop that runs as long as there is a next word and it is `*` or `/`. Look at the word without taking it away: in Python it is `words[0]`, in Rust `words.front()`.",
     "In the loop, take the operator and parse the next factor. Then replace the result by an `Operation` with the old result on the left side.",
 ]
+
+[[questions]]
+question = "`8 / 4 / 2` is 1. What would the calculator get if it built the tree from the right to the left?"
+choices = [
+    "4",
+    "1",
+    "16",
+    "An error",
+]
+explanation = "It would calculate 8 / (4 / 2) = 8 / 2. For `+` and `*`, the mistake would not even be noticed."

@@ -5,3 +5,13 @@ hints = [
     "You need two loops: one for the words, and in it one for the patterns of the word.",
     "If the pattern is not in the map yet, create an empty list for it. Then add the word. In Rust, `entry(pattern).or_default()` does both.",
 ]
+
+[[questions]]
+question = "You look for all words that differ from `cold` in one letter. Why is an index with patterns like `c_ld` faster than comparing all words?"
+choices = [
+    "There are only 4 patterns to look up for each word",
+    "The patterns are shorter than the words",
+    "The index contains only words that are part of a ladder",
+    "The words in the index are sorted",
+]
+explanation = "All words with the same pattern are in the same drawer, so you only open the drawers that you need."

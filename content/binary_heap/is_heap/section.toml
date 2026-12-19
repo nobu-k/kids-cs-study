@@ -5,3 +5,23 @@ hints = [
     "The element at position 0 has no parent. So begin with position 1.",
     "If one element is smaller than its parent, the answer is False at once. If you find none, it is True.",
 ]
+
+[[questions]]
+question = "A heap is stored in an array. Where are the children of the element at position 4?"
+choices = [
+    "At 9 and 10",
+    "At 8 and 9",
+    "At 5 and 6",
+    "At 2 and 3",
+]
+explanation = "They are at 2 * i + 1 and 2 * i + 2."
+
+[[questions]]
+question = "What do you know about the **last** element in the array of a min-heap?"
+choices = [
+    "It is not smaller than its parent",
+    "It is the largest one",
+    "It is larger than all the others on its level",
+    "Nothing at all",
+]
+explanation = "The heap only promises something about parents and children. The largest element is somewhere without children, but not always at the end."

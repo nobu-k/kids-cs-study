@@ -6,3 +6,13 @@ hints = [
     "The inner loop continues while `j > 0` and the element at `j` is smaller than the one at `j - 1`. Swap them and decrease j. The order of the two conditions is important.",
 ]
 animation = "insertion-sort"
+
+[[questions]]
+question = "Which vector does insertion sort finish the fastest?"
+choices = [
+    "One that is almost sorted",
+    "One in reverse order",
+    "One in random order",
+    "It always takes the same time",
+]
+explanation = "In an almost sorted vector, hardly any element has to move: close to O(n). In reverse order, each one travels all the way to the front: O(n²)."

@@ -7,3 +7,13 @@ hints = [
     "In Python, `sorted(node.children.items())` gives you the pairs of letter and child in alphabetical order. In Rust, a `BTreeMap` is always in order.",
 ]
 animation = "similar-words"
+
+[[questions]]
+question = "When can the search for similar words skip a whole branch of the trie?"
+choices = [
+    "When all numbers in the row are above the limit",
+    "When the last number in the row is above the limit",
+    "When the node is not the end of a word",
+    "When the first letter is different",
+]
+explanation = "The smallest number of a row never gets smaller in the rows after it. The last number alone can, so it is not enough."

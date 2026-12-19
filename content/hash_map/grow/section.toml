@@ -7,3 +7,13 @@ hints = [
     "The length does not change, because no entry is added or removed.",
 ]
 animation = "hash-map-grow"
+
+[[questions]]
+question = "A hash map doubles the number of its buckets. Why do the entries have to move?"
+choices = [
+    "The bucket also depends on the number of buckets",
+    "The hashes of the keys change",
+    "The old buckets are full",
+    "The entries have to be sorted by their keys again",
+]
+explanation = "The hash of a key stays the same, but the remainder of the hash and the number of buckets does not."

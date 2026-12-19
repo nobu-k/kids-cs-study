@@ -6,3 +6,13 @@ hints = [
     "The entry after the previous one becomes the entry's next one. The entry before the next one becomes the entry's previous one.",
 ]
 animation = "unlink"
+
+[[questions]]
+question = "Why are the entries of the cache linked in **both** directions?"
+choices = [
+    "So that an entry can be taken out without a search",
+    "So that the cache needs less memory",
+    "So that the hash map finds them faster",
+    "So that the entries always stay sorted by their keys",
+]
+explanation = "To take out an entry, you need the one before it and the one after it. Here, the entry knows both."

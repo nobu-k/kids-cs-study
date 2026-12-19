@@ -5,3 +5,13 @@ hints = [
     "The new element goes directly to position 0. Remember the old one before. Which method brings the new one to its right place?",
 ]
 animation = "heap-replace"
+
+[[questions]]
+question = "You want the 10 largest of a million numbers, but you cannot keep all of them in memory. What do you keep?"
+choices = [
+    "The 10 largest so far, in a heap with the **smallest** one on top",
+    "The 10 largest so far, in a heap with the **largest** one on top",
+    "Only the largest one so far",
+    "The last 10 numbers",
+]
+explanation = "The smallest of the ten is the one that a new number has to beat, and the one to be replaced. So it should be easy to find."

@@ -5,3 +5,13 @@ hints = [
     "Otherwise ask for the heights of both sides. Take the greater one and add 1 for the level of the node itself.",
 ]
 animation = "tree-heights"
+
+[[questions]]
+question = "A simple search tree has a million elements. How many steps does a search take at most?"
+choices = [
+    "Between 20 and a million",
+    "About 20, in any case",
+    "A million, in any case",
+    "Always 1000",
+]
+explanation = "It takes as many steps as there are levels. 20 levels are enough for a million elements, but nothing guarantees this shape."

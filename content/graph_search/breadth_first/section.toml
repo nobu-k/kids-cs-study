@@ -5,3 +5,13 @@ hints = [
     "As long as the queue is not empty: take a node from the front and add it to the order. Then mark each neighbor that has no mark yet and add it at the back.",
 ]
 animation = "breadth-first"
+
+[[questions]]
+question = "What happens if you replace the queue of a breadth-first search by a stack?"
+choices = [
+    "It follows one way as far as it can",
+    "It visits the nearest nodes first",
+    "It does not find all nodes of the graph",
+    "Nothing changes",
+]
+explanation = "A stack gives you the newest node first, so the search goes on from there. That is similar to a depth-first search."

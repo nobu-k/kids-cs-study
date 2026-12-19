@@ -6,3 +6,12 @@ hints = [
     "If there is a node, its mark decides.",
 ]
 animation = "trie-contains"
+
+[[questions]]
+question = "A trie contains `inn`, and there is a node for the letters `in`. Is `in` one of its words?"
+choices = [
+    "Only if this node is marked as the end of a word",
+    "Yes, because there is a node for all of its letters",
+    "No, because the node has a child",
+]
+explanation = "Every beginning of a word has a node. The mark tells which of them are words themselves."

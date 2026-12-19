@@ -7,3 +7,13 @@ hints = [
     "The new tree has the elements of both trees. Add the size of the attached root to the size of the other one.",
 ]
 animation = "union-by-size"
+
+[[questions]]
+question = "Two trees of different sizes are united. Which root should stay a root?"
+choices = [
+    "That of the larger tree",
+    "That of the smaller tree",
+    "That of the tree with the smaller number",
+    "It makes no difference",
+]
+explanation = "All elements of the other tree get one step farther away from the root. So this should happen to as few of them as possible."

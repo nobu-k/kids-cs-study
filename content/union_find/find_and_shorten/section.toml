@@ -6,3 +6,13 @@ hints = [
     "In the second round, remember the old parent before you overwrite it. Otherwise you cannot go on to it.",
 ]
 animation = "path-compression"
+
+[[questions]]
+question = "What does path compression do during a search?"
+choices = [
+    "It leads all elements on the way directly to the root",
+    "It removes elements that are not needed anymore",
+    "It sorts the elements of the group",
+    "It moves the root closer to the element that was searched",
+]
+explanation = "The next search for any of them needs a single step. The groups stay the same."

@@ -6,3 +6,13 @@ hints = [
     "Otherwise call `partition`. It returns where the equal numbers begin and end. Everything from `low` up to the beginning is one side, and everything from the end up to `high` is the other one.",
 ]
 animation = "quicksort-three-way"
+
+[[questions]]
+question = "Which pivot makes sure that no list is bad every time you sort it?"
+choices = [
+    "A random number of the list",
+    "The first number",
+    "The last number",
+    "The number in the middle",
+]
+explanation = "For each fixed position, there is a list for which it is always a bad choice. With a random position, bad luck many times in a row is nearly impossible."

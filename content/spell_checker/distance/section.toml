@@ -6,3 +6,13 @@ hints = [
     "One variable is enough for the row. Replace it by the next one in each step.",
 ]
 animation = "edit-table"
+
+[[questions]]
+question = "The table for the edit distance has m rows. Why are two of them enough in memory?"
+choices = [
+    "Each row depends only on the one before it",
+    "Most rows are equal",
+    "The other rows contain only zeros at the end",
+    "The distance is never larger than 2",
+]
+explanation = "Only the last entry of the last row matters. But if you also want to know *which* letters have changed, you need the whole table."

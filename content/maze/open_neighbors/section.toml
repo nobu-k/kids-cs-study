@@ -5,3 +5,13 @@ hints = [
     "There are three conditions: the row exists, the column exists, and the cell is not a wall. Check them in this order.",
     "In Rust, calculate with `isize` or use `checked_sub`, `wrapping_sub` or `get`. `maze.get(row)` returns None for a row that does not exist.",
 ]
+
+[[questions]]
+question = "You look at a maze as a graph. What are the nodes and the edges?"
+choices = [
+    "The open cells, and the steps from a cell to one next to it",
+    "The walls, and the corners between them",
+    "The start and the goal, and all the ways from one to the other",
+    "The rows, and the columns",
+]
+explanation = "Then everything that you know about graphs works for the maze. The edges do not even have to be stored."

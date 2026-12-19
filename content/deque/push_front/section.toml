@@ -6,3 +6,13 @@ hints = [
     "In Python, `(0 - 1) % 8` is 7, so `%` handles the step before slot 0. In Rust, use `(self.front + capacity - 1) % capacity`.",
 ]
 animation = "deque-ring"
+
+[[questions]]
+question = "The front of a ring with 8 slots is in slot 0. Where does `push_front` put the new element?"
+choices = [
+    "Into slot 7",
+    "Into slot 1",
+    "Into slot 0, after moving the others",
+    "Into slot -1",
+]
+explanation = "One step back from slot 0 is the last slot: (0 - 1 + 8) % 8 = 7."
