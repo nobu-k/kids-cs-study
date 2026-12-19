@@ -1,0 +1,3 @@
+title = "How much smaller does it get?"
+summary = "The finished program: compress your own texts."
+needs = ["count_letters", "build_tree", "letter_codes", "encode", "decode"]

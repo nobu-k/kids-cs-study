@@ -10,5 +10,6 @@ topic(
         "letter_codes",
         "encode",
         "decode",
+        "compressor",
     ],
 )
