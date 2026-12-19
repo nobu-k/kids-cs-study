@@ -225,6 +225,14 @@ Below the chart, the page estimates the times for much larger sizes
 ([forecast.ts](web/src/forecast.ts)). If there are none, e.g. because a board has a fixed size, print
 `@bounded` first.
 
+### Pictures that programs draw
+
+A test can call `show_picture(caption, rows)` from `content/harness/`. Each character of a row is a
+colored cell: the digits `0` to `9` are gray, from black to white, and `r`, `g`, `b`, `y`, `o`, `p`,
+`c`, `m` and `#` are colors. Several pictures in a test become an animation that the page plays.
+So students see what their own code does. Call it before the checks, so that they also see wrong
+pictures.
+
 ### Programs that never finish
 
 To let students experience why the cost matters, give them a correct but slow program, and end

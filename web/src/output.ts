@@ -6,6 +6,7 @@ import { AttemptsView } from "./attempts.js";
 import { comparison } from "./comparison.js";
 import { create } from "./dom.js";
 import { explain } from "./explanations.js";
+import { PicturesView } from "./pictures.js";
 import type { OutputSink, OutputStream } from "./runner.js";
 
 /** The output panel keeps at most this many characters. */
@@ -53,6 +54,10 @@ export class OutputView implements OutputSink {
   private waiting: HTMLElement | null = null;
   /** The inputs that the current test tries. */
   private attempts: AttemptsView | null = null;
+  /** The pictures that the current test draws. */
+  private pictures: PicturesView | null = null;
+  /** All pictures since the last call of clear(). */
+  private readonly allPictures: PicturesView[] = [];
 
   constructor(root: HTMLElement, handlers: OutputHandlers) {
     this.root = root;
@@ -91,6 +96,9 @@ export class OutputView implements OutputSink {
     this.waiting = null;
     this.attempts?.stop();
     this.attempts = null;
+    this.allPictures.forEach((pictures) => pictures.stop());
+    this.allPictures.length = 0;
+    this.pictures = null;
   }
 
   wait(text: string): void {
@@ -120,11 +128,17 @@ export class OutputView implements OutputSink {
   finish(): void {
     this.endWaiting();
     this.attempts?.stop();
+    this.endPictures();
     // Students should look at the first problem first.
     const first = this.root.querySelector<HTMLElement>(".test.failed") ?? this.firstError;
     if (first !== null) {
       this.root.scrollTop += first.getBoundingClientRect().top - this.root.getBoundingClientRect().top - 12;
     }
+  }
+
+  private endPictures(): void {
+    this.pictures?.finish();
+    this.pictures = null;
   }
 
   private endWaiting(): void {
@@ -190,6 +204,18 @@ export class OutputView implements OutputSink {
         this.attempts.begin(Number(size));
       };
     }
+    if (command === "@picture" && size !== undefined) {
+      return () => {
+        // The limit is for texts. Pictures need more characters, but less room.
+        this.length -= line.length;
+        if (this.pictures === null) {
+          this.pictures = new PicturesView();
+          this.allPictures.push(this.pictures);
+          this.root.append(this.pictures.element);
+        }
+        this.pictures.add(name, size);
+      };
+    }
     if (command === "@time" && this.attempts !== null) {
       return () => this.attempts?.end(Number(name));
     }
@@ -239,6 +265,7 @@ export class OutputView implements OutputSink {
     this.results.set(name, !failed);
     this.attempts?.endTest();
     this.attempts = null;
+    this.endPictures();
     this.root.append(element);
     this.test = { element, failed };
     this.expected = null;

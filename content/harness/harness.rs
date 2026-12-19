@@ -38,6 +38,16 @@ fn check_finishes<T: PartialEq + Debug>(
     check_equal(&format!("the result for {size} {name}"), result, expected);
 }
 
+/// Shows a picture on the page. Several pictures in a test are an animation.
+///
+/// Each character of a row is a cell. The digits 0 to 9 are gray, from black to white.
+/// The letters r, g, b, y, o, p, c and m are colors, # is the color of the text, and
+/// everything else is empty.
+fn show_picture<Row: AsRef<str>>(caption: &str, rows: &[Row]) {
+    let rows: Vec<&str> = rows.iter().map(AsRef::as_ref).collect();
+    println!("@picture\t{caption}\t{}", rows.join("/"));
+}
+
 /// Runs the given test functions.
 macro_rules! run_tests {
     ($($test:ident),* $(,)?) => {

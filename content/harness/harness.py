@@ -34,6 +34,17 @@ def check_finishes(name, sizes, run, expected):
     check_equal(f"the result for {size} {name}", result, expected)
 
 
+def show_picture(caption, rows):
+    """Shows a picture on the page. Several pictures in a test are an animation.
+
+    Each character of a row is a cell. The digits 0 to 9 are gray, from black to white.
+    The letters r, g, b, y, o, p, c and m are colors, # is the color of the text, and
+    everything else is empty.
+    """
+    picture = "/".join("".join(str(cell) for cell in row) for row in rows)
+    print(f"@picture\t{caption}\t{picture}", flush=True)
+
+
 def describe_failure(error):
     # Skip the frame of run_tests. The next one is the test.
     frames = traceback.extract_tb(error.__traceback__)[1:]

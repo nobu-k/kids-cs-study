@@ -2,7 +2,9 @@
 import { create } from "../dom.js";
 
 /** How many milliseconds each step takes, and how many of them the shapes move. */
-const SPEEDS: ReadonlyArray<readonly [name: string, step: number, move: number]> = [
+type Speed = readonly [name: string, step: number, move: number];
+
+const SPEEDS: readonly Speed[] = [
   ["slow", 2600, 900],
   ["normal", 1500, 550],
   ["fast", 600, 300],
@@ -17,6 +19,7 @@ export class StepControls {
   private readonly forwardButton = create("button", "", "Step ▶");
   private readonly speed = create("select");
   private readonly onStep: (index: number, duration: number) => void;
+  private readonly speeds: readonly Speed[];
   private count = 1;
   private index = 0;
   private playing = false;
@@ -26,8 +29,9 @@ export class StepControls {
    * `onStep` is called when another step has to be shown, with the time that shapes
    * may need to move to their new places. `name` describes the steps.
    */
-  constructor(name: string, onStep: (index: number, duration: number) => void) {
+  constructor(name: string, onStep: (index: number, duration: number) => void, speeds = SPEEDS) {
     this.onStep = onStep;
+    this.speeds = speeds;
     this.slider.type = "range";
     this.slider.min = "0";
     this.slider.setAttribute("aria-label", "Step of " + name);
@@ -50,7 +54,7 @@ export class StepControls {
       this.goTo(this.index + 1, true);
     });
     this.speed.append(
-      ...SPEEDS.map(([speed]) => {
+      ...speeds.map(([speed]) => {
         const option = create("option", "", speed);
         option.value = speed;
         return option;
@@ -101,8 +105,8 @@ export class StepControls {
     }, this.currentSpeed()[1]);
   }
 
-  private currentSpeed(): readonly [string, number, number] {
-    return SPEEDS.find(([name]) => name === this.speed.value) ?? (SPEEDS[1] as readonly [string, number, number]);
+  private currentSpeed(): Speed {
+    return this.speeds.find(([name]) => name === this.speed.value) ?? (this.speeds[0] as Speed);
   }
 
   private update(): void {

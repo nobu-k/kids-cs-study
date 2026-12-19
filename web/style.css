@@ -902,6 +902,101 @@ textarea {
 }
 
 /* How long a test takes for inputs that get larger. */
+.pictures {
+  max-width: 34rem;
+  margin: 0.5rem 0 1rem 1.5rem;
+  white-space: normal;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.pictures > svg {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pictures .animation-caption {
+  min-height: 1.5em;
+  text-align: left;
+}
+
+.cell-0 {
+  fill: hsl(0 0% 0%);
+}
+
+.cell-1 {
+  fill: hsl(0 0% 11%);
+}
+
+.cell-2 {
+  fill: hsl(0 0% 22%);
+}
+
+.cell-3 {
+  fill: hsl(0 0% 33%);
+}
+
+.cell-4 {
+  fill: hsl(0 0% 44%);
+}
+
+.cell-5 {
+  fill: hsl(0 0% 56%);
+}
+
+.cell-6 {
+  fill: hsl(0 0% 67%);
+}
+
+.cell-7 {
+  fill: hsl(0 0% 78%);
+}
+
+.cell-8 {
+  fill: hsl(0 0% 89%);
+}
+
+.cell-9 {
+  fill: hsl(0 0% 100%);
+}
+
+.cell-ink {
+  fill: var(--fg);
+}
+
+.cell-r {
+  fill: #e34948;
+}
+
+.cell-g {
+  fill: #008300;
+}
+
+.cell-b {
+  fill: #2a78d6;
+}
+
+.cell-y {
+  fill: #eda100;
+}
+
+.cell-o {
+  fill: #eb6834;
+}
+
+.cell-p {
+  fill: #6e5bd6;
+}
+
+.cell-c {
+  fill: #1baf7a;
+}
+
+.cell-m {
+  fill: #e87ba4;
+}
+
 .attempts {
   margin: 0.5rem 0 0.5rem 1.5rem;
   white-space: normal;
@@ -1298,6 +1393,7 @@ textarea {
   font-size: 0.9rem;
 }
 
+.step-controls[hidden],
 .animation-numbers[hidden] {
   display: none;
 }

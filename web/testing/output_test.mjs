@@ -193,3 +193,23 @@ test("a program that never finishes counts the seconds and says how long it take
   context.mock.timers.tick(5000);
   assert.equal(last(), "stopped after 4.3 s");
 });
+
+test("pictures are an animation", () => {
+  const { root } = show(["stdout", "@picture\tone\t#.r/##9\n@picture\ttwo\t.../.b.\nok    draw\n"]);
+  assert.equal(root.querySelectorAll(".pictures").length, 1);
+  const svg = root.querySelector(".pictures svg");
+  assert.equal(svg.getAttribute("viewBox"), "0 0 3 2");
+  const paths = () => [...svg.querySelectorAll("path")].map((path) => path.getAttribute("class") + " " + path.getAttribute("d"));
+  assert.deepEqual(paths(), ["cell-ink M0 0h1v1h-1zM0 1h2v1h-2z", "cell-r M2 0h1v1h-1z", "cell-9 M2 1h1v1h-1z"]);
+  assert.equal(root.querySelector(".pictures .animation-caption").textContent, "one");
+  const forward = [...root.querySelectorAll(".pictures button")].find((button) => button.textContent === "Step ▶");
+  forward.click();
+  assert.deepEqual(paths(), ["cell-b M1 1h1v1h-1z"]);
+  assert.equal(root.querySelector(".pictures .animation-caption").textContent, "two");
+  assert.deepEqual(texts(root, ".test-name"), ["draw"]);
+});
+
+test("a single picture needs no controls", () => {
+  const { root } = show(["stdout", "@picture\tone\t#\nok    draw\n"]);
+  assert.equal(root.querySelector(".pictures .step-controls").hidden, true);
+});
