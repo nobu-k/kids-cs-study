@@ -1,0 +1,16 @@
+title = "is_serializable: was the mixture harmless?"
+summary = "A circle means trouble."
+hints = [
+    "A transaction without an incoming arrow could have been the first one. Remove it, with all its arrows.",
+    "If some are left, but each of them has an incoming arrow, there is a circle.",
+]
+animation = "transactions/is_serializable"
+
+[[questions]]
+question = "Transactions 1 and 2 ran at the same time, and the graph has only the arrow 2 --> 1. What does that mean?"
+choices = [
+    "The result is as if 2 had run completely before 1",
+    "Transaction 1 was faster",
+    "The result is wrong",
+]
+explanation = "They were really mixed, but nobody can tell the difference."

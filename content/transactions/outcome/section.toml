@@ -1,0 +1,7 @@
+title = "outcome: two banks, one transfer"
+summary = "All of them, or nobody."
+hints = [
+    "One `\"no\"`, or a missing answer (`None`), is enough: the result is `\"abort\"`.",
+    "Only if all answers are `\"yes\"`, the result is `\"commit\"`.",
+]
+animation = "transactions/outcome"

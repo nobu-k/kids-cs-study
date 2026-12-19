@@ -1,0 +1,16 @@
+title = "may_commit: the first one wins"
+summary = "Two photos, one seat."
+hints = [
+    "Only commits **after** `began` matter. Everything before is on the photo.",
+    "If such a commit has written one of the items in `writes`, the answer is no.",
+]
+animation = "transactions/may_commit"
+
+[[questions]]
+question = "When is this way better than locks?"
+choices = [
+    "When conflicts are rare",
+    "When everybody writes the same item",
+    "When there is only one user",
+]
+explanation = "If everybody changes the same item, most of the work is thrown away. Then it is better to wait for a lock."

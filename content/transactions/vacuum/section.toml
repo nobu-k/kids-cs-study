@@ -1,0 +1,7 @@
+title = "vacuum: throw away the past"
+summary = "Which versions can nobody see anymore?"
+hints = [
+    "Find the version that the oldest transaction sees: the last one with `written <= oldest`.",
+    "This one and all newer ones stay. If there is none, everything stays.",
+]
+animation = "transactions/vacuum"

@@ -1,0 +1,16 @@
+title = "find_victim: waiting in a circle"
+summary = "Somebody has to give up."
+hints = [
+    "Follow the arrows from each transaction: `waits[current]` is the one that it waits for. If you come back to the start, it is part of a circle.",
+    "Return the greatest number of all transactions in a circle.",
+]
+animation = "transactions/find_victim"
+
+[[questions]]
+question = "Why can a database solve a deadlock, but an ordinary program cannot?"
+choices = [
+    "It can undo everything that a transaction has done",
+    "It has more memory",
+    "It knows the future",
+]
+explanation = "If a thread in a program is stopped in the middle, its data remains half changed."

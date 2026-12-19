@@ -1,0 +1,8 @@
+title = "conflict: does the order matter?"
+summary = "Two steps that must not be swapped."
+show_baseline = true
+hints = [
+    "Three conditions: different transactions, the same item, and at least one of the steps is a `\"write\"`.",
+    "Two reads never disturb each other, no matter in which order they come.",
+]
+animation = "transactions/conflict"

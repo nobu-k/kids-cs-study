@@ -1,0 +1,4 @@
+title = "Transactions"
+summary = "Thousands of people change the same data at the same time, and nothing gets mixed up."
+part = "Databases"
+after = ["database", "concurrency"]

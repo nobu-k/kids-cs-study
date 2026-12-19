@@ -1,0 +1,7 @@
+title = "may_lock: many readers, one writer"
+summary = "Two kinds of locks."
+hints = [
+    "Ask only about the locks of **other** transactions. The own ones never matter.",
+    "A `\"read\"` lock is possible if all others are reading. A `\"write\"` lock is possible only if there are no others at all.",
+]
+animation = "transactions/may_lock"

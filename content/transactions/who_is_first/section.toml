@@ -1,0 +1,8 @@
+title = "who_is_first: arrows between transactions"
+summary = "Each conflict says who comes before whom."
+needs = ["conflict"]
+hints = [
+    "Compare each step with all **later** steps. `conflict(first, second)` says whether the order matters.",
+    "If so, the pair `(first[0], second[0])` belongs into the result. A set keeps each pair only once.",
+]
+animation = "transactions/who_is_first"

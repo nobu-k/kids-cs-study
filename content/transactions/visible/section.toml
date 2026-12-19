@@ -1,0 +1,7 @@
+title = "visible: every transaction has its own past"
+summary = "Nobody has to wait for reading."
+hints = [
+    "Only versions with `written <= snapshot` exist for this transaction.",
+    "`versions` is sorted by the time. So the last one of them counts.",
+]
+animation = "transactions/visible"

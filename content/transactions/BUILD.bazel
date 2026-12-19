@@ -1,0 +1,18 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "transactions",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "conflict",
+        "who_is_first",
+        "is_serializable",
+        "may_lock",
+        "find_victim",
+        "visible",
+        "may_commit",
+        "vacuum",
+        "outcome",
+    ],
+)
