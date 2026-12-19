@@ -1,0 +1,7 @@
+title = "reachable: count the work"
+summary = "Sometimes the result is nearly right, but the program does far too much."
+hints = [
+    "When is node 3 put into the queue for the first time, and when is it marked as visited? What happens between these two moments?",
+    "Node 1 and node 2 both see that 3 has not been visited yet. Therefore both of them add it to the queue.",
+    "A node is marked when it is taken **out** of the queue. That is too late, because it can be added again while it is waiting. Mark it at the moment when it is **put into** the queue. The start needs a mark, too.",
+]

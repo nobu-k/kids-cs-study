@@ -14,5 +14,6 @@ topic(
         "mark_cells",
         "sift_down",
         "is_search_tree",
+        "reachable",
     ],
 )
