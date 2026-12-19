@@ -1,0 +1,3 @@
+title = "Your own programming language"
+summary = "The finished program: write programs for your calculator."
+needs = ["split_words", "evaluate", "parse_factor", "parse_product", "parse_sum", "run_line"]

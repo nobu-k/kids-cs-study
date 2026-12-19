@@ -11,5 +11,6 @@ topic(
         "parse_product",
         "parse_sum",
         "run_line",
+        "calculator",
     ],
 )
