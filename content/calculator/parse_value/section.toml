@@ -1,0 +1,7 @@
+title = "parse_value: a word becomes a node"
+summary = "The leaves of the tree, and what to do with mistakes."
+show_baseline = true
+hints = [
+    "Look only at the first character of the word to find out its kind: a digit, a letter, or something else.",
+    "In Python, `float(word)` turns the word into a number. In Rust, `word.parse()` returns a `Result`: turn its error into a text with `map_err`.",
+]

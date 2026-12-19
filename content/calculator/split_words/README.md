@@ -1,27 +1,17 @@
-In this project you write a calculator that understands input like `2 * (3 + 4)`. At the end, it
-even knows variables, so it is a tiny programming language. The programs that run Python or
-translate Rust work in the same three steps:
+`word_end` finds the end of one word. The next word begins right there:
 
 ```text
-"2 * (3 + 4)"                          a text
-      |      split_words
-[2, *, (, 3, +, 4, )]                  a list of words
-      |      parse_sum, parse_product, parse_factor
-      *
-     / \
-    2   +                              a tree
-       / \
-      3   4
-      |      evaluate
-      14                               the result
+ 2     *     (  3  0  -  x  )
+ |     |     |  |     |  |  |
+ 2     *     (  30    -  x  )
 ```
+
+Spaces separate words, but they are not words themselves.
 
 ### Your task
 
-Write `split_words`. The words are called *tokens* in books about compilers. There are three kinds:
+Write `split_words`. It returns all words of the text as a list of texts, without the spaces. Walk from word to
+word with `word_end`. For a space, it returns the next position, as for any other sign.
 
-- Numbers like `12` and `3.5`: digits and points that follow each other.
-- Names like `x` and `price`: letters that follow each other.
-- Everything else is a word of its own, like `+` and `(`.
-
-Spaces separate words, but they are not words themselves. The result is a list of texts.
+In Rust, the text is turned into the list `letters` already, and `letters[start..end].iter().collect()` turns a
+part of it into a `String`.

@@ -16,9 +16,7 @@ Write `run_line`. It runs one line and returns its value.
 1. Split the line into words.
 2. If the second word is `=`, the first word is the name of a variable. The expression begins after
    these two words.
-3. Parse the expression. There must be no words left after it. Otherwise the line has a mistake,
-   like `2 + 3 4`: raise a `ValueError`, or return an `Err` in Rust.
-4. Evaluate the tree.
-5. If there is a name, store the value in `variables`.
+3. Turn the other words into a tree with `parse_all`, and evaluate it.
+4. If there is a name, store the value in `variables`.
 
 `variables` is a dictionary that the caller keeps, so the next line still knows the values.

@@ -1,8 +1,7 @@
 title = "run_line: variables"
 summary = "With a memory, the calculator becomes a programming language."
-needs = ["split_words", "evaluate", "parse_factor", "parse_product", "parse_sum"]
+needs = ["word_end", "split_words", "evaluate", "parse_value", "parse_factor", "parse_product", "parse_sum", "parse_all"]
 hints = [
     "In Python, `len(words) > 1 and words[1] == \"=\"` is the question of step 2. Take the two words away from the front of the list, and remember the first one.",
-    "Parse the rest with `parse_sum`. It takes away everything that it understands. If the list is not empty after that, report an error.",
-    "Evaluate with `evaluate(expression, variables)`. Store the value only at the very end. Then `x = x + 1` works as well, because the old value is used for the calculation.",
+    "Evaluate with `evaluate(parse_all(words), variables)`. Store the value only at the very end. Then `x = x + 1` works as well, because the old value is used for the calculation.",
 ]

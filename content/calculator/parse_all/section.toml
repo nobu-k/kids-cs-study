@@ -1,0 +1,8 @@
+title = "parse_all: nothing may be left"
+summary = "The last check before the calculation."
+needs = ["parse_value", "parse_factor", "parse_product", "parse_sum"]
+show_baseline = true
+hints = [
+    "`parse_sum` takes away everything that it understands. Keep its result.",
+    "If the list is not empty after that, the first word in it is the mistake.",
+]

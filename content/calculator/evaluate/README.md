@@ -30,4 +30,5 @@ names, for example `{"x": 5}`.
 - The value of a name is in `variables`. If it is not there, report an error: in Python with `raise
   ValueError(f"unknown name {expression.name}")`, in Rust by returning `Err(format!("unknown name
   {name}"))`.
-- The value of an operation depends on the values of its two sides. How do you get those?
+- The value of an operation depends on the values of its two sides. How do you get those? Once you have them,
+  `calculate` knows the four operators. It is provided.

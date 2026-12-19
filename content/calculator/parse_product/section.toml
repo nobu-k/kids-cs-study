@@ -1,6 +1,6 @@
 title = "parse_product: factors with * and /"
 summary = "Building a tree that calculates from the left to the right."
-needs = ["parse_factor", "parse_sum"]
+needs = ["parse_value", "parse_factor", "parse_sum"]
 show_baseline = true
 hints = [
     "`result = parse_factor(words)` is a good beginning. If no `*` or `/` follows, this is already the result.",

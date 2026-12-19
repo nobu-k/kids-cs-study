@@ -1,7 +1,7 @@
 title = "split_words: from letters to words"
-summary = "The first step of every compiler."
+summary = "Walking from word to word."
+needs = ["word_end"]
 hints = [
-    "Go through the text with an index. Look at the character there. If it is a space, just go on.",
-    "If it is a digit, the word is longer: move a second index to the right as long as it finds digits or points. The word is everything between the two indexes. Do the same for letters.",
-    "In Python, `character.isdigit()` and `character.isalpha()` help. In Rust, the same methods are called `is_ascii_digit()` and `is_alphabetic()`. Do not forget to check for the end of the text.",
+    "Begin at the position 0. Where the current word ends, the next one begins.",
+    "The word is everything between the two positions: `text[start:end]` in Python. Add it to the list if it is not a space.",
 ]

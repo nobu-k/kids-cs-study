@@ -1,3 +1,14 @@
+def calculate(left, operator, right):
+    """Returns the result of a single operation."""
+    if operator == "+":
+        return left + right
+    if operator == "-":
+        return left - right
+    if operator == "*":
+        return left * right
+    return left / right
+
+
 def evaluate(expression, variables):
     """Returns the value of `expression`. `variables` contains the values of the names."""
     #: begin
@@ -9,11 +20,5 @@ def evaluate(expression, variables):
         return variables[expression.name]
     left = evaluate(expression.left, variables)
     right = evaluate(expression.right, variables)
-    if expression.operator == "+":
-        return left + right
-    if expression.operator == "-":
-        return left - right
-    if expression.operator == "*":
-        return left * right
-    return left / right
+    return calculate(left, expression.operator, right)
     #: end

@@ -4,13 +4,7 @@ def split_words(text):
     words = []
     start = 0
     while start < len(text):
-        end = start + 1
-        if text[start].isdigit():
-            while end < len(text) and (text[end].isdigit() or text[end] == "."):
-                end += 1
-        elif text[start].isalpha():
-            while end < len(text) and text[end].isalpha():
-                end += 1
+        end = word_end(text, start)
         if text[start] != " ":
             words.append(text[start:end])
         start = end

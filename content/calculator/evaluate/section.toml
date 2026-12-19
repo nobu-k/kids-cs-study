@@ -3,6 +3,6 @@ summary = "An expression is a tree, and recursion gets the result."
 show_baseline = true
 hints = [
     "There is one case for each kind of node. In Python, ask with `isinstance(expression, Number)`. In Rust, use `match`.",
-    "For an operation, call `evaluate` for the left side and for the right side. Then look at the operator and combine the two values.",
+    "For an operation, call `evaluate` for the left side and for the right side. Then give both values and the operator to `calculate`.",
 ]
 animation = "evaluate"

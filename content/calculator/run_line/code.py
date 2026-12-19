@@ -6,10 +6,7 @@ def run_line(line, variables):
     if len(words) > 1 and words[1] == "=":
         name = words[0]
         words = words[2:]
-    expression = parse_sum(words)
-    if words:
-        raise ValueError(f"{words[0]} is not expected here")
-    value = evaluate(expression, variables)
+    value = evaluate(parse_all(words), variables)
     if name is not None:
         variables[name] = value
     return value

@@ -1,6 +1,6 @@
 title = "parse_sum: the whole expression"
 summary = "Why multiplication comes before addition."
-needs = ["parse_factor", "parse_product"]
+needs = ["parse_value", "parse_factor", "parse_product"]
 show_baseline = true
 hints = [
     "It works like `parse_product`, with two differences: the operators are `+` and `-`, and the parts are products instead of factors.",
