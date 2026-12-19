@@ -1,0 +1,7 @@
+title = "unknown_words: which words are wrong?"
+summary = "The first half of a spell checker is a simple question to a set."
+show_baseline = true
+hints = [
+    "Go through `words_of(text)` and collect the words that are not in the dictionary.",
+    "To report each word only once, check whether it is in your result already before you add it.",
+]

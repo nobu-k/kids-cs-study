@@ -32,6 +32,7 @@ course(
         "//content/lru_cache",
         "//content/huffman",
         "//content/calculator",
+        "//content/spell_checker",
     ],
     visibility = ["//visibility:public"],
 )
