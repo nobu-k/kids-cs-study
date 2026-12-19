@@ -1,0 +1,4 @@
+title = "Query planner"
+summary = "The same question can take a second or a day. Find the fast way."
+part = "Databases"
+after = ["database", "sorting"]

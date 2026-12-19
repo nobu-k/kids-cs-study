@@ -1,0 +1,7 @@
+title = "sorted_runs: sort more than fits"
+summary = "First step: many small sorted pieces."
+hints = [
+    "Take `room` numbers at a time: the positions 0, `room`, 2 · `room`, and so on.",
+    "Sort each piece on its own. The last one can be shorter.",
+]
+animation = "query_planner/sorted_runs"

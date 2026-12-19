@@ -1,0 +1,16 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "query_planner",
+    # Students work on the sections in this order. Change it freely: the code that
+    # a section builds on is provided even if its own section comes later.
+    sections = [
+        "merge_join",
+        "sorted_runs",
+        "merge_runs",
+        "scan_or_index",
+        "estimate_rows",
+        "join_size",
+        "best_order",
+    ],
+)

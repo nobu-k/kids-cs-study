@@ -1,0 +1,7 @@
+title = "join_size: how large will it be?"
+summary = "One division tells how many rows a join returns."
+hints = [
+    "Each row of the left table meets all rows of the right one: `left · right` pairs.",
+    "Only one of `max(left_values, right_values)` pairs has equal keys.",
+]
+animation = "query_planner/join_size"

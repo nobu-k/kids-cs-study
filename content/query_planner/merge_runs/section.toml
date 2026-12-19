@@ -1,0 +1,7 @@
+title = "merge_runs: all runs at the same time"
+summary = "Second step: always take the smallest front."
+hints = [
+    "`fronts` has the next position of each run. Look at the number there for each run that is not finished.",
+    "Choose the run with the smallest number, append this number, and move its position on.",
+]
+animation = "query_planner/merge_runs"

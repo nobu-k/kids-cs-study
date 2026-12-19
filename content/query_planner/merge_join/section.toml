@@ -1,0 +1,7 @@
+title = "merge_join: two sorted tables"
+summary = "A join that needs no memory."
+hints = [
+    "If both keys are equal, the rows belong together. Add the pair of positions, and move on in `orders`: the next order can be from the same customer.",
+    "Otherwise, move on in the table with the smaller key.",
+]
+animation = "query_planner/merge_join"

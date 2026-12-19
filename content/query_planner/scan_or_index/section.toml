@@ -1,0 +1,16 @@
+title = "scan_or_index: when an index is slower"
+summary = "Jumping around has its price."
+hints = [
+    "With the index, each matching row costs one page. Without it, all `pages` are read.",
+    "Choose the index only if it reads fewer pages.",
+]
+animation = "query_planner/scan_or_index"
+
+[[questions]]
+question = "A column contains only \"yes\" and \"no\", each in half of the rows. Is an index for it useful?"
+choices = [
+    "Hardly: half of the table has to be read anyway",
+    "Yes, because there are only two values",
+    "Yes, an index is always useful",
+]
+explanation = "With 100 rows on a page, nearly every page has both values. Reading all pages in order is faster."

@@ -1,0 +1,7 @@
+title = "estimate_rows: guess with a histogram"
+summary = "How many books are from the years 1850 to 1900?"
+hints = [
+    "For each bucket, calculate how much of it lies in the range: from `max(low, start)` to `min(high, start + width)`.",
+    "If this part is positive, the bucket adds `count · part / width`.",
+]
+animation = "query_planner/estimate_rows"

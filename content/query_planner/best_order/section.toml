@@ -1,0 +1,7 @@
+title = "best_order: which tables first?"
+summary = "Try all orders, and take the cheapest."
+hints = [
+    "`permutations(range(len(sizes)))` in Python and the provided `orders(n)` in Rust return all orders.",
+    "Compare them by their cost: `min(…, key=…)` or `.min_by_key(…)`. The cost is calculated by `order_cost`.",
+]
+animation = "query_planner/best_order"
