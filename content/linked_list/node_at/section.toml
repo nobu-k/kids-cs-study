@@ -1,0 +1,6 @@
+title = "node_at: walk to a position"
+summary = "One walk for all methods that change the middle of a list."
+hints = [
+    "Python: begin at the head. As long as there is a node and `position` is greater than 0, go to the next node and make `position` smaller by 1.",
+    "Rust: begin with `&mut self.head`. Repeat `position` times: get the node from the link with `as_mut()`, and continue with the link `&mut node.next`.",
+]

@@ -11,12 +11,11 @@ position                 0        1        2        3
 
 Write `insert`. The position may be equal to the length: then the new element goes to the end.
 
-Python: find the node *before* the position. The link from this node changes. At position 0 there is
+Python: `_node_at` finds the node *before* the position. The link from this node changes. At position 0 there is
 no such node, and the head changes instead.
 
-Rust: walk with a reference to the link again, as in `push_back`. Then position 0 is not special. At
-the right link, `take()` gives you the rest of the list, which belongs behind the new node.
-`link.as_mut()` gets you from a link to its node.
+Rust: `link_at` returns the link that has to change. Position 0 is not special. `take()` gives you the rest of
+the list, which belongs behind the new node.
 
 Take care not to lose the rest of the list: if you change the link first, nothing points to the
 following nodes anymore.

@@ -10,7 +10,8 @@ remove(1)      head -> [ 7 ] ----------> [ 9 ] -> None      returns 2
 ### Your task
 
 Write `remove`. It also returns the element. It is closely related to `insert`: in Python you need
-the node before the position, and in Rust the link to the node.
+the node before the position, and in Rust the link to the node. In Python, position 0 is done already: that is
+`pop_front`.
 
 Is there a node at the position at all? When you are at the node before it, its `next` may be
 `None`.

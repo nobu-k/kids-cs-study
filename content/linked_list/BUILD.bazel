@@ -10,6 +10,7 @@ topic(
         "len",
         "get",
         "push_back",
+        "node_at",
         "insert",
         "remove",
         "reverse",
