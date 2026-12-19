@@ -1,0 +1,6 @@
+title = "find_node: follow the letters"
+summary = "Where do you get with certain letters?"
+hints = [
+    "This is like `insert`, with one difference: if a child does not exist, do not create it, but stop and return `None`.",
+    "In Python, `node.children.get(letter)` returns `None` if there is no such child. In Rust, `node.children.get(&letter)?` leaves the function with `None` in this case.",
+]
