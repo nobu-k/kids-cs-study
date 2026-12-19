@@ -1,4 +1,8 @@
 title = "reverse: turn the order around"
 summary = "Walking towards the middle from both ends."
 needs = ["push", "swap"]
+hints = [
+    "In a vector with 5 elements, 0 trades places with 4, and 1 with 3. How do you calculate the partner of i?",
+    "The partner of i is `length - 1 - i`. Only go through the first half of the positions: `length // 2` in Python, `length / 2` in Rust.",
+]
 animation = "vector-reverse"

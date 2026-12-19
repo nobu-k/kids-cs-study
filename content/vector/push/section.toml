@@ -2,4 +2,9 @@ title = "push: add an element at the end"
 summary = "What a vector is made of, and how to append to it."
 needs = ["grow"]
 show_baseline = true
+hints = [
+    "The elements fill the first slots. So if there are 3 elements, in which slot does the next one go?",
+    "The new element goes into the slot number `length`. Then the length grows by 1.",
+    "Before you store anything, check whether the buffer is full: the length is equal to the number of slots, `len(self._buffer)` in Python and `self.buffer.len()` in Rust.",
+]
 animation = "vector-push"

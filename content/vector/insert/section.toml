@@ -1,4 +1,9 @@
 title = "insert: add an element at any position"
 summary = "Shifting elements to the right to make a gap."
 needs = ["push", "grow"]
+hints = [
+    "The last element has to move first, then the one before it, and so on. Which loop counts down from `length` to `index + 1`?",
+    "In each round, slot i gets the element of slot i - 1. When the loop is finished, slot `index` is free for the new element.",
+    "Counting down: `range(self._length, index, -1)` in Python, `(index..self.length).rev()` in Rust. In Rust, `take()` moves an element out of its slot.",
+]
 animation = "vector-insert"

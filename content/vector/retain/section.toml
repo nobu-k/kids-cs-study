@@ -1,4 +1,9 @@
 title = "retain: keep the elements that match"
 summary = "Removing many elements in a single pass."
 needs = ["push", "swap", "truncate"]
+hints = [
+    "You need two positions: `i` looks at every element, and `kept` is the next place for an element to keep. When does each of them grow?",
+    "If the element at i is to be kept, swap it to the position `kept` and increase `kept`. Otherwise do nothing.",
+    "At the end, the first `kept` elements are the result. Cut off the others with `truncate`.",
+]
 animation = "vector-retain"

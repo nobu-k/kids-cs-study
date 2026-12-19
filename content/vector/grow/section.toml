@@ -1,4 +1,8 @@
 title = "grow: make room for more elements"
 summary = "Moving to a larger buffer, and why its size doubles."
 needs = ["push"]
+hints = [
+    "Create the larger buffer in a local variable. Keep using the old one until all elements have been moved.",
+    "Each element goes to the same position in the new buffer. After the loop, make the new buffer the buffer of the vector.",
+]
 animation = "vector-grow"

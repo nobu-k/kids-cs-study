@@ -1,4 +1,8 @@
 title = "pop: remove the last element"
 summary = "The counterpart of push."
 needs = ["push"]
+hints = [
+    "First handle the empty vector. After that you can be sure that there is a last element.",
+    "The slots are counted from 0, so the last element is in the slot `length - 1`. Decrease the length first, then the length itself is this number.",
+]
 animation = "vector-pop"

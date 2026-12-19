@@ -1,4 +1,9 @@
 title = "remove: erase the element at a position"
 summary = "Shifting elements to the left to close a gap."
 needs = ["push"]
+hints = [
+    "Put the removed element aside first, because its slot is overwritten.",
+    "Now the leftmost element after the gap moves first. Slot i gets the element of slot i + 1. Where must the loop stop, so that i + 1 is still an element?",
+    "After the loop, decrease the length, and empty the slot behind the last element.",
+]
 animation = "vector-remove"

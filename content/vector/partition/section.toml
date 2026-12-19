@@ -1,4 +1,9 @@
 title = "partition: split around a pivot"
 summary = "The step that quicksort is made of."
 needs = ["push", "swap"]
+hints = [
+    "`boundary` is the place for the next smaller element. It begins at `low`.",
+    "Go through the positions from `low` to just before the pivot. If an element is smaller than the pivot, swap it with the one at `boundary`, and increase `boundary`.",
+    "At the end, everything before `boundary` is smaller. Swap the pivot to this place and return it.",
+]
 animation = "partition"

@@ -1,3 +1,6 @@
 title = "swap: exchange two elements"
 summary = "A building block for reordering elements."
 needs = ["push"]
+hints = [
+    "Use three steps: put the first element into a variable, copy the second one to the place of the first one, and store the variable in the place of the second one.",
+]

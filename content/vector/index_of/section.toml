@@ -1,4 +1,8 @@
 title = "index_of: find an element"
 summary = "Looking at one element after the other: linear search."
 needs = ["push"]
+hints = [
+    "Go through the positions from 0 to the last one. Return the position at once when the element there is equal to the value.",
+    "If the loop ends without having returned anything, the value is not there. A frequent mistake is to return None inside the loop, after the first element that is different.",
+]
 animation = "vector-index-of"

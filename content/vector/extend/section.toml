@@ -1,3 +1,6 @@
 title = "extend: add many elements at the end"
 summary = "Building a new method out of an existing one."
 needs = ["push"]
+hints = [
+    "Go through the values. Which method adds one of them at the end?",
+]

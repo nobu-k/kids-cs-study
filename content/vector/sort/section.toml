@@ -1,4 +1,8 @@
 title = "sort: quicksort"
 summary = "Sorting a long vector by splitting it again and again."
 needs = ["push", "partition"]
+hints = [
+    "A part with 0 or 1 elements is sorted already. How many elements does the part from `low` to `high` have?",
+    "Call `partition`. It returns the final place of the pivot. The left side goes from `low` to this place, and the right side begins one after it.",
+]
 animation = "quicksort"

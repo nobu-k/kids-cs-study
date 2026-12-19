@@ -1,4 +1,8 @@
 title = "dedup: drop repeated neighbors"
 summary = "Comparing each element with the last one that was kept."
 needs = ["push", "swap", "truncate"]
+hints = [
+    "Take your solution of `retain` and replace the question `keep(...)` by another condition.",
+    "The last element that was kept is at `kept - 1`. If `kept` is 0, there is none, and the element is always kept. Check this first.",
+]
 animation = "vector-dedup"

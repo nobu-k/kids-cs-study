@@ -1,3 +1,7 @@
 title = "truncate: keep only the first elements"
 summary = "Shortening the vector to a given length."
 needs = ["push"]
+hints = [
+    "The vector knows how to drop a single element at the end: decrease the length and empty this slot. Repeat this.",
+    "Use a loop that runs while the vector is longer than `length`. If it is short enough already, the loop does not run at all.",
+]

@@ -1,4 +1,8 @@
 title = "swap_remove: erase without shifting"
 summary = "Giving up the order of the elements for speed."
 needs = ["push"]
+hints = [
+    "Three things happen: put the element aside, move the last one into its slot, and empty the last slot.",
+    "If the removed element is the last one, it moves into its own slot. Empty the last slot **after** that, then it works without a special case.",
+]
 animation = "vector-swap-remove"
