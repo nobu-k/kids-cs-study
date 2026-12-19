@@ -1,0 +1,27 @@
+title = "largest_size: buy a faster computer?"
+summary = "What a computer that is 1,000 times faster can do for you."
+hints = [
+    "Try the sizes 1, 2, 3, and so on. When do you stop?",
+    "As long as the **next** size is still within the limit, go to it.",
+    "Begin with `n = 0`. While `steps_for(n + 1) <= limit`, add 1 to n. Then return n.",
+]
+
+[[questions]]
+question = "A program with O(2ⁿ) can handle n = 30 within a minute. You buy a computer that is 1,000 times faster. What can it handle within a minute now?"
+choices = [
+    "About n = 40",
+    "About n = 30,000",
+    "About n = 300",
+    "About n = 60",
+]
+explanation = "Ten more elements make 2¹⁰ = 1024 times as much work. That uses up the new computer completely."
+
+[[questions]]
+question = "And with a program that takes O(n)?"
+choices = [
+    "1,000 times as much data",
+    "10 elements more",
+    "Twice as much data",
+    "32 times as much data",
+]
+explanation = "For O(n), a faster computer really helps. The better the algorithm, the more you gain from better hardware."

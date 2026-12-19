@@ -1,0 +1,27 @@
+title = "visited_both: a loop that you cannot see"
+summary = "Fast for a thousand, hopeless for a million."
+hints = [
+    "How does a list find out whether it contains something? It has no choice but to look at its elements, one after the other.",
+    "There is a data structure that answers \"is it in there?\" at once, no matter how much it contains: a hash set.",
+    "Before the loop, put all numbers of the second list into a set: `set(second)` in Python, `second.iter().collect::<HashSet<_>>()` in Rust. Then ask the set instead of the list.",
+]
+
+[[questions]]
+question = "A program runs fast with 1,000 test records. In production, there are a million. It has O(n²). What happens?"
+choices = [
+    "It takes a million times as long",
+    "It takes a thousand times as long",
+    "It takes twice as long",
+    "It takes the same time, because computers are fast",
+]
+explanation = "1,000 times as many records mean 1,000 · 1,000 times as many steps. A millisecond becomes 17 minutes."
+
+[[questions]]
+question = "Which line hides a loop, if `names` is a list?"
+choices = [
+    "`if name in names`",
+    "`if name == names[0]`",
+    "`names.append(name)`",
+    "`count = len(names)`",
+]
+explanation = "The list has to be searched from the beginning. Inside of another loop, that makes O(n²)."

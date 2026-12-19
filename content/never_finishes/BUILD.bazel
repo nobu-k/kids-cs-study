@@ -1,0 +1,16 @@
+load("//content:topic.bzl", "topic")
+
+# In most sections, students start with a correct program that never finishes for the
+# last input of its tests.
+topic(
+    name = "never_finishes",
+    # Students work on the sections in this order.
+    sections = [
+        "visited_both",
+        "largest_tile",
+        "can_split",
+        "largest_size",
+        "short_tour",
+        "safe_length",
+    ],
+)

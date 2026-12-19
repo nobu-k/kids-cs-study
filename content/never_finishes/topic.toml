@@ -1,0 +1,5 @@
+title = "Will it ever finish?"
+summary = "Programs that are correct, but would run for thousands of years. Watch them, and save them."
+part = "Algorithms"
+after = ["cost", "recursion", "hash_map"]
+independent = true

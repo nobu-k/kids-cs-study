@@ -1,0 +1,29 @@
+title = "can_split: each thing doubles the work"
+summary = "Trying all choices, and a better question."
+animation = "never-finishes-can-split"
+hints = [
+    "There are many choices, but how many different **sums** can they have? If all values together are 100, there are only 101 possible sums.",
+    "Do not collect the choices, only the sums. With the first thing, you can reach 0 or its value. What can you reach after the next thing?",
+    "Begin with a set that contains only 0. For each value, add to the set every sum in it plus this value. At the end, look whether half of the total is in the set.",
+    "In Python: `reachable |= {amount + value for amount in reachable}`. In Rust, first collect the new sums into a `Vec<u64>`, and then `reachable.extend(more)`.",
+]
+
+[[questions]]
+question = "20 things can be divided into two groups in about a million ways, which takes 1 second to try. How long does it take for 40 things?"
+choices = [
+    "About 12 days",
+    "About 2 seconds",
+    "About 20 seconds",
+    "About 20 minutes",
+]
+explanation = "20 more things double the work 20 times, so it is a million times as much: a million seconds."
+
+[[questions]]
+question = "Trying all choices of n things takes O(2ⁿ). But often, many choices lead to the same situation. How can a program use that?"
+choices = [
+    "Remember each situation, and go on from it only once",
+    "Sort the things by their value first",
+    "Try the choices in a random order",
+    "Use several computers at the same time",
+]
+explanation = "The number of different situations is often small. This is the idea of dynamic programming."

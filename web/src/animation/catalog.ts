@@ -4,6 +4,7 @@ import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
 import { calculatorAnimations } from "./calculator.js";
 import { costAnimations } from "./cost.js";
+import { neverFinishesAnimations } from "./never_finishes.js";
 import { dynamicProgrammingAnimations } from "./dynamic_programming.js";
 import { graphAnimations } from "./graph.js";
 import { graphSearchAnimations } from "./graph_search.js";
@@ -27,6 +28,7 @@ import { vectorAnimations } from "./vector.js";
 
 export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...costAnimations,
+  ...neverFinishesAnimations,
   ...vectorAnimations,
   ...sortingAnimations,
   ...arrayTechniqueAnimations,

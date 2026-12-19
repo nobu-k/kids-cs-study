@@ -1,0 +1,19 @@
+title = "largest_tile: one more digit"
+summary = "A short loop, and a number that is too large for it."
+animation = "never-finishes-largest-tile"
+hints = [
+    "Put squares with the side `height` into the rectangle until no more fit. What is the size of the rest?",
+    "Every tile that fits into both sides also fits into the rest, because the rest is the width minus some whole heights. So go on with `height` and the rest: the same question with smaller numbers.",
+    "As long as `height` is not 0: the new width is the height, and the new height is `width % height`. At the end, the width is the answer.",
+    "In Python: `width, height = height, width % height`. In Rust: `(width, height) = (height, width % height)`, and the parameters need `mut`.",
+]
+
+[[questions]]
+question = "A loop tries all numbers from n down to 1. What happens to the time if n gets **one more digit**?"
+choices = [
+    "It takes 10 times as long",
+    "It takes one step more",
+    "It takes twice as long",
+    "It stays the same",
+]
+explanation = "A number with one more digit is 10 times as large. So the time grows exponentially with the number of digits, although the loop looks simple."

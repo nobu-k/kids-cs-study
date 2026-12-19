@@ -1,0 +1,19 @@
+title = "short_tour: when nobody knows a fast way"
+summary = "Give up the best answer, and get a good one at once."
+animation = "never-finishes-short-tour"
+hints = [
+    "Imagine that you stand at the first place, without a plan. Where would you go next? And from there?",
+    "Always go to the **nearest** place that you have not visited yet. Stop when none is left. The way back does not have to be in the list.",
+    "Begin with `order = [0]`, and keep the places that are left. As long as there are some, find the one with the smallest `distance` to the last place in `order`, append it, and remove it from those that are left.",
+    "In Python, `min(left, key=lambda i: distance(places[order[-1]], places[i]))` finds the nearest one. In Rust, compare the distances with `total_cmp`.",
+]
+
+[[questions]]
+question = "For some problems, nobody knows an algorithm that always finds the best answer and is fast. What do good programs do?"
+choices = [
+    "Find an answer quickly that is good, but not always the best",
+    "Try all possibilities on a very large computer",
+    "Return an error message for every large input",
+    "Wait until somebody finds a fast algorithm",
+]
+explanation = "Navigation systems, delivery services and factories do this every day. A tour that is 10 % too long is much better than no tour."

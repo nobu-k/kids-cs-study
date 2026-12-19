@@ -19,6 +19,7 @@ course(
         "//content/search_tree",
         "//content/balanced_tree",
         "//content/trie",
+        "//content/never_finishes",
         "//content/sorting",
         "//content/array_techniques",
         "//content/graph",

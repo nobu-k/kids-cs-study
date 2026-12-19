@@ -1,0 +1,27 @@
+title = "safe_length: when it should never finish"
+summary = "Exponential growth protects your password."
+hints = [
+    "With one symbol, there are `symbols` possible passwords. How many are there with one symbol more?",
+    "Calculate how many guesses the attacker can make in all the years. Then make the password longer until there are at least as many passwords.",
+    "A year has 365 · 24 · 60 · 60 seconds. Begin with `length = 1` and `passwords = symbols`. While `passwords < guesses`, add 1 to the length, and multiply `passwords` by `symbols`.",
+]
+
+[[questions]]
+question = "A password of small letters gets **one letter longer**. How much longer does it take to try them all?"
+choices = [
+    "26 times as long",
+    "Twice as long",
+    "One guess longer",
+    "1/8 longer",
+]
+explanation = "Each old password can be continued with 26 different letters."
+
+[[questions]]
+question = "Encryption is safe although everybody knows the algorithm. Why?"
+choices = [
+    "Finding the key would mean trying an exponential number of keys",
+    "Attackers do not have computers that are fast enough yet",
+    "The algorithm is so complicated that nobody understands it",
+    "The key is stored at a place that nobody knows",
+]
+explanation = "With a key of 128 bits, there are 2¹²⁸ possibilities. Each additional bit doubles the work for the attacker, and costs you nearly nothing."
