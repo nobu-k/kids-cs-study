@@ -11,11 +11,13 @@ import { detectEnvironment, saveToken, type Environment } from "./api.js";
 import { ChartView } from "./chart.js";
 import { create } from "./dom.js";
 import { HelpView } from "./help.js";
+import { HomeView } from "./home.js";
 import { loadTopics, starterCode, type Section, type Segment, type Topic } from "./lessons.js";
 import { MeasurementSink } from "./measurements.js";
-import { Navigation, placesOf, progress, type Place } from "./navigation.js";
+import { linkTo, Navigation, placesOf, type Place } from "./navigation.js";
 import { OutputView } from "./output.js";
 import { ProgramView } from "./program_view.js";
+import { progress } from "./progress.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
 import type { OutputSink, RunResult, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
@@ -34,7 +36,12 @@ interface Elements {
   mode: HTMLElement;
   progress: HTMLElement;
   notice: HTMLElement;
-  lessonList: HTMLElement;
+  menu: HTMLButtonElement;
+  sidebar: HTMLElement;
+  home: HTMLElement;
+  lesson: HTMLElement;
+  neighbors: HTMLElement;
+  place: HTMLElement;
   title: HTMLElement;
   description: HTMLElement;
   animation: HTMLElement;
@@ -66,7 +73,12 @@ function getElements(): Elements {
     mode: byId("mode"),
     progress: byId("progress"),
     notice: byId("notice"),
-    lessonList: byId("lesson-list"),
+    menu: byId<HTMLButtonElement>("menu"),
+    sidebar: byId("sidebar"),
+    home: byId("home"),
+    lesson: byId("lesson"),
+    neighbors: byId("neighbors"),
+    place: byId("lesson-place"),
     title: byId("lesson-title"),
     description: byId("lesson-description"),
     animation: byId("animation"),
@@ -102,6 +114,7 @@ class App {
   private readonly ui: Elements;
   private readonly places: Place[];
   private readonly navigation: Navigation;
+  private readonly home: HomeView;
   private readonly runners = new Map<string, Runner>();
   private readonly output: OutputView;
   private readonly program: ProgramView;
@@ -110,6 +123,8 @@ class App {
   private readonly chart: ChartView;
   private place: Place;
   private language = "";
+  /** The code that was discarded by the last reset. */
+  private discarded: string | null = null;
   private running: Runner | null = null;
   /** Status line text describing the Python runtime (loading / ready / failed). */
   private pythonStatus = "";
@@ -119,13 +134,17 @@ class App {
   constructor(ui: Elements, topics: Topic[], environment: Environment) {
     this.ui = ui;
     this.places = placesOf(topics);
-    this.navigation = new Navigation(ui.lessonList, ui.progress, this.places);
+    this.navigation = new Navigation(ui.sidebar, this.places);
+    this.home = new HomeView(ui.home, this.places, () => this.showHome());
     this.animation = new AnimationPlayer(ui.animation);
     this.help = new HelpView(ui.help);
     this.chart = new ChartView(ui.chart);
     this.output = new OutputView(ui.output, (line) => this.program.showLine(line));
     this.program = new ProgramView(ui.program, {
-      onEdit: () => storage.set(this.codeKey(), this.program.exercise),
+      onEdit: () => {
+        storage.set(this.codeKey(), this.program.exercise);
+        this.forgetDiscarded();
+      },
       onRun: () => void this.run(),
     });
     this.place = this.places[0] as Place;
@@ -145,7 +164,7 @@ class App {
 
     this.renderEnvironment(environment);
     this.bindEvents();
-    this.showSection(this.placeFromHash() ?? this.place);
+    this.showPlace();
   }
 
   private renderEnvironment(environment: Environment): void {
@@ -198,12 +217,11 @@ class App {
 
   private bindEvents(): void {
     window.addEventListener("hashchange", () => {
-      const place = this.placeFromHash();
-      if (place !== undefined && place !== this.place) {
-        this.showSection(place);
-        window.scrollTo(0, 0);
-      }
+      this.showPlace();
+      this.openMenu(false);
+      window.scrollTo(0, 0);
     });
+    this.ui.menu.addEventListener("click", () => this.openMenu(!this.ui.sidebar.classList.contains("open")));
     this.ui.language.addEventListener("change", () => {
       storage.set("language", this.ui.language.value);
       this.selectLanguage(this.ui.language.value);
@@ -218,17 +236,65 @@ class App {
     this.ui.reset.addEventListener("click", () => this.resetCode());
   }
 
-  private placeFromHash(): Place | undefined {
-    const path = new URLSearchParams(location.hash.slice(1)).get("section");
+  /** Shows or hides the list of sections. In wide windows it is always visible. */
+  private openMenu(open: boolean): void {
+    this.ui.sidebar.classList.toggle("open", open);
+    this.ui.menu.setAttribute("aria-expanded", String(open));
+  }
+
+  private placeAt(path: string | null): Place | undefined {
     return this.places.find((place) => place.path === path);
+  }
+
+  /** Shows the section that the URL names, or the start page. */
+  private showPlace(): void {
+    const place = this.placeAt(new URLSearchParams(location.hash.slice(1)).get("section"));
+    this.ui.home.hidden = place !== undefined;
+    this.ui.lesson.hidden = place === undefined;
+    if (place === undefined) {
+      this.showHome();
+    } else {
+      this.showSection(place);
+    }
+  }
+
+  private showHome(): void {
+    this.running?.stop();
+    document.title = "cs-study";
+    this.language = this.languageFor(this.places[0] as Place);
+    this.navigation.select(null);
+    this.showProgress();
+    this.home.show(this.language, this.placeAt(storage.get("last")));
+  }
+
+  /** The language the student prefers, if the section has it. */
+  private languageFor(place: Place): string {
+    const languages = this.languagesOf(place.section);
+    const preferred = storage.get("language");
+    if (preferred !== null && languages.includes(preferred)) {
+      return preferred;
+    }
+    return languages.find((id) => this.runners.has(id)) ?? languages[0] ?? "";
+  }
+
+  private showProgress(): void {
+    this.navigation.update(this.language);
+    const counts = LANGUAGE_NAMES.map(([id, name]) => {
+      const solved = this.places.filter((place) => progress.isSolved(place.path, id)).length;
+      return { id, text: solved + " of " + this.places.length + " sections solved in " + name, solved };
+    });
+    const shown = counts.filter(({ id, solved }) => id === this.language || solved > 0);
+    this.ui.progress.textContent = shown.map(({ text }, index) => (index === 0 ? text : text.replace(/ of.* in/, " in"))).join(", ");
   }
 
   private showSection(place: Place): void {
     this.running?.stop();
     this.place = place;
+    storage.set("last", place.path);
     const section = place.section;
     document.title = section.title + " - " + place.topic.title + " - cs-study";
     this.ui.title.textContent = section.title;
+    this.showSurroundings(place);
     // Trusted HTML: rendered from the section's Markdown at build time.
     this.ui.description.innerHTML = section.descriptionHtml;
     this.navigation.select(place.path);
@@ -243,13 +309,37 @@ class App {
         return option;
       }),
     );
-    const preferred = storage.get("language");
-    const runnable = languages.filter((id) => this.runners.has(id));
-    const language =
-      preferred !== null && languages.includes(preferred) ? preferred : (runnable[0] ?? languages[0] ?? "");
     this.ui.stdin.value = "";
     this.help.show(section.hintsHtml);
-    this.selectLanguage(language);
+    this.selectLanguage(this.languageFor(place));
+  }
+
+  /** Shows where in the course the section is, and the way to the sections next to it. */
+  private showSurroundings(place: Place): void {
+    const { topic } = place;
+    const number = topic.sections.indexOf(place.section) + 1;
+    this.ui.place.textContent =
+      topic.part + " › " + topic.title + " › Section " + number + " of " + topic.sections.length;
+    if (number === 1 && topic.after.length > 0) {
+      this.ui.place.append(create("br"), "Builds on ");
+      topic.after.forEach((id, index) => {
+        const first = this.places.find((other) => other.topic.id === id);
+        this.ui.place.append(index === 0 ? "" : ", ", first === undefined ? id : linkTo(first, first.topic.title));
+      });
+    }
+
+    const index = this.places.indexOf(place);
+    const neighbor = (other: Place | undefined, before: string, after: string): Node => {
+      if (other === undefined) {
+        return create("span");
+      }
+      const name = (other.topic === topic ? "" : other.topic.title + ", ") + other.section.title;
+      return linkTo(other, before + name + after);
+    };
+    this.ui.neighbors.replaceChildren(
+      neighbor(this.places[index - 1], "← ", ""),
+      neighbor(this.places[index + 1], "", " →"),
+    );
   }
 
   private languagesOf(section: Section): string[] {
@@ -277,6 +367,8 @@ class App {
     this.program.show(program, code, id, "Your " + languageName(id) + " code");
     this.help.setAnswer(this.place.section.answer[id], id);
     this.clearResults();
+    this.forgetDiscarded();
+    this.showProgress();
     this.showingResult = false;
 
     const runner = this.runners.get(id);
@@ -303,10 +395,28 @@ class App {
     return "code." + this.place.path + "." + this.language;
   }
 
+  /** Puts the original code back. Pressing the button a second time undoes this. */
   private resetCode(): void {
+    const code = this.discarded;
+    if (code !== null) {
+      this.program.exercise = code;
+      storage.set(this.codeKey(), code);
+      this.forgetDiscarded();
+      return;
+    }
+    const starter = starterCode(this.currentProgram());
+    if (this.program.exercise !== starter) {
+      this.discarded = this.program.exercise;
+      this.ui.reset.textContent = "Undo reset";
+    }
     storage.remove(this.codeKey());
-    this.program.exercise = starterCode(this.currentProgram());
+    this.program.exercise = starter;
     this.clearResults();
+  }
+
+  private forgetDiscarded(): void {
+    this.discarded = null;
+    this.ui.reset.textContent = "Reset code";
   }
 
   private clearResults(): void {
@@ -321,7 +431,7 @@ class App {
     const { place, language } = this;
     if (await this.execute(this.program.source, this.output)) {
       progress.markSolved(place.path, language);
-      this.navigation.update();
+      this.showProgress();
       this.showSolved(place);
     }
   }
@@ -392,9 +502,8 @@ class App {
     const message = create("span", "", isExercise ? "✓ Solved!" : "✓ Done!");
     this.ui.solved.replaceChildren(message);
     if (next !== undefined) {
-      const link = create("a", "", "Next: " + (next.topic === place.topic ? "" : next.topic.title + ", ") + next.section.title);
-      link.href = "#section=" + next.path;
-      this.ui.solved.append(" ", link);
+      const name = (next.topic === place.topic ? "" : next.topic.title + ", ") + next.section.title;
+      this.ui.solved.append(" ", linkTo(next, "Next: " + name));
     } else {
       this.ui.solved.append(" That was the last section.");
     }

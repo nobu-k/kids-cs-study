@@ -1,7 +1,7 @@
 /** The list of all sections, with marks for those that the student has solved. */
 import { create } from "./dom.js";
 import type { Section, Topic } from "./lessons.js";
-import { storage } from "./storage.js";
+import { progress } from "./progress.js";
 
 /** A section together with the topic it belongs to. */
 export interface Place {
@@ -17,98 +17,155 @@ export function placesOf(topics: Topic[]): Place[] {
   );
 }
 
-/** Remembers in which sections the student's code has passed the tests. */
-export const progress = {
-  isSolved(path: string): boolean {
-    return storage.get("solved." + path) !== null;
-  },
-  /** Adds `language` to the languages in which the section is solved. */
-  markSolved(path: string, language: string): void {
-    const known = storage.get("solved." + path);
-    const languages = new Set(known === null ? [] : known.split(","));
-    languages.add(language);
-    storage.set("solved." + path, [...languages].join(","));
-  },
-};
+/** A link to a section. */
+export function linkTo(place: Place, text: string): HTMLAnchorElement {
+  const link = create("a", "", text);
+  link.href = "#section=" + place.path;
+  return link;
+}
+
+/** The topics of each part of the course, in order. */
+export function partsOf(topics: Topic[]): Map<string, Topic[]> {
+  const parts = new Map<string, Topic[]>();
+  for (const topic of topics) {
+    parts.set(topic.part, [...(parts.get(topic.part) ?? []), topic]);
+  }
+  return parts;
+}
+
+interface Entry {
+  place: Place;
+  link: HTMLAnchorElement;
+  item: HTMLElement;
+  /** What the search looks at. */
+  text: string;
+}
+
+interface Group {
+  topic: Topic;
+  details: HTMLDetailsElement;
+  count: HTMLElement;
+  entries: Entry[];
+  /** Whether the group was unfolded before the search. */
+  wasOpen: boolean;
+}
 
 export class Navigation {
-  private readonly places: Place[];
-  private readonly total: HTMLElement;
-  private readonly links = new Map<string, HTMLAnchorElement>();
-  private readonly counts = new Map<Topic, HTMLElement>();
+  private readonly root: HTMLElement;
+  private readonly groups: Group[];
+  private readonly parts: { element: HTMLElement; groups: Group[] }[] = [];
+  private readonly search = create("input");
+  private readonly nothing = create("p", "nothing", "No section fits.");
+  private isSearching = false;
 
-  /** Fills `root` with the list, and `total` with the progress in the whole course. */
-  constructor(root: HTMLElement, total: HTMLElement, places: Place[]) {
-    this.places = places;
-    this.total = total;
+  /** Fills `root` with the list. */
+  constructor(root: HTMLElement, places: Place[]) {
+    this.root = root;
     const topics = [...new Set(places.map((place) => place.topic))];
-    const parts = [...new Set(topics.map((topic) => topic.part))];
-    root.replaceChildren(
-      ...parts.map((part) => {
-        const element = create("section", "part");
-        element.append(create("h3", "", part));
-        element.append(...topics.filter((topic) => topic.part === part).map((topic) => this.topicElement(topic)));
-        return element;
-      }),
+    this.groups = topics.map((topic) =>
+      createGroup(
+        topic,
+        places.filter((place) => place.topic === topic),
+      ),
     );
-    this.update();
+    for (const [part, partTopics] of partsOf(topics)) {
+      const element = create("section", "part");
+      const groups = this.groups.filter((group) => partTopics.includes(group.topic));
+      element.append(create("h3", "", part), ...groups.map((group) => group.details));
+      this.parts.push({ element, groups });
+    }
+
+    this.search.type = "search";
+    this.search.placeholder = "Search";
+    this.search.autocomplete = "off";
+    this.search.setAttribute("aria-label", "Search the sections");
+    this.search.addEventListener("input", () => this.filter(this.search.value));
+    this.nothing.hidden = true;
+    root.replaceChildren(this.search, this.nothing, ...this.parts.map((part) => part.element));
   }
 
-  private topicElement(topic: Topic): HTMLElement {
-    const title = create("span", "", topic.title);
-    const count = create("span", "count");
-    this.counts.set(topic, count);
-    const heading = create("summary");
-    heading.title = topic.summary;
-    heading.append(title, count);
-    const list = create("ol");
-    const places = this.places.filter((place) => place.topic === topic);
-    list.append(
-      ...places.map(({ section, path }, index) => {
-        const link = create("a", "", index + 1 + ". " + section.title);
-        link.href = "#section=" + path;
-        link.title = section.summary;
-        this.links.set(path, link);
-        const item = create("li");
-        item.append(link);
-        return item;
-      }),
-    );
-    const details = create("details");
-    details.append(heading, list);
-    return details;
+  /** Shows only the sections that contain all words of `text`. */
+  private filter(text: string): void {
+    const words = text.toLowerCase().split(/\s+/).filter((word) => word !== "");
+    const isSearching = words.length > 0;
+    for (const group of this.groups) {
+      if (isSearching && !this.isSearching) {
+        group.wasOpen = group.details.open;
+      }
+      for (const entry of group.entries) {
+        entry.item.hidden = !words.every((word) => entry.text.includes(word));
+      }
+      const isEmpty = group.entries.every((entry) => entry.item.hidden);
+      group.details.hidden = isEmpty;
+      group.details.open = isSearching ? !isEmpty : group.wasOpen;
+    }
+    for (const { element, groups } of this.parts) {
+      element.hidden = groups.every((group) => group.details.hidden);
+    }
+    this.nothing.hidden = this.parts.some((part) => !part.element.hidden);
+    this.isSearching = isSearching;
   }
 
-  /** Highlights the current section. */
-  select(path: string): void {
-    for (const [linkPath, link] of this.links) {
-      if (linkPath === path) {
-        link.setAttribute("aria-current", "page");
-        link.closest("details")?.setAttribute("open", "");
-      } else {
-        link.removeAttribute("aria-current");
+  /** Highlights the current section, or none. */
+  select(path: string | null): void {
+    for (const group of this.groups) {
+      for (const { place, link } of group.entries) {
+        if (place.path === path) {
+          link.setAttribute("aria-current", "page");
+          group.details.open = true;
+          group.wasOpen = true;
+          this.scrollTo(link);
+        } else {
+          link.removeAttribute("aria-current");
+        }
       }
     }
   }
 
-  /** Shows which sections are solved. */
-  update(): void {
-    let solvedInCourse = 0;
-    for (const [topic, count] of this.counts) {
-      const places = this.places.filter((place) => place.topic === topic);
-      const solved = places.filter((place) => progress.isSolved(place.path));
-      solvedInCourse += solved.length;
-      count.textContent = solved.length + "/" + places.length;
-      count.title = solved.length + " of " + places.length + " sections solved";
-      count.classList.toggle("complete", solved.length === places.length);
+  /** Scrolls the list, but not the page. */
+  private scrollTo(link: HTMLElement): void {
+    const [list, box] = [this.root.getBoundingClientRect(), link.getBoundingClientRect()];
+    if (box.top < list.top || box.bottom > list.bottom) {
+      this.root.scrollTop += box.top - list.top - list.height / 3;
     }
-    for (const [path, link] of this.links) {
-      const solved = progress.isSolved(path);
-      link.classList.toggle("solved", solved);
-      if (solved) {
-        link.setAttribute("aria-description", "solved");
-      }
-    }
-    this.total.textContent = solvedInCourse + " of " + this.places.length + " sections solved";
   }
+
+  /** Shows which sections are solved in `language`. */
+  update(language: string): void {
+    for (const { entries, count } of this.groups) {
+      let solved = 0;
+      for (const { place, link } of entries) {
+        const languages = progress.languagesOf(place.path);
+        const isSolved = languages.includes(language);
+        solved += isSolved ? 1 : 0;
+        link.classList.toggle("solved", isSolved);
+        link.classList.toggle("solved-otherwise", !isSolved && languages.length > 0);
+        link.setAttribute("aria-description", isSolved ? "solved" : languages.length > 0 ? "solved in another language" : "");
+      }
+      count.textContent = solved + "/" + entries.length;
+      count.title = solved + " of " + entries.length + " sections solved";
+      count.classList.toggle("complete", solved === entries.length);
+    }
+  }
+}
+
+function createGroup(topic: Topic, places: Place[]): Group {
+  const count = create("span", "count");
+  const heading = create("summary");
+  heading.title = topic.summary;
+  heading.append(create("span", "", topic.title), count);
+  const list = create("ol");
+  const entries = places.map((place, index): Entry => {
+    const { section } = place;
+    const link = linkTo(place, index + 1 + ". " + section.title);
+    link.title = section.summary;
+    const item = create("li");
+    item.append(link);
+    const text = [topic.title, section.title, section.summary, section.id.replaceAll("_", " ")].join(" ").toLowerCase();
+    return { place, link, item, text };
+  });
+  list.append(...entries.map((entry) => entry.item));
+  const details = create("details");
+  details.append(heading, list);
+  return { topic, details, count, entries, wasOpen: false };
 }

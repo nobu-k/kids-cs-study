@@ -10,17 +10,18 @@
   </head>
   <body>
     <header class="site-header">
-      <h1>cs-study <span class="subtitle">Data structures &amp; algorithms</span></h1>
+      <button id="menu" type="button" class="menu" aria-controls="sidebar" aria-expanded="false">☰ Sections</button>
+      <h1><a href="#">cs-study</a> <span class="subtitle">Data structures &amp; algorithms</span></h1>
       <span id="progress" class="progress"></span>
       <span id="mode" class="mode-badge">Detecting environment...</span>
     </header>
     <div id="notice" class="notice" role="alert" hidden></div>
     <div class="layout">
-      <nav aria-label="Sections">
-        <div id="lesson-list"></div>
-      </nav>
-      <main>
+      <nav id="sidebar" class="sidebar" aria-label="Sections"></nav>
+      <main id="home" class="home" hidden></main>
+      <main id="lesson">
         <article class="lesson">
+          <p id="lesson-place" class="lesson-place"></p>
           <h2 id="lesson-title">Loading...</h2>
           <div id="lesson-description"></div>
         </article>
@@ -46,6 +47,7 @@
           <p id="solved" class="solved-note" role="status" hidden></p>
           <div id="chart" class="chart" hidden></div>
         </section>
+        <nav id="neighbors" class="neighbors" aria-label="Previous and next section"></nav>
       </main>
     </div>
     <noscript>cs-study needs JavaScript to run code.</noscript>

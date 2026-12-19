@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { openPage, sectionOf } from "./page.mjs";
+import { lessons, openPage, sectionOf } from "./page.mjs";
 
 test("a student solves a section", async () => {
   const page = await openPage("#section=vector/push");
@@ -13,12 +13,12 @@ test("a student solves a section", async () => {
   assert.match(page.text("#status"), /^0 of \d+ tests passed/);
   assert.equal(page.all("#output .test.failed").length, page.all("#output .test").length);
   assert.equal(page.isVisible("#solved"), false);
-  assert.equal(page.all("nav a.solved").length, 0);
+  assert.equal(page.all("#sidebar a.solved").length, 0);
 
   page.enter("#editor", sectionOf("vector/push").answer.python);
   assert.match(await page.run(), /All \d+ tests passed/);
   assert.match(page.text("#solved"), /Solved!.*Next: pop/);
-  assert.equal(page.all("nav a.solved").length, 1);
+  assert.equal(page.all("#sidebar a.solved").length, 1);
   assert.match(page.text("#progress"), /^1 of /);
 });
 
@@ -56,10 +56,100 @@ test("code and progress are there again after a reload", async () => {
 
   const later = await openPage("#section=vector/push", stored);
   assert.equal(later.find("#editor").value, "mine");
-  assert.equal(later.all("nav a.solved").length, 1);
+  assert.equal(later.all("#sidebar a.solved").length, 1);
 
   later.click("#reset");
   assert.match(later.find("#editor").value, /TODO/);
+});
+
+test("a reset can be undone until the code changes", async () => {
+  const page = await openPage("#section=vector/push");
+  page.enter("#editor", "mine");
+  page.click("#reset");
+  page.click("#reset");
+  assert.equal(page.find("#editor").value, "mine");
+  page.click("#reset");
+  page.enter("#editor", "new");
+  assert.equal(page.text("#reset"), "Reset code");
+});
+
+test("the start page leads to the next section", async () => {
+  const page = await openPage();
+  assert.ok(page.isVisible("#home .steps"));
+  assert.equal(page.isVisible("#lesson"), false);
+  assert.match(page.find("#home .next-step a").href, /getting_started\/hello_world$/);
+
+  const later = await openPage("", { "cs-study.last": "vector/push", "cs-study.solved.vector/push": "python" });
+  assert.match(later.text("#home .next-step"), /Continue: Vector, pop/);
+  assert.match(later.text("#progress"), /^1 of \d+ sections solved in Python$/);
+  await later.open("vector/pop");
+  assert.ok(later.isVisible("#lesson"));
+  assert.equal(later.isVisible("#home"), false);
+  assert.match(later.text("#lesson-place"), /Vector › Section 2 of/);
+  assert.deepEqual(
+    later.all("#neighbors a").map((link) => link.href.split("=")[1]),
+    ["vector/push", lessons.topics.find((topic) => topic.id === "vector").sections[2].id].map((id) =>
+      id.includes("/") ? id : "vector/" + id,
+    ),
+  );
+});
+
+test("sections are solved for each language", async () => {
+  const page = await openPage("#section=vector/push", { "cs-study.solved.vector/pop": "python" });
+  const classes = () => page.find('#sidebar a[href="#section=vector/pop"]').className;
+  assert.equal(classes(), "solved");
+  page.enter("#language", "rust", "change");
+  assert.equal(classes(), "solved-otherwise");
+  assert.match(page.text("#progress"), /^1 of \d+ sections solved in Python, 0 in Rust$/);
+});
+
+test("sections can be searched", async () => {
+  const page = await openPage("#section=vector/push");
+  const found = () => page.all("#sidebar a").filter((link) => link.closest("[hidden]") === null);
+  const all = found().length;
+  const open = () => page.all("#sidebar details[open]").length;
+  page.enter("#sidebar input", "rotate LEFT");
+  assert.ok(found().length > 0 && found().length < 5);
+  assert.ok(found().some((link) => link.href.endsWith("balanced_tree/rotate_left")));
+  page.enter("#sidebar input", "xyzzy");
+  assert.equal(found().length, 0);
+  assert.ok(page.isVisible("#sidebar .nothing"));
+  page.enter("#sidebar input", "");
+  assert.equal(found().length, all);
+  assert.equal(open(), 1);
+});
+
+test("code and progress can move to another browser", async () => {
+  const page = await openPage("#section=vector/push", { "cs-study.solved.vector/pop": "rust", "cs-study.token": "secret" });
+  page.enter("#editor", "mine");
+  const { createBackup } = await import("../src/backup.js");
+  const backup = createBackup(new Date());
+  assert.ok(!backup.includes("secret"));
+
+  const other = await openPage("", { "cs-study.solved.vector/pop": "python" });
+  const load = async (text) => {
+    other.find("#home .message").textContent = "";
+    const input = other.find("#home input[type=file]");
+    Object.defineProperty(input, "files", { value: [new Blob([text])], configurable: true });
+    input.dispatchEvent(new other.window.Event("change"));
+    await other.until(() => other.text("#home .message") !== "");
+    return other.text("#home .message");
+  };
+  assert.match(await load("{}"), /not saved by cs-study/);
+  assert.match(await load(backup), /was loaded/);
+  assert.equal(other.window.localStorage.getItem("cs-study.solved.vector/pop"), "python,rust");
+  await other.open("vector/push");
+  assert.equal(other.find("#editor").value, "mine");
+  other.enter("#editor", "better");
+
+  other.window.location.hash = "";
+  await other.until(() => other.isVisible("#home"));
+  other.window.confirm = () => false;
+  assert.match(await load(backup), /Nothing was changed/);
+  assert.equal(other.window.localStorage.getItem("cs-study.code.vector/push.python"), "better\n");
+  other.window.confirm = () => true;
+  await load(backup);
+  assert.equal(other.window.localStorage.getItem("cs-study.code.vector/push.python"), "mine\n");
 });
 
 test("hints appear one after the other, and then an answer", async () => {

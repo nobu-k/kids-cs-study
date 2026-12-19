@@ -70,7 +70,7 @@ export async function openPage(hash = "", stored = {}) {
   openPage.count = (openPage.count ?? 0) + 1;
   await import("../src/main.js?page=" + openPage.count);
   const page = new Page(dom);
-  await page.until(() => page.text("#lesson-title") !== "Loading...");
+  await page.until(() => page.isVisible("#home") || page.text("#lesson-title") !== "Loading...");
   return page;
 }
 

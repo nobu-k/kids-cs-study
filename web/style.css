@@ -75,6 +75,15 @@ body {
   font-size: 1.25rem;
 }
 
+.site-header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu {
+  display: none;
+}
+
 .subtitle {
   margin-left: 0.5rem;
   font-size: 0.9rem;
@@ -127,11 +136,30 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-columns: 15.5rem minmax(0, 1fr);
   gap: 1.5rem;
   max-width: 80rem;
   margin: 0 auto;
   padding: 1rem 1.5rem 2rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  /* Room for the focus ring of the links. */
+  padding: 0.25rem 0.25rem 1rem;
+  scrollbar-width: thin;
+}
+
+.sidebar input[type="search"] {
+  width: 100%;
+}
+
+.sidebar .nothing {
+  color: var(--muted);
 }
 
 .part h3 {
@@ -142,11 +170,7 @@ body {
   color: var(--muted);
 }
 
-.part:first-child h3 {
-  margin-top: 0.25rem;
-}
-
-nav summary {
+.sidebar summary {
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
@@ -154,37 +178,42 @@ nav summary {
   cursor: pointer;
 }
 
-nav summary::before {
+.sidebar summary::before {
   content: "▸";
   color: var(--muted);
 }
 
-nav details[open] summary::before {
+.sidebar details[open] summary::before {
   content: "▾";
 }
 
-nav .count {
+.sidebar .count {
   margin-left: auto;
   font-size: 0.8rem;
   color: var(--muted);
 }
 
-nav .count.complete {
+.sidebar .count.complete {
   color: var(--ok);
 }
 
-nav a.solved::after {
+.sidebar a.solved::after {
   content: " ✓";
   color: var(--ok);
 }
 
-nav ol {
+.sidebar a.solved-otherwise::after {
+  content: " ✓";
+  color: var(--muted);
+}
+
+.sidebar ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-nav a {
+.sidebar a {
   display: block;
   padding: 0.35rem 0.5rem;
   border-radius: 6px;
@@ -192,11 +221,11 @@ nav a {
   text-decoration: none;
 }
 
-nav a:hover {
+.sidebar a:hover {
   background: var(--panel);
 }
 
-nav a[aria-current="page"] {
+.sidebar a[aria-current="page"] {
   background: var(--panel);
   box-shadow: inset 3px 0 0 var(--accent);
   font-weight: 600;
@@ -204,6 +233,142 @@ nav a[aria-current="page"] {
 
 .lesson h2 {
   margin-top: 0.25rem;
+}
+
+.lesson-place {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lesson-place a,
+.neighbors a {
+  color: var(--accent);
+}
+
+.neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.home h2 {
+  margin-top: 0.25rem;
+}
+
+.home .steps {
+  max-width: 44rem;
+  padding-left: 1.25rem;
+}
+
+.home .next-step {
+  margin: 1rem 0 1.5rem;
+}
+
+.home-part h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card is a link. */
+.card h4 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.card p {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.card .after {
+  margin-top: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.card-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.card-progress progress {
+  flex: 1;
+  height: 0.4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border);
+  appearance: none;
+}
+
+.card-progress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.card-progress progress::-webkit-progress-value {
+  background: var(--ok);
+}
+
+.card-progress progress::-moz-progress-bar {
+  background: var(--ok);
+}
+
+.card .count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.card.complete .count {
+  color: var(--ok);
+}
+
+.backup {
+  max-width: 44rem;
+}
+
+.backup .buttons {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .lesson code,
@@ -277,6 +442,7 @@ input {
 }
 
 select,
+input[type="search"],
 input[type="text"] {
   padding: 0.3rem 0.5rem;
   border: 1px solid var(--border);
@@ -299,6 +465,17 @@ button.primary {
   background: var(--accent);
   color: var(--accent-fg);
   font-weight: 600;
+}
+
+a.button {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 button:disabled {
@@ -1167,5 +1344,22 @@ textarea {
 @media (max-width: 48rem) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .sidebar:not(.open) {
+    display: none;
+  }
+
+  .subtitle {
+    display: none;
   }
 }
