@@ -1,0 +1,18 @@
+title = "first_at_least: where does it belong?"
+summary = "Binary search that also has an answer if the number is missing."
+hints = [
+    "Again, `low` and `high` say which positions are still possible. But now the result can also be the position after the last number.",
+    "If the number in the middle is too small, the answer is further to the right, so the middle is not possible anymore. Otherwise the middle **could be** the answer, but a position to its left could be, too.",
+    "When `low` and `high` are equal, only one position is left: that is the result.",
+]
+animation = "searching/first_at_least"
+
+[[questions]]
+question = "How do you find out with `first_at_least` how many times 7 occurs in a sorted list of whole numbers?"
+choices = [
+    "Subtract the result for 7 from the result for 8",
+    "Call it for 7 again and again until it returns the end",
+    "Subtract the result for 6 from the result for 7",
+    "This is not possible without a loop",
+]
+explanation = "The first call finds the first 7, the second one the first number that is larger. All the sevens are between them."

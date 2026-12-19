@@ -1,0 +1,12 @@
+load("//content:topic.bzl", "topic")
+
+topic(
+    name = "searching",
+    # Students work on the sections in this order.
+    sections = [
+        "linear_search",
+        "binary_search",
+        "search_range",
+        "first_at_least",
+    ],
+)

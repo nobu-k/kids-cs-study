@@ -37,6 +37,7 @@ import { puzzleAnimations } from "./puzzles.js";
 import { queueAnimations } from "./queue.js";
 import { recursionAnimations } from "./recursion.js";
 import type { Animation } from "./scene.js";
+import { searchingAnimations } from "./searching.js";
 import { searchTreeAnimations } from "./search_tree.js";
 import { shortestPathsAnimations } from "./shortest_paths.js";
 import { sortingAnimations } from "./sorting.js";
@@ -50,6 +51,7 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...costAnimations,
   ...neverFinishesAnimations,
   ...vectorAnimations,
+  ...searchingAnimations,
   ...sortingAnimations,
   ...arrayTechniqueAnimations,
   ...unionFindAnimations,

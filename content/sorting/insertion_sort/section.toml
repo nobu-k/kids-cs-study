@@ -6,3 +6,13 @@ hints = [
     "When the loop ends, put the remembered number into the gap. This is also right if the loop has not moved anything.",
 ]
 animation = "insertion-sort-shift"
+
+[[questions]]
+question = "Which list does insertion sort finish the fastest?"
+choices = [
+    "One that is almost sorted",
+    "One in reverse order",
+    "One in random order",
+    "It always takes the same time",
+]
+explanation = "In an almost sorted list, hardly any number has to move: close to O(n). In reverse order, each one travels all the way to the front: O(n²)."

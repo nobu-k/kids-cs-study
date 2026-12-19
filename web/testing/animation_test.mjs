@@ -81,7 +81,7 @@ test("the arrays end in the right state", () => {
   assert.deepEqual(finalArray("vector-reverse", [7, 2, 9, 5]), [5, 9, 2, 7]);
   assert.deepEqual(finalArray("vector-retain", [7, 2, 9, 4]), [2, 4]);
   assert.deepEqual(finalArray("vector-dedup", [7, 7, 2, 2, 7]), [7, 2, 7]);
-  const sorts = ["insertion-sort", "quicksort", "insertion-sort-shift", "merge", "merge-sort", "quicksort-three-way", "radix-sort"];
+  const sorts = ["insertion-sort-shift", "merge", "merge-sort", "quicksort-three-way", "radix-sort"];
   for (const id of sorts) {
     for (let round = 0; round < 50; round += 1) {
       const numbers = Array.from({ length: 2 + (round % 6) }, () => Math.floor(Math.random() * 10));

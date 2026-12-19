@@ -1,0 +1,29 @@
+title = "binary_search: cut it in half"
+summary = "Finding a number in a sorted list with very few steps."
+needs = ["linear_search"]
+hints = [
+    "Remember which part is still left with two variables: it goes from `low` up to, but not including, `high`. At first, this is the whole list.",
+    "Calculate the middle: `(low + high) // 2`. If the number there is too small, continue with `low = middle + 1`. If it is too large, continue with `high = middle`.",
+    "The loop runs as long as `low < high`. If it ends, nothing is left, and the number is not in the list.",
+]
+animation = "binary-search"
+
+[[questions]]
+question = "A sorted list has a million numbers. About how many steps does binary search need?"
+choices = [
+    "20",
+    "1000",
+    "500,000",
+    "1,000,000",
+]
+explanation = "Each step halves the part to search, and a million can be halved about 20 times."
+
+[[questions]]
+question = "What happens if you use binary search in a list that is **not** sorted?"
+choices = [
+    "It may miss a number that is there",
+    "It takes longer, but finds the number",
+    "It never ends",
+    "It sorts the list first",
+]
+explanation = "After each comparison it ignores one half. Only the order guarantees that the number is not in there."

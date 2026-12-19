@@ -17,8 +17,8 @@ Take the next one out, move the larger cards one place to the right, and put it 
 
 Write `insertion_sort`. It changes the list itself and returns nothing.
 
-In the topic Vector, there is a version that swaps neighbors. This one is faster: moving a number
-into a gap is half the work of a swap.
+You could also swap the number with its left neighbor again and again. But moving a number into a gap
+is only half the work of a swap.
 
 ### Cost
 

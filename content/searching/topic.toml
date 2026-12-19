@@ -1,0 +1,5 @@
+title = "Searching"
+summary = "Finding a number in a list, and why it helps if the list is sorted."
+part = "Elementary algorithms"
+after = ["cost", "recursion"]
+independent = true

@@ -1,0 +1,18 @@
+title = "search_range: binary search with recursion"
+summary = "The same idea, without a loop."
+hints = [
+    "Begin with the easy case: if `low` has reached `high`, nothing is left, and the number is not there.",
+    "Look at the middle. Has the number been found? If not, which of the two halves is the smaller problem? Call `search_range` for it.",
+    "Return the result of the call: `return search_range(numbers, wanted, middle + 1, high)` for the right half. For the left half, `middle` becomes the new `high`. In Rust, the last expression is returned without `return`.",
+]
+animation = "searching/search_range"
+
+[[questions]]
+question = "Binary search with recursion looks for a number among a million numbers. How many calls wait for each other at most?"
+choices = [
+    "About 20",
+    "About 1000",
+    "About 500,000",
+    "Only one",
+]
+explanation = "Each call halves the part to search, and a million can be halved about 20 times. That is far from the limit of about 1000 calls in Python."

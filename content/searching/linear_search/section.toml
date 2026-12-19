@@ -1,0 +1,17 @@
+title = "linear_search: one after the other"
+summary = "Finding a number in a list without any order."
+hints = [
+    "Go through the positions from 0 to the last one. Return the position at once when the number there is the wanted one.",
+    "If the loop ends without having returned anything, the number is not there. A frequent mistake is to return None inside the loop, after the first number that is different.",
+]
+animation = "searching/linear_search"
+
+[[questions]]
+question = "You look for a number in a list without any order. It has 1000 numbers, and yours is not one of them. How many do you have to look at?"
+choices = [
+    "1000",
+    "500",
+    "10",
+    "1",
+]
+explanation = "Each number that you have not looked at could be the one."
