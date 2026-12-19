@@ -1,0 +1,7 @@
+title = "binary_search: the smallest input that fails"
+summary = "Make the problem small before you think about it."
+hints = [
+    "Try a list with a single number. Follow the program with your finger: which lines does it execute?",
+    "The part that is still to be searched goes from `start` to just before `end`. If it has one number, then `end - start` is 1. Does the loop look at this number?",
+    "The loop stops when one number is left, without looking at it. It must continue until **no** number is left: the condition is `end - start > 0`, or simply `start < end`.",
+]
