@@ -34,7 +34,7 @@ fn measure(title: &str, x_label: &str, sizes: &[usize], cases: &[Case]) {
             let best = (0..3).map(|_| case(size)).min().unwrap_or_default();
             let milliseconds = best.as_secs_f64() * 1000.0;
             println!("@point\t{name}\t{size}\t{milliseconds:.4}");
-            if milliseconds > 200.0 {
+            if milliseconds > 200.0 && Some(&size) != sizes.last() {
                 println!("{name}: stopped at {size}, because more would take too long.");
                 break;
             }

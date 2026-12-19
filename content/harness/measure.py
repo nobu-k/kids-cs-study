@@ -29,7 +29,7 @@ def measure(title, x_label, sizes, cases):
             # Other programs can disturb the measurement, so take the best of three.
             milliseconds = 1000 * min(case(size) for _ in range(3))
             print(f"@point\t{name}\t{size}\t{milliseconds:.4f}", flush=True)
-            if milliseconds > 300:
+            if milliseconds > 300 and size != sizes[-1]:
                 print(f"{name}: stopped at {size}, because more would take too long.")
                 break
 
