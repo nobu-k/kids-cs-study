@@ -1,0 +1,63 @@
+# Publishes the web version at https://nobu-k.github.io/kids-cs-study/
+name: Web version
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time. The newest commit that waits is the next one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Toolchains and compiled dependencies. They change only with these files.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel-disk
+            ~/.cache/bazel-repository
+          key: bazel-${{ runner.os }}-${{ hashFiles('.bazelversion', 'MODULE.bazel.lock', 'Cargo.lock', 'pnpm-lock.yaml') }}
+          restore-keys: bazel-${{ runner.os }}-
+
+      - name: Test and build the site
+        run: |
+          cat > user.bazelrc <<'END'
+          common --disk_cache=~/.cache/bazel-disk
+          common --repository_cache=~/.cache/bazel-repository
+          END
+          bazelisk test //web/...
+          bazelisk build //web:site
+          # Bazel's files are read-only.
+          cp --recursive --dereference bazel-bin/web/site "$RUNNER_TEMP/site"
+          chmod --recursive u+w,a+rX "$RUNNER_TEMP/site"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

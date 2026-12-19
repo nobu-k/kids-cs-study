@@ -6,6 +6,8 @@ database, a neuron and more. They edit and run code right in the page. Each topi
 one thing each, e.g. one method. In a section, students write one small piece of a
 program; the code it builds on and the tests are provided, but folded.
 
+**Try it:** <https://nobu-k.github.io/kids-cs-study/> (the web version, with Python and SQL)
+
 - **Start here:** how the page works, and what O(n) means.
 - **Data structures** and **algorithms**, from the vector to dynamic programming.
 - **Puzzles**, e.g. a maze, and **projects**, e.g. a spell checker. They lead from the model
@@ -85,7 +87,8 @@ Pass server options as environment variables or as arguments after the image nam
 - **Pure web version:** `bazel build //web:site_tar` builds a `.tar.gz` of the
   static site (`//web:site` is the same as a directory). Upload its contents to any
   static host. It needs no special headers; `.wasm` files should be served as
-  `application/wasm`.
+  `application/wasm`. The workflow [pages.yml](.github/workflows/pages.yml) runs the tests of the page,
+  and publishes each push to `main` on GitHub Pages.
 - **Local version:** `bazel build //docker:image_tarball` builds a tarball for
   `docker load -i`. Alternatively, push `//docker:image` to a registry with an
   `oci_push` target (from rules_oci).
@@ -347,6 +350,8 @@ seconds, and their output appears at the end.
 
   Packages are available as `//:node_modules/<name>`. Packages that need install
   scripts must be listed under `allowBuilds` in `pnpm-workspace.yaml`.
+- **Pyodide:** after an update, also update the texts in [licenses.txt](web/licenses.txt), which is
+  part of the site.
 - **Rust version:** the version in `MODULE.bazel` (`rust.toolchain`) and the base
   image (`oci.pull`, pinned by digest) should be the same release.
 - **TypeScript** is pinned to 6.x: the TypeScript 7 native compiler is not yet
