@@ -1,17 +1,17 @@
-title = "add_spaces: the space key is broken"
-summary = "Where does one word end, and where does the next one begin?"
+title = "add_spaces: repair the message"
+summary = "From \"it is possible\" to the solution itself."
 hints = [
-    "Taking the longest word that fits does not always work, and neither does the shortest. Think about the **last** word of the text. What must be true for the part in front of it?",
-    "The part in front of it must be a text that can be split, too. So find out for **each** beginning of the text whether it can be split, the short ones first: **dynamic programming**.",
-    "For each position, remember the word that ends there, if the text up to its beginning can be split. If there is a word at the end of the text, go back word by word from there, and turn the words around.",
+    "Which entry of the table tells you the **last** word of the message? And where does this word begin?",
+    "Walk back: begin at the end of the text, take the word that ends there, and subtract its length. This leads to the end of the word before it.",
+    "You find the words from the last to the first. So turn the list around, and join the words with spaces. If there is no word at the end of the text, the answer is `None`.",
 ]
 
 [[questions]]
-question = "A recursive function tries everything and often comes to the same rest of the problem on different ways. What is the first thing to do?"
+question = "A table says for each position whether the text in front of it can be split. What else do you need to find the words themselves?"
 choices = [
-    "Remember the result for each rest",
-    "Try the possibilities in another order",
-    "Use a loop instead of the recursion",
-    "Stop after a certain number of calls",
+    "The last word at each position",
+    "The number of words at each position",
+    "All possible ways to split the text",
+    "A second table for the text from the back",
 ]
-explanation = "Then each rest is solved only once. This is dynamic programming, with a memory instead of a table."
+explanation = "From the last word, you know where it begins. There, look up the last word again, until you arrive at the beginning."
