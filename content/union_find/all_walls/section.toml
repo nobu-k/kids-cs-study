@@ -1,0 +1,7 @@
+title = "all_walls: begin with a closed maze"
+summary = "A grid of cells, and a wall between each two neighbors."
+hints = [
+    "Go through all cells. Each cell has up to four neighbors. If you look at all four, you get each wall twice. Which two directions are enough?",
+    "Look only to the right and down. The right neighbor of a cell has the number plus 1, and the one below has the number plus `width`.",
+    "A cell in the last column has no right neighbor, and a cell in the last row has none below.",
+]
