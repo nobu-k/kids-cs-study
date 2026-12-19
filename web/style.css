@@ -269,6 +269,86 @@ body {
   margin: 1rem 0 1.5rem;
 }
 
+.review {
+  padding: 0.25rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.review h3 {
+  margin-top: 0.75rem;
+}
+
+.review h4 {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.review h4:focus {
+  outline: none;
+}
+
+.review .text p {
+  margin: 0.4rem 0 0.75rem;
+}
+
+.review code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.choices {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 44rem;
+}
+
+.choices button {
+  padding: 0.5rem 0.9rem;
+  background: var(--bg);
+  text-align: left;
+}
+
+.choices button:disabled {
+  cursor: default;
+}
+
+.choices button.right {
+  border-color: var(--ok);
+  opacity: 1;
+  box-shadow: inset 4px 0 0 var(--ok);
+}
+
+.choices button.wrong {
+  border-color: var(--error);
+  opacity: 1;
+  box-shadow: inset 4px 0 0 var(--error);
+}
+
+.reaction {
+  max-width: 44rem;
+  margin-top: 0.75rem;
+}
+
+.review .ok {
+  color: var(--ok);
+}
+
+.review .failed {
+  color: var(--error);
+}
+
+.review .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
 .home-part h3 {
   margin: 1.5rem 0 0.5rem;
   font-size: 1rem;

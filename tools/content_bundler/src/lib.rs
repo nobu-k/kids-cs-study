@@ -17,14 +17,14 @@ use pulldown_cmark::{Options, Parser, html};
 use serde::{Deserialize, Serialize};
 
 use crate::language::{LANGUAGES, Language};
-use crate::topic::{Harness, Segment, Topic, Variant};
+use crate::topic::{Harness, Question, Segment, Topic, Variant};
 
 pub mod annotated;
 pub mod language;
 pub mod topic;
 
 /// Version of the `lessons.json` format (checked by the web UI).
-pub const FORMAT_VERSION: u32 = 4;
+pub const FORMAT_VERSION: u32 = 5;
 
 /// Input written by the Bazel rules.
 #[derive(Debug, Deserialize)]
@@ -102,6 +102,17 @@ pub struct BundledSection {
     pub measure: BTreeMap<&'static str, String>,
     /// The id of an animation in //web:src/animation/catalog.ts.
     pub animation: Option<String>,
+    /// Questions for students who have solved the section some days ago.
+    pub questions: Vec<BundledQuestion>,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BundledQuestion {
+    pub question_html: String,
+    /// The first one is right.
+    pub choices_html: Vec<String>,
+    pub explanation_html: String,
 }
 
 /// Loads and validates all topics of `spec`, keeping their order.
@@ -165,6 +176,7 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
             answer,
             measure,
             animation: section.meta.animation.clone(),
+            questions: section.meta.questions.iter().map(bundle_question).collect(),
         });
     }
     Ok(BundledTopic {
@@ -175,6 +187,18 @@ fn bundle_topic(spec: &Spec, topic: &Topic) -> Result<BundledTopic> {
         after: topic.meta.after.clone(),
         sections,
     })
+}
+
+fn bundle_question(question: &Question) -> BundledQuestion {
+    BundledQuestion {
+        question_html: render_markdown(&question.question),
+        choices_html: question
+            .choices
+            .iter()
+            .map(|choice| render_markdown(choice))
+            .collect(),
+        explanation_html: render_markdown(&question.explanation),
+    }
 }
 
 /// Renders GitHub-flavoured Markdown (tables, strikethrough, task lists, footnotes) to HTML.
@@ -343,6 +367,36 @@ mod tests {
         assert_eq!(pop["hintsHtml"][0], "<p>Try it.</p>\n");
         assert_eq!(pop["measure"], serde_json::json!({}));
         assert!(pop["animation"].is_null());
+    }
+
+    #[test]
+    fn bundles_questions() {
+        let fixture = Fixture::vector();
+        let section = |choices: &str| {
+            format!(
+                "title = \"grow\"\nsummary = \"\"\nhints = [\"Try it.\"]\n\n[[questions]]\nquestion = \"Why `2`?\"\nchoices = {choices}\nexplanation = \"So.\""
+            )
+        };
+        let spec = fixture.spec(vec![fixture.topic(&["grow"])]);
+        fixture.file("vector/grow/section.toml", &section("[\"a\", \"b\"]"));
+        let json = serde_json::to_value(build_bundle(&spec).unwrap()).unwrap();
+        assert_eq!(
+            json["topics"][0]["sections"][0]["questions"],
+            serde_json::json!([{
+                "questionHtml": "<p>Why <code>2</code>?</p>\n",
+                "choicesHtml": ["<p>a</p>\n", "<p>b</p>\n"],
+                "explanationHtml": "<p>So.</p>\n",
+            }])
+        );
+
+        for choices in ["[\"a\"]", "[\"a\", \"a \"]", "[\"a\", \"\"]"] {
+            fixture.file("vector/grow/section.toml", &section(choices));
+            let error = build_bundle(&spec).unwrap_err();
+            assert!(
+                format!("{error:#}").contains("two different choices"),
+                "{error:#}"
+            );
+        }
     }
 
     #[test]

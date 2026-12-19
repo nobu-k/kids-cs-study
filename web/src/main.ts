@@ -19,6 +19,7 @@ import { OutputView } from "./output.js";
 import { ProgramView } from "./program_view.js";
 import { progress } from "./progress.js";
 import { PythonRunner, type RuntimeState } from "./python_runner.js";
+import { review } from "./review.js";
 import type { OutputSink, RunResult, Runner } from "./runner.js";
 import { ServerRunner } from "./server_runner.js";
 import { StepView } from "./steps/step_view.js";
@@ -497,6 +498,7 @@ class App {
     const { place, language } = this;
     if (await this.execute(this.program.source, this.output)) {
       progress.markSolved(place.path, language);
+      review.plan(place.path, new Date());
       this.showProgress();
       this.showSolved(place);
     }

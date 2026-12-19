@@ -4,17 +4,20 @@ import { create } from "./dom.js";
 import type { Topic } from "./lessons.js";
 import { linkTo, partsOf, type Place } from "./navigation.js";
 import { progress } from "./progress.js";
+import { ReviewView } from "./review_view.js";
 
 export class HomeView {
   private readonly root: HTMLElement;
   private readonly places: Place[];
   private readonly onRestore: () => void;
+  private readonly review: ReviewView;
 
   /** `onRestore` is called when the student has loaded a backup. */
   constructor(root: HTMLElement, places: Place[], onRestore: () => void) {
     this.root = root;
     this.places = places;
     this.onRestore = onRestore;
+    this.review = new ReviewView(places);
   }
 
   /** Shows the page. `last` is the section that the student has opened last, if any. */
@@ -22,10 +25,12 @@ export class HomeView {
     const topics = [...new Set(this.places.map((place) => place.topic))];
     const solved = this.places.filter((place) => progress.isSolved(place.path, language));
     const isNew = last === undefined && solved.length === 0;
+    this.review.show();
     this.root.replaceChildren(
       create("h2", "", isNew ? "Build data structures and algorithms yourself" : "Welcome back"),
       ...(isNew ? introduction() : []),
       this.nextStep(language, last, isNew),
+      this.review.element,
       ...[...partsOf(topics)].map(([part, partTopics]) => {
         const section = create("section", "home-part");
         const list = create("ul", "cards");

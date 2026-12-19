@@ -7,7 +7,7 @@ import { progress } from "./progress.js";
 import { storage } from "./storage.js";
 
 /** The beginnings of the keys that belong to a backup. */
-const PARTS = ["code.", "solved."];
+const PARTS = ["code.", "solved.", "review."];
 
 interface Backup {
   application: "cs-study";
@@ -57,7 +57,7 @@ export function restoreBackup(items: Record<string, string>): void {
     if (key.startsWith("solved.")) {
       const path = key.slice("solved.".length);
       value.split(",").forEach((language) => progress.markSolved(path, language));
-    } else {
+    } else if (key.startsWith("code.") || storage.get(key) === null) {
       storage.set(key, value);
     }
   }

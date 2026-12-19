@@ -196,6 +196,16 @@ js_test(
     env = {"LESSONS": "$(rootpath //content:lessons)"},
 )
 
+# Tests when the questions about solved sections come back.
+js_test(
+    name = "review_test",
+    data = [
+        ":ts",
+        "//:package_json",
+    ],
+    entry_point = "testing/review_test.mjs",
+)
+
 # Tests how the output of measurements is read.
 js_test(
     name = "measurements_test",

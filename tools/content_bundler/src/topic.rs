@@ -7,7 +7,8 @@
 //! base.py, base.rs       (optional) code shared by all sections, see `annotated`
 //! helpers.py, helpers.rs (optional) functions used by the tests of all sections
 //! <section>/
-//!     section.toml       title, summary, hints, needs, show_baseline, animation
+//!     section.toml       title, summary, hints, needs, show_baseline, animation,
+//!                        questions
 //!     README.md          the description
 //!     code.py, code.rs   the section's code, see `annotated`
 //!     tests.py, tests.rs the tests of an exercise
@@ -107,6 +108,36 @@ pub struct SectionMeta {
     pub hints: Vec<String>,
     /// The id of an animation in //web:src/animation/catalog.ts.
     pub animation: Option<String>,
+    /// Questions that the UI asks some days after a student has solved the section.
+    #[serde(default)]
+    pub questions: Vec<Question>,
+}
+
+/// A question with answers to choose from. All texts are Markdown.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Question {
+    pub question: String,
+    /// The first one is right. The UI mixes them.
+    pub choices: Vec<String>,
+    /// Why this is the right answer.
+    pub explanation: String,
+}
+
+impl Question {
+    fn validate(&self) -> Result<()> {
+        let choices: HashSet<_> = self.choices.iter().map(|choice| choice.trim()).collect();
+        ensure!(
+            choices.len() >= 2 && choices.len() == self.choices.len() && !choices.contains(""),
+            "the question `{}` needs at least two different choices",
+            self.question
+        );
+        ensure!(
+            !self.question.trim().is_empty() && !self.explanation.trim().is_empty(),
+            "a question needs a text and an explanation"
+        );
+        Ok(())
+    }
 }
 
 #[derive(Debug)]
@@ -164,6 +195,11 @@ impl Topic {
                 !section.is_exercise() || !section.meta.hints.is_empty(),
                 "section `{id}` is an exercise, so it needs hints"
             );
+            for question in &section.meta.questions {
+                question
+                    .validate()
+                    .with_context(|| format!("in section `{id}`"))?;
+            }
             sections.push(section);
         }
 

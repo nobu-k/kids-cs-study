@@ -125,6 +125,50 @@ test("the start page leads to the next section", async () => {
   );
 });
 
+test("questions about solved sections come back", async () => {
+  const day = (distance) => {
+    const date = new Date();
+    date.setDate(date.getDate() + distance);
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  };
+  const page = await openPage("", {
+    "cs-study.solved.vector/push": "python",
+    "cs-study.review.vector/push": "1," + day(0),
+    "cs-study.solved.vector/pop": "rust",
+    "cs-study.solved.vector/grow": "python",
+    "cs-study.review.vector/grow": "0," + day(1),
+  });
+  // The right answer of a question is the first one in the bundle.
+  const textOf = (html) => {
+    const element = page.document.createElement("div");
+    element.innerHTML = html;
+    return element.textContent.trim();
+  };
+  const choose = (path, isRight) => {
+    const right = textOf(sectionOf(path).questions[0].choicesHtml[0]);
+    assert.ok(page.text(".review").includes(textOf(sectionOf(path).questions[0].questionHtml)));
+    page.all(".choices button").find((button) => (button.textContent === right) === isRight).click();
+  };
+
+  assert.match(page.text(".review"), /2 questions/);
+  page.button("Start the review").click();
+  choose("vector/push", true);
+  assert.match(page.text(".reaction"), /Right/);
+  assert.ok(page.all(".choices button").every((button) => button.disabled));
+  page.button("Next question").click();
+  choose("vector/pop", false);
+  assert.match(page.text(".reaction"), /Not quite/);
+  assert.equal(page.all(".choices .wrong").length, 1);
+  page.button("Next question").click();
+  assert.match(page.text(".review h4"), /Once more/);
+  choose("vector/pop", true);
+  page.button("Finish").click();
+  assert.match(page.text(".review"), /Vector, pop come back tomorrow/);
+  assert.match(page.text(".review"), /nothing to review today.*come tomorrow/);
+  assert.equal(page.window.localStorage.getItem("cs-study.review.vector/push"), "2," + day(14));
+  assert.equal(page.window.localStorage.getItem("cs-study.review.vector/pop"), "0," + day(1));
+});
+
 test("sections are solved for each language", async () => {
   const page = await openPage("#section=vector/push", { "cs-study.solved.vector/pop": "python" });
   const classes = () => page.find('#sidebar a[href="#section=vector/pop"]').className;

@@ -34,6 +34,16 @@ export interface Section {
   measure: Record<string, string>;
   /** The id of an animation in animation/catalog.ts. */
   animation: string | null;
+  /** Questions for students who have solved the section some days ago. */
+  questions: Question[];
+}
+
+/** A question with answers to choose from, rendered from Markdown at build time. */
+export interface Question {
+  questionHtml: string;
+  /** The first one is right. */
+  choicesHtml: string[];
+  explanationHtml: string;
 }
 
 /** A piece of a program. The program is the concatenation of its segments. */
@@ -52,7 +62,7 @@ export interface Segment {
 }
 
 /** The lessons.json format version this UI understands (see //tools/content_bundler). */
-const FORMAT_VERSION = 4;
+const FORMAT_VERSION = 5;
 
 export async function loadTopics(url: string): Promise<Topic[]> {
   const response = await fetch(url, { cache: "no-cache" });
