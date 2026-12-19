@@ -1,0 +1,8 @@
+title = "remove: tidy up behind you"
+summary = "Deleting a word without leaving useless nodes."
+hints = [
+    "The recursion ends when `rest` is empty. Then the word ends at this node. Remember its mark, take it away, and return the old mark.",
+    "Otherwise, look for the child for the first letter of `rest`. If there is none, the word is not there. If there is one, call the method for this child with the other letters.",
+    "Only if this call returns true, something was removed. Then delete the child if it has no mark and no children.",
+]
+animation = "trie-remove"
