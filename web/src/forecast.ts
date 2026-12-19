@@ -15,8 +15,10 @@ export interface Forecast {
 const MAX_EXPONENTIAL_SIZE = 200;
 /** Hardly any program takes O(n⁶), so times that grow like that are exponential, even if they are inexact. */
 const MAX_EXPONENT = 5;
-/** What each additional element usually multiplies an exponential time by: two choices, three, or one more digit. */
-const COMMON_FACTORS = [2, 3, 10];
+/** The factor if each element needs the results for the two before it, as in the Fibonacci numbers. */
+const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
+/** What each additional element usually multiplies an exponential time by: this, two choices, three, or one more digit. */
+const COMMON_FACTORS = [GOLDEN_RATIO, 2, 3, 10];
 /** Shorter times are too inexact to see how they grow. */
 const MIN_MILLISECONDS = 0.05;
 
@@ -83,8 +85,9 @@ export function forecast(points: readonly Point[], size: number): Forecast | nul
       }
       // Small errors of the factor would grow with every element.
       const factor = Math.exp(exponential.slope);
-      const common = COMMON_FACTORS.find((known) => Math.abs(factor / known - 1) < 0.15);
-      const slope = common === undefined ? exponential.slope : Math.log(common);
+      const distance = (known: number): number => Math.abs(factor / known - 1);
+      const nearest = COMMON_FACTORS.reduce((best, known) => (distance(known) < distance(best) ? known : best));
+      const slope = distance(nearest) < 0.15 ? Math.log(nearest) : exponential.slope;
       return { milliseconds: extend(slope, (n) => n), isExponential };
     }
   }

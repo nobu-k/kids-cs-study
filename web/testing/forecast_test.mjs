@@ -43,6 +43,13 @@ test("inexact times of an exponential program do not look harmless", () => {
   assertAbout(forecast(digits, 19).milliseconds, 300 * 10 ** 12, 1.1);
 });
 
+test("two calls with smaller problems are not yet a doubling", () => {
+  // Real measurements in a browser. Each additional step takes 1.618 times as long.
+  const times = [0.07, 0.8, 9, 38];
+  const points = [16, 20, 24, 27].map((size, index) => ({ size, milliseconds: times[index] }));
+  assertAbout(forecast(points, 90).milliseconds / YEAR, 18_000, 1.1);
+});
+
 test("trying all orders is worse than exponential", () => {
   const factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));
   const tours = measured([6, 7, 8, 9], (n) => factorial(n) / 1000);
