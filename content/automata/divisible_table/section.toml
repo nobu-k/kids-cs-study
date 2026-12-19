@@ -6,6 +6,7 @@ hints = [
     "If the number is `n` and the next digit is `d`, the new number is `2 · n + d`. For its remainder, you only need the remainder of `n`.",
     "For example: the remainder is 2 and the digit is 1. Then 2 · 2 + 1 = 5, and the new remainder is 2. Do this for all six combinations, by hand or with a loop.",
 ]
+animation = "automata/divisible_table"
 
 [[questions]]
 question = "How many states does such a machine need for “divisible by 7”?"

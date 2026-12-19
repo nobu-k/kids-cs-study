@@ -6,6 +6,7 @@ hints = [
     "The random number may be huge. Take the remainder of the division by the sum of all counts.",
     "Append the word that `choose` returns.",
 ]
+animation = "language_model/write_text"
 
 [[questions]]
 question = "The model sometimes writes sentences that are wrong, such as “the river sleeps”. Why?"

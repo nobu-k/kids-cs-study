@@ -4,3 +4,4 @@ needs = ["enqueue", "dequeue"]
 hints = [
     "It is the beginning of `dequeue`, without the part that changes something.",
 ]
+animation = "queue/peek"

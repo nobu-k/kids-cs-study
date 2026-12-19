@@ -6,6 +6,7 @@ hints = [
     "In Python, `time.perf_counter()` returns the time in seconds. In Rust, `Instant::now()` starts a stopwatch, and `start.elapsed().as_secs_f64()` reads it.",
     "One second has 1000 milliseconds.",
 ]
+animation = "sorting/compare"
 
 [[questions]]
 question = "No method that only **compares** elements can be faster than O(n log n) in general. How can counting sort and radix sort be faster?"

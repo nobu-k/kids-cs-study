@@ -5,6 +5,7 @@ hints = [
     "Build a **new** grid. If you change the old one while you are counting, the later cells see the wrong neighbors.",
     "A cell is alive in the next generation if it has 3 living neighbors, or if it has 2 and is alive already.",
 ]
+animation = "cellular_automata/next_generation"
 
 [[questions]]
 question = "Why must the new cells not be written into the old grid?"

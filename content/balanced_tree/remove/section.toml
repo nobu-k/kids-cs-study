@@ -5,3 +5,4 @@ hints = [
     "The code is the same as in the chapter Search tree, until the last line.",
     "The last step is to rebalance the node. Nothing may be left after `remove_root`. Then there is nothing to rebalance.",
 ]
+animation = "balanced_tree/remove"

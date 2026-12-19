@@ -6,6 +6,7 @@ hints = [
     "\"Exactly 1 less\" means, e.g. for rule 2: `table[i - 1][j - 1] == table[i][j] - 1`.",
     "Rule 3 needs only `i > 0`. If none of the rules fits, it was an insertion.",
 ]
+animation = "dynamic_programming/last_step"
 
 [[questions]]
 question = "The table of edit distances says that two words differ by 2 changes. How can you find the changes?"

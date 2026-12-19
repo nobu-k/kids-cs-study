@@ -5,6 +5,7 @@ hints = [
     "There is a data structure that answers \"is it in there?\" at once, no matter how much it contains: a hash set.",
     "Before the loop, put all numbers of the second list into a set: `set(second)` in Python, `second.iter().collect::<HashSet<_>>()` in Rust. Then ask the set instead of the list.",
 ]
+animation = "never_finishes/visited_both"
 
 [[questions]]
 question = "A program runs fast with 1,000 test records. In production, there are a million. It has O(n²). What happens?"

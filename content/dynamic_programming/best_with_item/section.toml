@@ -5,6 +5,7 @@ hints = [
     "If you take it, `capacity - weight` is left for the other items. So you get `value + previous[capacity - weight]`.",
     "Taking it is only possible if the weight is not greater than the capacity. If it is possible, return the larger one of the two numbers.",
 ]
+animation = "dynamic_programming/best_with_item"
 
 [[questions]]
 question = "For each item, the table for the knapsack takes the better one of two values. Which ones?"

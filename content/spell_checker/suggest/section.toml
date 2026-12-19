@@ -6,3 +6,4 @@ hints = [
     "Sort by two things at once with a tuple: first the distance, then the rank. In Python, use `sorted` or `sort` with `key=...`. In Rust, use `sort_by_key`.",
     "Take the first three, and return only the words, without the distances.",
 ]
+animation = "spell_checker/suggest"

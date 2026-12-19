@@ -5,6 +5,7 @@ hints = [
     "Call `next_cell` for each position `i`, with the cells at `i - 1`, `i` and `i + 1`.",
     "The row is a ring: the left neighbor of the first cell is the last one, and the other way around. The remainder `% len(row)` helps. In Rust, write `i + n - 1`, because the numbers must not become negative.",
 ]
+animation = "cellular_automata/next_row"
 
 [[questions]]
 question = "Rule 110 is very famous. What was proved about it?"

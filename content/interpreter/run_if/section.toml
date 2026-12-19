@@ -5,6 +5,7 @@ hints = [
     "The condition is an expression. Evaluate it: 0 means false, and every other number means true.",
     "Then call `run_block` with the right block.",
 ]
+animation = "interpreter/run_if"
 
 [[questions]]
 question = "Why must an interpreter not execute both blocks and then pick the right result?"

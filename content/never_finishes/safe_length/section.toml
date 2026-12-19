@@ -5,6 +5,7 @@ hints = [
     "Calculate how many guesses the attacker can make in all the years. Then make the password longer until there are at least as many passwords.",
     "A year has 365 · 24 · 60 · 60 seconds. Begin with `length = 1` and `passwords = symbols`. While `passwords < guesses`, add 1 to the length, and multiply `passwords` by `symbols`.",
 ]
+animation = "never_finishes/safe_length"
 
 [[questions]]
 question = "A password of small letters gets **one letter longer**. How much longer does it take to try them all?"

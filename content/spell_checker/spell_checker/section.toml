@@ -1,3 +1,18 @@
-title = "Check your own texts"
-summary = "The finished spell checker."
-needs = ["unknown_words", "next_row", "similar_words", "suggest"]
+title = "check_text: the finished spell checker"
+summary = "Find the mistakes, and suggest better words."
+needs = ["unknown_words", "similar_words", "suggest"]
+hints = [
+    "`unknown_words` returns the words that are not in the dictionary.",
+    "For each of them, `suggest` returns the best words. Store the list under the wrong word.",
+]
+animation = "spell-check"
+
+[[questions]]
+question = "“I hop you are happy” contains a mistake that this program does not find. Why?"
+choices = [
+    "“hop” is a word in the dictionary",
+    "“hop” is too short",
+    "“hop” has too many similar words",
+    "The program only checks the first mistake",
+]
+explanation = "To notice it, the program would need to know which words often follow each other, as in the chapter **A tiny language model**."

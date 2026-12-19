@@ -6,6 +6,7 @@ hints = [
     "Two letters are removed each time. So the calls end with one letter, or with none at all. Both are palindromes: `if len(letters) < 2: return True`.",
     "In Python, `letters[1:-1]` is the part in between. In Rust, it is `&letters[1..letters.len() - 1]`.",
 ]
+animation = "recursion/is_palindrome"
 
 [[questions]]
 question = "A recursive function removes **two** elements from a list before it calls itself. Which lists does it have to handle without a call?"

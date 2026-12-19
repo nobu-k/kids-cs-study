@@ -5,6 +5,7 @@ hints = [
     "The oldest entry is `ends.previous`. Remember it in a variable before you change anything.",
     "Take it out of the list with `unlink`. Then delete its key from the dictionary.",
 ]
+animation = "lru_cache/drop_oldest"
 
 [[questions]]
 question = "An LRU cache has room for 2 entries. You put A, put B, get A, and put C. Which entry is forgotten?"

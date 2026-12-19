@@ -4,6 +4,7 @@ hints = [
     "You cannot calculate backwards from a fingerprint to the password. But you can calculate the fingerprint of each word in the list.",
     "If a fingerprint is the stolen one, you have found the password. If no word fits, return `None`.",
 ]
+animation = "cryptography/find_password"
 
 [[questions]]
 question = "A website stores fingerprints of “user name + password” instead of only the password. What does this change?"

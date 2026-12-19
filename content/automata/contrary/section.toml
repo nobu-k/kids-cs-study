@@ -4,6 +4,7 @@ hints = [
     "Ask `self.halts(self)` what it thinks about this very program.",
     "Then do the opposite: if it says that the program stops, return `\"runs forever\"`. Otherwise return `\"stops\"`.",
 ]
+animation = "automata/contrary"
 
 [[questions]]
 question = "What follows from this for your daily work?"

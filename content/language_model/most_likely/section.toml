@@ -5,6 +5,7 @@ hints = [
     "Find the word with the largest count among the followers.",
     "If two words have the same count, take the one that comes first in the alphabet. In Python, you can sort the words first: `max` returns the first one of several equal ones.",
 ]
+animation = "language_model/most_likely"
 
 [[questions]]
 question = "A model always chooses the most frequent follower. What do its texts look like?"

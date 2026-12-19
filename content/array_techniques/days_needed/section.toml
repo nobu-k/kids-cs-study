@@ -5,6 +5,7 @@ hints = [
     "Keep the weight that is in the truck today. If the next package does not fit in any more, the truck leaves, and the package is the first one on the next day.",
     "Begin with `days = 0` and `loaded = capacity`, as if a full truck had just left. Then the first package begins the first day without a special case.",
 ]
+animation = "array_techniques/days_needed"
 
 [[questions]]
 question = "Packages have to be delivered in a fixed order, in as few days as possible. Why is it right to load the truck as full as possible each day?"

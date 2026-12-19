@@ -5,3 +5,4 @@ hints = [
     "Both statements have an expression as `value`. Its code comes first: it leaves the value on the stack.",
     "Then one more instruction takes the value away: `store` with the name, or `print`.",
 ]
+animation = "compiler/compile_statement"

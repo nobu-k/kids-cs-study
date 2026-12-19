@@ -4,6 +4,7 @@ hints = [
     "`holder` is `None` as long as the lock is free.",
     "If somebody has it already, return `False` and change nothing. Otherwise write down the thread, and return `True`.",
 ]
+animation = "concurrency/try_lock"
 
 [[questions]]
 question = "Two processors call a real `try_lock` at exactly the same moment. Why does only one of them get the lock?"

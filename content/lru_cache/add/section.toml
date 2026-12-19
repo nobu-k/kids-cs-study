@@ -6,6 +6,7 @@ hints = [
     "Create the entry, and store it in the dictionary under its key.",
     "Then put it at the beginning of the list with `link_first`. An entry has to be in both data structures.",
 ]
+animation = "lru_cache/add"
 
 [[questions]]
 question = "The LRU cache consists of a hash map and a linked list. What is each of them good for?"

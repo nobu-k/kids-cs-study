@@ -5,6 +5,7 @@ hints = [
     "As long as the **next** size is still within the limit, go to it.",
     "Begin with `n = 0`. While `steps_for(n + 1) <= limit`, add 1 to n. Then return n.",
 ]
+animation = "never_finishes/largest_size"
 
 [[questions]]
 question = "A program with O(2ⁿ) can handle n = 30 within a minute. You buy a computer that is 1,000 times faster. What can it handle within a minute now?"

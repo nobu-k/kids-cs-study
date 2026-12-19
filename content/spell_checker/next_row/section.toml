@@ -4,3 +4,4 @@ hints = [
     "Begin with a list that contains only the first entry, `previous[0] + 1`. Then append one entry for each letter of the word.",
     "Let j go from 1 to the length of the word. The entry on the left, `row[j - 1]`, is the one that you appended last.",
 ]
+animation = "spell_checker/next_row"

@@ -5,6 +5,7 @@ hints = [
     "The error is `target - fires(weights, bias, inputs)`. It is 1, 0 or -1.",
     "Add `error * input` to each weight, and the error to the bias. If the answer was right, the error is 0 and nothing changes.",
 ]
+animation = "machine_learning/learn"
 
 [[questions]]
 question = "The neuron answers 1, but the right answer is 0. One of the inputs is 3. What happens to its weight?"

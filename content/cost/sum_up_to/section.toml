@@ -5,6 +5,7 @@ hints = [
     "Each pair has the same sum: 1 + 6, 2 + 5 and 3 + 4 are all 7. How many pairs are there? What if n is odd?",
     "There are n / 2 pairs with the sum n + 1, so the result is n * (n + 1) / 2. Multiply first, then the division leaves no remainder: use `//` in Python.",
 ]
+animation = "cost/sum_up_to"
 
 [[questions]]
 question = "What does it mean that something takes O(1), or constant time?"

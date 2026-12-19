@@ -4,6 +4,7 @@ hints = [
     "The first packet begins at position 0, the next one at `size`, then at `2 * size`, and so on.",
     "A slice may end behind the end of the text in Python. In Rust, `chunks` does all of this.",
 ]
+animation = "network/split_message"
 
 [[questions]]
 question = "Why is a large file not sent as a single piece?"

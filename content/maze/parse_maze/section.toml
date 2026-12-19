@@ -4,3 +4,4 @@ hints = [
     "First split the text into lines. Then turn each line into a list of its characters.",
     "Python: `text.splitlines()` and `list(line)`. Rust: `text.lines()` and `line.chars().collect()`.",
 ]
+animation = "maze/parse_maze"

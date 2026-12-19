@@ -6,7 +6,7 @@ hints = [
     "For the position `last`, choose one of the positions 0 to `last` with `roll(last + 1)`, and swap both elements.",
     "After that, the element at `last` is final. Never touch it again.",
 ]
-animation = "shuffle"
+animation = "union_find/maze_generator"
 
 [[questions]]
 question = "A simpler idea: swap **each** element with any other one, chosen from the whole list. What is wrong with it?"

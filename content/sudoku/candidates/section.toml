@@ -4,3 +4,4 @@ needs = ["digits_around"]
 hints = [
     "Go through the digits 1 to 9, and keep those that are not in the result of `digits_around`.",
 ]
+animation = "sudoku/candidates"

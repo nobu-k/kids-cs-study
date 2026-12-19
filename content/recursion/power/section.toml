@@ -6,6 +6,7 @@ hints = [
     "The easy case is the exponent 0: the result is 1, for every base.",
     "`half = power(base, exponent // 2)` and `result = half * half`. If `exponent % 2 == 1`, return `result * base`, otherwise `result`.",
 ]
+animation = "recursion/power"
 
 [[questions]]
 question = "`power` halves the exponent in each call. Why must the result of the call be stored instead of calling the function twice?"

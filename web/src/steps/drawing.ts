@@ -22,6 +22,8 @@ const ROW_HEIGHT = 30;
 /** Longer lists, tables and chains are shown only partly. */
 const MAX_CELLS = 24;
 const MAX_ROWS = 16;
+/** The width of the cells in a table with many columns. */
+const PICTURE_CELL = 20;
 const MAX_CHAIN = 10;
 const MAX_NODES = 31;
 
@@ -225,7 +227,9 @@ class StepDrawing {
   private drawRows(number: number, object: HeapObject, name: string): Drawing {
     const rows = ((object.items ?? []) as number[]).slice(0, MAX_ROWS);
     const all = rows.flatMap((row) => this.cellsOf(this.step.heap[row] as HeapObject).map(({ text }) => text));
-    const width = cellWidth(all);
+    // A picture has many columns of single characters. Small cells without quotes are enough.
+    const isPicture = all.length > rows.length * MAX_CELLS && all.every((text) => /^('.'|.?)$/.test(text));
+    const width = isPicture ? PICTURE_CELL : cellWidth(all);
     const id = "object" + number;
     const outer = this.pointersTo(number);
     const shapes: Shape[] = [{ id: id + "-name", kind: "text", x: 0, y: -30, text: name }];
@@ -241,8 +245,8 @@ class StepDrawing {
           kind: "box",
           x: c * width,
           y,
-          text,
-          width: width - 4,
+          text: isPicture ? text.replaceAll("'", "") : text,
+          width: isPicture ? width - 2 : width - 4,
           height: ROW_HEIGHT - 2,
           state: this.hasChanged(row, c) ? "focus" : inner.has(c) ? "compare" : undefined,
         });

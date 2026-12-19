@@ -5,6 +5,7 @@ hints = [
     "Count the nodes while you walk. When the count is equal to the position, return the value of the current node.",
     "If the loop ends, the list is too short.",
 ]
+animation = "linked_list/get"
 
 [[questions]]
 question = "Reading the element at position i is fast in a vector. Why is it slow in a linked list?"

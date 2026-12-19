@@ -6,6 +6,7 @@ hints = [
     "Go through all nodes with a loop. If a node has a group already, there is nothing to do. Otherwise, call `fill_groups` for it.",
     "If `fill_groups` returns `False`, you can return `None` at once.",
 ]
+animation = "graph_search/two_groups"
 
 [[questions]]
 question = "A breadth-first search from node 0 has ended, but some nodes were not visited. What does that mean?"

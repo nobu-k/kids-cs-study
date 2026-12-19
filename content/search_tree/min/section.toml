@@ -4,3 +4,4 @@ hints = [
     "Begin at the root, and go to the left child as long as there is one.",
     "Stop at the node **whose left child** is missing, not after it. Its value is the smallest.",
 ]
+animation = "search_tree/min"

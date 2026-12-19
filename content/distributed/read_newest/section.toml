@@ -4,6 +4,7 @@ hints = [
     "Each answer is a pair of a version and a value. The newest one has the largest version.",
     "Ask only if it makes sense: if `written + len(answers)` is not greater than `computers`, return `None`.",
 ]
+animation = "distributed/read_newest"
 
 [[questions]]
 question = "There are 5 computers, and you always write to 4 of them. How many do you have to ask to be sure to see the newest value?"

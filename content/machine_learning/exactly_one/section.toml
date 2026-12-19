@@ -6,6 +6,7 @@ hints = [
     "Another one can answer “both”: the same weights, but a bias such as -1.5.",
     "The third neuron gets these two answers as its inputs. It should fire if the first one is 1 and the second one is 0: use the weights 1 and -1, and the bias -0.5.",
 ]
+animation = "machine_learning/exactly_one"
 
 [[questions]]
 question = "What makes large networks so powerful?"

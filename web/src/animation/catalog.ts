@@ -10,6 +10,10 @@ import { secretAnimations } from "./secrets.js";
 import { dataAnimations } from "./data.js";
 import { pictureAnimations } from "./pictures.js";
 import { languageModelAnimations } from "./language_model.js";
+import { structureStories } from "./structure_stories.js";
+import { algorithmStories } from "./algorithm_stories.js";
+import { projectStories } from "./project_stories.js";
+import { systemStories } from "./system_stories.js";
 import { arrayTechniqueAnimations } from "./array_techniques.js";
 import { balancedTreeAnimations } from "./balanced_tree.js";
 import { binaryHeapAnimations } from "./binary_heap.js";
@@ -63,6 +67,10 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...shortestPathsAnimations,
   ...mazeAnimations,
   ...puzzleAnimations,
+  ...systemStories,
+  ...projectStories,
+  ...algorithmStories,
+  ...structureStories,
   ...languageModelAnimations,
   ...pictureAnimations,
   ...dataAnimations,

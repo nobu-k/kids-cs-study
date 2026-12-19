@@ -5,6 +5,7 @@ hints = [
     "If the neighbor has a number already, and it is not greater than the new one, nothing has to change. Return `False`.",
     "Otherwise store the new number in `moves` and the board in `previous`, and return `True`.",
 ]
+animation = "sliding_puzzle/improve"
 
 [[questions]]
 question = "A search finds a board again, now with fewer moves than before. What does it have to update?"

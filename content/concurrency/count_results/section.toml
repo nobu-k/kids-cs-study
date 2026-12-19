@@ -5,3 +5,4 @@ hints = [
     "Each thread has 3 steps, so you need `all_orders(3, 3)`. Run each of them with `run_order`.",
     "In Python, `Counter` counts the values of a list or of a generator. In Rust, `*map.entry(key).or_insert(0) += 1` does it.",
 ]
+animation = "concurrency/count_results"

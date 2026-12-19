@@ -4,6 +4,7 @@ hints = [
     "Sort the examples by their distance, and take the first `k`.",
     "Count the labels among them, and return the most frequent one. Here, there are only two labels and `k` is odd, so there is always a winner.",
 ]
+animation = "machine_learning/vote"
 
 [[questions]]
 question = "What happens if `k` is as large as the number of all examples?"

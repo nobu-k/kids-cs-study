@@ -4,6 +4,7 @@ hints = [
     "If `part` is 0, the result is `first`. If it is 1, the result is `second`. For 0.5, it is in the middle.",
     "Begin with `first`, and add a part of the way to `second`: the whole way is `second - first`.",
 ]
+animation = "graphics/mix"
 
 [[questions]]
 question = "An animation moves a window from x = 100 to x = 500. Where is it after a quarter of the time?"

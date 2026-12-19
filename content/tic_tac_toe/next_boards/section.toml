@@ -5,3 +5,4 @@ hints = [
     "Find out once whose turn it is. Then go through the nine cells, and create a new board for each empty one.",
     "In Python: `board[:cell] + player + board[cell + 1:]`. In Rust, copy the board and change one cell of the copy.",
 ]
+animation = "tic_tac_toe/next_boards"

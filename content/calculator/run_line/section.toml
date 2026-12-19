@@ -5,3 +5,4 @@ hints = [
     "In Python, `len(words) > 1 and words[1] == \"=\"` is the question of step 2. Take the two words away from the front of the list, and remember the first one.",
     "Evaluate with `evaluate(parse_all(words), variables)`. Store the value only at the very end. Then `x = x + 1` works as well, because the old value is used for the calculation.",
 ]
+animation = "calculator/run_line"

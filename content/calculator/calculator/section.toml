@@ -5,6 +5,7 @@ hints = [
     "Go through the lines, and call `run_line` for each of them. Always pass the same `variables`, so that a line can use the results of the lines before it.",
     "In Python, catch `ValueError` and `ZeroDivisionError` with `try` and `except`. In Rust, use `match` for `Ok` and `Err`.",
 ]
+animation = "calculator/calculator"
 
 [[questions]]
 question = "A line contains a mistake. Why does the program not simply stop?"

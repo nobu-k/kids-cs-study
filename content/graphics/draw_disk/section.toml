@@ -4,3 +4,4 @@ hints = [
     "Go through all cells of the canvas. This is not the fastest way, but the simplest one.",
     "The square of the distance is `(x - cx)² + (y - cy)²`. If it is at most `radius²`, the cell belongs to the disk. So you need no square root.",
 ]
+animation = "graphics/draw_disk"

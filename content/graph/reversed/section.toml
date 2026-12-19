@@ -5,3 +5,4 @@ hints = [
     "Create a new graph with the same number of nodes, and go through all edges of the old one.",
     "For an edge from a to b, add an edge from b to a to the new graph.",
 ]
+animation = "graph/reversed"

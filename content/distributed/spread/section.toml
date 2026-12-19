@@ -4,6 +4,7 @@ hints = [
     "Everybody who knows the news calls one other computer: `calls[computer]`.",
     "Be careful: who hears the news in this round does not pass it on before the next round. So build a new set, beginning with a copy of the old one.",
 ]
+animation = "distributed/spread"
 
 [[questions]]
 question = "The news reach 1,000 computers in about 15 rounds. How many rounds does it take for 1,000,000?"

@@ -5,6 +5,7 @@ hints = [
     "Try the numbers 0, 1, 2, … one after the other. The text of the block is `f\"{text} {number}\"` in Python.",
     "The fingerprint has to be divisible by `difficulty`: the remainder is 0.",
 ]
+animation = "cryptography/mine"
 
 [[questions]]
 question = "The difficulty becomes 1000 times greater. What changes for the others who check the number?"

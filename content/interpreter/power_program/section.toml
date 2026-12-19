@@ -6,3 +6,4 @@ hints = [
     "The square of this half is the result if `n` is even. If `n` is odd, multiply it once more by `base`.",
     "The division throws the remainder away, so `7 / 2` is 3. Use `n % 2 == 1` to find out whether `n` is odd.",
 ]
+animation = "interpreter/power_program"

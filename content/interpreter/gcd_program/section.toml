@@ -6,3 +6,4 @@ hints = [
     "In the loop, you need the remainder `a % b`, but also the old `b`. So store the remainder in a third variable.",
     "Then `a` becomes the old `b`, and `b` becomes the remainder. After the loop, print `a`.",
 ]
+animation = "interpreter/gcd_program"

@@ -5,6 +5,7 @@ hints = [
     "Each group has exactly one root. How do you recognize a root in the list?",
     "Count the elements that are their own parent.",
 ]
+animation = "union_find/count_groups"
 
 [[questions]]
 question = "There are 10 elements, each in a group of its own. Then there are 4 unions, each of two **different** groups. How many groups are left?"

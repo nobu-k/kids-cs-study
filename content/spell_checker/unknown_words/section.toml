@@ -5,6 +5,7 @@ hints = [
     "Go through `words_of(text)` and collect the words that are not in the dictionary.",
     "To report each word only once, check whether it is in your result already before you add it.",
 ]
+animation = "spell_checker/unknown_words"
 
 [[questions]]
 question = "You check for each word of a long text whether it is in a dictionary with 100,000 words. What is the best way to store the dictionary?"

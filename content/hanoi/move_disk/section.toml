@@ -5,3 +5,4 @@ hints = [
     "Ask `can_move` first. If it says no, return False and leave the towers as they are.",
     "Otherwise take the disk from the source with `pop`, and put it on the target.",
 ]
+animation = "hanoi/move_disk"

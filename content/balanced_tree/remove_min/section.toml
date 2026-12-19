@@ -5,3 +5,4 @@ hints = [
     "Again, take the code from the chapter Search tree. Which node changes when its left side gets lower?",
     "In the second case, return the rebalanced node together with the value.",
 ]
+animation = "balanced_tree/remove_min"

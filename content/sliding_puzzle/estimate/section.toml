@@ -4,6 +4,7 @@ hints = [
     "For each position with a tile: where is this tile now, and where does it belong? The tile t belongs to the position t - 1.",
     "The distance is the difference between the two rows plus the difference between the two columns, both without a sign. Python and Rust have `abs` and `abs_diff` for this.",
 ]
+animation = "sliding_puzzle/estimate"
 
 [[questions]]
 question = "A* needs an estimate for a sliding puzzle: the distances of all tiles from their places, added up. Why is this never too high?"

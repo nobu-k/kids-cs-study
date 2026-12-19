@@ -3,3 +3,4 @@ summary = "Finding the next decision."
 hints = [
     "It works like `find_cell` in the maze: two loops, and a return in the middle.",
 ]
+animation = "sudoku/first_empty"

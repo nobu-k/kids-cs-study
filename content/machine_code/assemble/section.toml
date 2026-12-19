@@ -5,6 +5,7 @@ hints = [
     "Skip the lines with labels. Split each other line into its name and the word after it. `stop` and `print` have no second word: use `0`.",
     "The word is either a label, then the number is its position, or it is a number as text.",
 ]
+animation = "machine_code/assemble"
 
 [[questions]]
 question = "What does an assembler do?"

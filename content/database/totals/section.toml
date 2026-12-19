@@ -4,3 +4,4 @@ hints = [
     "Keep the sum for each customer in a dictionary.",
     "For each order, add its price to the sum of its customer. A new customer begins with 0.",
 ]
+animation = "database/totals"

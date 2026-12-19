@@ -5,6 +5,7 @@ hints = [
     "The element at position 0 has no parent. So begin with position 1.",
     "If one element is smaller than its parent, the answer is False at once. If you find none, it is True.",
 ]
+animation = "binary_heap/is_heap"
 
 [[questions]]
 question = "A heap is stored in an array. Where are the children of the element at position 4?"

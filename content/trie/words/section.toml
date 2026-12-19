@@ -5,3 +5,4 @@ hints = [
     "Then go through the children. In Python, use `sorted(node.children)` to get the letters in order. A `BTreeMap` in Rust is always in order.",
     "The call for a child gets the child itself, the beginning with one more letter, and the same `result`.",
 ]
+animation = "trie/words"

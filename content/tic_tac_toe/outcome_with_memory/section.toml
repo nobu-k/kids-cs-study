@@ -6,6 +6,7 @@ hints = [
     "In Python, `board in memory` asks whether the board is known. In Rust, `memory.get(board)` returns `Some` with a reference to the value.",
     "The result is in a variable already. So there is a single place at the end where it can be written into the memory.",
 ]
+animation = "tic_tac_toe/outcome_with_memory"
 
 [[questions]]
 question = "Why does it help to remember the results of boards in tic-tac-toe?"

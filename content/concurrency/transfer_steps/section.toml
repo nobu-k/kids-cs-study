@@ -5,6 +5,7 @@ hints = [
     "Find the smaller and the larger one of the two numbers.",
     "Lock the smaller one first, whatever the direction of the transfer. Unlock them in the opposite order.",
 ]
+animation = "concurrency/transfer_steps"
 
 [[questions]]
 question = "Why is there no deadlock if all threads take the locks in the same order?"

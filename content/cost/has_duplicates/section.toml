@@ -5,6 +5,7 @@ hints = [
     "Use two loops, one inside of the other. The outer one goes through all positions, and the inner one through the positions **after** it. So you never compare a number with itself.",
     "`for i in range(len(numbers)):` and inside of it `for j in range(i + 1, len(numbers)):` in Python. In Rust: `for i in 0..numbers.len()` and `for j in i + 1..numbers.len()`. As soon as two numbers are equal, return true.",
 ]
+animation = "cost/has_duplicates"
 
 [[questions]]
 question = "A program with O(n²) takes 1 second for 1000 numbers. How long does it take for 10,000?"

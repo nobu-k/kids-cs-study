@@ -6,3 +6,4 @@ hints = [
     "A row less means that a letter of `a` was used. This is the case for all steps except `\"insert\"`. What about the column?",
     "You find the changes from the last to the first. Turn the list around at the end.",
 ]
+animation = "dynamic_programming/edit_steps"

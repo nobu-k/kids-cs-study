@@ -4,6 +4,7 @@ hints = [
     "For each digit, count the cells in which the picture differs from `DIGITS[digit]`. This is the distance.",
     "Return the digit with the smallest distance. The index in the list is the digit.",
 ]
+animation = "machine_learning/recognize"
 
 [[questions]]
 question = "A digit is written two columns further to the left. What happens?"

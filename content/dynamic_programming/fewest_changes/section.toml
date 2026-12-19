@@ -5,6 +5,7 @@ hints = [
     "If they are different, find the smallest of the three numbers `diagonal`, `above` and `left`.",
     "Add 1 to it, because the last letter needs a change.",
 ]
+animation = "dynamic_programming/fewest_changes"
 
 [[questions]]
 question = "How many letters do you have to insert, delete or replace to turn `kitten` into `sitting`?"

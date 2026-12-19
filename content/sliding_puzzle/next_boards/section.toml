@@ -5,3 +5,4 @@ hints = [
     "There are four independent questions: is there a row above, a row below, a column on the left, a column on the right?",
     "For each yes, add one board. E.g. for the row above, swap the gap with the tile at `gap - 3`.",
 ]
+animation = "sliding_puzzle/next_boards"

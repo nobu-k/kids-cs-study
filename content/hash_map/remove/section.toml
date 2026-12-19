@@ -5,3 +5,4 @@ hints = [
     "Go through the entries with their positions: `enumerate(bucket)` in Python, `iter().position(...)` in Rust.",
     "When you have found the entry, remember its value, remove it from the bucket, decrease the length, and return the value.",
 ]
+animation = "hash_map/remove"

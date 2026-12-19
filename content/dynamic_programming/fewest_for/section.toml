@@ -5,6 +5,7 @@ hints = [
     "With this coin, you need one coin more than for the rest: `fewest[amount - coin] + 1`.",
     "Keep the smallest of these numbers. If no coin is possible, the answer is `None`.",
 ]
+animation = "dynamic_programming/fewest_for"
 
 [[questions]]
 question = "There are coins of 1, 3 and 4. What is the smallest number of coins for 6?"

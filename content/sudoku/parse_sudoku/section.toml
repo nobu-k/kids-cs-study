@@ -4,3 +4,4 @@ hints = [
     "Go through the lines, and in each line through the characters. A point becomes 0, and everything else becomes the digit.",
     "`int(character)` turns a character into a number in Python. In Rust, it is `character.to_digit(10)`, which returns None for a point.",
 ]
+animation = "sudoku/parse_sudoku"

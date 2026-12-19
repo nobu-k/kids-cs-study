@@ -3,6 +3,7 @@ summary = "Something that does not have to be stored."
 hints = [
     "Count the signs. If both appear equally often, it is X's turn, otherwise O's.",
 ]
+animation = "tic_tac_toe/next_player"
 
 [[questions]]
 question = "A tic-tac-toe board does not store whose turn it is. How can you find out?"

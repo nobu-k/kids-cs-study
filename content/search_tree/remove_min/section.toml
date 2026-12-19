@@ -4,6 +4,7 @@ hints = [
     "If there is no left child: the result is the value of the node, and its **right** child is what remains.",
     "Otherwise call `take_min` for the left child. It returns two things. One is the result, and the other one is the new left child.",
 ]
+animation = "search_tree/remove_min"
 
 [[questions]]
 question = "Which children can the node with the smallest element of a search tree have?"

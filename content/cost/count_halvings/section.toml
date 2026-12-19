@@ -5,6 +5,7 @@ hints = [
     "Repeat this as long as the number is larger than 1: halve it, and count the step.",
     "`while n > 1:` with `n = n // 2` and `count += 1` in Python. In Rust, the parameter is `mut n` already, and `/` rounds down on its own.",
 ]
+animation = "cost/count_halvings"
 
 [[questions]]
 question = "A program takes O(log n), and 20 steps for a million elements. How many steps does it take for two million?"

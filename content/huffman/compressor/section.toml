@@ -5,6 +5,7 @@ hints = [
     "Four steps: count the letters, build the tree, find the codes of the letters, and encode the text.",
     "You have written a function for each of them. The result of each step is needed for the next one.",
 ]
+animation = "huffman/compressor"
 
 [[questions]]
 question = "For which text does this method save the most?"

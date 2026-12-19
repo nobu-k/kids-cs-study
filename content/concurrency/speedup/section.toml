@@ -4,6 +4,7 @@ hints = [
     "One worker needs `serial + parallel`.",
     "With many workers, only the second part becomes shorter: `serial + parallel / workers`. Divide the first time by the second one.",
 ]
+animation = "concurrency/speedup"
 
 [[questions]]
 question = "A tenth of a program cannot be shared. How much faster can it become at most?"

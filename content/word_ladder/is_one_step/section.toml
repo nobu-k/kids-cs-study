@@ -4,3 +4,4 @@ hints = [
     "If the lengths are different, the answer is clear. Check this first.",
     "Count the positions at which the letters are different. The number must be exactly 1.",
 ]
+animation = "word_ladder/is_one_step"

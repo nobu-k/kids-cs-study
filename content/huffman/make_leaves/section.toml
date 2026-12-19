@@ -5,6 +5,7 @@ hints = [
     "Go through the letters in alphabetical order: `sorted(counts)` in Python. In Rust, collect the keys in a vector and sort it.",
     "The number of a tree is the number of trees that are in the heap already: `len(heap)`.",
 ]
+animation = "huffman/make_leaves"
 
 [[questions]]
 question = "Letters are only at the ends of the ways through the tree. What is this good for?"

@@ -6,6 +6,7 @@ hints = [
     "When you have found the node, return what `remove_root` returns. The caller puts it in the right place.",
     "If the subtree is empty, the element is not in the tree. Return the empty subtree.",
 ]
+animation = "search_tree/remove"
 
 [[questions]]
 question = "How many nodes does `remove` look at in a tree with the height h?"

@@ -5,6 +5,7 @@ hints = [
     "Look at all empty cells, and remember the best one so far together with its number of candidates.",
     "Begin with a number that is greater than 9. Then the first empty cell is always better.",
 ]
+animation = "sudoku/most_limited_cell"
 
 [[questions]]
 question = "Why does the solver look for the cell with the **fewest** candidates?"

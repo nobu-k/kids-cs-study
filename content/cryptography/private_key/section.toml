@@ -5,6 +5,7 @@ hints = [
     "`n` is the product of both primes, and `m` is `(p - 1) * (q - 1)`.",
     "Try `d = 1, 2, 3, …` until `E * d % m` is 1.",
 ]
+animation = "cryptography/private_key"
 
 [[questions]]
 question = "What would somebody need to know to calculate the private key of somebody else?"

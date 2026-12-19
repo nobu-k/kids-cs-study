@@ -4,6 +4,7 @@ hints = [
     "Compare the numbers at the same positions. If the first event happened before, none of its numbers is larger.",
     "At least one of them has to be smaller. Otherwise it is the same event.",
 ]
+animation = "distributed/happened_before"
 
 [[questions]]
 question = "Two people change the same document, and neither of the two changes happened before the other. What does this mean?"

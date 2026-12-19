@@ -5,3 +5,4 @@ hints = [
     "Begin at the position 0. Where the current word ends, the next one begins.",
     "The word is everything between the two positions: `text[start:end]` in Python. Add it to the list if it is not a space.",
 ]
+animation = "calculator/split_words"

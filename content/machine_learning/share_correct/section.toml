@@ -5,6 +5,7 @@ hints = [
     "Go through both lists at the same time, and count the pairs that are equal.",
     "Divide by the number of answers.",
 ]
+animation = "machine_learning/share_correct"
 
 [[questions]]
 question = "A program answers all examples that it has learned correctly, but only 60 % of new ones. What has happened?"

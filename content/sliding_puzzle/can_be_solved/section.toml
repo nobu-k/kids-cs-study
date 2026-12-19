@@ -5,6 +5,7 @@ hints = [
     "A pair is an inversion if the tile that comes first is larger. Leave out all pairs with the gap.",
     "The number is even if the remainder of the division by 2 is 0.",
 ]
+animation = "sliding_puzzle/can_be_solved"
 
 [[questions]]
 question = "You put the tiles of a sliding puzzle back in random places. How likely is it that the puzzle can be solved?"

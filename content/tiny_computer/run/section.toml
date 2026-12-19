@@ -5,6 +5,7 @@ hints = [
     "Call `step` in a loop that repeats at most `limit` times.",
     "If `step` returns `False`, the program has stopped: return `True`. After the loop, the limit was reached: return `False`.",
 ]
+animation = "tiny_computer/run"
 
 [[questions]]
 question = "Why does `run` have a limit for the number of steps?"

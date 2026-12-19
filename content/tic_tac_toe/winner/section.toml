@@ -5,3 +5,4 @@ hints = [
     "For each line of `LINES`, compare its three cells. If they are equal and not empty, return the sign.",
     "Only after all lines have been checked, the answer is None.",
 ]
+animation = "tic_tac_toe/winner"

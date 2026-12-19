@@ -4,6 +4,7 @@ hints = [
     "In Python, walk while `last.next` is not None. Then `last` is the last node, and the new one becomes its next node.",
     "In Rust, `while let Some(node) = link { link = &mut node.next; }` moves to the last link. Then replace it.",
 ]
+animation = "linked_list/push_back"
 
 [[questions]]
 question = "A list knows only its first node. What does it cost to add an element at the end?"

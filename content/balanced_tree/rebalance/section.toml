@@ -6,6 +6,7 @@ hints = [
     "Compare the heights of both sides with `height(...)`, which also works for an empty side. Only if they differ by more than 1, there is something to do.",
     "`lower_left` and `lower_right` return the new root. Return it.",
 ]
+animation = "balanced_tree/rebalance"
 
 [[questions]]
 question = "Why may the two sides of a node differ by one level?"

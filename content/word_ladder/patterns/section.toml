@@ -4,3 +4,4 @@ hints = [
     "For each position, the pattern consists of three parts: the letters before it, the gap, and the letters after it.",
     "In Python, the parts are `word[:i]`, `\"_\"` and `word[i + 1:]`. In Rust, you can copy the characters, replace one of them, and collect them to a String.",
 ]
+animation = "word_ladder/patterns"

@@ -4,6 +4,7 @@ needs = ["add_edge"]
 hints = [
     "You have a method that adds an edge in one direction. Call it twice.",
 ]
+animation = "graph/connect"
 
 [[questions]]
 question = "How do lists of neighbors store an edge **without** a direction between a and b?"

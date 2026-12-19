@@ -5,3 +5,4 @@ hints = [
     "Load the first number, subtract the second one, and jump to another place if the result is 0.",
     "Print 1 in one place and 0 in the other one, and do not forget the `stop` between them. Otherwise, the processor simply goes on.",
 ]
+animation = "machine_code/equal_program"

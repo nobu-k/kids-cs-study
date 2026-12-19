@@ -6,3 +6,4 @@ hints = [
     "Compare the numbers: `steps[neighbor]` and `steps[word]`. The neighbor that you want has the smaller one.",
     "Return the first neighbor that fits. If there is none, the word is the goal itself.",
 ]
+animation = "word_ladder/next_word"

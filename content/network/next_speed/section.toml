@@ -4,6 +4,7 @@ hints = [
     "There are only two cases: a packet was lost, or everything has arrived.",
     "Half of the speed, but at least 1: use `max`.",
 ]
+animation = "network/next_speed"
 
 [[questions]]
 question = "Why does a sender become slower when packets are lost?"

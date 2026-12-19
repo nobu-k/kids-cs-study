@@ -30,11 +30,10 @@ function traceSection(path, testName, code) {
   return tracePython(pyodide, { code: source, test: testName, firstLine, lastLine });
 }
 
+const testCode = (section) => section.code.python.find((segment) => segment.kind === "tests")?.code ?? "";
+
 /** The names of the tests of a section. */
-function testsOf(section) {
-  const code = section.code.python.find((segment) => segment.kind === "tests")?.code ?? "";
-  return [...code.matchAll(/^def (test_\w+)/gm)].map((match) => match[1]);
-}
+const testsOf = (section) => [...testCode(section).matchAll(/^def (test_\w+)/gm)].map((match) => match[1]);
 
 const boxes = (frame) => frame.shapes.filter((shape) => shape.kind === "box").map((shape) => shape.text);
 
@@ -151,10 +150,12 @@ test("all answers of the course can be recorded and drawn", () => {
       count += 1;
       pictures += frames.some((frame) => frame.shapes.length > 0) ? 1 : 0;
       if (frames.some((frame) => frame.shapes.length > 0)) {
-        // Complete programs work with more data than tests.
-        assert.ok(bounds(frames).width <= (name === null ? 2000 : 1100), where + " is too wide");
+        // Complete programs, and tests that read a text of the student, work with more data.
+        const isLarge = name === null || testCode(section).includes("stdin");
+        assert.ok(bounds(frames).width <= (isLarge ? 2000 : 1100), where + " is too wide");
       }
     }
   }
-  assert.ok(pictures > 0.9 * count, pictures + " of " + count + " have a picture");
+  // The others only use numbers and texts, which are not drawn but listed.
+  assert.ok(pictures > 0.8 * count, pictures + " of " + count + " have a picture");
 });

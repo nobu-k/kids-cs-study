@@ -3,3 +3,4 @@ summary = "Looking for a character on the map."
 hints = [
     "Go through all rows and, in each row, through all columns. Return the pair as soon as you find the character.",
 ]
+animation = "maze/find_cell"

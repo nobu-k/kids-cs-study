@@ -4,6 +4,7 @@ needs = ["hash"]
 hints = [
     "You need two loops: one for the buckets, and in it one for the entries of this bucket.",
 ]
+animation = "hash_map/keys"
 
 [[questions]]
 question = "In which order does your hash map list its keys?"

@@ -6,6 +6,7 @@ hints = [
     "Return a list with two statements: a `Set` for the variable, and a `While`.",
     "The body of the `While` consists of the given body, and one more `Set` at its end: `left = left - 1`.",
 ]
+animation = "interpreter/repeat"
 
 [[questions]]
 question = "Many languages turn `x += 1` into `x = x + 1` before they run the program. What is the advantage?"

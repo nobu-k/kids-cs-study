@@ -4,3 +4,4 @@ show_baseline = true
 hints = [
     "Go through all rows, and keep those whose `customer` is the right one.",
 ]
+animation = "database/orders_of"

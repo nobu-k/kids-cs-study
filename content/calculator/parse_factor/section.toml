@@ -7,3 +7,4 @@ hints = [
     "If the word is not `(`, return the result of `parse_value(word)`.",
     "For brackets: call `parse_sum(words)` and keep its result. Then check that there is a next word and that it is `)`. Remove it, and return the result.",
 ]
+animation = "calculator/parse_factor"

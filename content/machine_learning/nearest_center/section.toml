@@ -4,3 +4,4 @@ hints = [
     "Go through the positions of the centers, and find the one with the smallest distance to the point.",
     "Return its **position** in the list, not the center itself.",
 ]
+animation = "machine_learning/nearest_center"

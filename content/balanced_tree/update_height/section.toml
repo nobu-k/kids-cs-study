@@ -5,6 +5,7 @@ hints = [
     "Ask `height` for both children. It returns 0 for a child that does not exist.",
     "The height is the greater one of these two numbers, plus 1 for the node itself.",
 ]
+animation = "balanced_tree/update_height"
 
 [[questions]]
 question = "When is a node of your balanced tree in balance?"

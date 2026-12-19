@@ -5,6 +5,7 @@ hints = [
     "There are three conditions: the row exists, the column exists, and the cell is not a wall. Check them in this order.",
     "In Rust, calculate with `isize` or use `checked_sub`, `wrapping_sub` or `get`. `maze.get(row)` returns None for a row that does not exist.",
 ]
+animation = "maze/open_neighbors"
 
 [[questions]]
 question = "You look at a maze as a graph. What are the nodes and the edges?"

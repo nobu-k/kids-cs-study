@@ -5,3 +5,4 @@ hints = [
     "Look only to the right and down. The right neighbor of a cell has the number plus 1, and the one below has the number plus `width`.",
     "A cell in the last column has no right neighbor, and a cell in the last row has none below.",
 ]
+animation = "union_find/all_walls"

@@ -6,6 +6,7 @@ hints = [
     "In Python: `if isinstance(item, int): return item`. Otherwise, add up `total_size(child)` for each `child` in `item`.",
     "In Rust: `match item { Item::File(size) => *size, Item::Folder(items) => … }`, and go through `items` with a loop or with `iter().map(total_size).sum()`.",
 ]
+animation = "recursion/total_size"
 
 [[questions]]
 question = "Why is a loop alone not enough to add up the sizes of all files in a folder?"

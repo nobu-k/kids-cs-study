@@ -5,6 +5,7 @@ hints = [
     "Remember the largest number so far, beginning with the first one of the list. Not with 0, because all numbers could be negative.",
     "For each number: if it is larger than the one that you remember, remember this one instead.",
 ]
+animation = "cost/largest"
 
 [[questions]]
 question = "A program needs 3 steps for each of n numbers, and 10 more steps at the beginning. What is its cost?"

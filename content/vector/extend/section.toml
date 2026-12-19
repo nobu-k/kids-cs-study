@@ -4,3 +4,4 @@ needs = ["push"]
 hints = [
     "Go through the values. Which method adds one of them at the end?",
 ]
+animation = "vector/extend"

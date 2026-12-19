@@ -5,6 +5,7 @@ hints = [
     "A list with no element or a single one is sorted already.",
     "Otherwise: split the list, sort both halves by calling `sort` on them, and merge them. These are four lines, because all the work is in the other methods.",
 ]
+animation = "linked_list/sort"
 
 [[questions]]
 question = "Why is merge sort a good method for linked lists in particular?"

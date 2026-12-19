@@ -5,3 +5,4 @@ hints = [
     "Compare the first character of both. A dot in the pattern matches every character.",
     "If the first ones match, the rest of the pattern has to match the rest of the text: call the function again.",
 ]
+animation = "automata/matches_simple"

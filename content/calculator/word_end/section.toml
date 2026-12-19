@@ -5,3 +5,4 @@ hints = [
     "If the first character is a digit, move `end` to the right as long as there is a digit or a point. Do the same for letters. For everything else, the word is finished already.",
     "In Python, `character.isdigit()` and `character.isalpha()` help. In Rust, use `is_ascii_digit()` and `is_alphabetic()`. Do not forget that the text can end.",
 ]
+animation = "calculator/word_end"

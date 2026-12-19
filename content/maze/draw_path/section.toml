@@ -5,3 +5,4 @@ hints = [
     "Leave out the first and the last cell of the way. Write a point into all others.",
     "Then join the characters of each row, and join the rows with a line break.",
 ]
+animation = "maze/draw_path"

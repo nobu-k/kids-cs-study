@@ -5,3 +5,4 @@ hints = [
     "If the node has children, the new node gets those that belong to its keys: all from the position `middle + 1`.",
     "The old node keeps the keys before the middle, and the children up to and including the position `middle`. The middle key itself is in none of the two.",
 ]
+animation = "b_tree/split"

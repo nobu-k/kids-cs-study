@@ -5,3 +5,4 @@ hints = [
     "First try `get`. It returns `None` if the key is unknown.",
     "If it is unknown, call `load(key)`, store the result with `put`, and return it.",
 ]
+animation = "lru_cache/get_or_load"

@@ -5,6 +5,7 @@ hints = [
     "You need two loops: one for the words, and in it one for the patterns of the word.",
     "If the pattern is not in the map yet, create an empty list for it. Then add the word. In Rust, `entry(pattern).or_default()` does both.",
 ]
+animation = "word_ladder/build_index"
 
 [[questions]]
 question = "You look for all words that differ from `cold` in one letter. Why is an index with patterns like `c_ld` faster than comparing all words?"

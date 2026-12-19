@@ -5,3 +5,4 @@ hints = [
     "In Python, `self._entries.get(key)` returns the entry or `None`. In Rust, `*self.indexes.get(key)?` is the index of the entry.",
     "Moving to the beginning takes two steps that you have written already.",
 ]
+animation = "lru_cache/get"

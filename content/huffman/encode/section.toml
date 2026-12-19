@@ -4,3 +4,4 @@ hints = [
     "Look up the code of each letter in the dictionary, and join them all.",
     "In Python, `\"\".join(...)` is faster than adding to a text again and again. In Rust, use `push_str` or `collect`.",
 ]
+animation = "huffman/encode"

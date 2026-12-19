@@ -6,3 +6,4 @@ hints = [
     "Go through the positions from 1 to the last one, and look up the weight of the edge from the node before. If there is no such edge, return None at once.",
     "What is the length of a way with a single node? If you begin with 0, this is right without a special case.",
 ]
+animation = "shortest_paths/path_length"

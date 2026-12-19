@@ -6,3 +6,4 @@ hints = [
     "A coin is right if it is not larger than the amount and if `fewest[amount - coin]` is exactly one less than `fewest[amount]`.",
     "Subtract the coin from the amount and go on until the amount is 0.",
 ]
+animation = "dynamic_programming/chosen_coins"
