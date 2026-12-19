@@ -1,15 +1,15 @@
 /** Animations for the topic "Trie". */
 import { tree, type TreeNode } from "./layout.js";
-import { Recorder, type Animation, type State } from "./scene.js";
+import { Recorder, type Animation, type Shape, type State } from "./scene.js";
 
-interface Letter {
+export interface Letter {
   /** The letters on the way to the node. */
   path: string;
   isWord: boolean;
   children: Map<string, Letter>;
 }
 
-class TrieScene extends Recorder {
+export class TrieScene extends Recorder {
   readonly root: Letter = { path: "", isWord: false, children: new Map() };
 
   constructor(words: string[]) {
@@ -33,7 +33,7 @@ class TrieScene extends Recorder {
   }
 
   /** Records the tree. The states belong to the letters on the way to a node. */
-  show(caption: string, states: Record<string, State> = {}): void {
+  show(caption: string, states: Record<string, State> = {}, others: Shape[] = []): void {
     const convert = (node: Letter): TreeNode => ({
       id: "node-" + node.path,
       text: node.path === "" ? "•" : (node.path[node.path.length - 1] as string),
@@ -42,7 +42,7 @@ class TrieScene extends Recorder {
     });
     const nodeStates = Object.fromEntries(Object.entries(states).map(([path, state]) => ["node-" + path, state]));
     const { shapes, links } = tree(convert(this.root), { states: nodeStates, columnWidth: 56 });
-    this.step(caption, shapes, links);
+    this.step(caption, [...shapes, ...others], links);
   }
 }
 

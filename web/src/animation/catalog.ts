@@ -5,6 +5,7 @@ import { huffmanAnimations } from "./huffman.js";
 import { lruCacheAnimations } from "./lru_cache.js";
 import type { Animation } from "./scene.js";
 import { sortingAnimations } from "./sorting.js";
+import { spellCheckerAnimations } from "./spell_checker.js";
 import { trieAnimations } from "./trie.js";
 import { unionFindAnimations } from "./union_find.js";
 import { vectorAnimations } from "./vector.js";
@@ -18,4 +19,5 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...lruCacheAnimations,
   ...huffmanAnimations,
   ...calculatorAnimations,
+  ...spellCheckerAnimations,
 };
