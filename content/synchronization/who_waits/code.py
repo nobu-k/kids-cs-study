@@ -1,4 +1,4 @@
-def who_waits(events, places):
+def who_waits(events: list[tuple[str, str]], places: int) -> tuple[list[str], list[str]]:
     """Returns who is inside, and who is waiting, after all events."""
     inside = []
     waiting = []

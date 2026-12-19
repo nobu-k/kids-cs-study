@@ -1,4 +1,4 @@
-def follow_chain(following, first):
+def follow_chain(following: list[int | None], first: int) -> list[int]:
     """Returns the blocks of a file. `following` has the next block of each block."""
     #: begin
     blocks = []

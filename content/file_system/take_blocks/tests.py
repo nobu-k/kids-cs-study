@@ -1,4 +1,4 @@
-def check(used, count, expected):
+def check(used: list[bool], count: int, expected: list[int] | None) -> None:
     check_equal(f"take_blocks({used}, {count})", take_blocks(used, count), expected)
 
 

@@ -1,4 +1,4 @@
-def check(processes, wanted, expected):
+def check(processes: list[tuple[int, str]], wanted: int, expected: int) -> None:
     check_equal(f"number_inside({processes}, {wanted})", number_inside(processes, wanted), expected)
 
 

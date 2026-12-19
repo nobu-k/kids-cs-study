@@ -1,4 +1,4 @@
-def check(order, expected):
+def check(order: list[int], expected: int) -> None:
     check_equal(f"run_order({order})", run_order(order), expected)
 
 

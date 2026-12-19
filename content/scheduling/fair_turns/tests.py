@@ -1,4 +1,4 @@
-def check(weights, count, expected):
+def check(weights: list[int], count: int, expected: list[int]) -> None:
     check_equal(f"fair_turns({weights}, {count})", fair_turns(weights, count), expected)
 
 

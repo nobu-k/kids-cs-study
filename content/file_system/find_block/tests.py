@@ -1,4 +1,4 @@
-def check(direct, indirect, index, expected):
+def check(direct: list[int], indirect: list[int], index: int, expected: int | None) -> None:
     what = f"find_block({direct}, {indirect}, {index})"
     check_equal(what, find_block(direct, indirect, index), expected)
 

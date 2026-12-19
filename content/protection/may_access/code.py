@@ -1,4 +1,4 @@
-def may_access(file, user, groups, wish):
+def may_access(file: tuple[int, str, str], user: str, groups: list[str], wish: int) -> bool:
     """Returns whether a user with these groups may use the file in this way."""
     mode, owner, group = file
     #: begin

@@ -1,4 +1,4 @@
-def finish_times(durations):
+def finish_times(durations: list[int]) -> list[int]:
     """Returns when each program has finished if they run one after the other."""
     #: begin
     time = 0

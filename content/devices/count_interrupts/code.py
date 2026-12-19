@@ -1,4 +1,4 @@
-def count_interrupts(times, wait):
+def count_interrupts(times: list[int], wait: int) -> int:
     """Returns how many interrupts are necessary for all packets."""
     count = 0
     end = 0

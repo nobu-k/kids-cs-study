@@ -1,4 +1,4 @@
-def safe_path(path):
+def safe_path(path: str) -> list[str] | None:
     """Returns the parts of the path, or None if it leaves the folder."""
     #: begin
     parts = []

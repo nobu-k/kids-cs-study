@@ -1,4 +1,4 @@
-def check(words, expected):
+def check(words: list[str], expected: tuple[list[str], str | None, str | None]) -> None:
     check_equal(f"redirect({words})", redirect(words), expected)
 
 

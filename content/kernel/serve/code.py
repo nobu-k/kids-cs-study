@@ -1,4 +1,4 @@
-def serve(process, call, now, output):
+def serve(process: Process, call: Call, now: int, output: list[int]) -> None:
     """Does what a process has asked for."""
     name, number = call
     #: begin

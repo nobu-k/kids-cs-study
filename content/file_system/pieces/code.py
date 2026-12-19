@@ -1,4 +1,4 @@
-def pieces(position, length, size):
+def pieces(position: int, length: int, size: int) -> list[tuple[int, int, int]]:
     """Returns the parts of the blocks that contain these bytes of a file."""
     parts = []
     while length > 0:

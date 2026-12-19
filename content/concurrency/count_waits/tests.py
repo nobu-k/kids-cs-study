@@ -1,4 +1,4 @@
-def check(order, capacity, expected):
+def check(order: list[int], capacity: int, expected: list[int]) -> None:
     check_equal(f"count_waits({order}, {capacity})", count_waits(order, capacity), expected)
 
 

@@ -1,4 +1,4 @@
-def check(words, lines, expected):
+def check(words: list[str], lines: list[str], expected: list[str]) -> None:
     check_equal(f"run_command({words}, {lines})", run_command(words, lines), expected)
 
 

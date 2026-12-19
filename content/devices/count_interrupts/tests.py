@@ -1,4 +1,4 @@
-def check(times, wait, expected):
+def check(times: list[int], wait: int, expected: int) -> None:
     check_equal(f"count_interrupts({times}, {wait})", count_interrupts(times, wait), expected)
 
 

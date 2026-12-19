@@ -1,4 +1,4 @@
-def check(mode, expected):
+def check(mode: int, expected: str) -> None:
     check_equal(f"mode_text({mode})", mode_text(mode), expected)
 
 

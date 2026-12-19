@@ -1,4 +1,4 @@
-def rebuild(disks):
+def rebuild(disks: list[list[int] | None]) -> list[int]:
     """Returns the content of the only disk that is None."""
     #: begin
     working = [disk for disk in disks if disk is not None]

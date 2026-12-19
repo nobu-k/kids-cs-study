@@ -1,4 +1,4 @@
-def round_robin(durations, slice):
+def round_robin(durations: list[int], slice: int) -> list[int]:
     """Returns which program runs in each unit of time, if they take turns."""
     queue = deque(range(len(durations)))
     left = list(durations)

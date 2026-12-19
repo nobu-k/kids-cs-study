@@ -1,4 +1,4 @@
-def check(following, first, expected):
+def check(following: list[int | None], first: int, expected: list[int]) -> None:
     check_equal(f"follow_chain({following}, {first})", follow_chain(following, first), expected)
 
 

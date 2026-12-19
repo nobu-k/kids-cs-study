@@ -1,4 +1,4 @@
-def place_containers(needs, rooms):
+def place_containers(needs: list[int], rooms: list[int]) -> list[int | None]:
     """Returns the index of a computer for each container, or None."""
     rooms = list(rooms)
     places = []

@@ -1,4 +1,4 @@
-def descendants(parents, process):
+def descendants(parents: dict[int, int], process: int) -> list[int]:
     """Returns the process and all processes that were started below it."""
     family = [process]
     #: begin

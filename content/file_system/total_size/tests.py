@@ -1,4 +1,4 @@
-def check(folders, sizes, name, expected):
+def check(folders: dict[str, list[str]], sizes: dict[str, int], name: str, expected: int) -> None:
     what = f"total_size({folders}, {sizes}, {name!r})"
     check_equal(what, total_size(folders, sizes, name), expected)
 

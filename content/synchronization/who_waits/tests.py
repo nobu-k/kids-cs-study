@@ -1,4 +1,6 @@
-def check(events, places, expected):
+def check(
+    events: list[tuple[str, str]], places: int, expected: tuple[list[str], list[str]]
+) -> None:
     check_equal(f"who_waits({events}, {places})", who_waits(events, places), expected)
 
 

@@ -2,7 +2,7 @@ FIRST = [("lock", 0), ("lock", 1), ("unlock", 1), ("unlock", 0)]
 SECOND = [("lock", 1), ("lock", 0), ("unlock", 0), ("unlock", 1)]
 
 
-def check(programs, order, expected):
+def check(programs: list[list[Step]], order: list[int], expected: bool) -> None:
     check_equal(f"has_deadlock({programs}, {order})", has_deadlock(programs, order), expected)
 
 

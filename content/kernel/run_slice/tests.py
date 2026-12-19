@@ -2,7 +2,9 @@ ENDLESS = [("add", 1), ("jump", 0)]
 TALKATIVE = [("add", 1), ("add", 1), ("call", "print", 0), ("jump", 0)]
 
 
-def check(program, slice, expected_call, expected_value):
+def check(
+    program: list[Instruction], slice: int, expected_call: Call | None, expected_value: int
+) -> None:
     process = Process(program)
     call = run_slice(process, slice)
     check_equal(f"run_slice with {program}, {slice} steps", call, expected_call)

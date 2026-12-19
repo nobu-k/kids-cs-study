@@ -1,4 +1,4 @@
-def check(states, last, expected):
+def check(states: list[str], last: int, expected: int | None) -> None:
     processes = [Process([], state=state) for state in states]
     check_equal(f"choose with {states}, last = {last}", choose(processes, last), expected)
 

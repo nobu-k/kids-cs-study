@@ -1,4 +1,4 @@
-def check(salt, secret, password, expected):
+def check(salt: str, secret: str, password: str, expected: bool) -> None:
     stored = (salt, digest(salt + secret))
     check_equal(f"check_password({stored}, {password!r})", check_password(stored, password), expected)
 

@@ -1,4 +1,4 @@
-def check(times, quiet, expected):
+def check(times: list[int], quiet: int, expected: list[int]) -> None:
     check_equal(f"key_presses({times}, {quiet})", key_presses(times, quiet), expected)
 
 

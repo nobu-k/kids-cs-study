@@ -1,4 +1,4 @@
-def check(turns, expected):
+def check(turns: list[int], expected: tuple[int, int]) -> None:
     check_equal(f"run_swaps({turns})", run_swaps(turns), expected)
 
 

@@ -1,4 +1,4 @@
-def remove_name(counts, file):
+def remove_name(counts: dict[int, int], file: int) -> dict[int, int]:
     """Returns the counts after a name is gone. Files without names disappear."""
     counts = dict(counts)
     #: begin

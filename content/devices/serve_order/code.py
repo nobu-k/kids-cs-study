@@ -1,4 +1,4 @@
-def serve_order(requests, head):
+def serve_order(requests: list[int], head: int) -> list[int]:
     """Returns the requests in the order in which the arm reaches them."""
     #: begin
     above = sorted(track for track in requests if track >= head)

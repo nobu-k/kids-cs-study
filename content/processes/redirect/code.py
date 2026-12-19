@@ -1,7 +1,7 @@
-def redirect(words):
+def redirect(words: list[str]) -> tuple[list[str], str | None, str | None]:
     """Returns the command, the input file and the output file."""
     command = []
-    files = {"<": None, ">": None}
+    files: dict[str, str | None] = {"<": None, ">": None}
     #: begin
     i = 0
     while i < len(words):

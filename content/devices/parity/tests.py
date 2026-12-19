@@ -1,4 +1,4 @@
-def check(disks, expected):
+def check(disks: list[list[int]], expected: list[int]) -> None:
     check_equal(f"parity({disks})", parity(disks), expected)
 
 

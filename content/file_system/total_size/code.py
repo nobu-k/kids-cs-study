@@ -1,4 +1,4 @@
-def total_size(folders, sizes, name):
+def total_size(folders: dict[str, list[str]], sizes: dict[str, int], name: str) -> int:
     """Returns the size of a file, or of everything in a folder."""
     #: begin
     if name in sizes:

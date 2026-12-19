@@ -1,4 +1,4 @@
-def finish_time(tasks, workers):
+def finish_time(tasks: list[int], workers: int) -> int:
     """Returns when all tasks are done, if each free worker takes the next one."""
     #: begin
     busy_until = [0] * workers

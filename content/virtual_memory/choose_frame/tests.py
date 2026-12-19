@@ -1,4 +1,4 @@
-def check(used, hand, expected):
+def check(used: list[bool], hand: int, expected: tuple[int, list[bool]]) -> None:
     check_equal(f"choose_frame({used}, {hand})", choose_frame(used, hand), expected)
 
 

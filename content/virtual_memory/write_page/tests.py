@@ -1,4 +1,6 @@
-def check(tables, process, page, free_frame, expected):
+def check(
+    tables: list[list[int]], process: int, page: int, free_frame: int, expected: list[list[int]]
+) -> None:
     what = f"write_page({tables}, {process}, {page}, {free_frame})"
     check_equal(what, write_page(tables, process, page, free_frame), expected)
 

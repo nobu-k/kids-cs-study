@@ -1,4 +1,4 @@
-def check(directory, address, expected):
+def check(directory: dict[int, dict[int, int]], address: int, expected: int | None) -> None:
     check_equal(f"walk({directory}, {address})", walk(directory, address), expected)
 
 

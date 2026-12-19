@@ -1,4 +1,4 @@
-def step(process):
+def step(process: Process) -> Call | None:
     """Executes one instruction. Returns a system call as a pair, or None."""
     instruction = process.program[process.position]
     #: begin

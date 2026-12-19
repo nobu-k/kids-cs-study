@@ -1,4 +1,4 @@
-def page_faults(pages, room):
+def page_faults(pages: list[int], room: int) -> int:
     """Returns how many pages have to be loaded, with room for `room` pages."""
     frames = []
     faults = 0

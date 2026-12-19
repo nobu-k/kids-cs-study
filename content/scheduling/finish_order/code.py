@@ -1,4 +1,4 @@
-def finish_order(times):
+def finish_order(times: list[int]) -> list[int]:
     """Returns the numbers of the tasks in the order in which they finish."""
     levels = [list(enumerate(times)), [], []]
     finished = []

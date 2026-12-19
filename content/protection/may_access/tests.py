@@ -1,4 +1,6 @@
-def check(file, user, groups, wish, expected):
+def check(
+    file: tuple[int, str, str], user: str, groups: list[str], wish: int, expected: bool
+) -> None:
     what = f"may_access({file}, {user!r}, {groups}, {wish})"
     check_equal(what, may_access(file, user, groups, wish), expected)
 

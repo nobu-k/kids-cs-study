@@ -1,4 +1,4 @@
-def check_disk(used, files):
+def check_disk(used: list[bool], files: list[list[int]]) -> tuple[list[int], list[int]]:
     """Returns the lost blocks, and those that belong to several files."""
     #: begin
     counts = [0] * len(used)

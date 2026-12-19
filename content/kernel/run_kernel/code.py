@@ -1,4 +1,4 @@
-def run_kernel(processes):
+def run_kernel(processes: list[Process]) -> list[int]:
     """Runs all processes until they have ended. Returns what they have printed."""
     output = []
     now = 0

@@ -1,5 +1,5 @@
 #: provided digest: a simple hash of a text
-def digest(text):
+def digest(text: str) -> int:
     """Returns a number that belongs to the text. Real systems use a slow function."""
     number = 5381
     for letter in text:

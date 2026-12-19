@@ -1,4 +1,4 @@
-def check(free, programs, expected):
+def check(free: int, programs: list[tuple[int, int]], expected: bool) -> None:
     check_equal(f"is_safe({free}, {programs})", is_safe(free, programs), expected)
 
 

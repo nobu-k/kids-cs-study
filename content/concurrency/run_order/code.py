@@ -1,4 +1,4 @@
-def run_order(order):
+def run_order(order: list[int]) -> int:
     """Returns the counter after both threads have done their steps in this order."""
     counter = 0
     register = [0, 0]

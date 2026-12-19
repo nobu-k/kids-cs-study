@@ -1,4 +1,4 @@
-def choose_frame(used, hand):
+def choose_frame(used: list[bool], hand: int) -> tuple[int, list[bool]]:
     """Returns the frame that has to go, and the bits afterwards."""
     used = list(used)
     #: begin

@@ -1,4 +1,10 @@
-def check(instruction, value, expected_call, expected_position, expected_value):
+def check(
+    instruction: Instruction,
+    value: int,
+    expected_call: Call | None,
+    expected_position: int,
+    expected_value: int,
+) -> None:
     process = Process([("add", 0), instruction, ("add", 0)], position=1, value=value)
     call = step(process)
     check_equal(f"step with {instruction}, the result", call, expected_call)

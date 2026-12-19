@@ -1,4 +1,4 @@
-def check(line, lines, expected):
+def check(line: str, lines: list[str], expected: list[str]) -> None:
     check_equal(f"run_pipeline({line!r}, {lines})", run_pipeline(line, lines), expected)
 
 

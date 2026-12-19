@@ -1,4 +1,4 @@
-def check(tickets, number, expected):
+def check(tickets: list[int], number: int, expected: int) -> None:
     check_equal(f"draw({tickets}, {number})", draw(tickets, number), expected)
 
 

@@ -1,4 +1,4 @@
-def check(philosopher, count, expected):
+def check(philosopher: int, count: int, expected: tuple[int, int]) -> None:
     check_equal(f"pick_forks({philosopher}, {count})", pick_forks(philosopher, count), expected)
 
 

@@ -1,4 +1,4 @@
-def check(holes, expected):
+def check(holes: list[tuple[int, int]], expected: list[tuple[int, int]]) -> None:
     check_equal(f"merge_holes({holes})", merge_holes(holes), expected)
 
 

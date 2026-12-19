@@ -1,4 +1,4 @@
-def fits(pattern, name):
+def fits(pattern: str, name: str) -> bool:
     """Returns whether the name fits the pattern, with at most one star."""
     #: begin
     if "*" not in pattern:

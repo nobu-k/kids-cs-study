@@ -1,4 +1,4 @@
-def check(folders, path, expected):
+def check(folders: dict[int, dict[str, int]], path: str, expected: int | None) -> None:
     check_equal(f"look_up({folders}, {path!r})", look_up(folders, path), expected)
 
 

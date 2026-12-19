@@ -1,4 +1,4 @@
-def wake_up(processes, now):
+def wake_up(processes: list[Process], now: int) -> None:
     """Makes all processes ready that have slept long enough."""
     #: begin
     for process in processes:

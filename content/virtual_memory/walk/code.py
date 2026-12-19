@@ -1,4 +1,4 @@
-def walk(directory, address):
+def walk(directory: dict[int, dict[int, int]], address: int) -> int | None:
     """Returns the real address, or None if the page does not exist."""
     #: begin
     page, offset = divmod(address, 4096)

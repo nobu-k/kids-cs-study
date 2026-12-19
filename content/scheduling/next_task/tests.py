@@ -1,4 +1,4 @@
-def check(tasks, expected):
+def check(tasks: list[tuple[int, int]], expected: int) -> None:
     check_equal(f"next_task({tasks})", next_task(tasks), expected)
 
 

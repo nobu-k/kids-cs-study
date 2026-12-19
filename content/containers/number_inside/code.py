@@ -1,4 +1,4 @@
-def number_inside(processes, wanted):
+def number_inside(processes: list[tuple[int, str]], wanted: int) -> int:
     """Returns the number that a process has inside of its container."""
     #: begin
     container = dict(processes)[wanted]

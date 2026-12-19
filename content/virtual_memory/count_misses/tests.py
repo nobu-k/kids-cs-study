@@ -1,4 +1,4 @@
-def check(pages, slots, expected):
+def check(pages: list[int], slots: int, expected: int) -> None:
     check_equal(f"count_misses({pages}, {slots})", count_misses(pages, slots), expected)
 
 

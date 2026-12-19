@@ -1,4 +1,4 @@
-def inherit(priorities, waits_for):
+def inherit(priorities: list[int], waits_for: list[int | None]) -> list[int]:
     """Returns the priorities after all waiting tasks have passed on theirs."""
     result = list(priorities)
     #: begin

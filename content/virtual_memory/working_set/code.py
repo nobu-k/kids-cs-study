@@ -1,4 +1,4 @@
-def working_set(pages, window):
+def working_set(pages: list[int], window: int) -> int:
     """Returns how many different pages are used within a window, at most."""
     #: begin
     starts = range(max(len(pages) - window, 0) + 1)

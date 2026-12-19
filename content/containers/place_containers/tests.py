@@ -1,4 +1,4 @@
-def check(needs, rooms, expected):
+def check(needs: list[int], rooms: list[int], expected: list[int | None]) -> None:
     check_equal(f"place_containers({needs}, {rooms})", place_containers(needs, rooms), expected)
 
 

@@ -1,7 +1,7 @@
 WAITS_FOR = {0: 1, 1: 2, 2: 0, 3: 4, 5: 1, 6: 3}
 
 
-def check(program, expected):
+def check(program: int, expected: bool) -> None:
     check_equal(f"is_stuck({WAITS_FOR}, {program})", is_stuck(WAITS_FOR, program), expected)
 
 

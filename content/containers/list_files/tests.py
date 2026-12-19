@@ -1,4 +1,4 @@
-def check(layers, expected):
+def check(layers: list[dict[str, str | None]], expected: list[str]) -> None:
     check_equal(f"list_files({layers})", list_files(layers), expected)
 
 

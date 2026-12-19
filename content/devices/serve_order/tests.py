@@ -1,4 +1,4 @@
-def check(requests, head, expected):
+def check(requests: list[int], head: int, expected: list[int]) -> None:
     check_equal(f"serve_order({requests}, {head})", serve_order(requests, head), expected)
 
 

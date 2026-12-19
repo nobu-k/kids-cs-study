@@ -1,4 +1,4 @@
-def check(text, expected):
+def check(text: str, expected: str) -> None:
     check_equal(f"quote({text!r})", quote(text), expected)
 
 

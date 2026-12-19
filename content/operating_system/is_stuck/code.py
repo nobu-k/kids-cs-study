@@ -1,4 +1,4 @@
-def is_stuck(waits_for, program):
+def is_stuck(waits_for: dict[int, int], program: int) -> bool:
     """Returns whether `program` waits for a deadlock."""
     #: begin
     visited = set()

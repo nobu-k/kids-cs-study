@@ -1,4 +1,4 @@
-def check(phases, expected):
+def check(phases: list[list[int]], expected: int) -> None:
     check_equal(f"total_time({phases})", total_time(phases), expected)
 
 

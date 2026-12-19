@@ -1,7 +1,7 @@
 LOCKED_STEPS = ["lock", "read", "add", "write", "unlock"]
 
 
-def run_locked(order):
+def run_locked(order: list[int]) -> int:
     """Returns the counter after two threads with a lock have finished."""
     lock = Lock()
     counter = 0

@@ -1,4 +1,4 @@
-def translate(page_table, address):
+def translate(page_table: dict[int, int], address: int) -> int | None:
     """Returns the real address, or None if the page is not in the memory."""
     #: begin
     page, place = divmod(address, 100)

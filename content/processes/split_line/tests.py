@@ -1,4 +1,4 @@
-def check(line, expected):
+def check(line: str, expected: list[str]) -> None:
     check_equal(f"split_line({line!r})", split_line(line), expected)
 
 

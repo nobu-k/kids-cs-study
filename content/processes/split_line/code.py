@@ -1,4 +1,4 @@
-def split_line(line):
+def split_line(line: str) -> list[str]:
     """Returns the words of a line. Quotation marks keep words together."""
     words = [""]
     quoted = False

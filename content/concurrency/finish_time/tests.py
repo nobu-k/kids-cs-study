@@ -1,4 +1,4 @@
-def check(tasks, workers, expected):
+def check(tasks: list[int], workers: int, expected: int) -> None:
     check_equal(f"finish_time({tasks}, {workers})", finish_time(tasks, workers), expected)
 
 

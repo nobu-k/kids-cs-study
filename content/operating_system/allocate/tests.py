@@ -1,4 +1,4 @@
-def check(size, expected, expected_holes):
+def check(size: int, expected: int | None, expected_holes: list[tuple[int, int]]) -> None:
     holes = [(10, 5), (30, 20), (70, 8)]
     check_equal(f"allocate([(10, 5), (30, 20), (70, 8)], {size})", allocate(holes, size), expected)
     check_equal("the holes after that", holes, expected_holes)

@@ -1,4 +1,4 @@
-def mode_text(mode):
+def mode_text(mode: int) -> str:
     """Returns the nine bits of a mode as a text such as rwxr-x---."""
     #: begin
     text = ""

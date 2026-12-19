@@ -1,4 +1,4 @@
-def all_orders(a, b):
+def all_orders(a: int, b: int) -> list[list[int]]:
     """Returns all orders of `a` steps of thread 0 and `b` steps of thread 1."""
     #: begin
     if a == 0 and b == 0:

@@ -1,4 +1,8 @@
-def try_step(locks, thread, step):
+# "lock" or "unlock", and the number of the lock.
+type Step = tuple[str, int]
+
+
+def try_step(locks: list[Lock], thread: int, step: Step) -> bool:
     """Executes ("lock", n) or ("unlock", n). Returns False if the thread has to wait."""
     name, number = step
     if name == "lock":
@@ -7,7 +11,7 @@ def try_step(locks, thread, step):
     return True
 
 
-def has_deadlock(programs, order):
+def has_deadlock(programs: list[list[Step]], order: list[int]) -> bool:
     """Returns whether the threads block each other. The order is repeated."""
     locks = [Lock(), Lock()]
     left = [list(program) for program in programs]

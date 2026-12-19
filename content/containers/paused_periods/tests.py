@@ -1,4 +1,4 @@
-def check(work, quota, expected):
+def check(work: list[int], quota: int, expected: int) -> None:
     check_equal(f"paused_periods({work}, {quota})", paused_periods(work, quota), expected)
 
 

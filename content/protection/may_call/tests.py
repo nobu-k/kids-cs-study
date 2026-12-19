@@ -1,4 +1,4 @@
-def check(rules, call, expected):
+def check(rules: list[tuple[bool, str]], call: str, expected: bool) -> None:
     check_equal(f"may_call({rules}, {call!r})", may_call(rules, call), expected)
 
 

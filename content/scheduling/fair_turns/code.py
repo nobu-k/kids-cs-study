@@ -1,4 +1,4 @@
-def fair_turns(weights, count):
+def fair_turns(weights: list[int], count: int) -> list[int]:
     """Returns the tasks of the next turns. Each weight divides 12."""
     used = [0] * len(weights)
     turns = []

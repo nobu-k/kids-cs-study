@@ -1,4 +1,4 @@
-def check(position, length, size, expected):
+def check(position: int, length: int, size: int, expected: list[tuple[int, int, int]]) -> None:
     check_equal(f"pieces({position}, {length}, {size})", pieces(position, length, size), expected)
 
 

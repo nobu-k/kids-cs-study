@@ -1,4 +1,4 @@
-def check(address, bits, expected):
+def check(address: int, bits: int, expected: tuple[int, int]) -> None:
     check_equal(f"split_address({address}, {bits})", split_address(address, bits), expected)
 
 

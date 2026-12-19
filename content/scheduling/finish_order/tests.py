@@ -1,4 +1,4 @@
-def check(times, expected):
+def check(times: list[int], expected: list[int]) -> None:
     check_equal(f"finish_order({times})", finish_order(times), expected)
 
 

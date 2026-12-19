@@ -1,4 +1,4 @@
-def check(parents, process, expected):
+def check(parents: dict[int, int], process: int, expected: dict[int, int]) -> None:
     check_equal(f"end_process({parents}, {process})", end_process(parents, process), expected)
 
 

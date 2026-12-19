@@ -1,4 +1,4 @@
-def run_command(words, lines):
+def run_command(words: list[str], lines: list[str]) -> list[str]:
     """Returns the lines that a command prints when it reads these lines."""
     match words:
         case ["grep", text]:

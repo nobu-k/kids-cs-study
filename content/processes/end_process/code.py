@@ -1,4 +1,4 @@
-def end_process(parents, process):
+def end_process(parents: dict[int, int], process: int) -> dict[int, int]:
     """Returns the parents after a process has ended. 1 adopts its children."""
     #: begin
     return {

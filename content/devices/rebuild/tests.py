@@ -1,4 +1,4 @@
-def check(disks, expected):
+def check(disks: list[list[int] | None], expected: list[int]) -> None:
     check_equal(f"rebuild({disks})", rebuild(disks), expected)
 
 

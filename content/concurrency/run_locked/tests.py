@@ -1,4 +1,4 @@
-def check(order):
+def check(order: list[int]) -> None:
     check_equal(f"run_locked({order})", run_locked(order), 2)
 
 

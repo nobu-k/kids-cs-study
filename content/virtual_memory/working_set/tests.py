@@ -1,4 +1,4 @@
-def check(pages, window, expected):
+def check(pages: list[int], window: int, expected: int) -> None:
     check_equal(f"working_set({pages}, {window})", working_set(pages, window), expected)
 
 

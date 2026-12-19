@@ -1,7 +1,7 @@
 TABLE = {0: 4, 1: 1, 2: 9}
 
 
-def check(address, expected):
+def check(address: int, expected: int | None) -> None:
     check_equal(f"translate({TABLE}, {address})", translate(TABLE, address), expected)
 
 

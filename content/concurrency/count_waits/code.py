@@ -1,4 +1,4 @@
-def count_waits(order, capacity):
+def count_waits(order: list[int], capacity: int) -> list[int]:
     """Returns how often the producer and the consumer had to wait."""
     waits = [0, 0]
     #: begin

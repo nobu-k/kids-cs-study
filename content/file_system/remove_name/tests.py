@@ -1,4 +1,4 @@
-def check(counts, file, expected):
+def check(counts: dict[int, int], file: int, expected: dict[int, int]) -> None:
     check_equal(f"remove_name({counts}, {file})", remove_name(counts, file), expected)
 
 

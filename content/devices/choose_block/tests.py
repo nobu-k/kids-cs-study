@@ -1,4 +1,4 @@
-def check(erased, used, expected):
+def check(erased: list[int], used: list[bool], expected: int | None) -> None:
     check_equal(f"choose_block({erased}, {used})", choose_block(erased, used), expected)
 
 

@@ -1,4 +1,4 @@
-def paused_periods(work, quota):
+def paused_periods(work: list[int], quota: int) -> int:
     """Returns in how many periods there was more to do than allowed."""
     left = 0
     paused = 0

@@ -1,4 +1,4 @@
-def run_swaps(turns):
+def run_swaps(turns: list[int]) -> tuple[int, int]:
     """Returns the counter, and how many swaps have failed."""
     counter = 0
     failures = 0

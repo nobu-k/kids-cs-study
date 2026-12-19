@@ -1,5 +1,5 @@
-def check(processes, now, expected):
-    processes = [Process([], state=state, wake_at=wake_at) for state, wake_at in processes]
+def check(states: list[tuple[str, int]], now: int, expected: list[str]) -> None:
+    processes = [Process([], state=state, wake_at=wake_at) for state, wake_at in states]
     wake_up(processes, now)
     check_equal(f"the states at {now}", [process.state for process in processes], expected)
 

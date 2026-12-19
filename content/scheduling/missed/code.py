@@ -1,4 +1,4 @@
-def missed(tasks):
+def missed(tasks: list[tuple[int, int]]) -> int:
     """Returns how many tasks (time, deadline) finish too late."""
     #: begin
     now = 0

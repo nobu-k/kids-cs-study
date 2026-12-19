@@ -1,4 +1,4 @@
-def check(priorities, waits_for, expected):
+def check(priorities: list[int], waits_for: list[int | None], expected: list[int]) -> None:
     check_equal(f"inherit({priorities}, {waits_for})", inherit(priorities, waits_for), expected)
 
 

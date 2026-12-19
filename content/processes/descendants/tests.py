@@ -1,4 +1,4 @@
-def check(parents, process, expected):
+def check(parents: dict[int, int], process: int, expected: list[int]) -> None:
     check_equal(f"descendants({parents}, {process})", descendants(parents, process), expected)
 
 

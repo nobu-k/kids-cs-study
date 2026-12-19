@@ -1,4 +1,4 @@
-def check(used, files, expected):
+def check(used: list[bool], files: list[list[int]], expected: tuple[list[int], list[int]]) -> None:
     check_equal(f"check_disk({used}, {files})", check_disk(used, files), expected)
 
 

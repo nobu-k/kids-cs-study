@@ -1,4 +1,4 @@
-def look_up(folders, path):
+def look_up(folders: dict[int, dict[str, int]], path: str) -> int | None:
     """Returns the number of the file with this path, or None."""
     #: begin
     number = 0

@@ -1,4 +1,4 @@
-def merge_holes(holes):
+def merge_holes(holes: list[tuple[int, int]]) -> list[tuple[int, int]]:
     """Returns the sorted holes, with neighbors merged into one."""
     #: begin
     result = []

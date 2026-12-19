@@ -1,4 +1,4 @@
-def check(layers, path, expected):
+def check(layers: list[dict[str, str | None]], path: str, expected: str | None) -> None:
     check_equal(f"read_file({layers}, {path!r})", read_file(layers, path), expected)
 
 

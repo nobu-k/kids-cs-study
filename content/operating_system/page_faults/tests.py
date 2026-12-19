@@ -1,4 +1,4 @@
-def check(pages, room, expected):
+def check(pages: list[int], room: int, expected: int) -> None:
     check_equal(f"page_faults({pages}, {room})", page_faults(pages, room), expected)
 
 

@@ -1,6 +1,6 @@
-def count_misses(pages, slots):
+def count_misses(pages: list[int], slots: int) -> int:
     """Returns how many translations are not in the cache."""
-    cache = [None] * slots
+    cache: list[int | None] = [None] * slots
     misses = 0
     #: begin
     for page in pages:

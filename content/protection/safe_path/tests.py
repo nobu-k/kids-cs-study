@@ -1,4 +1,4 @@
-def check(path, expected):
+def check(path: str, expected: list[str] | None) -> None:
     check_equal(f"safe_path({path!r})", safe_path(path), expected)
 
 

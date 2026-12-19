@@ -2,11 +2,11 @@ PRINT = ("call", "print", 0)
 EXIT = ("call", "exit", 0)
 
 
-def countdown(start):
+def countdown(start: int) -> list[Instruction]:
     return [("add", start), PRINT, ("add", -1), ("jump", 1), EXIT]
 
 
-def check(programs, expected):
+def check(programs: list[list[Instruction]], expected: list[int]) -> None:
     processes = [Process(program) for program in programs]
     output = run_kernel(processes)
     print("The programs have printed:", *output)

@@ -1,4 +1,4 @@
-def is_safe(free, programs):
+def is_safe(free: int, programs: list[tuple[int, int]]) -> bool:
     """Returns whether all programs (holds, needs) can finish in some order."""
     programs = list(programs)
     #: begin
