@@ -1,6 +1,10 @@
 #[track_caller]
 fn check(x: f64, y: f64, expected: u8) {
-    check_equal(&format!("exactly_one({x:?}, {y:?})"), exactly_one(x, y), expected);
+    check_equal(
+        &format!("exactly_one({x:?}, {y:?})"),
+        exactly_one(x, y),
+        expected,
+    );
 }
 
 fn test_equal_inputs() {

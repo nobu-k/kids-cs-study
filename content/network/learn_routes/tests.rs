@@ -10,12 +10,22 @@ fn check(
     let heard: Distances = heard.iter().copied().collect();
     let what = format!("learn_routes(&mut {known:?}, &{heard:?}, {cost})");
     check_equal(&what, learn_routes(&mut known, &heard, cost), changed);
-    check_equal("the distances after that", known, expected.iter().copied().collect());
+    check_equal(
+        "the distances after that",
+        known,
+        expected.iter().copied().collect(),
+    );
 }
 
 fn test_a_new_destination() {
     let heard = [("B", 0), ("C", 1), ("A", 4)];
-    check(&[("A", 0), ("B", 4)], &heard, 4, true, &[("A", 0), ("B", 4), ("C", 5)]);
+    check(
+        &[("A", 0), ("B", 4)],
+        &heard,
+        4,
+        true,
+        &[("A", 0), ("B", 4), ("C", 5)],
+    );
 }
 
 fn test_a_shorter_way() {
@@ -30,7 +40,13 @@ fn test_nothing_new() {
 }
 
 fn test_a_whole_network() {
-    let wires = [("A", "B", 4), ("A", "C", 1), ("C", "B", 2), ("B", "D", 5), ("C", "D", 9)];
+    let wires = [
+        ("A", "B", 4),
+        ("A", "C", 1),
+        ("C", "B", 2),
+        ("B", "D", 5),
+        ("C", "D", 9),
+    ];
     let mut routers: BTreeMap<&str, Distances> = ["A", "B", "C", "D"]
         .into_iter()
         .map(|name| (name, Distances::from([(name, 0)])))
@@ -48,7 +64,11 @@ fn test_a_whole_network() {
         }
     }
     let expected = Distances::from([("A", 0), ("B", 3), ("C", 1), ("D", 8)]);
-    check_equal("what router A knows at the end", routers["A"].clone(), expected);
+    check_equal(
+        "what router A knows at the end",
+        routers["A"].clone(),
+        expected,
+    );
 }
 
 fn main() {

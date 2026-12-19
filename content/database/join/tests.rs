@@ -10,7 +10,11 @@ fn test_the_example() {
     let customers = [customer(1, "Ana"), customer(2, "Ben")];
     let orders = [order(2, 30), order(1, 12), order(2, 7)];
     let expected = vec![("Ben", 30), ("Ana", 12), ("Ben", 7)];
-    check_equal("join(&customers, &orders)", join(&customers, &orders), expected);
+    check_equal(
+        "join(&customers, &orders)",
+        join(&customers, &orders),
+        expected,
+    );
 }
 
 fn test_an_unknown_customer() {

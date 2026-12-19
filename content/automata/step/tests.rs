@@ -4,7 +4,11 @@ fn flip() -> Rules {
 
 fn test_one_step() {
     let mut machine = Machine::new('a', "101");
-    check_equal("step(&mut machine, &rules)", step(&mut machine, &flip()), true);
+    check_equal(
+        "step(&mut machine, &rules)",
+        step(&mut machine, &flip()),
+        true,
+    );
     let expected = HashMap::from([(0, '0'), (1, '0'), (2, '1')]);
     check_equal("the tape", machine.tape, expected);
     check_equal("the position", machine.position, 1);
@@ -29,7 +33,11 @@ fn test_to_the_left_of_the_text() {
     check_equal("the position", machine.position, -1);
     let result = step(&mut machine, &rules);
     check_equal("step(&mut machine, &rules) on an empty cell", result, true);
-    check_equal("the tape", machine.tape, HashMap::from([(0, '1'), (-1, '7')]));
+    check_equal(
+        "the tape",
+        machine.tape,
+        HashMap::from([(0, '1'), (-1, '7')]),
+    );
 }
 
 fn main() {

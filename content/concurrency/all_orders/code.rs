@@ -6,10 +6,14 @@ fn all_orders(a: usize, b: usize) -> Vec<Vec<usize>> {
     }
     let mut result = Vec::new();
     if a > 0 {
-        result.extend(all_orders(a - 1, b).iter().map(|rest| [&[0], &rest[..]].concat()));
+        for rest in all_orders(a - 1, b) {
+            result.push([vec![0], rest].concat());
+        }
     }
     if b > 0 {
-        result.extend(all_orders(a, b - 1).iter().map(|rest| [&[1], &rest[..]].concat()));
+        for rest in all_orders(a, b - 1) {
+            result.push([vec![1], rest].concat());
+        }
     }
     result
     //: end

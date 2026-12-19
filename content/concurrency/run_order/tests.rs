@@ -1,6 +1,10 @@
 #[track_caller]
 fn check(order: &[usize], expected: i32) {
-    check_equal(&format!("run_order(&{order:?})"), run_order(order), expected);
+    check_equal(
+        &format!("run_order(&{order:?})"),
+        run_order(order),
+        expected,
+    );
 }
 
 fn test_one_after_the_other() {

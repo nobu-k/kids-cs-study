@@ -1,17 +1,31 @@
 #[track_caller]
 fn check(memory: &[(u32, &[u32])], roots: &[u32], expected: &[u32]) {
-    let memory = memory.iter().map(|(number, others)| (*number, others.to_vec()));
+    let memory = memory
+        .iter()
+        .map(|(number, others)| (*number, others.to_vec()));
     let memory: Memory = memory.collect();
     let what = format!("mark({memory:?}, {roots:?})");
-    check_equal(&what, mark(&memory, roots), expected.iter().copied().collect());
+    check_equal(
+        &what,
+        mark(&memory, roots),
+        expected.iter().copied().collect(),
+    );
 }
 
 fn test_the_example() {
-    check(&[(1, &[2, 3]), (2, &[]), (3, &[]), (4, &[3])], &[1], &[1, 2, 3]);
+    check(
+        &[(1, &[2, 3]), (2, &[]), (3, &[]), (4, &[3])],
+        &[1],
+        &[1, 2, 3],
+    );
 }
 
 fn test_a_long_chain() {
-    check(&[(1, &[2]), (2, &[3]), (3, &[4]), (4, &[])], &[2], &[2, 3, 4]);
+    check(
+        &[(1, &[2]), (2, &[3]), (3, &[4]), (4, &[])],
+        &[2],
+        &[2, 3, 4],
+    );
 }
 
 fn test_a_circle() {
@@ -19,7 +33,11 @@ fn test_a_circle() {
 }
 
 fn test_several_roots() {
-    check(&[(1, &[]), (2, &[3]), (3, &[]), (4, &[])], &[1, 2], &[1, 2, 3]);
+    check(
+        &[(1, &[]), (2, &[3]), (3, &[]), (4, &[])],
+        &[1, 2],
+        &[1, 2, 3],
+    );
 }
 
 fn test_no_roots() {

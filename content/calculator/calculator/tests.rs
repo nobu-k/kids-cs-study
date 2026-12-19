@@ -12,7 +12,10 @@ fn test_a_program() {
     if program.is_empty() {
         program = PROGRAM.to_owned();
     }
-    let lines: Vec<&str> = program.lines().filter(|line| !line.trim().is_empty()).collect();
+    let lines: Vec<&str> = program
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .collect();
     let results = run_program(&lines);
     for (line, result) in lines.iter().zip(&results) {
         println!("      {line:<24} {result}");
@@ -23,13 +26,25 @@ fn test_a_program() {
 fn test_lines_use_earlier_results() {
     let results = run_program(&["a = 2", "b = a * 4", "a + b"]);
     let expected = vec!["2".to_owned(), "8".to_owned(), "10".to_owned()];
-    check_equal("run_program(&[\"a = 2\", \"b = a * 4\", \"a + b\"])", results, expected);
+    check_equal(
+        "run_program(&[\"a = 2\", \"b = a * 4\", \"a + b\"])",
+        results,
+        expected,
+    );
 }
 
 fn test_go_on_after_a_mistake() {
     let results = run_program(&["a = 5", "a +", "x", "a * 2"]);
-    check_equal("the first result", results.first().map(String::as_str), Some("5"));
-    check_equal("the last result", results.last().map(String::as_str), Some("10"));
+    check_equal(
+        "the first result",
+        results.first().map(String::as_str),
+        Some("5"),
+    );
+    check_equal(
+        "the last result",
+        results.last().map(String::as_str),
+        Some("10"),
+    );
     for result in &results[1..3] {
         let what = format!("Does {result:?} begin with \"mistake: \"?");
         check_equal(&what, result.starts_with("mistake: "), true);

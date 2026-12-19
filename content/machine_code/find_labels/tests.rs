@@ -24,5 +24,9 @@ fn test_two_labels_at_the_same_place() {
 }
 
 fn main() {
-    run_tests![test_a_loop, test_no_labels, test_two_labels_at_the_same_place];
+    run_tests![
+        test_a_loop,
+        test_no_labels,
+        test_two_labels_at_the_same_place
+    ];
 }

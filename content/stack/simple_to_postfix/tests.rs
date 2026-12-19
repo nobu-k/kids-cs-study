@@ -1,7 +1,11 @@
 #[track_caller]
 fn check(expression: &str, expected: &str) {
     let what = format!("{expression} in postfix notation");
-    check_equal(&what, simple_to_postfix(&words(expression)), words(expected));
+    check_equal(
+        &what,
+        simple_to_postfix(&words(expression)),
+        words(expected),
+    );
 }
 
 fn test_one_number() {

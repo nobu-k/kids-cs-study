@@ -30,7 +30,8 @@ fn test_greatest_common_divisor() {
 }
 
 fn test_a_loop_in_a_loop() {
-    let text = "a = 1  while a < 4 { b = 1  while b < a + 1 { print a * b  b = b + 1 }  a = a + 1 }";
+    let text =
+        "a = 1  while a < 4 { b = 1  while b < a + 1 { print a * b  b = b + 1 }  a = a + 1 }";
     check_output(compile_block, text, &[], &[1, 2, 4, 3, 6, 9]);
 }
 

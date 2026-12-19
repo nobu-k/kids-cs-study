@@ -14,23 +14,38 @@ fn test_how_much_smaller() {
     letters.sort_by_key(|letter| (std::cmp::Reverse(counts[letter]), *letter));
     for letter in letters.iter().take(8) {
         let name = format!("{letter:?}");
-        println!("      {name:<6} {:>7} times   {}", counts[letter], codes[letter]);
+        println!(
+            "      {name:<6} {:>7} times   {}",
+            counts[letter], codes[letter]
+        );
     }
     let (before, after) = (8 * text.len(), bits.len());
     let percent = 100 * after / before;
     println!("      before: {before} bits, after: {after} bits, {percent} % of the original");
-    check_equal("Is the decoded text the same?", decode(&bits, &tree) == text, true);
+    check_equal(
+        "Is the decoded text the same?",
+        decode(&bits, &tree) == text,
+        true,
+    );
 }
 
 fn test_the_number_of_bits() {
     let (bits, tree) = compress("aaaabbc");
-    check_equal("the number of bits of compress(\"aaaabbc\")", bits.len(), 10);
+    check_equal(
+        "the number of bits of compress(\"aaaabbc\")",
+        bits.len(),
+        10,
+    );
     check_equal("the decoded text", decode(&bits, &tree).as_str(), "aaaabbc");
 }
 
 fn test_equally_frequent_letters() {
     let (bits, _) = compress("abcdefgh");
-    check_equal("the number of bits of compress(\"abcdefgh\")", bits.len(), 24);
+    check_equal(
+        "the number of bits of compress(\"abcdefgh\")",
+        bits.len(),
+        24,
+    );
 }
 
 fn main() {

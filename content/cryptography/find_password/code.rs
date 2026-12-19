@@ -11,6 +11,9 @@ fn fingerprint(text: &str) -> u64 {
 /// Returns the word with this fingerprint, or `None`.
 fn find_password<'a>(stolen: u64, words: &[&'a str]) -> Option<&'a str> {
     //: begin
-    words.iter().copied().find(|word| fingerprint(word) == stolen)
+    words
+        .iter()
+        .copied()
+        .find(|word| fingerprint(word) == stolen)
     //: end
 }

@@ -20,7 +20,11 @@ fn test_the_last_word() {
 }
 
 fn test_a_single_word() {
-    check_equal("choose(&[(\"owl\", 1)], 0)", choose(&[("owl", 1)], 0), "owl");
+    check_equal(
+        "choose(&[(\"owl\", 1)], 0)",
+        choose(&[("owl", 1)], 0),
+        "owl",
+    );
 }
 
 fn main() {

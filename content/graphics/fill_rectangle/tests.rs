@@ -20,14 +20,22 @@ fn test_the_example() {
     fill_rectangle(&mut canvas, 1, 1, 3, 2, 'r');
     let expected = vec![".....", ".rrr.", ".rrr.", "....."];
     let what = "fill_rectangle(&mut canvas, 1, 1, 3, 2, 'r')";
-    check_equal(what, rows_of(&canvas), expected.iter().map(ToString::to_string).collect());
+    check_equal(
+        what,
+        rows_of(&canvas),
+        expected.iter().map(ToString::to_string).collect(),
+    );
 }
 
 fn test_a_single_cell() {
     let mut canvas = new_canvas(3, 2);
     fill_rectangle(&mut canvas, 2, 1, 1, 1, 'b');
     let expected = vec!["...".to_owned(), "..b".to_owned()];
-    check_equal("fill_rectangle(&mut canvas, 2, 1, 1, 1, 'b')", rows_of(&canvas), expected);
+    check_equal(
+        "fill_rectangle(&mut canvas, 2, 1, 1, 1, 'b')",
+        rows_of(&canvas),
+        expected,
+    );
 }
 
 fn main() {

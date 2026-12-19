@@ -8,4 +8,3 @@ fn check_fast(what: &str, action: impl FnOnce()) {
         panic!("{what} takes {seconds:.1} seconds.\n  There is a way that takes only a moment.");
     }
 }
-

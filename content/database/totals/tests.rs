@@ -5,7 +5,11 @@ fn test_the_example() {
 
 fn test_a_single_customer() {
     let orders = [1, 2].map(|price| Order { customer: 5, price });
-    check_equal("totals of two orders of customer 5", totals(&orders), BTreeMap::from([(5, 3)]));
+    check_equal(
+        "totals of two orders of customer 5",
+        totals(&orders),
+        BTreeMap::from([(5, 3)]),
+    );
 }
 
 fn test_no_orders() {

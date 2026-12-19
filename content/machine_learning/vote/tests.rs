@@ -19,8 +19,16 @@ fn test_one_against_two() {
         example(0.0, 3.0, 'b'),
         example(50.0, 50.0, 'r'),
     ];
-    check_equal("vote(&examples, 0.0, 0.0, 1)", vote(&examples, 0.0, 0.0, 1), 'r');
-    check_equal("vote(&examples, 0.0, 0.0, 3)", vote(&examples, 0.0, 0.0, 3), 'b');
+    check_equal(
+        "vote(&examples, 0.0, 0.0, 1)",
+        vote(&examples, 0.0, 0.0, 1),
+        'r',
+    );
+    check_equal(
+        "vote(&examples, 0.0, 0.0, 3)",
+        vote(&examples, 0.0, 0.0, 3),
+        'b',
+    );
 }
 
 fn test_all_examples() {
@@ -31,7 +39,11 @@ fn test_all_examples() {
         example(7.0, 7.0, 'b'),
         example(1.0, 1.0, 'r'),
     ];
-    check_equal("vote(&examples, 0.0, 0.0, 5)", vote(&examples, 0.0, 0.0, 5), 'b');
+    check_equal(
+        "vote(&examples, 0.0, 0.0, 5)",
+        vote(&examples, 0.0, 0.0, 5),
+        'b',
+    );
 }
 
 fn main() {

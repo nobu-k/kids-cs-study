@@ -1,5 +1,9 @@
 fn test_three_programs() {
-    check_equal("finish_times(&[5, 1, 2])", finish_times(&[5, 1, 2]), vec![5, 6, 8]);
+    check_equal(
+        "finish_times(&[5, 1, 2])",
+        finish_times(&[5, 1, 2]),
+        vec![5, 6, 8],
+    );
 }
 
 fn test_one_program() {

@@ -10,9 +10,17 @@ fn test_digits_with_mistakes() {
     }
     for (number, half) in pictures.chunks(5).enumerate() {
         let part = |row: usize, picture: &String| picture[5 * row..5 * row + 5].to_owned();
-        let row = |row| half.iter().map(|one| part(row, one)).collect::<Vec<_>>().join("..");
+        let row = |row| {
+            half.iter()
+                .map(|one| part(row, one))
+                .collect::<Vec<_>>()
+                .join("..")
+        };
         let rows: Vec<String> = (0..7).map(row).collect();
-        show_picture(&format!("Which digits are these? ({} of 2)", number + 1), &rows);
+        show_picture(
+            &format!("Which digits are these? ({} of 2)", number + 1),
+            &rows,
+        );
     }
     let result: Vec<usize> = pictures.iter().map(|picture| recognize(picture)).collect();
     check_equal("what the program reads", result, (0..10).collect());
@@ -20,7 +28,11 @@ fn test_digits_with_mistakes() {
 
 fn test_perfect_pictures() {
     for (digit, picture) in DIGITS.iter().enumerate() {
-        check_equal(&format!("recognize(DIGITS[{digit}])"), recognize(picture), digit);
+        check_equal(
+            &format!("recognize(DIGITS[{digit}])"),
+            recognize(picture),
+            digit,
+        );
     }
 }
 

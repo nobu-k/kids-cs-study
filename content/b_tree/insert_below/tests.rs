@@ -1,5 +1,6 @@
 fn tree_of(keys: &[u32]) -> Node {
-    keys.iter().fold(Node::leaf(&[]), |root, &key| insert(root, key))
+    keys.iter()
+        .fold(Node::leaf(&[]), |root, &key| insert(root, key))
 }
 
 #[track_caller]
@@ -30,7 +31,11 @@ fn test_many_keys() {
     while let Some(child) = node.children.first() {
         (depth, node) = (depth + 1, child);
     }
-    check_equal("Are at most 6 levels enough for 1000 keys?", depth <= 6, true);
+    check_equal(
+        "Are at most 6 levels enough for 1000 keys?",
+        depth <= 6,
+        true,
+    );
 }
 
 fn main() {

@@ -10,7 +10,11 @@ fn chain() -> Vec<(&'static str, u64)> {
 }
 
 fn test_a_chain_in_order() {
-    check_equal("first_wrong_block(&chain)", first_wrong_block(&chain()), None);
+    check_equal(
+        "first_wrong_block(&chain)",
+        first_wrong_block(&chain()),
+        None,
+    );
     check_equal("first_wrong_block(&[])", first_wrong_block(&[]), None);
 }
 

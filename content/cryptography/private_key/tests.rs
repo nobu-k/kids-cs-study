@@ -19,5 +19,9 @@ fn test_encrypt_and_decrypt() {
 }
 
 fn main() {
-    run_tests![test_the_example, test_other_primes, test_encrypt_and_decrypt];
+    run_tests![
+        test_the_example,
+        test_other_primes,
+        test_encrypt_and_decrypt
+    ];
 }

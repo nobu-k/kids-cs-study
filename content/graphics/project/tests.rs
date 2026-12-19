@@ -3,8 +3,16 @@ use std::f64::consts::PI;
 #[track_caller]
 fn check(x: f64, y: f64, z: f64, zoom: f64, expected: (f64, f64)) {
     let result = project(x, y, z, zoom);
-    check_close(&format!("the x of project({x}, {y}, {z}, {zoom})"), result.0, expected.0);
-    check_close(&format!("the y of project({x}, {y}, {z}, {zoom})"), result.1, expected.1);
+    check_close(
+        &format!("the x of project({x}, {y}, {z}, {zoom})"),
+        result.0,
+        expected.0,
+    );
+    check_close(
+        &format!("the y of project({x}, {y}, {z}, {zoom})"),
+        result.1,
+        expected.1,
+    );
 }
 
 fn test_a_cube() {

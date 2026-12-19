@@ -6,8 +6,10 @@ fn write_text<'a>(counts: &Counts<'a>, word: &'a str, numbers: &[usize]) -> Stri
         //: bug
         // TODO: append one of the followers of the last word
         //: begin
-        let followers: Vec<(&str, usize)> =
-            counts[last].iter().map(|(word, count)| (*word, *count)).collect();
+        let followers: Vec<(&str, usize)> = counts[last]
+            .iter()
+            .map(|(word, count)| (*word, *count))
+            .collect();
         let total: usize = followers.iter().map(|(_, count)| count).sum();
         text.push(choose(&followers, number % total));
         //: end

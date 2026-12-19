@@ -23,7 +23,11 @@ fn test_it_is_fast() {
     let prices: Vec<u32> = (0..2000000).step_by(2).collect();
     check_fast("asking 10000 questions about a million prices", || {
         for low in (0..1000000).step_by(100) {
-            check_equal("the number of prices", between(&prices, low, low + 10).len(), 6);
+            check_equal(
+                "the number of prices",
+                between(&prices, low, low + 10).len(),
+                6,
+            );
         }
     });
 }

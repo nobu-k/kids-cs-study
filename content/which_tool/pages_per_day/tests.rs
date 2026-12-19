@@ -29,7 +29,9 @@ fn test_more_days_than_pages() {
 }
 
 fn test_extremely_long_books() {
-    let books: Vec<u64> = (0..30).map(|number| 200_000_000 + 500_000 * number).collect();
+    let books: Vec<u64> = (0..30)
+        .map(|number| 200_000_000 + 500_000 * number)
+        .collect();
     check_fast("pages_per_day with books of 200,000,000 pages", || {
         check_equal(
             "the pages per day for 30 books of 200,000,000 pages in 60 days",

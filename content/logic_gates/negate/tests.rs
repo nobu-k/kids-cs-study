@@ -1,5 +1,9 @@
 fn test_five() {
-    check_equal("negate(&[1, 0, 1, 0])", negate(&[1, 0, 1, 0]), vec![1, 1, 0, 1]);
+    check_equal(
+        "negate(&[1, 0, 1, 0])",
+        negate(&[1, 0, 1, 0]),
+        vec![1, 1, 0, 1],
+    );
 }
 
 fn test_zero() {

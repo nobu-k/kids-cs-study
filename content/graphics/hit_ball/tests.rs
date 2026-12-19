@@ -25,7 +25,10 @@ fn test_two_balls() {
             }
         }
     }
-    show_picture("The red ball is in front of the blue one", &rows_of(&canvas));
+    show_picture(
+        "The red ball is in front of the blue one",
+        &rows_of(&canvas),
+    );
     check_equal("the cell in the middle", canvas[22][30], 'r');
 }
 
@@ -39,7 +42,11 @@ fn test_touch_the_edge() {
 
 fn test_miss() {
     let result = hit_ball((0.0, 0.0, 1.0), (3.0, 0.0, 10.0), 2.0);
-    check_equal("hit_ball((0.0, 0.0, 1.0), (3.0, 0.0, 10.0), 2.0)", result, None);
+    check_equal(
+        "hit_ball((0.0, 0.0, 1.0), (3.0, 0.0, 10.0), 2.0)",
+        result,
+        None,
+    );
 }
 
 fn test_a_slanted_ray() {

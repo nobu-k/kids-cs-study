@@ -26,10 +26,16 @@ fn test_tokens_of_the_story() {
     for _ in 0..25 {
         let mut counts: BTreeMap<(String, String), usize> = BTreeMap::new();
         for pair in parts.windows(2) {
-            *counts.entry((pair[0].clone(), pair[1].clone())).or_default() += 1;
+            *counts
+                .entry((pair[0].clone(), pair[1].clone()))
+                .or_default() += 1;
         }
         let most = *counts.values().max().unwrap();
-        let (first, second) = counts.into_iter().find(|(_, count)| *count == most).unwrap().0;
+        let (first, second) = counts
+            .into_iter()
+            .find(|(_, count)| *count == most)
+            .unwrap()
+            .0;
         parts = merge_pair(&parts, &first, &second);
     }
     let mut tokens = parts.clone();

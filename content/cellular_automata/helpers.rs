@@ -1,7 +1,9 @@
 /// The living cells of a grid in color.
 fn picture_of(grid: &[Vec<u8>]) -> Vec<String> {
     let cell = |&cell: &u8| if cell == 1 { 'g' } else { '.' };
-    grid.iter().map(|row| row.iter().map(cell).collect()).collect()
+    grid.iter()
+        .map(|row| row.iter().map(cell).collect())
+        .collect()
 }
 
 /// Creates a grid from texts. A # is a living cell.

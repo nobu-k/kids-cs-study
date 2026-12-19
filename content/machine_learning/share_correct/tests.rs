@@ -2,10 +2,16 @@ fn test_learned_and_new_examples() {
     let learned = clouds(10, 60, 56);
     let new = clouds(99, 200, 56);
     let share = |name: &str, exam: &[Example], k: usize| {
-        let answers: Vec<char> = exam.iter().map(|one| vote(&learned, one.x, one.y, k)).collect();
+        let answers: Vec<char> = exam
+            .iter()
+            .map(|one| vote(&learned, one.x, one.y, k))
+            .collect();
         let labels: Vec<char> = exam.iter().map(|one| one.label).collect();
         let result = share_correct(&answers, &labels);
-        println!("      {name} examples, {k} neighbors: {:.0} % correct", 100.0 * result);
+        println!(
+            "      {name} examples, {k} neighbors: {:.0} % correct",
+            100.0 * result
+        );
         result
     };
     let what = "the share for learned examples and a single neighbor";

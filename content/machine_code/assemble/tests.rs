@@ -13,7 +13,11 @@ const COUNT_DOWN: [&str; 9] = [
 fn test_without_labels() {
     let result = assemble(&["set 7", "print", "stop"]);
     let expected = vec![("set", 7), ("print", 0), ("stop", 0)];
-    check_equal("assemble(&[\"set 7\", \"print\", \"stop\"])", result, expected);
+    check_equal(
+        "assemble(&[\"set 7\", \"print\", \"stop\"])",
+        result,
+        expected,
+    );
 }
 
 fn test_with_labels() {

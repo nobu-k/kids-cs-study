@@ -3,7 +3,11 @@ fn test_find_a_border() {
     let inputs = |x: f64, y: f64| [x / 24.0 - 1.0, y / 24.0 - 1.0];
     let (mut weights, mut bias) = (vec![0.5, 0.0], 0.0);
     let answer = |weights: &[f64], bias: f64, x: f64, y: f64| {
-        if fires(weights, bias, &inputs(x, y)) == 1 { 'b' } else { 'r' }
+        if fires(weights, bias, &inputs(x, y)) == 1 {
+            'b'
+        } else {
+            'r'
+        }
     };
     for step in 0..150 {
         if step % 10 == 0 {

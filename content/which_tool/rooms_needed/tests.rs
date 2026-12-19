@@ -37,9 +37,16 @@ fn test_equal_meetings() {
 
 fn test_thousands_of_meetings() {
     let starts = scrambled(80_000);
-    let meetings: Vec<(u32, u32)> = starts.iter().map(|&start| (start, start + 40_000)).collect();
+    let meetings: Vec<(u32, u32)> = starts
+        .iter()
+        .map(|&start| (start, start + 40_000))
+        .collect();
     check_fast("rooms_needed with 80,000 meetings", || {
-        check_equal("the rooms for 80,000 meetings", rooms_needed(&meetings), 40_000);
+        check_equal(
+            "the rooms for 80,000 meetings",
+            rooms_needed(&meetings),
+            40_000,
+        );
     });
 }
 

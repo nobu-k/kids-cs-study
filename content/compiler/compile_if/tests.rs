@@ -12,7 +12,11 @@ fn test_the_code() {
         print(),
     ];
     let code = compile_block(&parse("if x { print 1 } else { print 2 }"));
-    check_equal("the code for if x { print 1 } else { print 2 }", code, expected);
+    check_equal(
+        "the code for if x { print 1 } else { print 2 }",
+        code,
+        expected,
+    );
 }
 
 fn test_run_it() {
@@ -22,8 +26,18 @@ fn test_run_it() {
 }
 
 fn test_without_else() {
-    check_output(compile_block, "if x { print 1 }  print 2", &[("x", 1)], &[1, 2]);
-    check_output(compile_block, "if x { print 1 }  print 2", &[("x", 0)], &[2]);
+    check_output(
+        compile_block,
+        "if x { print 1 }  print 2",
+        &[("x", 1)],
+        &[1, 2],
+    );
+    check_output(
+        compile_block,
+        "if x { print 1 }  print 2",
+        &[("x", 0)],
+        &[2],
+    );
 }
 
 fn test_an_if_in_an_if() {

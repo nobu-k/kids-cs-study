@@ -5,7 +5,8 @@ fn hottest(temperatures: &[i32], days: usize) -> Vec<i32> {
     let mut candidates: VecDeque<usize> = VecDeque::new();
     let mut result = Vec::new();
     for (day, &temperature) in temperatures.iter().enumerate() {
-        while candidates.back().is_some_and(|&other| temperatures[other] <= temperature) {
+        let is_colder = |&other: &usize| temperatures[other] <= temperature;
+        while candidates.back().is_some_and(is_colder) {
             candidates.pop_back();
         }
         candidates.push_back(day);

@@ -4,7 +4,10 @@ fn check(text: Text, expected: &[i64]) {
 }
 
 fn test_a_call() {
-    check("function square(x) { result = x * x }  print square(3)", &[9]);
+    check(
+        "function square(x) { result = x * x }  print square(3)",
+        &[9],
+    );
 }
 
 fn test_two_parameters() {

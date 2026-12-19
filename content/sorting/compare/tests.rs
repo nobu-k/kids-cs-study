@@ -31,7 +31,10 @@ fn test_the_competition() {
     println!("{:22}{}", "", names.concat());
     for (name, method) in METHODS {
         let time = |(_, numbers): &(&str, Vec<u64>)| milliseconds(method, numbers);
-        let times: Vec<String> = data.iter().map(|one| format!("{:14.2}", time(one))).collect();
+        let times: Vec<String> = data
+            .iter()
+            .map(|one| format!("{:14.2}", time(one)))
+            .collect();
         println!("      {name:16}{}", times.concat());
     }
 }
@@ -49,7 +52,11 @@ fn test_a_method_that_takes_20_milliseconds() {
 }
 
 fn check_the_copy(numbers: &mut Vec<u64>) {
-    check_equal("the numbers that the method gets", numbers.clone(), vec![3, 1, 2]);
+    check_equal(
+        "the numbers that the method gets",
+        numbers.clone(),
+        vec![3, 1, 2],
+    );
     numbers.sort();
 }
 

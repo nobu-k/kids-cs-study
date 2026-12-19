@@ -3,7 +3,11 @@ fn check(text: Text, expected: i64) {
     let mut state = state_with(&[("x", 5), ("y", 2)]);
     let result = evaluate(&parse_one(text), &mut state);
     let what = text.trim_start_matches("print ");
-    check_equal(&format!("the value of {what} with x = 5 and y = 2"), result, expected);
+    check_equal(
+        &format!("the value of {what} with x = 5 and y = 2"),
+        result,
+        expected,
+    );
 }
 
 fn test_a_number() {

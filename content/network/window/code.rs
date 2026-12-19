@@ -6,6 +6,8 @@ fn window(confirmed: &[usize], size: usize, count: usize) -> Vec<usize> {
         start += 1;
     }
     let end = count.min(start + size);
-    (start..end).filter(|number| !confirmed.contains(number)).collect()
+    (start..end)
+        .filter(|number| !confirmed.contains(number))
+        .collect()
     //: end
 }

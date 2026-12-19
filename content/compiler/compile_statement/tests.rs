@@ -13,7 +13,12 @@ fn test_the_code_for_print() {
 }
 
 fn test_run_a_program() {
-    check_output(compile_block, "x = 3 + 4  print x  x = x * 2  print x", &[], &[7, 14]);
+    check_output(
+        compile_block,
+        "x = 3 + 4  print x  x = x * 2  print x",
+        &[],
+        &[7, 14],
+    );
 }
 
 fn test_swap_two_variables() {

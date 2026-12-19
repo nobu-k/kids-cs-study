@@ -20,7 +20,10 @@ fn test_learn_a_line() {
             }
             let rows: Vec<String> = rows.into_iter().map(String::from_iter).collect();
             let error = mean_error(&points, a, b);
-            show_picture(&format!("After {step} steps, the error is {error:.4}"), &rows);
+            show_picture(
+                &format!("After {step} steps, the error is {error:.4}"),
+                &rows,
+            );
         }
         (a, b) = improve(&points, a, b, 0.3);
     }

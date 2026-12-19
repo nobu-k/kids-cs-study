@@ -30,7 +30,11 @@ fn test_a_dead_end() {
 fn test_whole_texts() {
     for (text, expected) in [("1101", true), ("01", true), ("010", false), ("", false)] {
         let result = accepts_any(&table(), 'a', 'c', text);
-        check_equal(&format!("accepts_any(&table, 'a', 'c', {text:?})"), result, expected);
+        check_equal(
+            &format!("accepts_any(&table, 'a', 'c', {text:?})"),
+            result,
+            expected,
+        );
     }
 }
 

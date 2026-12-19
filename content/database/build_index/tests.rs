@@ -1,6 +1,10 @@
 fn test_the_example() {
     let expected = Index::from([(2, vec![0, 2]), (1, vec![1, 4]), (3, vec![3])]);
-    check_equal("build_index(&orders)", build_index(&some_orders()), expected);
+    check_equal(
+        "build_index(&orders)",
+        build_index(&some_orders()),
+        expected,
+    );
 }
 
 fn test_an_empty_table() {

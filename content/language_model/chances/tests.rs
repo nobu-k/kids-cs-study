@@ -20,7 +20,10 @@ fn test_a_film_of_the_temperature() {
 #[track_caller]
 fn check(scores: &[f64], temperature: f64, percent: &[f64]) {
     let result = chances(scores, temperature);
-    let result: Vec<f64> = result.iter().map(|chance| (100.0 * chance).round()).collect();
+    let result: Vec<f64> = result
+        .iter()
+        .map(|chance| (100.0 * chance).round())
+        .collect();
     let what = format!("chances(&{scores:?}, {temperature:?}) in percent");
     check_equal(&what, result, percent.to_vec());
 }

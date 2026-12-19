@@ -13,7 +13,11 @@ fn test_a_glider() {
     rows.extend(["............"; 9]);
     let start = grid_of(&rows);
     let end = film("A glider", start.clone(), 48);
-    check_equal("the grid after 48 steps, when the glider has returned", end, start);
+    check_equal(
+        "the grid after 48 steps, when the glider has returned",
+        end,
+        start,
+    );
 }
 
 fn test_a_pulsar() {
@@ -37,7 +41,11 @@ fn test_a_pulsar() {
 fn test_a_line_turns() {
     let result = next_generation(&grid_of(&[".....", "..#..", "..#..", "..#..", "....."]));
     let expected = grid_of(&[".....", ".....", ".###.", ".....", "....."]);
-    check_equal("the next generation of three cells in a column", result, expected);
+    check_equal(
+        "the next generation of three cells in a column",
+        result,
+        expected,
+    );
 }
 
 fn main() {

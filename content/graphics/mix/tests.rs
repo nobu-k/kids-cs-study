@@ -12,7 +12,12 @@ fn test_four_corners() {
     }
     show_picture("Only the four corners are given", &rows_of(&canvas));
     let end = size - 1;
-    let corners = [canvas[0][0], canvas[0][end], canvas[end][0], canvas[end][end]];
+    let corners = [
+        canvas[0][0],
+        canvas[0][end],
+        canvas[end][0],
+        canvas[end][end],
+    ];
     check_equal("the corners", corners, ['0', '9', '9', '4']);
 }
 
@@ -31,5 +36,10 @@ fn test_backwards() {
 }
 
 fn main() {
-    run_tests![test_four_corners, test_the_ends, test_between, test_backwards];
+    run_tests![
+        test_four_corners,
+        test_the_ends,
+        test_between,
+        test_backwards
+    ];
 }

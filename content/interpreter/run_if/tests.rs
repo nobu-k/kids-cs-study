@@ -11,7 +11,11 @@ print 3
 fn check(text: Text, x: i64, expected: &[i64]) {
     let mut state = state_with(&[("x", x)]);
     run_block(&parse(text), &mut state);
-    check_equal(&format!("the output with x = {x}"), state.output, expected.to_vec());
+    check_equal(
+        &format!("the output with x = {x}"),
+        state.output,
+        expected.to_vec(),
+    );
 }
 
 fn test_true() {
@@ -35,5 +39,10 @@ fn test_an_if_in_an_if() {
 }
 
 fn main() {
-    run_tests![test_true, test_false, test_without_else, test_an_if_in_an_if];
+    run_tests![
+        test_true,
+        test_false,
+        test_without_else,
+        test_an_if_in_an_if
+    ];
 }

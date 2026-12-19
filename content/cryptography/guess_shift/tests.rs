@@ -1,6 +1,10 @@
 #[track_caller]
 fn check(secret: &str, expected: u8) {
-    check_equal(&format!("guess_shift({secret:?})"), guess_shift(secret), expected);
+    check_equal(
+        &format!("guess_shift({secret:?})"),
+        guess_shift(secret),
+        expected,
+    );
 }
 
 fn test_the_example() {

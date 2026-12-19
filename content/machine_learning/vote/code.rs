@@ -6,6 +6,10 @@ fn vote(examples: &[Example], x: f64, y: f64, k: usize) -> char {
     ordered.sort_by(|a, b| distance(a).total_cmp(&distance(b)));
     ordered.truncate(k);
     let count = |label: char| ordered.iter().filter(|other| other.label == label).count();
-    ordered.iter().map(|other| other.label).max_by_key(|&label| count(label)).unwrap()
+    ordered
+        .iter()
+        .map(|other| other.label)
+        .max_by_key(|&label| count(label))
+        .unwrap()
     //: end
 }

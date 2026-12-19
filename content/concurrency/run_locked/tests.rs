@@ -18,5 +18,9 @@ fn test_every_order() {
 }
 
 fn main() {
-    run_tests![test_taking_turns, test_one_after_the_other, test_every_order];
+    run_tests![
+        test_taking_turns,
+        test_one_after_the_other,
+        test_every_order
+    ];
 }

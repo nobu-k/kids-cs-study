@@ -11,7 +11,10 @@ fn test_two_senders() {
         first = next_speed(first, lost);
     }
     let rows: Vec<String> = rows.into_iter().map(String::from_iter).collect();
-    show_picture("The speed of two senders. Time goes from the left to the right.", &rows);
+    show_picture(
+        "The speed of two senders. Time goes from the left to the right.",
+        &rows,
+    );
     let fair = first.abs_diff(second) <= 2;
     check_equal("Do both have a fair share at the end?", fair, true);
 }

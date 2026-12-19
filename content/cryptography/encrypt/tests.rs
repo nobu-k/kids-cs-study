@@ -39,7 +39,11 @@ fn show(caption: &str, bits: &[u8]) {
 
 fn test_the_example() {
     let result = encrypt(&[1, 1, 0, 0], &[1, 0, 1, 0]);
-    check_equal("encrypt(&[1, 1, 0, 0], &[1, 0, 1, 0])", result, vec![0, 1, 1, 0]);
+    check_equal(
+        "encrypt(&[1, 1, 0, 0], &[1, 0, 1, 0])",
+        result,
+        vec![0, 1, 1, 0],
+    );
 }
 
 fn test_a_secret_picture() {
@@ -57,7 +61,11 @@ fn test_the_same_key_twice() {
     show("The second secret picture", &second);
     let both = encrypt(&first, &second);
     show("Both together, without the key!", &both);
-    check_equal("Is the key gone?", both == encrypt(&face(), &stripes()), true);
+    check_equal(
+        "Is the key gone?",
+        both == encrypt(&face(), &stripes()),
+        true,
+    );
 }
 
 fn main() {

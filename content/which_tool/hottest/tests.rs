@@ -38,10 +38,13 @@ fn test_below_zero() {
 fn test_periods_of_many_years() {
     let numbers = scrambled(400_000);
     let temperatures: Vec<i32> = numbers.into_iter().map(|number| number as i32).collect();
-    check_fast("hottest with 400,000 days and periods of 100,000 days", || {
-        let lowest = hottest(&temperatures, 100_000).into_iter().min();
-        check_equal("the lowest one of the results", lowest, Some(399_982));
-    });
+    check_fast(
+        "hottest with 400,000 days and periods of 100,000 days",
+        || {
+            let lowest = hottest(&temperatures, 100_000).into_iter().min();
+            check_equal("the lowest one of the results", lowest, Some(399_982));
+        },
+    );
 }
 
 fn main() {

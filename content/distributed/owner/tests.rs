@@ -22,7 +22,11 @@ fn test_once_around() {
 fn test_a_new_computer() {
     let moves = |&place: &u32| owner(&[10, 35, 70], place) != owner(&[10, 35, 50, 70], place);
     let moved: Vec<u32> = (0..100).filter(moves).collect();
-    check_equal("what moves if a computer is added at 50", moved, (36..51).collect());
+    check_equal(
+        "what moves if a computer is added at 50",
+        moved,
+        (36..51).collect(),
+    );
 }
 
 fn main() {

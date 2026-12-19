@@ -15,7 +15,11 @@ fn test_the_whole_result() {
         ("b", BTreeMap::from([("a", 1)])),
     ]);
     let result = count_followers(&["a", "b", "a", "b"]);
-    check_equal("count_followers(&[\"a\", \"b\", \"a\", \"b\"])", result, expected);
+    check_equal(
+        "count_followers(&[\"a\", \"b\", \"a\", \"b\"])",
+        result,
+        expected,
+    );
 }
 
 fn test_the_story() {
@@ -24,7 +28,11 @@ fn test_the_story() {
 }
 
 fn test_nothing_to_count() {
-    check_equal("count_followers(&[\"a\"])", count_followers(&["a"]), Counts::new());
+    check_equal(
+        "count_followers(&[\"a\"])",
+        count_followers(&["a"]),
+        Counts::new(),
+    );
 }
 
 fn main() {

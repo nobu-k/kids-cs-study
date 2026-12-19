@@ -17,7 +17,12 @@ fn test_with_children() {
         keys: vec![10, 20, 30, 40, 50],
         children: leaves.to_vec(),
     };
-    check(node, "(10 20 | (5) (15) (25))", 30, "(40 50 | (35) (45) (55))");
+    check(
+        node,
+        "(10 20 | (5) (15) (25))",
+        30,
+        "(40 50 | (35) (45) (55))",
+    );
 }
 
 fn main() {

@@ -17,7 +17,11 @@ fn test_some_stories() {
 }
 
 fn test_a_small_model() {
-    let counts = counts(&[("a", &[("b", 1), ("c", 3)]), ("b", &[("a", 1)]), ("c", &[("b", 2)])]);
+    let counts = counts(&[
+        ("a", &[("b", 1), ("c", 3)]),
+        ("b", &[("a", 1)]),
+        ("c", &[("b", 2)]),
+    ]);
     let result = write_text(&counts, "a", &[0, 0, 1, 1, 7]);
     let what = "write_text(&counts, \"a\", &[0, 0, 1, 1, 7])";
     check_equal(what, result.as_str(), "a b a c b a");
@@ -26,7 +30,11 @@ fn test_a_small_model() {
 fn test_large_numbers() {
     let counts = counts(&[("a", &[("b", 1), ("a", 3)]), ("b", &[("a", 5)])]);
     let result = write_text(&counts, "a", &[4, 7, 100]);
-    check_equal("write_text(&counts, \"a\", &[4, 7, 100])", result.as_str(), "a a b a");
+    check_equal(
+        "write_text(&counts, \"a\", &[4, 7, 100])",
+        result.as_str(),
+        "a a b a",
+    );
 }
 
 fn test_no_new_words() {

@@ -1,6 +1,8 @@
 #[track_caller]
 fn check(memory: &[(u32, &[u32])], roots: &[u32], removed: usize, left: &[u32]) {
-    let memory = memory.iter().map(|(number, others)| (*number, others.to_vec()));
+    let memory = memory
+        .iter()
+        .map(|(number, others)| (*number, others.to_vec()));
     let mut memory: Memory = memory.collect();
     let what = format!("sweep(&mut {memory:?}, &{roots:?})");
     check_equal(&what, sweep(&mut memory, roots), removed);
@@ -9,7 +11,12 @@ fn check(memory: &[(u32, &[u32])], roots: &[u32], removed: usize, left: &[u32]) 
 }
 
 fn test_one_object() {
-    check(&[(1, &[2, 3]), (2, &[]), (3, &[]), (4, &[3])], &[1], 1, &[1, 2, 3]);
+    check(
+        &[(1, &[2, 3]), (2, &[]), (3, &[]), (4, &[3])],
+        &[1],
+        1,
+        &[1, 2, 3],
+    );
 }
 
 fn test_a_circle() {

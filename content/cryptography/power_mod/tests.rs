@@ -20,5 +20,9 @@ fn test_a_large_exponent() {
 }
 
 fn main() {
-    run_tests![test_small_numbers, test_exponent_zero, test_a_large_exponent];
+    run_tests![
+        test_small_numbers,
+        test_exponent_zero,
+        test_a_large_exponent
+    ];
 }

@@ -168,4 +168,3 @@ fn expect(words: &mut Words, expected: Text) {
     let word = next_word(words);
     assert_eq!(word, expected, "a part of the program is missing");
 }
-

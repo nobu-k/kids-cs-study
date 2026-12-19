@@ -39,7 +39,10 @@ fn test_thousands_of_words() {
     let letters: Vec<char> = "abcdefghij".chars().collect();
     let to_word = |number: u32| {
         let digits = number.to_string();
-        digits.bytes().map(|digit| letters[usize::from(digit - b'0')]).collect()
+        digits
+            .bytes()
+            .map(|digit| letters[usize::from(digit - b'0')])
+            .collect()
     };
     let words: Vec<String> = scrambled(40_000).into_iter().map(to_word).collect();
     let words: Vec<&str> = words.iter().map(String::as_str).collect();

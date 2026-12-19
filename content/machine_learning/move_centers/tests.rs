@@ -38,15 +38,33 @@ fn check(points: &[Point], centers: &[Point], expected: &[Point]) {
 }
 
 fn test_one_round() {
-    let points = [(1.0, 1.0), (3.0, 1.0), (2.0, 4.0), (10.0, 10.0), (12.0, 10.0)];
-    check(&points, &[(0.0, 0.0), (9.0, 9.0)], &[(2.0, 2.0), (11.0, 10.0)]);
+    let points = [
+        (1.0, 1.0),
+        (3.0, 1.0),
+        (2.0, 4.0),
+        (10.0, 10.0),
+        (12.0, 10.0),
+    ];
+    check(
+        &points,
+        &[(0.0, 0.0), (9.0, 9.0)],
+        &[(2.0, 2.0), (11.0, 10.0)],
+    );
 }
 
 fn test_a_center_without_points() {
     let points = [(1.0, 1.0), (3.0, 3.0)];
-    check(&points, &[(2.0, 1.0), (50.0, 50.0)], &[(2.0, 2.0), (50.0, 50.0)]);
+    check(
+        &points,
+        &[(2.0, 1.0), (50.0, 50.0)],
+        &[(2.0, 2.0), (50.0, 50.0)],
+    );
 }
 
 fn main() {
-    run_tests![test_three_groups, test_one_round, test_a_center_without_points];
+    run_tests![
+        test_three_groups,
+        test_one_round,
+        test_a_center_without_points
+    ];
 }

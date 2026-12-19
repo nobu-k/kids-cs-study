@@ -1,7 +1,11 @@
 #[track_caller]
 fn check(pattern: &str, text: &str, expected: bool) {
     let result = matches_simple(pattern.as_bytes(), text.as_bytes());
-    check_equal(&format!("matches_simple({pattern:?}, {text:?})"), result, expected);
+    check_equal(
+        &format!("matches_simple({pattern:?}, {text:?})"),
+        result,
+        expected,
+    );
 }
 
 fn test_letters() {

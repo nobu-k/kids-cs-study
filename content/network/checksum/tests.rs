@@ -1,6 +1,10 @@
 #[track_caller]
 fn check(message: &[u8], expected: u8) {
-    check_equal(&format!("checksum(&{message:?})"), checksum(message), expected);
+    check_equal(
+        &format!("checksum(&{message:?})"),
+        checksum(message),
+        expected,
+    );
 }
 
 fn test_a_small_sum() {

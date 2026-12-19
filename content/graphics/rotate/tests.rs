@@ -3,8 +3,16 @@ use std::f64::consts::PI;
 #[track_caller]
 fn check(x: f64, y: f64, angle: f64, expected: (f64, f64)) {
     let result = rotate(x, y, angle);
-    check_close(&format!("the x of rotate({x}, {y}, {angle:.3})"), result.0, expected.0);
-    check_close(&format!("the y of rotate({x}, {y}, {angle:.3})"), result.1, expected.1);
+    check_close(
+        &format!("the x of rotate({x}, {y}, {angle:.3})"),
+        result.0,
+        expected.0,
+    );
+    check_close(
+        &format!("the y of rotate({x}, {y}, {angle:.3})"),
+        result.1,
+        expected.1,
+    );
 }
 
 fn test_a_star() {

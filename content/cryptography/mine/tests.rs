@@ -1,7 +1,10 @@
 #[track_caller]
 fn check(difficulty: u64) {
     let number = mine(0, "Ana pays Ben 5", difficulty);
-    println!("      difficulty {difficulty}: found after {} attempts", number + 1);
+    println!(
+        "      difficulty {difficulty}: found after {} attempts",
+        number + 1
+    );
     let rest = |number: u64| link(0, &format!("Ana pays Ben 5 {number}")) % difficulty;
     let what = format!("the remainder for the number {number} and the difficulty {difficulty}");
     check_equal(&what, rest(number), 0);

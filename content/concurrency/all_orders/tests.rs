@@ -5,7 +5,11 @@ fn sorted(a: usize, b: usize) -> Vec<Vec<usize>> {
 }
 
 fn test_one_step_each() {
-    check_equal("all_orders(1, 1), sorted", sorted(1, 1), vec![vec![0, 1], vec![1, 0]]);
+    check_equal(
+        "all_orders(1, 1), sorted",
+        sorted(1, 1),
+        vec![vec![0, 1], vec![1, 0]],
+    );
 }
 
 fn test_two_steps_each() {

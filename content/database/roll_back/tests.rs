@@ -12,7 +12,11 @@ fn check(
 
 fn test_one_change() {
     let expected = [("Ana", 100), ("Ben", 20)];
-    check(&[("Ana", 50), ("Ben", 20)], &[("Ana", Some(100))], &expected);
+    check(
+        &[("Ana", 50), ("Ben", 20)],
+        &[("Ana", Some(100))],
+        &expected,
+    );
 }
 
 fn test_changed_twice() {
@@ -21,7 +25,11 @@ fn test_changed_twice() {
 }
 
 fn test_a_new_key() {
-    check(&[("Ana", 100), ("Cem", 5)], &[("Cem", None)], &[("Ana", 100)]);
+    check(
+        &[("Ana", 100), ("Cem", 5)],
+        &[("Cem", None)],
+        &[("Ana", 100)],
+    );
     check(&[("Cem", 7)], &[("Cem", None), ("Cem", Some(5))], &[]);
 }
 

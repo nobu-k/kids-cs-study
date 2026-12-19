@@ -1,7 +1,11 @@
 fn test_the_picture() {
     for zoom in [1.0, 4.0, 16.0, 64.0] {
         let mut canvas = new_canvas(72, 48);
-        let (left, top) = if zoom == 1.0 { (-0.4935, 0.0) } else { (-0.7435, 0.1314) };
+        let (left, top) = if zoom == 1.0 {
+            (-0.4935, 0.0)
+        } else {
+            (-0.7435, 0.1314)
+        };
         for row in 0..48 {
             for column in 0..72 {
                 let x = left + (column as f64 - 36.0) / 24.0 / zoom;

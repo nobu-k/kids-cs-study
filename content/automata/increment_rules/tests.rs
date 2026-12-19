@@ -1,7 +1,11 @@
 #[track_caller]
 fn check(text: &str, expected: &str) {
     let result = run_machine(&increment_rules(), text);
-    check_equal(&format!("the tape that began with {text}"), result.as_str(), expected);
+    check_equal(
+        &format!("the tape that began with {text}"),
+        result.as_str(),
+        expected,
+    );
 }
 
 fn test_the_last_digit_is_zero() {

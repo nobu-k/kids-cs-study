@@ -55,7 +55,11 @@ fn check(text: &str, words: &[&str], expected: &[(&str, &[&str])]) {
 
 fn test_a_small_dictionary() {
     let expected: [(&str, &[&str]); 2] = [("caz", &["cat", "car"]), ("sleps", &["sleeps"])];
-    check("The caz sleps.", &["the", "cat", "car", "sleeps"], &expected);
+    check(
+        "The caz sleps.",
+        &["the", "cat", "car", "sleeps"],
+        &expected,
+    );
 }
 
 fn test_no_mistakes() {
