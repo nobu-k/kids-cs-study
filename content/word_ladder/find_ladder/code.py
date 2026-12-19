@@ -5,13 +5,8 @@ def find_ladder(words, start, goal):
     steps = steps_to(index, goal)
     if start not in steps:
         return None
-    word = start
-    ladder = [word]
-    while word != goal:
-        for neighbor in neighbors(index, word):
-            if steps[neighbor] < steps[word]:
-                word = neighbor
-                break
-        ladder.append(word)
+    ladder = [start]
+    while ladder[-1] != goal:
+        ladder.append(next_word(index, steps, ladder[-1]))
     return ladder
     #: end

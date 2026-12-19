@@ -10,6 +10,7 @@ topic(
         "build_index",
         "neighbors",
         "steps_to",
+        "next_word",
         "find_ladder",
     ],
 )

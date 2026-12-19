@@ -4,14 +4,12 @@ fn find_ladder(words: &[&str], start: &str, goal: &str) -> Option<Vec<String>> {
     //: begin
     let index = build_index(words);
     let steps = steps_to(&index, goal);
-    let mut count = *steps.get(start)?;
-    let mut word = start.to_string();
-    let mut ladder = vec![word.clone()];
-    while count > 0 {
-        count -= 1;
-        let mut candidates = neighbors(&index, &word).into_iter();
-        word = candidates.find(|neighbor| steps[neighbor] == count)?;
-        ladder.push(word.clone());
+    if !steps.contains_key(start) {
+        return None;
+    }
+    let mut ladder = vec![start.to_string()];
+    while let Some(word) = next_word(&index, &steps, &ladder[ladder.len() - 1]) {
+        ladder.push(word);
     }
     Some(ladder)
     //: end

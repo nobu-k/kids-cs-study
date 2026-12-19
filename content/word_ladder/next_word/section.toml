@@ -1,0 +1,8 @@
+title = "next_word: one step closer"
+summary = "Following the signs to the goal."
+needs = ["patterns", "neighbors", "steps_to"]
+hints = [
+    "`neighbors(index, word)` returns all words that can come next.",
+    "Compare the numbers: `steps[neighbor]` and `steps[word]`. The neighbor that you want has the smaller one.",
+    "Return the first neighbor that fits. If there is none, the word is the goal itself.",
+]

@@ -19,11 +19,11 @@ writes down **the word that ends** at each position:
 
 ```text
 position     0   1   2   3    4   5   6       7        8   9
-             c   a   r   p    e   t   s       i        t
+letter           c   a   r    p   e   t       s        i   t
 last word    ""  -   -   car  -   -   carpet  carpets  -   sit
 ```
 
-(The word at position 6 ends behind the sixth letter.) How do you find all words of the message in this table?
+The word at position 6 ends with the sixth letter. How do you find all words of the message in this table?
 
 <details>
 <summary>Why this tool? (Read this after you have solved it.)</summary>
