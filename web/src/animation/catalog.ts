@@ -4,6 +4,7 @@ import { binaryHeapAnimations } from "./binary_heap.js";
 import { calculatorAnimations } from "./calculator.js";
 import { dynamicProgrammingAnimations } from "./dynamic_programming.js";
 import { graphAnimations } from "./graph.js";
+import { graphSearchAnimations } from "./graph_search.js";
 import { hashMapAnimations } from "./hash_map.js";
 import { huffmanAnimations } from "./huffman.js";
 import { linkedListAnimations } from "./linked_list.js";
@@ -11,6 +12,7 @@ import { lruCacheAnimations } from "./lru_cache.js";
 import { queueAnimations } from "./queue.js";
 import type { Animation } from "./scene.js";
 import { searchTreeAnimations } from "./search_tree.js";
+import { shortestPathsAnimations } from "./shortest_paths.js";
 import { sortingAnimations } from "./sorting.js";
 import { spellCheckerAnimations } from "./spell_checker.js";
 import { stackAnimations } from "./stack.js";
@@ -36,4 +38,6 @@ export const ANIMATIONS: Readonly<Record<string, Animation>> = {
   ...searchTreeAnimations,
   ...balancedTreeAnimations,
   ...graphAnimations,
+  ...graphSearchAnimations,
+  ...shortestPathsAnimations,
 };
